@@ -86,7 +86,7 @@
     // Gives [{ type, level: 'yellow' | 'orange', day: 0 | 1, text }], the worse day of each rule.
     list(daily, lang, official) {
       const text = this.text[lang] || this.text.en;
-      const kinds = new Set((official || []).map(w => w.type));
+      const kinds = new Set((official || []).flatMap(w => w.types || [w.type]));
       const out = [];
       this.rules.forEach(rule => {
         if (rule.official.some(kind => kinds.has(kind))) return;

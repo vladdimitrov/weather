@@ -1,7 +1,8 @@
 // The official weather warnings of NIMH for Bulgaria (yellow, orange, red code), from the
 // MeteoAlarm feed, written to /data/warnings-bg.json by province (bg-provinces.js):
 //   { "provinces": { "sofia-city": [ { "level": "yellow", "type": "wind", "event": { "bg": "...", "en": "..." },
-//     "onset": "2026-11-13T06:00:00+02:00", "expires": "..." } ], ... } }
+//     "onset": "2026-11-13T06:00:00+02:00", "expires": "...", "types": ["wind", "rain"] } ], ... } }
+// "type" is the first kind, "types" all the kinds of one warning (same level, text and time).
 // The city pages read it (js/city-forecast.js, data-warn = the province of the city) and show the
 // warnings above the forecast. The file is written only when the warnings change, so the
 // workflow (.github/workflows/warnings.yml, every 30 minutes) commits only then.
@@ -58,7 +59,12 @@ const type = info => (param(info, 'awareness_type').split(';')[1] || '').trim().
       const id = provinceOfArea(area.areaDesc || '');
       if (!id) { unknown.add(area.areaDesc); continue; }
       const list = provinces[id] || (provinces[id] = []);
-      if (!list.some(other => JSON.stringify(other) === JSON.stringify(item))) list.push(item);
+      // NIMH sends one warning per kind with the same text and time ("Значителни валежи и силен
+      // вятър!" as "wind" and again as "rain"): one item, with all its kinds in "types"
+      const same = list.find(other => other.level === item.level && other.event.bg === item.event.bg &&
+        other.onset === item.onset && other.expires === item.expires);
+      if (!same) list.push({ ...item, types: [item.type] });
+      else if (!same.types.includes(item.type)) same.types.push(item.type);
     }
   }
   Object.values(provinces).forEach(list => list.sort((a, b) => String(a.onset).localeCompare(String(b.onset))));
