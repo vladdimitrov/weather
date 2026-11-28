@@ -2,26 +2,6 @@
  "provinces": {
   "blagoevgrad": [
    {
-    "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
     "level": "yellow",
     "type": "low-temperature",
     "event": {
@@ -29,49 +9,26 @@
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
-   },
-   {
-    "level": "yellow",
-    "type": "snow-ice",
-    "event": {
-     "bg": "Снеговалежи, леден ден!",
-     "en": "Snowfall, ice day!"
-    },
-    "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "low-temperature",
+     "snow-ice"
+    ]
    }
   ],
   "burgas": [
    {
     "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
     "type": "snow-ice",
     "event": {
      "bg": "Обилни снеговалежи, леден ден!",
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "snow-ice"
+    ]
    },
    {
     "level": "orange",
@@ -81,39 +38,25 @@
      "en": "Snowfall and strong wind!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "wind"
+    ]
    }
   ],
   "dobrich": [
    {
     "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
     "type": "low-temperature",
     "event": {
      "bg": "Обилни снеговалежи, леден ден!",
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
    },
    {
     "level": "orange",
@@ -123,30 +66,13 @@
      "en": "Snowfall and strong wind!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "wind"
+    ]
    }
   ],
   "gabrovo": [
-   {
-    "level": "red",
-    "type": "snow-ice",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "red",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
    {
     "level": "orange",
     "type": "low-temperature",
@@ -155,49 +81,26 @@
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "snow-ice",
-    "event": {
-     "bg": "Обилни снеговалежи, леден ден!",
-     "en": "Snowfall, ice day!"
-    },
-    "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "low-temperature",
+     "snow-ice"
+    ]
    }
   ],
   "haskovo": [
    {
     "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
     "type": "snow-ice",
     "event": {
      "bg": "Обилни снеговалежи, леден ден!",
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "snow-ice"
+    ]
    },
    {
     "level": "orange",
@@ -207,39 +110,25 @@
      "en": "Snowfall and strong wind!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "wind"
+    ]
    }
   ],
   "kardzhali": [
    {
     "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
     "type": "snow-ice",
     "event": {
      "bg": "Обилни снеговалежи, леден ден!",
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "snow-ice"
+    ]
    },
    {
     "level": "orange",
@@ -249,31 +138,14 @@
      "en": "Snowfall and strong wind!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "wind"
+    ]
    }
   ],
   "kyustendil": [
    {
-    "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
     "level": "yellow",
     "type": "low-temperature",
     "event": {
@@ -281,41 +153,15 @@
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
-   },
-   {
-    "level": "yellow",
-    "type": "snow-ice",
-    "event": {
-     "bg": "Снеговалежи, леден ден!",
-     "en": "Snowfall, ice day!"
-    },
-    "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "low-temperature",
+     "snow-ice"
+    ]
    }
   ],
   "lovech": [
    {
-    "level": "red",
-    "type": "snow-ice",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "red",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
     "level": "orange",
     "type": "low-temperature",
     "event": {
@@ -323,41 +169,15 @@
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "snow-ice",
-    "event": {
-     "bg": "Обилни снеговалежи, леден ден!",
-     "en": "Snowfall, ice day!"
-    },
-    "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "low-temperature",
+     "snow-ice"
+    ]
    }
   ],
   "montana": [
    {
-    "level": "red",
-    "type": "snow-ice",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "red",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
     "level": "orange",
     "type": "low-temperature",
     "event": {
@@ -365,83 +185,31 @@
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "snow-ice",
-    "event": {
-     "bg": "Обилни снеговалежи, леден ден!",
-     "en": "Snowfall, ice day!"
-    },
-    "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "low-temperature",
+     "snow-ice"
+    ]
    }
   ],
   "pazardzhik": [
    {
     "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
     "type": "low-temperature",
     "event": {
      "bg": "Обилни снеговалежи, леден ден!",
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "snow-ice",
-    "event": {
-     "bg": "Обилни снеговалежи, леден ден!",
-     "en": "Snowfall, ice day!"
-    },
-    "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "low-temperature",
+     "snow-ice"
+    ]
    }
   ],
   "pernik": [
    {
-    "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
     "level": "yellow",
     "type": "low-temperature",
     "event": {
@@ -449,41 +217,15 @@
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
-   },
-   {
-    "level": "yellow",
-    "type": "snow-ice",
-    "event": {
-     "bg": "Снеговалежи, леден ден!",
-     "en": "Snowfall, ice day!"
-    },
-    "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "low-temperature",
+     "snow-ice"
+    ]
    }
   ],
   "pleven": [
    {
-    "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
     "level": "yellow",
     "type": "low-temperature",
     "event": {
@@ -491,73 +233,30 @@
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
    }
   ],
   "plovdiv": [
    {
     "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
     "type": "low-temperature",
     "event": {
      "bg": "Обилни снеговалежи, леден ден!",
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "snow-ice",
-    "event": {
-     "bg": "Обилни снеговалежи, леден ден!",
-     "en": "Snowfall, ice day!"
-    },
-    "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "low-temperature",
+     "snow-ice"
+    ]
    }
   ],
   "razgrad": [
    {
-    "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
     "level": "yellow",
     "type": "low-temperature",
     "event": {
@@ -565,7 +264,10 @@
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
    },
    {
     "level": "yellow",
@@ -575,31 +277,14 @@
      "en": "Strong wind, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "wind"
+    ]
    }
   ],
   "ruse": [
    {
-    "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
     "level": "yellow",
     "type": "low-temperature",
     "event": {
@@ -607,7 +292,10 @@
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
    },
    {
     "level": "yellow",
@@ -617,31 +305,14 @@
      "en": "Strong wind, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "wind"
+    ]
    }
   ],
   "shumen": [
    {
-    "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
     "level": "yellow",
     "type": "low-temperature",
     "event": {
@@ -649,7 +320,10 @@
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
    },
    {
     "level": "yellow",
@@ -659,31 +333,14 @@
      "en": "Strong wind, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "wind"
+    ]
    }
   ],
   "silistra": [
    {
-    "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
     "level": "yellow",
     "type": "low-temperature",
     "event": {
@@ -691,7 +348,10 @@
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
    },
    {
     "level": "yellow",
@@ -701,31 +361,14 @@
      "en": "Strong wind, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "wind"
+    ]
    }
   ],
   "sliven": [
    {
-    "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
     "level": "yellow",
     "type": "wind",
     "event": {
@@ -733,7 +376,10 @@
      "en": "Strong wind, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "wind"
+    ]
    },
    {
     "level": "yellow",
@@ -743,39 +389,25 @@
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "snow-ice"
+    ]
    }
   ],
   "smolyan": [
    {
     "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
     "type": "snow-ice",
     "event": {
      "bg": "Обилни снеговалежи, леден ден!",
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "snow-ice"
+    ]
    },
    {
     "level": "orange",
@@ -785,31 +417,14 @@
      "en": "Snowfall and strong wind!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "wind"
+    ]
    }
   ],
   "sofia-city": [
    {
-    "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
     "level": "yellow",
     "type": "low-temperature",
     "event": {
@@ -817,41 +432,15 @@
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
-   },
-   {
-    "level": "yellow",
-    "type": "snow-ice",
-    "event": {
-     "bg": "Снеговалежи, леден ден!",
-     "en": "Snowfall, ice day!"
-    },
-    "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "low-temperature",
+     "snow-ice"
+    ]
    }
   ],
   "sofia-province": [
    {
-    "level": "red",
-    "type": "snow-ice",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "red",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
     "level": "orange",
     "type": "low-temperature",
     "event": {
@@ -859,82 +448,30 @@
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "snow-ice",
-    "event": {
-     "bg": "Обилни снеговалежи, леден ден!",
-     "en": "Snowfall, ice day!"
-    },
-    "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "low-temperature",
+     "snow-ice"
+    ]
    }
   ],
   "stara-zagora": [
    {
     "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
     "type": "low-temperature",
     "event": {
      "bg": "Обилни снеговалежи, леден ден!",
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "snow-ice",
-    "event": {
-     "bg": "Обилни снеговалежи, леден ден!",
-     "en": "Snowfall, ice day!"
-    },
-    "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "low-temperature",
+     "snow-ice"
+    ]
    }
   ],
   "targovishte": [
-   {
-    "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
    {
     "level": "yellow",
     "type": "low-temperature",
@@ -943,7 +480,10 @@
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
    },
    {
     "level": "yellow",
@@ -953,39 +493,25 @@
      "en": "Strong wind, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "wind"
+    ]
    }
   ],
   "varna": [
    {
     "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
     "type": "low-temperature",
     "event": {
      "bg": "Обилни снеговалежи, леден ден!",
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
    },
    {
     "level": "orange",
@@ -995,39 +521,25 @@
      "en": "Snowfall and strong wind!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "wind"
+    ]
    }
   ],
   "veliko-tarnovo": [
    {
     "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
     "type": "snow-ice",
     "event": {
      "bg": "Обилни снеговалежи, леден ден!",
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "snow-ice"
+    ]
    },
    {
     "level": "orange",
@@ -1037,31 +549,14 @@
      "en": "Snowfall and strong wind!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "wind"
+    ]
    }
   ],
   "vidin": [
    {
-    "level": "red",
-    "type": "snow-ice",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "red",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
     "level": "yellow",
     "type": "low-temperature",
     "event": {
@@ -1069,41 +564,15 @@
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
-   },
-   {
-    "level": "yellow",
-    "type": "snow-ice",
-    "event": {
-     "bg": "Снеговалежи, леден ден!",
-     "en": "Snowfall, ice day!"
-    },
-    "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "low-temperature",
+     "snow-ice"
+    ]
    }
   ],
   "vratsa": [
    {
-    "level": "red",
-    "type": "snow-ice",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "red",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
     "level": "orange",
     "type": "low-temperature",
     "event": {
@@ -1111,49 +580,26 @@
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "snow-ice",
-    "event": {
-     "bg": "Обилни снеговалежи, леден ден!",
-     "en": "Snowfall, ice day!"
-    },
-    "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "low-temperature",
+     "snow-ice"
+    ]
    }
   ],
   "yambol": [
    {
     "level": "orange",
-    "type": "wind",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2026-11-28T00:00:01+02:00",
-    "expires": "2026-11-29T00:00:00+02:00"
-   },
-   {
-    "level": "orange",
     "type": "snow-ice",
     "event": {
      "bg": "Обилни снеговалежи, леден ден!",
      "en": "Snowfall, ice day!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "snow-ice"
+    ]
    },
    {
     "level": "orange",
@@ -1163,7 +609,10 @@
      "en": "Snowfall and strong wind!"
     },
     "onset": "2026-11-29T00:00:01+02:00",
-    "expires": "2026-11-30T00:00:00+02:00"
+    "expires": "2026-11-30T00:00:00+02:00",
+    "types": [
+     "wind"
+    ]
    }
   ]
  }
