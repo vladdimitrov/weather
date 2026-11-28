@@ -2,7 +2,7 @@
  "drafts": {
   "low-temperature-orange-2026-11-29": {
    "created": "2026-11-29T00:35:26.383612+02:00",
-   "issue": null,
+   "issue": 233,
    "name": "2026-11-29-warning-low-temperature-orange",
    "title": "Оранжев код – Обилни снеговалежи, леден ден, 10 области"
   },
@@ -32,7 +32,7 @@
   },
   "wind-orange-2026-11-29": {
    "created": "2026-11-29T00:35:26.383612+02:00",
-   "issue": null,
+   "issue": 234,
    "name": "2026-11-29-warning-wind-orange",
    "title": "Оранжев код – Обилен снеговалеж и силен вятър, 8 области"
   },
