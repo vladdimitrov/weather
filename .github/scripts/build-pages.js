@@ -33,6 +33,10 @@ const LOCAL_WIND = {
     nl: 'De zuidenwind onder de Vitosja: bij een harde zuidenwind stroomt de lucht langs de hellingen van de berg naar beneden en versnelt. In de wijken aan de voet – Simeonovo, Dragalevtsi, Bojana, Knjazjevo, Darvenitsa – zijn de windstoten vaak veel sterker dan in het centrum en in de verwachting voor Sofia. Daarom tonen we de windstoten van het model dat de sterkste geeft, en een melding boven de verwachting bij windstoten boven 60 km/u en bij waarschuwingen van het NIMH.'
   }
 };
+// A city under a mountain: a line to the page of the mountain (people of Sofia search "времето на Алеко")
+const MOUNTAIN_LINK = {
+  sofia: { slug: 'aleko', bg: 'Времето на Алеко и Черни връх (Витоша) – сняг на пистите и прогноза →', en: 'Weather at Aleko and Cherni Vrah (Vitosha) – snow on the slopes and forecast →' }
+};
 // Bulgarian cities that link to the regional pages (build-extra.js)
 // Ski resorts: their pages get a ski title and description and a live snow table (/js/region-weather.js,
 // data-mode="snow"): the resort and points up on the slopes, [Bulgarian name, Latin name, latitude, longitude, elevation]
@@ -530,7 +534,7 @@ function cityPage(city, lang) {
     indexed: PLACES.bgIndexed(city.slug),
     // page() adds " | Weather Pulse" (when the title is short enough)
     title: SKI_POINTS[city.slug] ? T.skiTitle(where) : SEA_RESORT(city.slug) ? T.seaTitle(where) : T.title(where),
-    description: SKI_POINTS[city.slug] ? T.skiDescription(where) : SEA_RESORT(city.slug) ? T.seaDescription(where) : T.description(where),
+    description: SKI_POINTS[city.slug] ? ((T.skiDescriptionOf || {})[city.slug] || T.skiDescription(where)) : SEA_RESORT(city.slug) ? T.seaDescription(where) : T.description(where),
     jsonLd: breadcrumbs + placeJson({ title: T.cityName(where), name, country: 'BG', lat: city.lat, lon: city.lon, url: L(lang, `/vremeto/${city.slug}/`), lang }),
     body: `    <p class="breadcrumbs"><a href="${hub}">${T.hubName}</a> › ${name}</p>
     <h1>${T.cityName(where)}</h1>
@@ -543,7 +547,8 @@ function cityPage(city, lang) {
     </div>
 ${snowSection(city, lang)}${BG_SEA[city.slug] ? seaSection([[cityName(city, lang), ...BG_SEA[city.slug]]], lang, where) : ''}${LOCAL_WIND[city.slug] ? `
     <section class="info-card city-local-wind">
-      <p>${LOCAL_WIND[city.slug][lang]}</p>
+      <p>${LOCAL_WIND[city.slug][lang]}</p>${MOUNTAIN_LINK[city.slug] && MOUNTAIN_LINK[city.slug][lang] ? `
+      <p><a href="${L(lang, `/vremeto/${MOUNTAIN_LINK[city.slug].slug}/`)}">${MOUNTAIN_LINK[city.slug][lang]}</a></p>` : ''}
     </section>
 ` : ''}
     <p class="city-actions">

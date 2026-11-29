@@ -1,7 +1,7 @@
 // Texts of the /europe/ pages (build-europe.js) in the seven languages. Country names come from
 // Intl.DisplayNames (build-europe.js), city names from europe-names.js.
 // c = city, k = country, t = how people search for the weather in the local language, link(text) = link to the forecast page.
-const bgIn = name => (/^[ВФвф]/.test(name) ? 'във ' : 'в ') + name;
+const bgIn = require('./bg-in.js');
 
 const EUROPE = {
   bg: {

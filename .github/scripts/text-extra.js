@@ -1,7 +1,7 @@
 // Texts of the pages written by build-extra.js. Most of them exist only in Bulgarian: they answer
 // Bulgarian searches ("времето в Банско през уикенда", "температура на морската вода") and a
 // translation would have no searches (see places.js). /gradove/ is in the seven languages.
-const bgIn = name => (/^[ВФвф]/.test(name) ? 'във ' : 'в ') + name;
+const bgIn = require('./bg-in.js');
 
 const BG = {
   hubTenDaysH: 'Времето за 10 дни по градове',

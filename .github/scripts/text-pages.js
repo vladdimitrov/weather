@@ -2,7 +2,7 @@
 // Every language has the same keys; functions take the values that change per page.
 const TXT = {
   bg: {
-    where: name => (/^[ВФвф]/.test(name) ? 'във ' : 'в ') + name,
+    where: require('./bg-in.js'),
     hubName: 'Времето в България',
     cityName: where => `Времето ${where}`,
     title: where => `Времето ${where} днес и утре – прогноза за 7 дни`,
@@ -45,6 +45,8 @@ const TXT = {
     // ski resorts (SKI_POINTS in build-pages.js): title, description and the live snow table
     skiTitle: where => `Времето ${where} днес – сняг на пистите и прогноза`,
     skiDescription: where => `Времето ${where} днес и за 7 дни: сняг на пистите (снежна покривка и нов сняг), температура долу в курорта и горе на пистите, вятър и валежи. Климат по месеци.`,
+    // a place's own description where people search other names too ("хижа Алеко", "Черни връх")
+    skiDescriptionOf: { aleko: 'Времето на Алеко, Витоша днес и за 7 дни: сняг на пистите при хижа Алеко (1800 м) и под Черни връх (2290 м), температура, вятър и валежи долу и горе. Климат по месеци.' },
     snowH: where => `Сняг на пистите ${where}`,
     snowIntro: 'Снежна покривка сега, нов сняг през следващите 7 дни и най-ниската и най-високата температура долу в курорта и горе на пистите. Стойностите са от модел за съответната надморска височина, не са измерване на пистата.',
     snowHead: ['Място', 'Снежна покривка', 'Нов сняг 7 дни', 'Мин. / макс.'],
