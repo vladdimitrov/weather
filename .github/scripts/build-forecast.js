@@ -201,7 +201,8 @@ function snapshot(page, data, today) {
   const sureLine = i => {
     const sure = CONFIDENCE.day(data.spread, i);
     return sure && sure.level ? `
-            <span class="city-day-conf" title="${esc(C.tip)}" style="font-size:0.8rem;color:${sure.level === 2 ? '#ff8a65' : '#ffd54f'}">● ${esc(C.levels[sure.level])}</span>` : '';
+            <span class="city-day-conf" title="${esc(C.tip)}" style="font-size:0.8rem;color:${sure.level === 2 ? '#ff8a65' : '#ffd54f'}">● ${esc(C.levels[sure.level])}</span>${CONFIDENCE.range(data.spread, i) ? `
+            <span class="city-day-range" title="${esc(C.tip)}" style="font-size:0.8rem;opacity:0.85">${esc(`${C.models}: ${CONFIDENCE.range(data.spread, i)}`)}</span>` : ''}` : '';
   };
   const days = shown.map(i => {
     const iso = daily.time[i];

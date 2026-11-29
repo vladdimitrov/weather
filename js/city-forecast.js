@@ -130,46 +130,62 @@
       return { level, temp: Math.round(temp), split };
     },
     text: {
-      en: { levels: ['', 'less certain', 'uncertain'], tip: 'How far apart the ECMWF, ICON and GFS models are for this day',
+      en: { models: 'models', levels: ['', 'less certain', 'uncertain'], tip: 'How far apart the ECMWF, ICON and GFS models are for this day',
         all: 'The ECMWF, ICON and GFS models agree on all these days, so the forecast is fairly certain.',
         until: (day, why) => `The models agree up to ${day}; after that the forecast is less certain (${why}).`,
         early: (day, why) => `The models already disagree for ${day} (${why}), so check the forecast again later.`,
         temp: d => `up to ${d}° apart in temperature`, rain: 'one model gives rain, another a dry day', and: ' and ' },
-      bg: { levels: ['', 'по-несигурно', 'несигурно'], tip: 'Колко се различават моделите ECMWF, ICON и GFS за този ден',
+      bg: { models: 'моделите', levels: ['', 'по-несигурно', 'несигурно'], tip: 'Колко се различават моделите ECMWF, ICON и GFS за този ден',
         all: 'Моделите ECMWF, ICON и GFS са единодушни за всички тези дни, така че прогнозата е сравнително сигурна.',
         until: (day, why) => `Моделите са единодушни до ${day}, след това прогнозата е по-несигурна (${why}).`,
         early: (day, why) => `Моделите се разминават още за ${day} (${why}), затова проверете прогнозата отново по-късно.`,
         temp: d => `разлика до ${d}° в температурата`, rain: 'един модел дава валеж, друг – сухо време', and: ' и ' },
-      de: { levels: ['', 'weniger sicher', 'unsicher'], tip: 'Wie weit die Modelle ECMWF, ICON und GFS für diesen Tag auseinanderliegen',
+      de: { models: 'Modelle', levels: ['', 'weniger sicher', 'unsicher'], tip: 'Wie weit die Modelle ECMWF, ICON und GFS für diesen Tag auseinanderliegen',
         all: 'Die Modelle ECMWF, ICON und GFS stimmen an allen diesen Tagen überein, die Vorhersage ist recht sicher.',
         until: (day, why) => `Die Modelle stimmen bis ${day} überein, danach ist die Vorhersage unsicherer (${why}).`,
         early: (day, why) => `Die Modelle gehen schon für ${day} auseinander (${why}), schauen Sie später noch einmal nach.`,
         temp: d => `bis zu ${d}° Unterschied bei der Temperatur`, rain: 'ein Modell zeigt Regen, ein anderes einen trockenen Tag', and: ' und ' },
-      it: { levels: ['', 'meno certo', 'incerto'], tip: 'Quanto differiscono i modelli ECMWF, ICON e GFS per questo giorno',
+      it: { models: 'modelli', levels: ['', 'meno certo', 'incerto'], tip: 'Quanto differiscono i modelli ECMWF, ICON e GFS per questo giorno',
         all: 'I modelli ECMWF, ICON e GFS concordano su tutti questi giorni, la previsione è abbastanza affidabile.',
         until: (day, why) => `I modelli concordano fino a ${day}, poi la previsione è meno certa (${why}).`,
         early: (day, why) => `I modelli divergono già per ${day} (${why}): ricontrolla la previsione più tardi.`,
         temp: d => `fino a ${d}° di differenza nella temperatura`, rain: 'un modello prevede pioggia, un altro tempo asciutto', and: ' e ' },
-      es: { levels: ['', 'menos segura', 'incierta'], tip: 'Cuánto difieren los modelos ECMWF, ICON y GFS para este día',
+      es: { models: 'modelos', levels: ['', 'menos segura', 'incierta'], tip: 'Cuánto difieren los modelos ECMWF, ICON y GFS para este día',
         all: 'Los modelos ECMWF, ICON y GFS coinciden en todos estos días, así que la previsión es bastante fiable.',
         until: (day, why) => `Los modelos coinciden hasta ${/^(hoy|mañana)$/.test(day) ? day : `el ${day}`}; después la previsión es menos segura (${why}).`,
         early: (day, why) => `Los modelos ya difieren para ${/^(hoy|mañana)$/.test(day) ? day : `el ${day}`} (${why}), conviene volver a consultar más tarde.`,
         temp: d => `hasta ${d}° de diferencia en la temperatura`, rain: 'un modelo da lluvia y otro un día seco', and: ' y ' },
-      fr: { levels: ['', 'moins sûre', 'incertaine'], tip: 'L’écart entre les modèles ECMWF, ICON et GFS pour ce jour',
+      fr: { models: 'modèles', levels: ['', 'moins sûre', 'incertaine'], tip: 'L’écart entre les modèles ECMWF, ICON et GFS pour ce jour',
         all: 'Les modèles ECMWF, ICON et GFS concordent pour tous ces jours : la prévision est assez sûre.',
         until: (day, why) => `Les modèles concordent jusqu’à ${day} ; ensuite, la prévision est moins sûre (${why}).`,
         early: (day, why) => `Les modèles divergent déjà pour ${day} (${why}) : revenez consulter la prévision plus tard.`,
         temp: d => `jusqu’à ${d}° d’écart de température`, rain: 'un modèle prévoit de la pluie, un autre une journée sèche', and: ' et ' },
-      ro: { levels: ['', 'mai puțin sigură', 'nesigură'], tip: 'Diferența dintre modelele ECMWF, ICON și GFS pentru această zi',
+      ro: { models: 'modele', levels: ['', 'mai puțin sigură', 'nesigură'], tip: 'Diferența dintre modelele ECMWF, ICON și GFS pentru această zi',
         all: 'Modelele ECMWF, ICON și GFS sunt de acord pentru toate aceste zile, deci prognoza este destul de sigură.',
         until: (day, why) => `Modelele sunt de acord până ${day}; după aceea prognoza este mai puțin sigură (${why}).`,
         early: (day, why) => `Modelele diferă deja pentru ${day} (${why}); mai verificați prognoza mai târziu.`,
         temp: d => `diferențe de până la ${d}° la temperatură`, rain: 'un model prevede ploaie, altul o zi uscată', and: ' și ' },
-      nl: { levels: ['', 'minder zeker', 'onzeker'], tip: 'Hoe ver de modellen ECMWF, ICON en GFS voor deze dag uiteenlopen',
+      nl: { models: 'modellen', levels: ['', 'minder zeker', 'onzeker'], tip: 'Hoe ver de modellen ECMWF, ICON en GFS voor deze dag uiteenlopen',
         all: 'De modellen ECMWF, ICON en GFS zijn het voor al deze dagen eens, dus de verwachting is vrij zeker.',
         until: (day, why) => `De modellen zijn het eens tot en met ${day}; daarna is de verwachting minder zeker (${why}).`,
         early: (day, why) => `De modellen lopen al uiteen voor ${day} (${why}), kijk later nog eens naar de verwachting.`,
         temp: d => `tot ${d}° verschil in temperatuur`, rain: 'het ene model geeft regen, het andere een droge dag', and: ' en ' }
+    },
+    // What the models give for day i, for the uncertain days: "−16…−9° / −6…−2°" (the lowest and the
+    // highest of the three models for the night and for the day), and "0–8 mm" when they disagree on rain
+    range(spread, i) {
+      const daily = spread && spread.daily;
+      if (!daily || !daily.temperature_2m_max) return '';
+      const span = key => {
+        const s = daily[key];
+        if (!s || typeof s.min[i] !== 'number') return '';
+        const a = Math.round(s.min[i]), b = Math.round(s.max[i]);
+        return a === b ? `${a}°` : `${a}…${b}°`;
+      };
+      const parts = [[span('temperature_2m_min'), span('temperature_2m_max')].filter(Boolean).join(' / ')];
+      const rain = daily.precipitation_sum;
+      if (rain && (rain.max[i] || 0) >= 5 && (rain.min[i] || 0) < 0.5) parts.push(`0–${Math.round(rain.max[i])} mm`);
+      return parts.filter(Boolean).join(', ');
     },
     // One sentence for the days shown (indexes into daily), or '' without the data of the models.
     // name(i): the name of day i ("четвъртък, 19 ноември")
@@ -381,6 +397,13 @@
         line.title = C.tip;
         line.style.cssText = `font-size:0.8rem;color:${sure.level === 2 ? '#ff8a65' : '#ffd54f'}`;
         day.appendChild(line);
+        const models = CONFIDENCE.range(forecast.spread, i);
+        if (models) {
+          const detail = el('span', 'city-day-range', `${C.models}: ${models}`);
+          detail.title = C.tip;
+          detail.style.cssText = 'font-size:0.8rem;opacity:0.85';
+          day.appendChild(detail);
+        }
       }
       day.appendChild(el('span', 'city-day-hourly', text.hourly));
       return day;
