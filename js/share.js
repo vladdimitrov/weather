@@ -38,11 +38,26 @@
   document.head.appendChild(style);
   const canonical = document.querySelector('link[rel="canonical"]');
   const url = canonical ? canonical.href : location.href.split('#')[0];
+  // On a city or resort page the numbers on the screen go into the text too: some apps (Viber) keep
+  // only the text of a share and drop the picture, and then the message must still say something
   const message = () => {
     const h1 = document.querySelector('h1');
     const head = h1 ? h1.textContent.trim() : document.title;
     const verdict = document.querySelector('.pass-verdict');
-    return verdict ? `${head}: ${verdict.textContent.trim()}` : head;
+    if (verdict) return `${head}: ${verdict.textContent.trim()}`;
+    const lines = [head];
+    const now = document.getElementById('cityNow');
+    const value = now && now.querySelector('.storm-now-value');
+    // the live "now" (one temperature); the forecast written into the HTML has the day there instead, as the first day below
+    if (value && !clean(value).includes('/')) {
+      const label = clean(now.querySelector('h2'));
+      lines.push(`${label ? label + ': ' : ''}${clean(value)}, ${clean(now.querySelector('.storm-now-status'))}`);
+    }
+    [...document.querySelectorAll('#cityDays .city-day')].slice(0, 2).forEach(day => {
+      const rain = clean(day.querySelector('.city-day-rain'));
+      lines.push(`${clean(day.querySelector('.kp-day-name'))}: ${clean(day.querySelector('.city-day-temp'))}, ${clean(day.querySelector('.kp-day-status'))}${rain ? ` (${rain})` : ''}`);
+    });
+    return lines.join('\n');
   };
 
   // ---- A picture of the forecast as it is on the screen (city and resort pages) ----
@@ -207,17 +222,18 @@
     text.textContent = label;
     button.addEventListener('click', () => {
       const data = { title: document.title, text: message(), url };
+      const line = `${data.text}\n${url}`;
       if (navigator.share && cardFile) {
         // the forecast as the visitor sees it, as a picture, with the address in the text
-        navigator.share({ files: [cardFile], title: data.title, text: `${data.text} ${url}` }).catch(() => { /* closed by the visitor */ });
+        navigator.share({ files: [cardFile], title: data.title, text: line }).catch(() => { /* closed by the visitor */ });
         return;
       }
       if (navigator.share) {
-        navigator.share(data).catch(() => { /* closed by the visitor */ });
+        // the address inside the text: an app that keeps only one field still gets both
+        navigator.share({ title: data.title, text: line }).catch(() => { /* closed by the visitor */ });
         return;
       }
       const done = () => { text.textContent = copied; setTimeout(() => { text.textContent = label; }, 2500); };
-      const line = `${data.text} ${url}`;
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(line).then(done, () => {});
       else {
         const area = document.createElement('textarea');
