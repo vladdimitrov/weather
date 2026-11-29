@@ -323,7 +323,7 @@ function titlePage(html, words) {
   return html.replace(TITLE, () => (words ? `<title data-title="${base}">${esc(words)}</title>` : `<title>${base}</title>`));
 }
 const SEA_TITLE = /^(Времето в .+?),? днес и температура на морето(?: \| Weather Pulse)?$/;
-const SKI_TITLE = /^Времето в (.+?) днес – сняг на пистите и прогноза(?: \| Weather Pulse)?$/;
+const SKI_TITLE = /^Времето ((?:във|в|на) .+?) днес – сняг на пистите и прогноза(?: \| Weather Pulse)?$/;
 function dayTitle(page, data, snow, today) {
   // only the main page of a place, in Bulgarian
   if (page.lang !== 'bg' || !/^\/(vremeto|europe\/[a-z-]+)\/[a-z-]+\/$/.test(page.url)) return '';
@@ -332,8 +332,8 @@ function dayTitle(page, data, snow, today) {
   const todayRange = `${whole(d.temperature_2m_min[0])}/${whole(d.temperature_2m_max[0])}`;
   const ski = base.match(SKI_TITLE);
   if (ski) {
-    if (snow && snow.fresh >= 1) return `Времето в ${ski[1]} – до ${snow.fresh} см нов сняг за 7 дни, днес ${todayRange}`;
-    if (snow && snow.depth >= 1) return `Времето в ${ski[1]} днес ${todayRange} – ${snow.depth} см сняг на пистите`;
+    if (snow && snow.fresh >= 1) return `Времето ${ski[1]} – до ${snow.fresh} см нов сняг за 7 дни, днес ${todayRange}`;
+    if (snow && snow.depth >= 1) return `Времето ${ski[1]} днес ${todayRange} – ${snow.depth} см сняг на пистите`;
     return '';
   }
   const sea = base.match(SEA_TITLE);
