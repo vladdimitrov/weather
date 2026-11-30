@@ -9,10 +9,12 @@ const path = require('path');
 const { PROVINCES } = require('./bg-provinces.js');
 
 const FILE = path.resolve(__dirname, '..', '..', 'data', 'warnings-bg.json');
-// The workflow runs every 30 minutes and writes "checked" at least every CHECK_HOURS: older than
-// STALE_HOURS means MeteoAlarm has not answered for hours (the pages say "няма актуални данни").
-const CHECK_HOURS = 6;
-const STALE_HOURS = 12;
+// "checked" is written on every good run (CHECK_HOURS: a run more than an hour after the last one).
+// The workflow asks for every 30 minutes, but GitHub runs it only about 3 times a day (gaps of up
+// to ~12 hours seen in Nov 2026), so STALE_HOURS is 24: older means the feed or the workflow has
+// really failed (the pages say "няма актуални данни").
+const CHECK_HOURS = 1;
+const STALE_HOURS = 24;
 const isStale = (data, now = Date.now()) => !data || !data.checked || now - Date.parse(data.checked) > STALE_HOURS * 3600e3;
 
 const LEVEL = { yellow: 'жълт', orange: 'оранжев', red: 'червен' };
