@@ -87,7 +87,40 @@
   const staleWarnings = data => !!(data && data.checked && Date.now() - Date.parse(data.checked) > STALE_HOURS * 3600e3);
   // neutral boxes (inline: theme.css is cached by version): no data, and our own warnings
   const NEUTRAL = { stale: 'background:#cfd8dc;font-weight:500', ours: 'background:#eceff1;font-weight:500;border-left:4px solid #90a4ae' };
-  window.WeatherWarnings = { staleWarnings, STALE_HOURS, NEUTRAL };
+  // NIMH issues a warning per day ("Леден ден!" today, "Студено!" tomorrow, same level and kind): the
+  // warnings of the same level and kinds that follow each other become one line with both texts and
+  // the whole period (owner, 30 Nov 2026: they looked like duplicates)
+  function mergeWarnings(list) {
+    const kinds = w => (w.types || [w.type]).slice().sort().join(',');
+    const out = [];
+    list.slice().sort((a, b) => Date.parse(a.onset) - Date.parse(b.onset)).forEach(w => {
+      const last = out.find(g => g.level === w.level && g.kinds === kinds(w) && Date.parse(g.expires) >= Date.parse(w.onset));
+      if (!last) { out.push({ ...w, kinds: kinds(w), events: [w.event] }); return; }
+      if (Date.parse(w.expires) > Date.parse(last.expires)) last.expires = w.expires;
+      if (!last.events.some(e => JSON.stringify(e) === JSON.stringify(w.event))) last.events.push(w.event);
+    });
+    return out;
+  }
+  // "днес и утре" for warnings of whole days (00:00 – 00:00), else "пн, 06:00 – вт, 00:00"
+  const AND = { en: 'and', bg: 'и', de: 'und', it: 'e', es: 'y', fr: 'et', ro: 'și', nl: 'en' };
+  function warningPeriod(onset, expires) {
+    const lang = document.documentElement.lang;
+    const words = T[lang] || T.en;
+    const from = new Date(onset), to = new Date(expires);
+    const midnight = d => d.getHours() === 0 && d.getMinutes() === 0;
+    const time = d => d.toLocaleString(words.locale, { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+    if (!midnight(from) || !midnight(to) || to - from > 7 * 86400e3) return `${time(from)} – ${time(to)}`;
+    const key = d => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+    const today = new Date();
+    const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+    const days = [];
+    for (let d = new Date(from); d < to; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) {
+      days.push(key(d) === key(today) ? words.today.toLowerCase() : key(d) === key(tomorrow) ? words.tomorrow.toLowerCase()
+        : d.toLocaleDateString(words.locale, { weekday: 'short', day: 'numeric', month: 'numeric' }));
+    }
+    return days.length === 2 ? `${days[0]} ${AND[lang] || AND.en} ${days[1]}` : days.length > 2 ? `${days[0]} – ${days[days.length - 1]}` : days[0];
+  }
+  window.WeatherWarnings = { staleWarnings, STALE_HOURS, NEUTRAL, mergeWarnings, warningPeriod };
   // Our own warnings from the daily forecast of today and tomorrow (gusts: the strongest model,
   // the rest: the median of the models). Each rule is left out when NIMH has an official warning
   // of one of its kinds for the province. The levels are ours (wind: always, the models see the gusts of
@@ -467,15 +500,15 @@
     const W = wind();
     const O = officialText();
     const time = iso => new Date(iso).toLocaleString(t().locale, { weekday: 'short', hour: '2-digit', minute: '2-digit' });
-    const items = official.map(w => {
+    const items = mergeWarnings(official).map(w => {
       const item = el('p', `city-alert city-alert-${w.level}`);
       // Greece: "Предупреждение на ΕΜΥ (Гърция) за Централна Македония (жълт код): гръмотевични бури, …"
       const greek = !!w.event.el;
       const what = greek
         ? (w.types || [w.type]).map(kind => O.kinds[kind]).filter(Boolean).join(', ') || w.event.en || w.event.el
-        : (isBg() ? w.event.bg : w.event.en) || w.event.bg || w.event.en;
+        : w.events.map(e => (isBg() ? e.bg : e.en) || e.bg || e.en).filter(Boolean).join(' ');
       const who = greek ? `${O.gr}${box.dataset.warnGrName ? ` ${O.for} ${box.dataset.warnGrName}` : ''}` : W.official;
-      item.textContent = `${who} (${W.levels[w.level] || w.level} ${W.code}): ${what}, ${time(w.onset)} – ${time(w.expires)}`;
+      item.textContent = `${who} (${W.levels[w.level] || w.level} ${W.code}): ${what} – ${warningPeriod(w.onset, w.expires)}`;
       return item;
     });
     // the official warnings are old (the feed has not answered for hours): say so, not "no warnings"
@@ -495,7 +528,7 @@
     if (items.length && box.dataset.warn && isBg()) {
       const all = el('a', 'city-alerts-all', 'Всички предупреждения в България →');
       all.href = '/vremeto/preduprezhdeniya/';
-      all.style.cssText = 'align-self:flex-end;font-size:0.9rem';
+      all.style.cssText = 'align-self:flex-end;font-size:0.9rem;color:var(--gold, #ffd700)';
       items.push(all);
     }
     list.replaceChildren(...items);
