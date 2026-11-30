@@ -63,7 +63,10 @@
 
   // Official warnings of NIMH by province (data/warnings-bg.json, refreshed every 30 minutes)
   json('/data/warnings-bg.json').then(data => {
-    const lists = Object.values(data.provinces || {}).filter(list => list.length);
+    // old data (the feed has not answered for 12 hours, as in js/city-forecast.js): say so, never "no code"
+    if (data.checked && Date.now() - Date.parse(data.checked) > 12 * 3600e3) return chip('warn', 'няма актуални данни от НИМХ', 1);
+    const now = Date.now();
+    const lists = Object.values(data.provinces || {}).map(list => list.filter(item => Date.parse(item.expires) > now)).filter(list => list.length);
     if (!lists.length) return chip('warn', 'няма код на НИМХ', 0);
     const rank = { yellow: 1, orange: 2, red: 3 };
     const top = Math.max(...lists.flat().map(item => rank[item.level] || 1));

@@ -228,14 +228,21 @@
   const WARN = {
     bg: { none: 'няма', official: (level, event, from, to) => `${level} код: ${event}, ${from} – ${to}`, levels: { yellow: 'Жълт', orange: 'Оранжев', red: 'Червен' },
       summaryNone: 'В момента няма предупреждения за опасно време за днес и утре в тези места.',
+      stale: 'няма актуални данни',
+      summaryStale: when => `Няма актуални данни за официалните предупреждения на НИМХ: последното обновяване е от ${when}. Проверете на meteo.bg. Нашите предупреждения по прогнозата са в таблицата.`,
       summary: (places, official) => `Предупреждения има за ${places} ${places === 1 ? 'място' : 'места'}${official ? `, от тях ${official} с официално предупреждение на НИМХ` : ''}. Те са най-отгоре в таблицата.` }
   };
   const warnText = () => WARN[document.documentElement.lang] || WARN.bg;
   const RANK = { red: 3, orange: 2, yellow: 1 };
   let officialWarnings = null; // { province: [warnings] }
+  let officialChecked = null;   // the time of the last update, when it is too old (js/city-forecast.js)
   const officialReady = fetch('/data/warnings-bg.json', { cache: 'no-store' })
     .then(response => (response.ok ? response.json() : {}))
-    .then(data => { officialWarnings = data.provinces || {}; })
+    .then(data => {
+      const stale = window.WeatherWarnings && window.WeatherWarnings.staleWarnings(data);
+      officialChecked = stale ? data.checked : null;
+      officialWarnings = stale ? {} : data.provinces || {};
+    })
     .catch(() => { officialWarnings = {}; });
 
   function warningCells(row, data) {
@@ -248,15 +255,16 @@
     const ours = daily && window.WeatherHazards ? window.WeatherHazards.list(daily, document.documentElement.lang, official) : [];
     const fill = items => {
       const td = cell(row, '', 'region-warn');
-      if (!items.length) { td.textContent = text.none; return; }
+      if (!items.length) { td.textContent = items.stale ? text.stale : text.none; return; }
       items.forEach(item => {
         const span = document.createElement('span');
-        span.className = `warn-${item.level}`;
+        // official codes in their colours; ours (no official flag) neutral, never like a code
+        span.className = item.official ? `warn-${item.level}` : 'warn-ours';
         span.textContent = item.text;
         td.appendChild(span);
       });
     };
-    fill(official.map(w => ({ level: w.level, text: text.official(text.levels[w.level] || w.level, w.event.bg || w.event.en, time(w.onset), time(w.expires)) })));
+    fill(Object.assign(official.map(w => ({ official: true, level: w.level, text: text.official(text.levels[w.level] || w.level, w.event.bg || w.event.en, time(w.onset), time(w.expires)) })), { stale: !!officialChecked }));
     fill(ours);
     row.dataset.rank = Math.max(0, ...official.map(w => (RANK[w.level] || 0) + 10), ...ours.map(h => RANK[h.level] || 0));
     row.dataset.official = official.length ? '1' : '';
@@ -271,6 +279,10 @@
     if (!summary) return;
     const places = rows.filter(row => +row.dataset.rank > 0).length;
     const official = rows.filter(row => row.dataset.official).length;
+    if (officialChecked) {
+      summary.textContent = warnText().summaryStale(new Date(officialChecked).toLocaleString('bg-BG', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }));
+      return;
+    }
     summary.textContent = places ? warnText().summary(places, official) : warnText().summaryNone;
   }
 

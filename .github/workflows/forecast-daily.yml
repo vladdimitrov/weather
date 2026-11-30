@@ -24,6 +24,8 @@ on:
       - '*/vremeto/**'
       - 'europe/**'
       - '*/europe/**'
+      # the title of the warnings page follows the warnings (warnings.yml): no forecast run for it
+      - '!vremeto/preduprezhdeniya/**'
   workflow_dispatch:
 
 permissions:

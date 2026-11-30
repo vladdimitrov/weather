@@ -1,9 +1,10 @@
 name: Weather warnings of NIMH
 
-# Every 30 minutes: the official warnings for Bulgaria (yellow, orange, red code) from MeteoAlarm
-# into /data/warnings-bg.json (.github/scripts/build-warnings.js), which the city pages read.
-# The file changes, and is committed, only when the warnings change. If MeteoAlarm does not
-# answer, the run fails and the file stays as it is (the pages ignore warnings that have expired).
+# Every 30 minutes: the official warnings (yellow, orange, red code) from MeteoAlarm for Bulgaria
+# (/data/warnings-bg.json) and Greece (/data/warnings-gr.json), and the title of /vremeto/preduprezhdeniya/
+# with the code of the day (.github/scripts/build-warnings.js). A file changes, and is committed, when
+# its warnings change and at least every 6 hours ("checked": the pages say "няма актуални данни" when it
+# is older than 12 hours). If the Bulgarian feed does not answer, the run fails and the file stays as it is.
 # When the warnings change, orange and red codes get a DRAFT post (card + text in tools/social/queue/drafts/) and a
 # GitHub issue for the owner; nothing is posted until the owner approves it (social-draft.yml).
 on:
@@ -34,7 +35,8 @@ jobs:
       - name: Commit
         id: commit
         run: |
-          git add data/warnings-bg.json
+          git add data/warnings-bg.json vremeto/preduprezhdeniya/index.html
+          if [ -f data/warnings-gr.json ]; then git add data/warnings-gr.json; fi
           if git diff --cached --quiet; then
             echo "Nothing changed."; exit 0
           fi

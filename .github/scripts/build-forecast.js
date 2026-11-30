@@ -249,7 +249,7 @@ function snapshot(page, data, today) {
   // Our warnings for today and tomorrow: gusts, heavy rain or snow, frost, heat (HAZARDS in
   // js/city-forecast.js; the page adds the official warnings of NIMH when it opens)
   const alerts = HAZARDS.list(daily, lang, [])
-    .map(h => `        <p class="city-alert city-alert-${h.level}">${esc(h.text)}</p>\n`).join('');
+    .map(h => `        <p class="city-alert city-alert-ours" style="background:#eceff1;font-weight:500;border-left:4px solid #90a4ae">${esc(`${HAZARDS.ours[lang] || HAZARDS.ours.en}: ${h.text}`)}</p>\n`).join('');
   // Deeper than the closing </div> of #cityForecast (4 spaces), which marks the end of the block
   return `${alerts ? `      <div class="city-alerts" id="cityAlerts" role="status">\n${alerts}      </div>\n` : ''}      <div class="kp-forecast city-now" id="cityNow">
         <h2>${esc(date(daily.time[0], { weekday: 'long', day: 'numeric', month: 'long' }))}</h2>
