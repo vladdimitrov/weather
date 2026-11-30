@@ -2289,6 +2289,7 @@ html body .day-details-toggle { min-height: 40px; }
 .city-alert-yellow { background: #ffd54f; }
 .city-alert-orange { background: #ff9800; }
 .city-alert-red { background: #e53935; color: #ffffff; }
+.city-alert-stale { background: #cfd8dc; font-weight: 500; }
 .city-day-gusts { color: #ffb74d; opacity: 1; font-weight: 600; }
 .wind-gust { opacity: 0.75; font-size: 0.9em; }
 .wind-gust-strong { color: #ffb74d; opacity: 1; font-weight: 600; }

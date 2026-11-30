@@ -665,7 +665,11 @@ CITIES.forEach(city => {
   if (PLACES.WEEKEND_PAGES.includes(city.slug)) write(`vremeto/${city.slug}/uikend`, forecastPage(city, 'weekend'));
   else if (PLACES.TOURIST_BG.includes(city.slug)) redirect(`vremeto/${city.slug}/uikend`, `/vremeto/${city.slug}/10-dni/`);
 });
-Object.keys(BG.regions).forEach(slug => write(`vremeto/${slug}`, regionPage(slug)));
+// the warnings page carries the official code of the day in its title (warnings-head.js, also run by build-warnings.js)
+const WarningsHead = require('./warnings-head.js');
+Object.keys(BG.regions).forEach(slug => write(`vremeto/${slug}`, slug === 'preduprezhdeniya'
+  ? WarningsHead.apply(regionPage(slug), BG.regions[slug], WarningsHead.read())
+  : regionPage(slug)));
 Object.keys(BG.abroad).forEach(key => write(`europe/${key}`, abroadPage(key)));
 const years = Object.keys(HOLIDAYS).map(Number).sort().slice(-2);
 write('uidzhet', widgetPage());

@@ -9,7 +9,7 @@ const path = require('path');
 const I18N = require('./i18n.js');
 
 const ROOT = process.cwd();
-const VERSION = { theme: 68, mobileNav: 26, languageSelector: 10, cityForecast: 25, moon: 5, lunaToday: 6, lunaLocal: 2, auroraKp: 3, placeContext: 3, skyLocal: 3, homeCities: 7, regionWeather: 8, passes: 4, share: 9 };
+const VERSION = { theme: 68, mobileNav: 26, languageSelector: 10, cityForecast: 26, moon: 5, lunaToday: 6, lunaLocal: 2, auroraKp: 3, placeContext: 3, skyLocal: 3, homeCities: 7, regionWeather: 9, passes: 4, share: 9 };
 
 const CITIES = require('./bg-cities.js');
 
@@ -434,7 +434,9 @@ function keepForecast(file, html) {
   const before = old.match(FORECAST_BLOCK);
   const after = html.match(FORECAST_BLOCK);
   const language = text => (text.match(/<html lang="(\w+)"/) || [])[1];
-  if (!before || !after || before[1] !== after[1] || language(old) !== language(html) || before[2].includes('storm-loading')) return html;
+  // (the area of the Greek warnings, data-warn-gr, does not change the place)
+  const place = open => open.replace(/ data-warn-gr(?:-name)?="[^"]*"/g, '');
+  if (!before || !after || place(before[1]) !== place(after[1]) || language(old) !== language(html) || before[2].includes('storm-loading')) return html;
   // and the description that starts with the numbers of today and tomorrow (build-forecast.js), while
   // the description of the page is the same
   const description = old.match(/<meta name="description" content="[^"]*" data-description="([^"]*)">/);

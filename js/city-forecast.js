@@ -59,6 +59,33 @@
     nl: { gusts: 'windstoten', official: 'Waarschuwing van het NIMH', levels: { yellow: 'geel', orange: 'oranje', red: 'rood' }, code: 'code' }
   };
   const wind = () => WIND[document.documentElement.lang] || WIND.en;
+  // The official warnings of Greece (ΕΜΥ / HNMS, /data/warnings-gr.json) for the area of a Greek place
+  // (data-warn-gr, its name in data-warn-gr-name): the feed has no Bulgarian text, so the kind is named
+  // here; and the line shown when the official warnings have not been refreshed for hours (the file's
+  // "checked" older than STALE_HOURS): we do not know, so we do not show "no warnings"
+  const STALE_HOURS = 12;
+  const OFFICIAL = {
+    en: { gr: 'Warning of HNMS (Greece)', for: 'for', stale: (who, when) => `No current data on the official warnings of ${who} (last update ${when}). Check the official source.`, nimh: 'NIMH', hnms: 'HNMS',
+      kinds: { wind: 'wind', rain: 'rain', thunderstorm: 'thunderstorms', 'snow-ice': 'snow and ice', 'low-temperature': 'cold', 'high-temperature': 'heat', fog: 'fog', 'forest-fire': 'forest fire danger', coastalevent: 'coastal event', 'rain-flood': 'flooding', flooding: 'flooding' } },
+    bg: { gr: 'Предупреждение на ΕΜΥ (Гърция)', for: 'за', stale: (who, when) => `Няма актуални данни за официалните предупреждения на ${who} (последно обновяване ${when}). Проверете в официалния източник.`, nimh: 'НИМХ', hnms: 'ΕΜΥ',
+      kinds: { wind: 'вятър', rain: 'валежи', thunderstorm: 'гръмотевични бури', 'snow-ice': 'сняг и поледица', 'low-temperature': 'студ', 'high-temperature': 'жега', fog: 'мъгла', 'forest-fire': 'опасност от пожари', coastalevent: 'вълнение по брега', 'rain-flood': 'наводнения', flooding: 'наводнения' } },
+    de: { gr: 'Warnung des HNMS (Griechenland)', for: 'für', stale: (who, when) => `Keine aktuellen Daten zu den amtlichen Warnungen des ${who} (zuletzt ${when}). Bitte die offizielle Quelle prüfen.`, nimh: 'NIMH', hnms: 'HNMS',
+      kinds: { wind: 'Wind', rain: 'Regen', thunderstorm: 'Gewitter', 'snow-ice': 'Schnee und Glätte', 'low-temperature': 'Kälte', 'high-temperature': 'Hitze', fog: 'Nebel', 'forest-fire': 'Waldbrandgefahr', coastalevent: 'Küstenereignis', 'rain-flood': 'Hochwasser', flooding: 'Hochwasser' } },
+    it: { gr: 'Allerta dell\'HNMS (Grecia)', for: 'per', stale: (who, when) => `Nessun dato aggiornato sulle allerte ufficiali del ${who} (ultimo aggiornamento ${when}). Consultate la fonte ufficiale.`, nimh: 'NIMH', hnms: 'HNMS',
+      kinds: { wind: 'vento', rain: 'pioggia', thunderstorm: 'temporali', 'snow-ice': 'neve e ghiaccio', 'low-temperature': 'freddo', 'high-temperature': 'caldo', fog: 'nebbia', 'forest-fire': 'pericolo di incendi', coastalevent: 'mareggiate', 'rain-flood': 'alluvioni', flooding: 'alluvioni' } },
+    es: { gr: 'Aviso del HNMS (Grecia)', for: 'para', stale: (who, when) => `No hay datos actuales sobre los avisos oficiales del ${who} (última actualización ${when}). Consulte la fuente oficial.`, nimh: 'NIMH', hnms: 'HNMS',
+      kinds: { wind: 'viento', rain: 'lluvia', thunderstorm: 'tormentas', 'snow-ice': 'nieve y hielo', 'low-temperature': 'frío', 'high-temperature': 'calor', fog: 'niebla', 'forest-fire': 'peligro de incendios', coastalevent: 'fenómenos costeros', 'rain-flood': 'inundaciones', flooding: 'inundaciones' } },
+    fr: { gr: 'Vigilance du HNMS (Grèce)', for: 'pour', stale: (who, when) => `Pas de données à jour sur les vigilances officielles du ${who} (dernière mise à jour ${when}). Consultez la source officielle.`, nimh: 'NIMH', hnms: 'HNMS',
+      kinds: { wind: 'vent', rain: 'pluie', thunderstorm: 'orages', 'snow-ice': 'neige et verglas', 'low-temperature': 'froid', 'high-temperature': 'chaleur', fog: 'brouillard', 'forest-fire': 'risque d’incendie', coastalevent: 'phénomènes côtiers', 'rain-flood': 'inondations', flooding: 'inondations' } },
+    ro: { gr: 'Avertizare HNMS (Grecia)', for: 'pentru', stale: (who, when) => `Nu există date actuale despre avertizările oficiale ${who} (ultima actualizare ${when}). Verificați sursa oficială.`, nimh: 'NIMH', hnms: 'HNMS',
+      kinds: { wind: 'vânt', rain: 'ploaie', thunderstorm: 'furtuni', 'snow-ice': 'zăpadă și polei', 'low-temperature': 'ger', 'high-temperature': 'caniculă', fog: 'ceață', 'forest-fire': 'pericol de incendii', coastalevent: 'fenomene costiere', 'rain-flood': 'inundații', flooding: 'inundații' } },
+    nl: { gr: 'Waarschuwing van het HNMS (Griekenland)', for: 'voor', stale: (who, when) => `Geen actuele gegevens over de officiële waarschuwingen van het ${who} (laatst bijgewerkt ${when}). Raadpleeg de officiële bron.`, nimh: 'NIMH', hnms: 'HNMS',
+      kinds: { wind: 'wind', rain: 'regen', thunderstorm: 'onweer', 'snow-ice': 'sneeuw en ijzel', 'low-temperature': 'kou', 'high-temperature': 'hitte', fog: 'mist', 'forest-fire': 'bosbrandgevaar', coastalevent: 'kustverschijnselen', 'rain-flood': 'overstromingen', flooding: 'overstromingen' } }
+  };
+  const officialText = () => OFFICIAL[document.documentElement.lang] || OFFICIAL.en;
+  // "checked" of a warnings file older than STALE_HOURS (a file without it: the old format, taken as fresh)
+  const staleWarnings = data => !!(data && data.checked && Date.now() - Date.parse(data.checked) > STALE_HOURS * 3600e3);
+  window.WeatherWarnings = { staleWarnings, STALE_HOURS };
   // Our own warnings from the daily forecast of today and tomorrow (gusts: the strongest model,
   // the rest: the median of the models). Each rule is left out when NIMH has an official warning
   // of one of its kinds for the province. The levels are ours, near the yellow and orange codes of
@@ -410,12 +437,24 @@
       box.insertBefore(list, nowBox);
     }
     const W = wind();
+    const O = officialText();
+    const time = iso => new Date(iso).toLocaleString(t().locale, { weekday: 'short', hour: '2-digit', minute: '2-digit' });
     const items = official.map(w => {
       const item = el('p', `city-alert city-alert-${w.level}`);
-      const time = iso => new Date(iso).toLocaleString(t().locale, { weekday: 'short', hour: '2-digit', minute: '2-digit' });
-      item.textContent = `${W.official} (${W.levels[w.level] || w.level} ${W.code}): ${(isBg() ? w.event.bg : w.event.en) || w.event.bg || w.event.en}, ${time(w.onset)} – ${time(w.expires)}`;
+      // Greece: "Предупреждение на ΕΜΥ (Гърция) за Централна Македония (жълт код): гръмотевични бури, …"
+      const greek = !!w.event.el;
+      const what = greek
+        ? (w.types || [w.type]).map(kind => O.kinds[kind]).filter(Boolean).join(', ') || w.event.en || w.event.el
+        : (isBg() ? w.event.bg : w.event.en) || w.event.bg || w.event.en;
+      const who = greek ? `${O.gr}${box.dataset.warnGrName ? ` ${O.for} ${box.dataset.warnGrName}` : ''}` : W.official;
+      item.textContent = `${who} (${W.levels[w.level] || w.level} ${W.code}): ${what}, ${time(w.onset)} – ${time(w.expires)}`;
       return item;
     });
+    // the official warnings are old (the feed has not answered for hours): say so, not "no warnings"
+    if (staleOfficial) {
+      const item = el('p', 'city-alert city-alert-stale', O.stale(staleOfficial.who, time(staleOfficial.checked)));
+      items.unshift(item);
+    }
     // ours, for the kinds NIMH has not warned of (the official warning says it better)
     HAZARDS.list(forecast.daily, document.documentElement.lang, official)
       .forEach(h => items.push(el('p', `city-alert city-alert-${h.level}`, h.text)));
@@ -429,14 +468,23 @@
     list.replaceChildren(...items);
     list.hidden = !items.length;
   }
+  let staleOfficial = null; // { who, checked } when the official warnings are not fresh
   async function loadWarnings() {
-    if (!box.dataset.warn) return;
+    // Bulgaria: the province (data-warn); Greece: the warning area (data-warn-gr)
+    const source = box.dataset.warn ? { file: '/data/warnings-bg.json', key: 'provinces', id: box.dataset.warn, who: officialText().nimh }
+      : box.dataset.warnGr ? { file: '/data/warnings-gr.json', key: 'regions', id: box.dataset.warnGr, who: officialText().hnms } : null;
+    if (!source) return;
     try {
-      const response = await fetch('/data/warnings-bg.json', { cache: 'no-store' });
+      const response = await fetch(source.file, { cache: 'no-store' });
       if (!response.ok) return;
       const data = await response.json();
       const now = Date.now();
-      official = ((data.provinces || {})[box.dataset.warn] || []).filter(w => new Date(w.expires).getTime() > now);
+      if (staleWarnings(data)) {
+        staleOfficial = { who: source.who, checked: data.checked };
+        official = [];
+      } else {
+        official = ((data[source.key] || {})[source.id] || []).filter(w => new Date(w.expires).getTime() > now);
+      }
       showAlerts();
     } catch (error) { /* no warnings file: only ours */ }
   }
