@@ -7,9 +7,9 @@
 //   warn       the provinces on both sides (official warnings of NIMH, bg-provinces.js)
 //   road       the road number, when the source gives it
 //   text       what the pass is and why the weather there matters
-// The pass pages are paused (November 2026): with false there are no /prohodi/ pages, no links to them
-// and no pass chip on the home page. Set it back to true and run build-extra.js, build-pages.js,
-// build-main.js and build-sitemap.js to bring them back (the chip: see the git history of index.html).
+// The pass pages are paused for good (November 2026, owner's decision): whether a road is passable is
+// high-responsibility information we cannot guarantee (CLAUDE.md). With false there are no /prohodi/ pages,
+// no links to them and no pass chip on the home page; the old addresses are redirects (build-redirects.js).
 const ENABLED = false;
 
 const PASSES = [

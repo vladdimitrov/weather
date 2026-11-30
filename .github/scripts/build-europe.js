@@ -22,6 +22,8 @@ const abroadOf = (countrySlug, citySlug) => Object.keys(BG_ONLY.abroad).filter(k
 const abroadButtons = keys => keys.map(key => ` <a class="btn" href="/europe/${key}/">${BG_ONLY.abroadLinks[key]} →</a>`).join('');
 const { TXT } = require('./text-pages.js');
 const COUNTRIES = require('./europe-data.js');
+// the area of the official Greek warnings (ΕΜΥ via MeteoAlarm) of a Greek place: js/city-forecast.js shows them
+const GR = require('./gr-regions.js');
 const ZONES = require('./europe-zones.js');
 // Monthly climate of each city (build-climate.js --europe); optional
 const CLIMATE_FILE = path.join(__dirname, 'climate-europe.json');
@@ -136,6 +138,8 @@ function cityPage(lang, country, city) {
   const sea = SEA_POINT[`${country.slug}/${slug}`];
   // Spanish speakers in Ireland search "clima" (1,224 of 1,253 impressions, Search Console Nov 2026): only this page
   const dublinEs = lang === 'es' && slug === 'dublin';
+  const region = country.slug === 'greece' && GR.PLACES[slug];
+  const warnGr = region ? ` data-warn-gr="${region}" data-warn-gr-name="${esc(lang === 'bg' ? GR.REGIONS[region].bg : GR.REGIONS[region].en)}"` : '';
   return page({
     lang,
     multi: true,
@@ -151,7 +155,7 @@ function cityPage(lang, country, city) {
     <h1>${esc(T.cityH1(name))}</h1>
     <p class="storm-intro">${esc(T.cityIntro(name, k, localTerm, local))}</p>
 
-    <div class="city-forecast" id="cityForecast" data-name="${esc(name)}" data-lat="${lat}" data-lon="${lon}" data-query="${params}">
+    <div class="city-forecast" id="cityForecast" data-name="${esc(name)}" data-lat="${lat}" data-lon="${lon}" data-query="${params}"${warnGr}>
       <div class="kp-forecast city-now" id="cityNow"><p class="storm-loading">${T.loading}</p></div>
       <div class="kp-forecast" id="cityDays" hidden></div>
     </div>

@@ -8,14 +8,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Предупреждения за времето в България днес – код жълт, оранжев, червен</title>
+  <!-- volatile --><title>Предупреждения за времето в България днес – код жълт, оранжев, червен</title><!-- /volatile -->
   <link rel="canonical" href="https://weatherpulse.eu/vremeto/preduprezhdeniya/" />
-  <meta name="description" content="Предупреждения за опасно време днес и утре по градове и области: официалните кодове на НИМХ (жълт, оранжев, червен) и силен вятър, обилен валеж, сняг, студ и жега по прогнозата.">
+  <!-- volatile --><meta name="description" content="Предупреждения за опасно време днес и утре по градове и области: официалните кодове на НИМХ (жълт, оранжев, червен) и силен вятър, обилен валеж, сняг, студ и жега по прогнозата."><!-- /volatile -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Weather Pulse">
   <meta property="og:locale" content="bg_BG">
-  <meta property="og:title" content="Предупреждения за времето в България днес – код жълт, оранжев, червен">
-  <meta property="og:description" content="Предупреждения за опасно време днес и утре по градове и области: официалните кодове на НИМХ (жълт, оранжев, червен) и силен вятър, обилен валеж, сняг, студ и жега по прогнозата.">
+  <!-- volatile --><meta property="og:title" content="Предупреждения за времето в България днес – код жълт, оранжев, червен"><!-- /volatile -->
+  <!-- volatile --><meta property="og:description" content="Предупреждения за опасно време днес и утре по градове и области: официалните кодове на НИМХ (жълт, оранжев, червен) и силен вятър, обилен валеж, сняг, студ и жега по прогнозата."><!-- /volatile -->
   <meta property="og:url" content="https://weatherpulse.eu/vremeto/preduprezhdeniya/">
   <meta property="og:image" content="https://weatherpulse.eu/images/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -63,7 +63,7 @@
   </div>
 
   <div id="main-content" role="main" class="container info-page" style="margin-top: calc(var(--header-height) + 20px);">
-    <style>.region-table td.region-hot{color:#ff8a65;font-weight:600}.region-table td.region-snow{color:#81d4fa;font-weight:600}.region-table th,.region-table td{white-space:nowrap}.region-table td.region-warn{white-space:normal;min-width:12em}.region-table[data-mode=ski] th,.region-table[data-mode=ski] td:first-child,.region-table[data-mode=ski] td:last-child{white-space:normal}.region-table[data-mode=ski] td:last-child{min-width:9em}.region-warn span{display:block;margin:2px 0;padding:3px 8px;border-radius:6px;font-weight:600;color:#1a1a2e}.region-warn .warn-yellow{background:#ffd54f}.region-warn .warn-orange{background:#ff9800}.region-warn .warn-red{background:#e53935;color:#fff}</style>
+    <style>.region-table td.region-hot{color:#ff8a65;font-weight:600}.region-table td.region-snow{color:#81d4fa;font-weight:600}.region-table th,.region-table td{white-space:nowrap}.region-table td.region-warn{white-space:normal;min-width:12em}.region-table[data-mode=ski] th,.region-table[data-mode=ski] td:first-child,.region-table[data-mode=ski] td:last-child{white-space:normal}.region-table[data-mode=ski] td:last-child{min-width:9em}.region-warn span{display:block;margin:2px 0;padding:3px 8px;border-radius:6px;font-weight:600;color:#1a1a2e}.region-warn .warn-yellow{background:#ffd54f}.region-warn .warn-orange{background:#ff9800}.region-warn .warn-red{background:#e53935;color:#fff}.region-warn .warn-ours{background:#eceff1;font-weight:500;border-left:4px solid #90a4ae}</style>
     <p class="breadcrumbs"><a href="/vremeto/">Времето в България</a> › Предупреждения за времето в България</p>
     <h1>Предупреждения за времето в България</h1>
     <div data-share></div>
@@ -128,7 +128,7 @@
       </table>
       <p class="storm-updated region-nojs">Таблицата се попълва от Open-Meteo, когато страницата се отвори в браузър с JavaScript.</p>
       </div>
-      <p class="storm-updated">Нашите предупреждения не са официални. Праговете: пориви от 60 км/ч (оранжево от 90), валеж от 25 л/м² за денонощие (50), нов сняг от 10 см (25), минимална под −12° (−18°), максимална от 35° (38°).</p>
+      <p class="storm-updated">Нашите предупреждения по прогнозата не са официални и затова са в сиво, а не в цветовете на кодовете на НИМХ. Праговете (в скоби – „много силни“): пориви от 60 км/ч (90), валеж от 25 л/м² за денонощие (50), нов сняг от 10 см (25), минимална под −12° (−18°), максимална от 35° (38°).</p>
     </section>
 
     <section class="info-card">
@@ -183,8 +183,8 @@
 <script src="/js/background-selector.js?v=6" defer></script>
 <script src="/js/forecast-core.js?v=6" defer></script>
 <script src="/js/weather-icons.js?v=12" defer></script>
-<script src="/js/city-forecast.js?v=25" defer></script>
-<script src="/js/region-weather.js?v=8" defer></script>
+<script src="/js/city-forecast.js?v=26" defer></script>
+<script src="/js/region-weather.js?v=9" defer></script>
 <script src="/js/share.js?v=9" defer></script>
 </body>
 </html>

@@ -37,7 +37,7 @@ const REGION_SCRIPTS = `<script src="/js/weather-icons.js?v=12" defer></script>
 <script src="/js/city-forecast.js?v=${VERSION.cityForecast}" defer></script>
 <script src="/js/region-weather.js?v=${VERSION.regionWeather}" defer></script>
 <script src="/js/share.js?v=${VERSION.share}" defer></script>\n`;
-const REGION_STYLE = '<style>.region-table td.region-hot{color:#ff8a65;font-weight:600}.region-table td.region-snow{color:#81d4fa;font-weight:600}.region-table th,.region-table td{white-space:nowrap}.region-table td.region-warn{white-space:normal;min-width:12em}.region-table[data-mode=ski] th,.region-table[data-mode=ski] td:first-child,.region-table[data-mode=ski] td:last-child{white-space:normal}.region-table[data-mode=ski] td:last-child{min-width:9em}.region-warn span{display:block;margin:2px 0;padding:3px 8px;border-radius:6px;font-weight:600;color:#1a1a2e}.region-warn .warn-yellow{background:#ffd54f}.region-warn .warn-orange{background:#ff9800}.region-warn .warn-red{background:#e53935;color:#fff}</style>';
+const REGION_STYLE = '<style>.region-table td.region-hot{color:#ff8a65;font-weight:600}.region-table td.region-snow{color:#81d4fa;font-weight:600}.region-table th,.region-table td{white-space:nowrap}.region-table td.region-warn{white-space:normal;min-width:12em}.region-table[data-mode=ski] th,.region-table[data-mode=ski] td:first-child,.region-table[data-mode=ski] td:last-child{white-space:normal}.region-table[data-mode=ski] td:last-child{min-width:9em}.region-warn span{display:block;margin:2px 0;padding:3px 8px;border-radius:6px;font-weight:600;color:#1a1a2e}.region-warn .warn-yellow{background:#ffd54f}.region-warn .warn-orange{background:#ff9800}.region-warn .warn-red{background:#e53935;color:#fff}.region-warn .warn-ours{background:#eceff1;font-weight:500;border-left:4px solid #90a4ae}</style>';
 
 function breadcrumbs(lang, items) {
   return `  <script type="application/ld+json">
@@ -665,7 +665,11 @@ CITIES.forEach(city => {
   if (PLACES.WEEKEND_PAGES.includes(city.slug)) write(`vremeto/${city.slug}/uikend`, forecastPage(city, 'weekend'));
   else if (PLACES.TOURIST_BG.includes(city.slug)) redirect(`vremeto/${city.slug}/uikend`, `/vremeto/${city.slug}/10-dni/`);
 });
-Object.keys(BG.regions).forEach(slug => write(`vremeto/${slug}`, regionPage(slug)));
+// the warnings page carries the official code of the day in its title (warnings-head.js, also run by build-warnings.js)
+const WarningsHead = require('./warnings-head.js');
+Object.keys(BG.regions).forEach(slug => write(`vremeto/${slug}`, slug === 'preduprezhdeniya'
+  ? WarningsHead.apply(regionPage(slug), BG.regions[slug], WarningsHead.read())
+  : regionPage(slug)));
 Object.keys(BG.abroad).forEach(key => write(`europe/${key}`, abroadPage(key)));
 const years = Object.keys(HOLIDAYS).map(Number).sort().slice(-2);
 write('uidzhet', widgetPage());
