@@ -28,7 +28,7 @@
     more: { en: 'More details', bg: 'Повече подробности', de: 'Mehr Details', it: 'Più dettagli', es: 'Más detalles', fr: 'Plus de détails', nl: 'Meer details' },
     share: { en: 'Share', bg: 'Сподели', de: 'Teilen', it: 'Condividi', es: 'Compartir', fr: 'Partager', nl: 'Delen' },
     copied: { en: 'Link copied', bg: 'Линкът е копиран', de: 'Link kopiert', it: 'Link copiato', es: 'Enlace copiado', fr: 'Lien copié', nl: 'Link gekopieerd' },
-    radar: { en: '📡 Rain now on the radar →', bg: '📡 Валежи сега на радара →', de: '📡 Niederschlag jetzt auf dem Radar →', it: '📡 Pioggia ora sul radar →', es: '📡 Lluvia ahora en el radar →', fr: '📡 Pluie en direct sur le radar →', nl: '📡 Neerslag nu op de radar →' },
+    radar: { en: 'Rain now on the radar', bg: 'Валежи сега на радара', de: 'Niederschlag jetzt auf dem Radar', it: 'Pioggia ora sul radar', es: 'Lluvia ahora en el radar', fr: 'Pluie en direct sur le radar', nl: 'Neerslag nu op de radar' },
     less: { en: 'Fewer details', bg: 'По-малко подробности', de: 'Weniger Details', it: 'Meno dettagli', es: 'Menos detalles', fr: 'Moins de détails', nl: 'Minder details' }
   };
   const dayWord = n => (n === 1
@@ -83,20 +83,23 @@
     const meta = `💨 ${pick(T.wind)} ${Math.round(current.wind_speed_10m)} km/h${gust} · 💧 ${pick(T.humidity)} ${Math.round(current.relative_humidity_2m)}%`;
     const nodes = [];
     if (place) nodes.push(span('now-place', pick(T.now).replace('{place}', place)));
+    // The "now" values come from the forecast model, not from a measurement: a shower the models
+    // missed is only on the radar (Windy, /maps/?layer=radar). The weather icon itself is the link
+    // to it (owner's choice, 30 Nov 2026: one block less to read), with a small 📡 mark
+    const MAPS = { bg: '/maps/', en: '/en/maps/', de: '/de/maps/', it: '/it/maps/', es: '/es/maps/', fr: '/fr/cartes/', nl: '/nl/weerkaarten/' };
+    const radar = document.createElement('a');
+    radar.className = 'now-radar-icon';
+    radar.href = `${MAPS[document.documentElement.lang] || '/maps/'}?layer=radar`;
+    radar.title = pick(T.radar);
+    radar.setAttribute('aria-label', `${pick(condition.text)}. ${pick(T.radar)}`);
+    radar.appendChild(window.WeatherIcons ? WeatherIcons.node('now-icon', condition.key, pick(condition.text)) : span('now-icon', ''));
+    radar.appendChild(span('now-radar-mark', '📡'));
     nodes.push(
-      window.WeatherIcons ? WeatherIcons.node('now-icon', condition.key, pick(condition.text)) : span('now-icon', ''),
+      radar,
       span('now-temp', `${Math.round(current.temperature_2m)}°`),
       span('now-desc', `${pick(condition.text)} · ${pick(T.feels)} ${Math.round(current.apparent_temperature)}°`),
       span('now-meta', meta)
     );
-    // The "now" values come from the forecast model, not from a measurement: a shower the models
-    // missed is only on the radar (Windy, /maps/?layer=radar), so a link to it for the place
-    const MAPS = { bg: '/maps/', en: '/en/maps/', de: '/de/maps/', it: '/it/maps/', es: '/es/maps/', fr: '/fr/cartes/', nl: '/nl/weerkaarten/' };
-    const radar = document.createElement('a');
-    radar.className = 'now-radar';
-    radar.href = `${MAPS[document.documentElement.lang] || '/maps/'}?layer=radar`;
-    radar.textContent = pick(T.radar);
-    nodes.push(radar);
     block.replaceChildren(...nodes);
     block.hidden = false;
   }
