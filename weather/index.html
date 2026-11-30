@@ -94,7 +94,11 @@
     html body .info-display { font-size: 1.4rem; gap: 8px 18px; }
     html body #selected-city { font-size: 1.5rem !important; }
     html body #local-time { color: var(--ink, #fff); font-size: 1.35rem; }
-    html body .storms-link { color: var(--ink, #fff) !important; font-size: 1.35rem; font-weight: 600; }
+    /* the storms link sits under the title (owner, 30 Nov 2026), so the place box below holds only the
+       place and, abroad, the local time: once the "now" block shows the place, an empty box is hidden */
+    html body .title-link { text-align: center; margin: -6px 0 14px; }
+    html body .title-link .storms-link { font-size: 1.05rem; font-weight: 500; }
+    html body .info-display.has-now:not(:has(#local-time:not(:empty))) { display: none !important; }
   </style>
 </head>
 <body style="font-family: 'Exo 2', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
@@ -115,6 +119,7 @@
 
   <div id="main-content" role="main" class="container" style="margin-top: calc(var(--header-height) + 20px);">
     <h1 style="text-align: center;">Прогноза за времето</h1>
+    <p class="title-link"><a class="storms-link" href="/magnitni-buri/" data-nav="stormsToday">🧭 Магнитни бури днес →</a></p>
 
     <div class="form-container weather-form collapsed">
       <!-- the folded form: one line with the place; filled by ui-extras.js -->
@@ -148,7 +153,6 @@
     <div class="info-display" style="display: flex; justify-content: center; align-items: baseline; margin-top: 10px; flex-wrap: wrap; gap: 10px; min-height: 3.2em;">
       <div id="selected-city" style="font-weight: bold; font-size: 1.1em; color: #FFD700;"></div>
       <div id="local-time" style="display: inline-block;"></div>
-      <a class="storms-link" href="/magnitni-buri/" data-nav="stormsToday">🧭 Магнитни бури днес →</a>
     </div>
     <div id="dayCards" class="city-days day-cards" aria-busy="true"><div class="day-skel" aria-hidden="true"><i></i><i></i><i class="big"></i><i></i><i></i></div><div class="day-skel" aria-hidden="true"><i></i><i></i><i class="big"></i><i></i><i></i></div><div class="day-skel" aria-hidden="true"><i></i><i></i><i class="big"></i><i></i><i></i></div></div>
     <div class="table-container" hidden>
