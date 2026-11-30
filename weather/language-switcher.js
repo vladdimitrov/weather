@@ -452,7 +452,7 @@ function updateContent(language) {
   document.getElementById("selected-city").textContent = translations[language].selectedLocation;
   
   const localTimeElement = document.getElementById("local-time");
-  if (localTimeElement) {
+  if (localTimeElement && localTimeElement.textContent) {
     // Keep the actual time but translate the label
     const timeText = localTimeElement.textContent.split(": ")[1] || "";
     localTimeElement.textContent = `${translations[language].localTime}: ${timeText}`;
