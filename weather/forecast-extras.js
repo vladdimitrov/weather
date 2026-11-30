@@ -226,12 +226,21 @@ window.ForecastExtras = (function () {
   }
 
   // ---- Local time of the selected place, kept current ----
+  // Only when the place's clock differs from the visitor's (owner, 30 Nov 2026: for Sofia or Plovdiv
+  // seen from Bulgaria the line only repeats the phone's clock); shown for Munich seen from Sofia
+  const sameClock = zone => {
+    const at = z => new Date().toLocaleString('en-GB', { timeZone: z, day: '2-digit', hour: '2-digit', minute: '2-digit' });
+    try { return at(zone) === at(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) { return false; }
+  };
+  window.sameClock = sameClock;
   let clockZone = null;
   let clockTimer = null;
 
   function renderClock() {
     const element = document.getElementById('local-time');
     if (!element || !clockZone) return;
+    if (sameClock(clockZone)) { element.textContent = ''; element.style.display = 'none'; return; }
+    element.style.display = '';
     let text;
     try {
       text = new Date().toLocaleString(locale(), { timeZone: clockZone, weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });

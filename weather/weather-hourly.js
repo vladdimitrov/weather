@@ -272,7 +272,11 @@ function updateHourlyForecast(selectedDate) {
       const currentTime = new Date().toLocaleString(locales[document.documentElement.lang] || "en-GB", {
         timeZone: timezone, dateStyle: "short", timeStyle: "short"
       });
-      document.getElementById("local-time").textContent = `${_t("localTime")}: ${currentTime}`;
+      const clock = document.getElementById("local-time");
+      // only when the place's clock differs from the visitor's (forecast-extras.js)
+      const same = window.sameClock && window.sameClock(timezone);
+      clock.textContent = same ? "" : `${_t("localTime")}: ${currentTime}`;
+      clock.style.display = same ? "none" : "";
     } catch (err) {
       console.error("Error:", err);
       // Use translations for error message
