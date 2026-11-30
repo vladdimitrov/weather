@@ -258,12 +258,13 @@
       if (!items.length) { td.textContent = items.stale ? text.stale : text.none; return; }
       items.forEach(item => {
         const span = document.createElement('span');
-        span.className = `warn-${item.level}`;
+        // official codes in their colours; ours (no official flag) neutral, never like a code
+        span.className = item.official ? `warn-${item.level}` : 'warn-ours';
         span.textContent = item.text;
         td.appendChild(span);
       });
     };
-    fill(Object.assign(official.map(w => ({ level: w.level, text: text.official(text.levels[w.level] || w.level, w.event.bg || w.event.en, time(w.onset), time(w.expires)) })), { stale: !!officialChecked }));
+    fill(Object.assign(official.map(w => ({ official: true, level: w.level, text: text.official(text.levels[w.level] || w.level, w.event.bg || w.event.en, time(w.onset), time(w.expires)) })), { stale: !!officialChecked }));
     fill(ours);
     row.dataset.rank = Math.max(0, ...official.map(w => (RANK[w.level] || 0) + 10), ...ours.map(h => RANK[h.level] || 0));
     row.dataset.official = official.length ? '1' : '';

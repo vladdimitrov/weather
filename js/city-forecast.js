@@ -85,11 +85,14 @@
   const officialText = () => OFFICIAL[document.documentElement.lang] || OFFICIAL.en;
   // "checked" of a warnings file older than STALE_HOURS (a file without it: the old format, taken as fresh)
   const staleWarnings = data => !!(data && data.checked && Date.now() - Date.parse(data.checked) > STALE_HOURS * 3600e3);
-  window.WeatherWarnings = { staleWarnings, STALE_HOURS };
+  // neutral boxes (inline: theme.css is cached by version): no data, and our own warnings
+  const NEUTRAL = { stale: 'background:#cfd8dc;font-weight:500', ours: 'background:#eceff1;font-weight:500;border-left:4px solid #90a4ae' };
+  window.WeatherWarnings = { staleWarnings, STALE_HOURS, NEUTRAL };
   // Our own warnings from the daily forecast of today and tomorrow (gusts: the strongest model,
   // the rest: the median of the models). Each rule is left out when NIMH has an official warning
-  // of one of its kinds for the province. The levels are ours, near the yellow and orange codes of
-  // NIMH (wind: always, the models see the gusts of the place); they are not official. Used above the forecast of the city pages, on
+  // of one of its kinds for the province. The levels are ours (wind: always, the models see the gusts of
+  // the place); they are not official, so they are never shown in the colours of the official codes
+  // (owner's decision, 30 Nov 2026): a neutral box with the label "ours" (HAZARDS.ours), class city-alert-ours. Used above the forecast of the city pages, on
   // /vremeto/preduprezhdeniya/ (window.WeatherHazards) and by .github/scripts/build-forecast.js.
   const HAZARDS = {
     rules: [
@@ -109,6 +112,8 @@
       ro: { when: ['azi', 'mâine'], wind: (v, w, o) => `Rafale de vânt ${o ? 'foarte puternice' : 'puternice'} ${w}: până la ${v} km/h`, rain: (v, w, o) => `Ploaie ${o ? 'foarte abundentă' : 'abundentă'} ${w}: aproximativ ${v} mm`, snow: (v, w, o) => `Ninsoare ${o ? 'foarte abundentă' : 'abundentă'} ${w}: aproximativ ${v} cm de zăpadă proaspătă`, cold: (v, w, o) => `Ger ${o ? 'foarte puternic' : 'puternic'} ${w}: până la ${v}`, heat: (v, w, o) => `Caniculă ${o ? 'extremă' : 'puternică'} ${w}: până la ${v}` },
       nl: { when: ['vandaag', 'morgen'], wind: (v, w, o) => `${o ? 'Zeer zware' : 'Zware'} windstoten ${w}: tot ${v} km/u`, rain: (v, w, o) => `${o ? 'Zeer zware' : 'Zware'} regen ${w}: ongeveer ${v} mm`, snow: (v, w, o) => `${o ? 'Zeer zware' : 'Zware'} sneeuwval ${w}: ongeveer ${v} cm verse sneeuw`, cold: (v, w, o) => `${o ? 'Zeer strenge' : 'Strenge'} vorst ${w}: tot ${v}`, heat: (v, w, o) => `${o ? 'Extreme' : 'Grote'} hitte ${w}: tot ${v}` }
     },
+    // the label in front of our warnings on the city pages (not in the table of the warnings page: own column)
+    ours: { en: 'From the forecast (not an official warning)', bg: 'По прогнозата (не е официално предупреждение)', de: 'Laut Vorhersage (keine amtliche Warnung)', it: 'Secondo le previsioni (non è un\'allerta ufficiale)', es: 'Según la previsión (no es un aviso oficial)', fr: 'D’après les prévisions (pas une vigilance officielle)', ro: 'Conform prognozei (nu este o avertizare oficială)', nl: 'Volgens de verwachting (geen officiële waarschuwing)' },
     // daily: Open-Meteo "daily"; official: the official warnings of the place ([{ type }]).
     // Gives [{ type, level: 'yellow' | 'orange', day: 0 | 1, text }], the worse day of each rule.
     list(daily, lang, official) {
@@ -453,11 +458,16 @@
     // the official warnings are old (the feed has not answered for hours): say so, not "no warnings"
     if (staleOfficial) {
       const item = el('p', 'city-alert city-alert-stale', O.stale(staleOfficial.who, time(staleOfficial.checked)));
+      item.style.cssText = NEUTRAL.stale;
       items.unshift(item);
     }
     // ours, for the kinds NIMH has not warned of (the official warning says it better)
     HAZARDS.list(forecast.daily, document.documentElement.lang, official)
-      .forEach(h => items.push(el('p', `city-alert city-alert-${h.level}`, h.text)));
+      .forEach(h => {
+        const item = el('p', 'city-alert city-alert-ours', `${HAZARDS.ours[document.documentElement.lang] || HAZARDS.ours.en}: ${h.text}`);
+        item.style.cssText = NEUTRAL.ours;
+        items.push(item);
+      });
     // the Bulgarian pages link to the warnings of the whole country
     if (items.length && box.dataset.warn && isBg()) {
       const all = el('a', 'city-alerts-all', 'Всички предупреждения в България →');
