@@ -1,4 +1,5 @@
 {
+ "checked": "2026-11-30T13:23Z",
  "provinces": {
   "blagoevgrad": [
    {
@@ -10,6 +11,19 @@
     },
     "onset": "2026-11-30T00:00:01+02:00",
     "expires": "2026-12-01T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -28,6 +42,19 @@
     "types": [
      "wind",
      "snow-ice"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
+    "types": [
+     "low-temperature"
     ]
    }
   ],
@@ -57,6 +84,19 @@
     "types": [
      "wind"
     ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
    }
   ],
   "gabrovo": [
@@ -69,6 +109,19 @@
     },
     "onset": "2026-11-30T00:00:01+02:00",
     "expires": "2026-12-01T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -100,6 +153,19 @@
     "types": [
      "wind"
     ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
    }
   ],
   "kardzhali": [
@@ -128,6 +194,19 @@
     "types": [
      "wind"
     ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
    }
   ],
   "kyustendil": [
@@ -140,6 +219,19 @@
     },
     "onset": "2026-11-30T00:00:01+02:00",
     "expires": "2026-12-01T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -158,6 +250,19 @@
     "types": [
      "low-temperature"
     ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
    }
   ],
   "montana": [
@@ -170,6 +275,19 @@
     },
     "onset": "2026-11-30T00:00:01+02:00",
     "expires": "2026-12-01T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -188,6 +306,19 @@
     "types": [
      "low-temperature"
     ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
    }
   ],
   "pernik": [
@@ -200,6 +331,19 @@
     },
     "onset": "2026-11-30T00:00:01+02:00",
     "expires": "2026-12-01T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -218,6 +362,19 @@
     "types": [
      "low-temperature"
     ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
    }
   ],
   "plovdiv": [
@@ -230,6 +387,19 @@
     },
     "onset": "2026-11-30T00:00:01+02:00",
     "expires": "2026-12-01T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -248,6 +418,19 @@
     "types": [
      "low-temperature"
     ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
    }
   ],
   "ruse": [
@@ -260,6 +443,19 @@
     },
     "onset": "2026-11-30T00:00:01+02:00",
     "expires": "2026-12-01T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -278,6 +474,19 @@
     "types": [
      "low-temperature"
     ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
    }
   ],
   "silistra": [
@@ -290,6 +499,19 @@
     },
     "onset": "2026-11-30T00:00:01+02:00",
     "expires": "2026-12-01T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -321,6 +543,19 @@
     "types": [
      "wind"
     ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
    }
   ],
   "smolyan": [
@@ -333,6 +568,19 @@
     },
     "onset": "2026-11-30T00:00:01+02:00",
     "expires": "2026-12-01T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -351,6 +599,19 @@
     "types": [
      "low-temperature"
     ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
    }
   ],
   "sofia-province": [
@@ -363,6 +624,19 @@
     },
     "onset": "2026-11-30T00:00:01+02:00",
     "expires": "2026-12-01T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -381,6 +655,19 @@
     "types": [
      "low-temperature"
     ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
    }
   ],
   "targovishte": [
@@ -393,6 +680,19 @@
     },
     "onset": "2026-11-30T00:00:01+02:00",
     "expires": "2026-12-01T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -424,6 +724,19 @@
     "types": [
      "wind"
     ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
    }
   ],
   "veliko-tarnovo": [
@@ -436,6 +749,19 @@
     },
     "onset": "2026-11-30T00:00:01+02:00",
     "expires": "2026-12-01T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -454,6 +780,19 @@
     "types": [
      "low-temperature"
     ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
    }
   ],
   "vratsa": [
@@ -466,6 +805,19 @@
     },
     "onset": "2026-11-30T00:00:01+02:00",
     "expires": "2026-12-01T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -496,6 +848,19 @@
     "expires": "2026-12-01T00:00:00+02:00",
     "types": [
      "wind"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Студено!",
+     "en": "Cold!"
+    },
+    "onset": "2026-12-01T00:00:01+02:00",
+    "expires": "2026-12-02T00:00:00+02:00",
+    "types": [
+     "low-temperature"
     ]
    }
   ]
