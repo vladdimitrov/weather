@@ -8,8 +8,9 @@
 // The city pages read them (js/city-forecast.js: data-warn = the Bulgarian province, data-warn-gr =
 // the Greek area) and show the warnings above the forecast.
 // "checked" is the time of the last good answer. A file is written when its warnings change, and
-// otherwise only when "checked" is older than CHECK_HOURS (warnings-head.js), so the workflow
-// (.github/workflows/warnings.yml, every 30 minutes) commits rarely. When "checked" is older than
+// otherwise when "checked" is older than CHECK_HOURS (warnings-head.js): the workflow
+// (.github/workflows/warnings.yml) asks for every 30 minutes but GitHub runs it ~3 times a day, so
+// "checked" moves on almost every run. When "checked" is older than
 // STALE_HOURS the pages say that there are no current data, instead of showing no warnings.
 // If a feed does not answer or has an unknown shape, its file is left as it is (the Bulgarian
 // feed makes the run fail, the Greek one only warns).

@@ -63,7 +63,7 @@
   // (data-warn-gr, its name in data-warn-gr-name): the feed has no Bulgarian text, so the kind is named
   // here; and the line shown when the official warnings have not been refreshed for hours (the file's
   // "checked" older than STALE_HOURS): we do not know, so we do not show "no warnings"
-  const STALE_HOURS = 12;
+  const STALE_HOURS = 24; // as in .github/scripts/warnings-head.js (the workflow runs only ~3 times a day)
   const OFFICIAL = {
     en: { gr: 'Warning of HNMS (Greece)', for: 'for', stale: (who, when) => `No current data on the official warnings of ${who} (last update ${when}). Check the official source.`, nimh: 'NIMH', hnms: 'HNMS',
       kinds: { wind: 'wind', rain: 'rain', thunderstorm: 'thunderstorms', 'snow-ice': 'snow and ice', 'low-temperature': 'cold', 'high-temperature': 'heat', fog: 'fog', 'forest-fire': 'forest fire danger', coastalevent: 'coastal event', 'rain-flood': 'flooding', flooding: 'flooding' } },
