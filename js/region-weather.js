@@ -226,7 +226,7 @@
 
   // --- The warnings page (data-mode="warnings") ---
   const WARN = {
-    bg: { none: 'няма', official: (level, event, from, to) => `${level} код: ${event}, ${from} – ${to}`, levels: { yellow: 'Жълт', orange: 'Оранжев', red: 'Червен' },
+    bg: { none: 'няма', official: (level, event, when) => `${level} код: ${event} – ${when}`, levels: { yellow: 'Жълт', orange: 'Оранжев', red: 'Червен' },
       summaryNone: 'В момента няма предупреждения за опасно време за днес и утре в тези места.',
       stale: 'няма актуални данни',
       summaryStale: when => `Няма актуални данни за официалните предупреждения на НИМХ: последното обновяване е от ${when}. Проверете на meteo.bg. Нашите предупреждения по прогнозата са в таблицата.`,
@@ -264,7 +264,11 @@
         td.appendChild(span);
       });
     };
-    fill(Object.assign(official.map(w => ({ official: true, level: w.level, text: text.official(text.levels[w.level] || w.level, w.event.bg || w.event.en, time(w.onset), time(w.expires)) })), { stale: !!officialChecked }));
+    // the warnings of the same kind on following days are one line ("Леден ден! Студено! – днес и утре", js/city-forecast.js)
+    const W = window.WeatherWarnings;
+    const merged = W && W.mergeWarnings ? W.mergeWarnings(official) : official.map(w => ({ ...w, events: [w.event] }));
+    const when = w => (W && W.warningPeriod ? W.warningPeriod(w.onset, w.expires) : `${time(w.onset)} – ${time(w.expires)}`);
+    fill(Object.assign(merged.map(w => ({ official: true, level: w.level, text: text.official(text.levels[w.level] || w.level, w.events.map(e => e.bg || e.en).join(' '), when(w)) })), { stale: !!officialChecked }));
     fill(ours);
     row.dataset.rank = Math.max(0, ...official.map(w => (RANK[w.level] || 0) + 10), ...ours.map(h => RANK[h.level] || 0));
     row.dataset.official = official.length ? '1' : '';
