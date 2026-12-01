@@ -1,16 +1,16 @@
 {
- "checked": "2026-12-01T04:10Z",
+ "checked": "2026-12-01T23:04Z",
  "provinces": {
   "blagoevgrad": [
    {
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -21,11 +21,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -36,11 +36,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -51,11 +51,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -66,11 +66,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -81,11 +81,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -96,11 +96,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -111,11 +111,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -126,11 +126,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -141,11 +141,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -156,11 +156,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -171,11 +171,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -186,11 +186,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -201,11 +201,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -216,11 +216,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -231,11 +231,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -246,11 +246,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -261,11 +261,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -276,11 +276,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -291,11 +291,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -306,11 +306,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -321,11 +321,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -336,11 +336,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -351,11 +351,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -366,11 +366,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -381,11 +381,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -396,11 +396,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -411,11 +411,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Студено!",
-     "en": "Cold!"
+     "bg": "Студено със заледявания!",
+     "en": "Cold! Icing!"
     },
-    "onset": "2026-12-01T00:00:01+02:00",
-    "expires": "2026-12-02T00:00:00+02:00",
+    "onset": "2026-12-02T00:00:01+02:00",
+    "expires": "2026-12-03T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
