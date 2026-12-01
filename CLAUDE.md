@@ -15,6 +15,7 @@ weatherpulse.eu: a static weather site on GitHub Pages, part of the VYZYA brand 
 
 - **Languages:** bg, en, de, it, es, fr, nl; Romanian (ro) for the ski resorts and the magnetic storms only.
 - **Addresses:** French, Dutch and Romanian use their own words (`/fr/meteo/sofia/`, `SLUGS` in `i18n.js`). German, Italian, Spanish and English keep the Bulgarian words (`/de/vremeto/sofia/`) because those pages are indexed: do not translate them.
+- **Slogan (1 Dec 2026, owner's choice):** "Твоят портал към времето и небето" with "Прогноза · Магнитни бури · Луна и звезди", under the title of the home page (all languages, `heroTagline` in `index.html`) and on `/za-saita/` (`tagline` in `text-static.js`). Not in the `<title>`/description for Google (they stay query-led: "Времето днес и утре…"), not "Вселената" (we have the Moon, storms and the sky, not the universe), not "международен портал" or "хиляди места" (Bulgarian audience, ~50 Bulgarian and ~200 European places). Not in the fixed footer (too narrow on phones).
 - **SEO focus:** the Bulgarian ski resorts first, then the Greek resorts and the coast.
 - **Not wanted:** astrology-style lunar pages (gardening, haircuts) and seasonal pages.
 - **Moon calendar:** past months are noindex and out of the sitemap (automatic).

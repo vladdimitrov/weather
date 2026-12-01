@@ -160,6 +160,10 @@
       animation: fade-in 1s ease-out;
     }
     
+    /* the slogan of the brand (owner, 1 Dec 2026): under the title, also on phones; the title for Google stays as it is */
+    .hero-tagline { margin: 10px 0 14px; color: #ffffff; font-size: 1.05em; font-weight: 600; animation: fade-in 1s ease-out 0.2s both; }
+    .hero-tagline-sub { display: block; margin-top: 4px; font-size: 0.85em; font-weight: 400; opacity: 0.8; letter-spacing: 0.02em; }
+
     .hero-subtitle {
       font-size: 1em;
       color: #ffffff;
@@ -796,6 +800,7 @@
     <!-- Hero Section -->
     <div class="hero-section">
       <h1 class="hero-title" id="hero-title" data-translation-key="heroTitle">Prognoză meteo, furtuni magnetice și calendar lunar</h1>
+      <p class="hero-tagline"><span id="hero-tagline" data-translation-key="heroTagline">Portalul tău către vreme și cer</span><span class="hero-tagline-sub" id="hero-tagline-sub" data-translation-key="heroTaglineSub">Prognoză · Furtuni magnetice · Luna și stelele</span></p>
       <p class="hero-subtitle" id="hero-subtitle" data-translation-key="heroSubtitle">Urmăriți în timp real vremea, fazele Lunii, furtunile magnetice și sărbătorile pentru orice loc din lume. Planificați-vă ziua cu precizie și încredere.</p>
       <a class="now-card" id="nowCard" href="/en/weather/" hidden></a>
       <div class="now-days" id="nowDays" hidden></div>
@@ -925,6 +930,8 @@
       mapsOrbitTitle: "Weather Maps",
 
       heroTitle: "Weather Forecast, Magnetic Storms and Moon Calendar",
+      heroTagline: "Your gateway to the weather and the sky",
+      heroTaglineSub: "Forecast · Magnetic storms · Moon and stars",
       heroSubtitle: "Track weather, moon phases, magnetic storms, and holidays in real time for any location worldwide. Plan your day with accuracy and confidence.",
       featuresTitle: "Everything about the weather in one place",
       featuresDescription: "A 16-day and hourly forecast for any place in the world, magnetic storms with phone alerts, rain and wind maps, public holidays and the weather in Bulgarian cities. Free, no sign-up.",
@@ -950,6 +957,8 @@
       mapsOrbitTitle: "Карти за времето",
 
       heroTitle: "Прогноза за времето, магнитни бури и лунен календар",
+      heroTagline: "Твоят портал към времето и небето",
+      heroTaglineSub: "Прогноза · Магнитни бури · Луна и звезди",
       heroSubtitle: "Прогноза за 16 дни от три модела с оценка колко можете да ѝ вярвате, плюс Луна, магнитни бури и празници за всяка точка по света.",
       featuresTitle: "Всичко за времето на едно място",
       featuresDescription:  	"Прогноза за 16 дни и по часове за всяко място по света, магнитни бури с известия на телефона, карти на валежите и вятъра, официални празници и времето в градовете на България. Безплатно и без регистрация.",
@@ -979,6 +988,8 @@
       mapsOrbitTitle: "Wetterkarten",
 
       heroTitle: 				"Wettervorhersage, Magnetstürme und Mondkalender",
+      heroTagline: "Dein Portal zu Wetter und Himmel",
+      heroTaglineSub: "Vorhersage · Magnetstürme · Mond und Sterne",
       heroSubtitle: 			"Verfolgen Sie Wetter, Mondphasen, magnetische Stürme und Feiertage in Echtzeit für jeden Ort weltweit. Planen Sie Ihren Tag mit Genauigkeit und Zuversicht.",
       featuresTitle: 			"Alles rund ums Wetter an einem Ort",
       featuresDescription:  	"16-Tage- und Stundenvorhersage für jeden Ort der Welt, Magnetstürme mit Benachrichtigungen aufs Handy, Regen- und Windkarten, gesetzliche Feiertage und das Wetter in bulgarischen Städten. Kostenlos und ohne Anmeldung.",
@@ -1008,6 +1019,8 @@
       mapsOrbitTitle: "Mappe meteorologiche",
 
       heroTitle: "Previsioni del Tempo, Tempeste Magnetiche e Calendario Lunare",
+      heroTagline: "Il tuo portale sul meteo e sul cielo",
+      heroTaglineSub: "Previsioni · Tempeste magnetiche · Luna e stelle",
       heroSubtitle: "Monitora il tempo, le fasi lunari, le tempeste magnetiche e le festività in tempo reale per qualsiasi località nel mondo. Pianifica la tua giornata con precisione e fiducia.",
       featuresTitle: "Tutto sul meteo in un unico posto",
       featuresDescription: "Previsioni a 16 giorni e ora per ora per qualsiasi luogo del mondo, tempeste magnetiche con avvisi sul telefono, mappe di pioggia e vento, festività ufficiali e il meteo nelle città bulgare. Gratis e senza registrazione.",
@@ -1037,6 +1050,8 @@
       mapsOrbitTitle: "Mapas del tiempo",
 
       heroTitle: "Pronóstico del Tiempo, Tormentas Magnéticas y Calendario Lunar",
+      heroTagline: "Tu portal al tiempo y al cielo",
+      heroTaglineSub: "Pronóstico · Tormentas magnéticas · Luna y estrellas",
       heroSubtitle: "Rastrea el clima, fases lunares, tormentas magnéticas y días festivos en tiempo real para cualquier ubicación mundial. Planifica tu día con precisión y confianza.",
       featuresTitle: "Todo sobre el tiempo en un solo lugar",
       featuresDescription: "Pronóstico de 16 días y por horas para cualquier lugar del mundo, tormentas magnéticas con avisos en el móvil, mapas de lluvia y viento, festivos oficiales y el tiempo en las ciudades de Bulgaria. Gratis y sin registro.",
@@ -1060,6 +1075,8 @@
       moonOrbitLabel: "LUNE",
       mapsOrbitTitle: "Cartes météo",
       heroTitle: "Prévisions météo, tempêtes magnétiques et calendrier lunaire",
+      heroTagline: "Votre portail vers la météo et le ciel",
+      heroTaglineSub: "Prévisions · Tempêtes magnétiques · Lune et étoiles",
       heroSubtitle: "Suivez la météo, les phases de la Lune, les tempêtes magnétiques et les jours fériés en temps réel, pour n’importe quel lieu du monde. Organisez votre journée en toute confiance.",
       featuresTitle: "Tout sur la météo au même endroit",
       featuresDescription: "Des prévisions à 16 jours et heure par heure pour n’importe quel lieu du monde, les tempêtes magnétiques avec alertes sur votre téléphone, des cartes de pluie et de vent, les jours fériés et la météo des villes bulgares. Gratuit, sans inscription.",
@@ -1081,6 +1098,8 @@
       moonOrbitLabel: "MAAN",
       mapsOrbitTitle: "Weerkaarten",
       heroTitle: "Weerbericht, magnetische stormen en maankalender",
+      heroTagline: "Jouw portaal naar het weer en de hemel",
+      heroTaglineSub: "Verwachting · Magnetische stormen · Maan en sterren",
       heroSubtitle: "Volg het weer, de maanfasen, magnetische stormen en feestdagen in realtime voor elke plaats ter wereld. Plan uw dag nauwkeurig en met vertrouwen.",
       featuresTitle: "Alles over het weer op één plek",
       featuresDescription: "Een verwachting voor 16 dagen en per uur voor elke plaats ter wereld, magnetische stormen met waarschuwingen op uw telefoon, regen- en windkaarten, feestdagen en het weer in Bulgaarse steden. Gratis, zonder registratie.",
@@ -1103,6 +1122,8 @@
       moonOrbitLabel: "LUNA",
       mapsOrbitTitle: "Hărți meteo",
       heroTitle: "Prognoză meteo, furtuni magnetice și calendar lunar",
+      heroTagline: "Portalul tău către vreme și cer",
+      heroTaglineSub: "Prognoză · Furtuni magnetice · Luna și stelele",
       heroSubtitle: "Urmăriți în timp real vremea, fazele Lunii, furtunile magnetice și sărbătorile pentru orice loc din lume. Planificați-vă ziua cu precizie și încredere.",
       featuresTitle: "Tot ce trebuie să știți despre vreme, într-un singur loc",
       featuresDescription: "Prognoză pe 16 zile și pe ore pentru orice loc din lume, furtuni magnetice cu notificări pe telefon, hărți ale precipitațiilor și vântului, sărbători legale și vremea în orașele din Bulgaria. Gratuit, fără înregistrare.",
@@ -1123,6 +1144,8 @@
     const elements = {
       'hero-title': 'heroTitle',
       'hero-subtitle': 'heroSubtitle',
+      'hero-tagline': 'heroTagline',
+      'hero-tagline-sub': 'heroTaglineSub',
       'features-title': 'featuresTitle',
       'features-description': 'featuresDescription',
       'weather-orbit-label': 'weatherOrbitLabel',

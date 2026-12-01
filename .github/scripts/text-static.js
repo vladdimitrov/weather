@@ -8,6 +8,7 @@ const ABOUT = {
     title: 'За сайта',
     description: 'Weather Pulse е безплатен сайт за прогноза за времето, магнитни бури и официални празници. Откъде идват данните и как се правят прогнозите.',
     h1: 'За Weather Pulse',
+    tagline: 'Твоят портал към времето и небето: прогноза, магнитни бури, Луна и звезди.',
     lead: 'Weather Pulse е безплатен сайт за прогноза за времето, магнитни бури и официални празници, без регистрация и без платени функции. Можете да го инсталирате като приложение на телефона си от менюто на браузъра.',
     hWhat: 'Какво има в сайта',
     what: [
@@ -38,6 +39,7 @@ const ABOUT = {
     title: 'About',
     description: 'Weather Pulse is a free site for weather forecasts, magnetic storms and public holidays. Where the data come from and how the forecasts are made.',
     h1: 'About Weather Pulse',
+    tagline: 'Your gateway to the weather and the sky: forecast, magnetic storms, the Moon and the stars.',
     lead: 'Weather Pulse is a free site for weather forecasts, magnetic storms and public holidays, with no registration and no paid features. You can install it as an app on your phone from the browser menu.',
     hWhat: 'What the site offers',
     what: [
@@ -68,6 +70,7 @@ const ABOUT = {
     title: 'Über uns',
     description: 'Weather Pulse ist eine kostenlose Seite für Wettervorhersagen, Magnetstürme und Feiertage. Woher die Daten stammen und wie die Vorhersagen entstehen.',
     h1: 'Über Weather Pulse',
+    tagline: 'Dein Portal zu Wetter und Himmel: Vorhersage, Magnetstürme, Mond und Sterne.',
     lead: 'Weather Pulse ist eine kostenlose Seite für Wettervorhersagen, Magnetstürme und Feiertage, ohne Registrierung und ohne kostenpflichtige Funktionen. Sie können sie über das Browsermenü als App auf Ihrem Telefon installieren.',
     hWhat: 'Was die Seite bietet',
     what: [
@@ -98,6 +101,7 @@ const ABOUT = {
     title: 'Chi siamo',
     description: 'Weather Pulse è un sito gratuito di previsioni del tempo, tempeste magnetiche e festività. Da dove vengono i dati e come si fanno le previsioni.',
     h1: 'Chi siamo: Weather Pulse',
+    tagline: 'Il tuo portale sul meteo e sul cielo: previsioni, tempeste magnetiche, Luna e stelle.',
     lead: "Weather Pulse è un sito gratuito di previsioni del tempo, tempeste magnetiche e festività, senza registrazione e senza funzioni a pagamento. Puoi installarlo come app sul telefono dal menu del browser.",
     hWhat: 'Cosa offre il sito',
     what: [
@@ -128,6 +132,7 @@ const ABOUT = {
     title: 'Acerca de',
     description: 'Weather Pulse es un sitio gratuito de previsión del tiempo, tormentas magnéticas y festivos. De dónde vienen los datos y cómo se hacen las previsiones.',
     h1: 'Acerca de Weather Pulse',
+    tagline: 'Tu portal al tiempo y al cielo: pronóstico, tormentas magnéticas, la Luna y las estrellas.',
     lead: 'Weather Pulse es un sitio gratuito de previsión del tiempo, tormentas magnéticas y festivos, sin registro y sin funciones de pago. Puedes instalarlo como aplicación en el teléfono desde el menú del navegador.',
     hWhat: 'Qué ofrece el sitio',
     what: [
@@ -158,6 +163,7 @@ const ABOUT = {
     title: 'À propos',
     description: 'Weather Pulse est un site gratuit de prévisions météo, de tempêtes magnétiques et de jours fériés. D’où viennent les données et comment les prévisions sont faites.',
     h1: 'À propos de Weather Pulse',
+    tagline: 'Votre portail vers la météo et le ciel : prévisions, tempêtes magnétiques, Lune et étoiles.',
     lead: 'Weather Pulse est un site gratuit de prévisions météo, de tempêtes magnétiques et de jours fériés, sans inscription et sans fonctions payantes. Vous pouvez l’installer comme une application sur votre téléphone depuis le menu du navigateur.',
     hWhat: 'Ce que propose le site',
     what: [
@@ -188,6 +194,7 @@ const ABOUT = {
     title: 'Over ons',
     description: 'Weather Pulse is een gratis site voor weerberichten, magnetische stormen en feestdagen. Waar de gegevens vandaan komen en hoe de verwachtingen worden gemaakt.',
     h1: 'Over Weather Pulse',
+    tagline: 'Jouw portaal naar het weer en de hemel: verwachting, magnetische stormen, maan en sterren.',
     lead: 'Weather Pulse is een gratis site voor weerberichten, magnetische stormen en feestdagen, zonder registratie en zonder betaalde functies. U kunt de site via het menu van de browser als app op uw telefoon installeren.',
     hWhat: 'Wat de site biedt',
     what: [

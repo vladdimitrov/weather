@@ -43,6 +43,7 @@ function aboutPage(lang) {
   </script>
 `,
     body: `    <h1>${T.h1}</h1>
+    <p class="storm-intro" style="text-align:center;font-weight:600">${T.tagline}</p>
     <section class="info-card">
       <p>${T.lead}</p>
 
