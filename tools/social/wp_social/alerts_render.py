@@ -221,3 +221,50 @@ def render_full_moon(when: datetime, supermoon: bool, site_label: str, out_path:
     _text(d, (W / 2, 1290), site_label, _font(44, True), "white")
     image.save(out_path, "JPEG", quality=92)
     return Path(out_path)
+
+
+# The other main phases: (title on the card, lit part) – the lit side as seen from Bulgaria (right while waxing)
+PHASES = {"new": "НОВОЛУНИЕ УТРЕ", "first": "ПЪРВА ЧЕТВЪРТ УТРЕ", "last": "ПОСЛЕДНА ЧЕТВЪРТ УТРЕ"}
+PHASE_LINES = {"new": "тъмно небе – добро време за звездите", "first": "Луната расте – вечер на юг",
+               "last": "Луната намалява – сутрин на юг"}
+
+
+def _phase_disc(R, seed, phase):
+    """The Moon of a quarter (half lit, soft terminator) or the new Moon (only a faint earthshine)."""
+    disc = _moon_disc(R, seed)
+    arr = np.asarray(disc).astype(np.float32)
+    s = 2 * R
+    xx = (np.arange(s, dtype=np.float32) - R + 0.5) / R
+    if phase == "new":
+        shade = np.full(s, 0.07, np.float32)
+    else:
+        side = xx if phase == "first" else -xx
+        shade = 0.05 + 0.95 * np.clip(side / 0.06 + 0.5, 0, 1)
+    arr[..., :3] *= shade[None, :, None]
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGBA")
+
+
+def render_moon_phase(when: datetime, phase: str, site_label: str, out_path: Path):
+    """phase: new, first or last; when: the moment of the phase in Bulgarian time."""
+    seed = when.toordinal()
+    sky = _sky((3, 6, 18), (16, 26, 52), seed, 1400 if phase == "new" else 1000, avoid=[(60, 220), (900, 1080)])
+    cx, cy, R = W / 2, 540, 260
+    if phase != "new":
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
+        sky = sky + np.exp(-np.clip(dist - R, 0, None) / 150)[..., None] * np.array([38, 40, 50], np.float32)
+    img = _land(sky, _ridge(seed + 20, 1180, 140, 0.55), (8, 12, 22), fade_to=(4, 6, 12))
+    image = _to_image(img).convert("RGBA")
+    image.alpha_composite(_phase_disc(R, seed, phase), (int(cx - R), int(cy - R)))
+    image = image.convert("RGB")
+    d = ImageDraw.Draw(image)
+    if phase == "new":  # a thin rim, so the dark disc is seen at all
+        d.ellipse((cx - R, cy - R, cx + R, cy + R), outline=(70, 78, 110), width=3)
+    _text(d, (W / 2, 110), PHASES[phase], _font(66, True), "white")
+    _text(d, (W / 2, 185), PHASE_LINES[phase], _font(36), (215, 224, 255))
+    _text(d, (W / 2, 950), f"{when.day} {MONTHS[when.month - 1]} {when.year}", _font(58, True), "white")
+    _text(d, (W / 2, 1030), f"в {when:%H:%M} ч. българско време", _font(40), (215, 224, 255))
+    d.text((W / 2, 1210), "Лунен календар по месеци на сайта", font=_font(28), fill=(200, 206, 238), anchor="mm")
+    _text(d, (W / 2, 1290), site_label, _font(44, True), "white")
+    image.save(out_path, "JPEG", quality=92)
+    return Path(out_path)

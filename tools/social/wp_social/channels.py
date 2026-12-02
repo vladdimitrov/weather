@@ -1,6 +1,6 @@
 """Posts to messaging channels: a Telegram channel and a Viber channel. A standing audience outside Facebook
-for the posts that matter on the day (magnetic storms of Kp 5+, the full Moon, orange and red warnings of
-NIMH after the owner approved the draft). Everything else (forecast, queue photos) stays on Facebook/Instagram.
+(magnetic storms of Kp 5+, the main phases of the Moon, orange and red warnings of NIMH after the owner approved
+the draft, the morning forecast, and the evening picture of the queue: `channels` in config.yaml).
 
 Off until the tokens exist (environment, GitHub secrets):
   WP_TELEGRAM_TOKEN   token of a Telegram bot (@BotFather) that is an admin of the channel
