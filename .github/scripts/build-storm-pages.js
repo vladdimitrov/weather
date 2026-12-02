@@ -111,7 +111,8 @@ function links(current, data, lang = 'bg') {
 
 // ---- Today and tomorrow ----
 // Colour of a level (as the Kp bars of /js/storm-page.js): calm, active (Kp 4), storm (Kp 5 and more)
-const levelColor = kp => (Math.round(kp) >= 5 ? '#e74c3c' : Math.round(kp) >= 4 ? '#f1c40f' : '#2ecc71');
+// by the NOAA G scale (kp-colors.js): quiet green, active yellow, G1 orange, G2 red, G3 dark red, G4–G5 purple
+const { kpColor: levelColor, kpCell } = require('./kp-colors.js');
 // What a level means, in one sentence (the table of /magnitni-buri/kp-indeks/)
 const MEANING = [
   [9, 'Изключителна буря: възможни са аварии в енергийните мрежи, прекъсване на GPS и радиовръзките и северно сияние, което може да се види и в България.'],
@@ -283,7 +284,7 @@ function dayPage(data, index, lang = 'bg') {
       <table class="kp-table">
         <thead><tr><th>${W.thHours}</th><th>Kp</th><th>${W.thLevel}</th></tr></thead>
         <tbody>
-${day.slots.map(([from, to, kp]) => `          <tr><td>${from}–${to}</td><td>${kpText(kp)}</td><td><span style="color:${levelColor(kp)}">●</span> ${levelName(kp, lang)}</td></tr>`).join('\n')}
+${day.slots.map(([from, to, kp]) => `          <tr><td>${from}–${to}</td><td style="white-space:nowrap">${kpCell(kp, kpText(kp))}</td><td><span style="color:${levelColor(kp)}">●</span> ${levelName(kp, lang)}</td></tr>`).join('\n')}
         </tbody>
       </table>
       </div>
@@ -297,7 +298,7 @@ ${day.slots.map(([from, to, kp]) => `          <tr><td>${from}–${to}</td><td>$
       <table class="kp-table">
         <thead><tr><th>${W.thDay}</th><th>${W.thHighest}</th><th>${W.thLevel}</th></tr></thead>
         <tbody>
-${next.map(d => `          <tr><td>${dateIn(lang, d.day, { weekday: 'long', day: 'numeric', month: 'long' })}</td><td>${kpText(d.kp)}</td><td><span style="color:${levelColor(d.kp)}">●</span> ${levelName(d.kp, lang)}</td></tr>`).join('\n')}
+${next.map(d => `          <tr><td>${dateIn(lang, d.day, { weekday: 'long', day: 'numeric', month: 'long' })}</td><td style="white-space:nowrap">${kpCell(d.kp, kpText(d.kp))}</td><td><span style="color:${levelColor(d.kp)}">●</span> ${levelName(d.kp, lang)}</td></tr>`).join('\n')}
         </tbody>
       </table>
       </div>
@@ -415,7 +416,7 @@ function monthPage(data, month) {
       <table class="kp-table">
         <thead><tr><th>Дата</th><th>Ден</th><th>Kp</th><th>Ниво</th><th></th></tr></thead>
         <tbody>
-${days.map(d => `          <tr${Math.round(d.kp) >= 5 ? ' class="weekend"' : ''}><td>${date(d.day, { day: 'numeric', month: 'long' })}</td><td>${date(d.day, { weekday: 'long' })}</td><td>${kpText(d.kp)}</td><td>${level(d.kp)[1]}</td><td>${d.observed ? 'измерено' : 'прогноза'}</td></tr>`).join('\n')}
+${days.map(d => `          <tr${Math.round(d.kp) >= 5 ? ' class="weekend"' : ''}><td>${date(d.day, { day: 'numeric', month: 'long' })}</td><td>${date(d.day, { weekday: 'long' })}</td><td style="white-space:nowrap">${kpCell(d.kp, kpText(d.kp))}</td><td><span style="color:${levelColor(d.kp)}">●</span> ${level(d.kp)[1]}</td><td>${d.observed ? 'измерено' : 'прогноза'}</td></tr>`).join('\n')}
         </tbody>
       </table>
       </div>
