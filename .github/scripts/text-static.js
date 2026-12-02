@@ -237,7 +237,7 @@ const PRIVACY = {
     localOutro: 'Тези данни не напускат устройството ви и не се изпращат до нас. Можете да ги изтриете по всяко време, като изчистите данните на сайта от настройките на браузъра.',
     hGa: 'Google Analytics (само със съгласие)',
     ga1: 'Ако натиснете „Приемам“ в банера за бисквитки, зареждаме Google Analytics, за да виждаме обобщена статистика: колко посещения има, кои страници се отварят и от какви устройства. Google Analytics записва бисквитки и обработва IP адреса ви; доставчик е Google, който може да обработва данните и извън ЕС. Ако натиснете „Отказвам“ или не изберете нищо, Google Analytics не се зарежда и такива бисквитки не се записват.',
-    ga2: 'Можете да промените избора си по всяко време с бутона 🍪 в долния ъгъл на страницата. При отказ изтриваме бисквитките на Google Analytics.',
+    ga2: 'Можете да промените избора си по всяко време с връзката „Бисквитки“ в долния край на всяка страница. При отказ изтриваме бисквитките на Google Analytics.',
     hExt: 'Външни услуги за данните',
     extIntro: 'Прогнозата и другите данни се зареждат директно от вашия браузър от следните услуги. Те получават IP адреса ви и, когато търсите прогноза, координатите на мястото:',
     ext: [
@@ -268,7 +268,7 @@ const PRIVACY = {
     localOutro: 'This data does not leave your device and is not sent to us. You can delete it at any time by clearing the site data in your browser settings.',
     hGa: 'Google Analytics (only with consent)',
     ga1: 'If you press "Accept" in the cookie banner, we load Google Analytics to see summary statistics: how many visits there are, which pages are opened and from which devices. Google Analytics stores cookies and processes your IP address; the provider is Google, which may process the data outside the EU. If you press "Decline" or choose nothing, Google Analytics is not loaded and no such cookies are stored.',
-    ga2: 'You can change your choice at any time with the 🍪 button in the bottom corner of the page. If you decline, we delete the Google Analytics cookies.',
+    ga2: 'You can change your choice at any time with the “Cookies” link at the bottom of every page. If you decline, we delete the Google Analytics cookies.',
     hExt: 'External services for the data',
     extIntro: 'The forecast and other data are loaded directly by your browser from the following services. They receive your IP address and, when you look up a forecast, the coordinates of the place:',
     ext: [
@@ -299,7 +299,7 @@ const PRIVACY = {
     localOutro: 'Diese Daten verlassen Ihr Gerät nicht und werden nicht an uns gesendet. Sie können sie jederzeit löschen, indem Sie die Websitedaten in den Browsereinstellungen entfernen.',
     hGa: 'Google Analytics (nur mit Einwilligung)',
     ga1: 'Wenn Sie im Cookie-Banner auf „Akzeptieren“ klicken, laden wir Google Analytics, um zusammengefasste Statistiken zu sehen: wie viele Besuche es gibt, welche Seiten geöffnet werden und von welchen Geräten. Google Analytics speichert Cookies und verarbeitet Ihre IP-Adresse; Anbieter ist Google, das die Daten auch außerhalb der EU verarbeiten kann. Wenn Sie auf „Ablehnen“ klicken oder nichts auswählen, wird Google Analytics nicht geladen und es werden keine solchen Cookies gespeichert.',
-    ga2: 'Sie können Ihre Auswahl jederzeit mit der Schaltfläche 🍪 in der unteren Ecke der Seite ändern. Bei Ablehnung löschen wir die Cookies von Google Analytics.',
+    ga2: 'Sie können Ihre Auswahl jederzeit über den Link „Cookies“ unten auf jeder Seite ändern. Bei Ablehnung löschen wir die Cookies von Google Analytics.',
     hExt: 'Externe Dienste für die Daten',
     extIntro: 'Die Vorhersage und andere Daten werden direkt von Ihrem Browser bei den folgenden Diensten geladen. Diese erhalten Ihre IP-Adresse und, wenn Sie eine Vorhersage abrufen, die Koordinaten des Ortes:',
     ext: [
@@ -330,7 +330,7 @@ const PRIVACY = {
     localOutro: "Questi dati non lasciano il tuo dispositivo e non vengono inviati a noi. Puoi eliminarli in qualsiasi momento cancellando i dati del sito dalle impostazioni del browser.",
     hGa: 'Google Analytics (solo con consenso)',
     ga1: "Se premi «Accetto» nel banner dei cookie, carichiamo Google Analytics per vedere statistiche aggregate: quante visite ci sono, quali pagine vengono aperte e da quali dispositivi. Google Analytics salva cookie ed elabora il tuo indirizzo IP; il fornitore è Google, che può elaborare i dati anche fuori dall'UE. Se premi «Rifiuto» o non scegli nulla, Google Analytics non viene caricato e questi cookie non vengono salvati.",
-    ga2: 'Puoi cambiare la tua scelta in qualsiasi momento con il pulsante 🍪 nell\'angolo in basso della pagina. In caso di rifiuto eliminiamo i cookie di Google Analytics.',
+    ga2: 'Puoi cambiare la tua scelta in qualsiasi momento con il link «Cookie» in fondo a ogni pagina. In caso di rifiuto eliminiamo i cookie di Google Analytics.',
     hExt: 'Servizi esterni per i dati',
     extIntro: "Le previsioni e gli altri dati vengono caricati direttamente dal tuo browser dai servizi seguenti. Essi ricevono il tuo indirizzo IP e, quando cerchi una previsione, le coordinate del luogo:",
     ext: [
@@ -361,7 +361,7 @@ const PRIVACY = {
     localOutro: 'Estos datos no salen de tu dispositivo y no se nos envían. Puedes borrarlos en cualquier momento eliminando los datos del sitio en los ajustes del navegador.',
     hGa: 'Google Analytics (solo con consentimiento)',
     ga1: 'Si pulsas «Aceptar» en el aviso de cookies, cargamos Google Analytics para ver estadísticas agregadas: cuántas visitas hay, qué páginas se abren y desde qué dispositivos. Google Analytics guarda cookies y procesa tu dirección IP; el proveedor es Google, que puede tratar los datos también fuera de la UE. Si pulsas «Rechazar» o no eliges nada, Google Analytics no se carga y no se guardan esas cookies.',
-    ga2: 'Puedes cambiar tu elección en cualquier momento con el botón 🍪 de la esquina inferior de la página. Si rechazas, borramos las cookies de Google Analytics.',
+    ga2: 'Puedes cambiar tu elección en cualquier momento con el enlace «Cookies» al pie de cada página. Si rechazas, borramos las cookies de Google Analytics.',
     hExt: 'Servicios externos para los datos',
     extIntro: 'La previsión y otros datos los carga directamente tu navegador desde los servicios siguientes. Reciben tu dirección IP y, cuando buscas una previsión, las coordenadas del lugar:',
     ext: [
@@ -392,7 +392,7 @@ const PRIVACY = {
     localOutro: 'Ces données ne quittent pas votre appareil et ne nous sont pas envoyées. Vous pouvez les supprimer à tout moment en effaçant les données du site dans les réglages de votre navigateur.',
     hGa: 'Google Analytics (uniquement avec votre consentement)',
     ga1: 'Si vous cliquez sur « Accepter » dans le bandeau des cookies, nous chargeons Google Analytics pour obtenir des statistiques globales : nombre de visites, pages consultées et appareils utilisés. Google Analytics dépose des cookies et traite votre adresse IP ; le fournisseur est Google, qui peut traiter les données hors de l’UE. Si vous cliquez sur « Refuser » ou ne choisissez rien, Google Analytics n’est pas chargé et aucun de ces cookies n’est déposé.',
-    ga2: 'Vous pouvez modifier votre choix à tout moment avec le bouton 🍪 dans le coin inférieur de la page. Si vous refusez, nous supprimons les cookies de Google Analytics.',
+    ga2: 'Vous pouvez modifier votre choix à tout moment avec le lien « Cookies » en bas de chaque page. Si vous refusez, nous supprimons les cookies de Google Analytics.',
     hExt: 'Services externes pour les données',
     extIntro: 'Les prévisions et les autres données sont chargées directement par votre navigateur depuis les services suivants. Ils reçoivent votre adresse IP et, quand vous consultez une prévision, les coordonnées du lieu :',
     ext: [
@@ -423,7 +423,7 @@ const PRIVACY = {
     localOutro: 'Deze gegevens verlaten uw apparaat niet en worden niet naar ons gestuurd. U kunt ze op elk moment verwijderen door de sitegegevens te wissen in de instellingen van uw browser.',
     hGa: 'Google Analytics (alleen met toestemming)',
     ga1: 'Als u in de cookiebanner op "Accepteren" klikt, laden we Google Analytics om totaalstatistieken te zien: hoeveel bezoeken er zijn, welke pagina’s worden geopend en vanaf welke apparaten. Google Analytics plaatst cookies en verwerkt uw IP-adres; de aanbieder is Google, dat de gegevens buiten de EU kan verwerken. Als u op "Weigeren" klikt of niets kiest, wordt Google Analytics niet geladen en worden er geen van deze cookies geplaatst.',
-    ga2: 'U kunt uw keuze op elk moment wijzigen met de knop 🍪 in de onderhoek van de pagina. Als u weigert, verwijderen we de cookies van Google Analytics.',
+    ga2: 'U kunt uw keuze op elk moment wijzigen met de link ‘Cookies’ onderaan elke pagina. Als u weigert, verwijderen we de cookies van Google Analytics.',
     hExt: 'Externe diensten voor de gegevens',
     extIntro: 'Het weerbericht en de andere gegevens worden door uw browser rechtstreeks geladen bij de volgende diensten. Zij ontvangen uw IP-adres en, als u een verwachting opzoekt, de coördinaten van de plaats:',
     ext: [
