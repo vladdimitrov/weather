@@ -2421,7 +2421,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/magnitni-buri/dnes/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -2439,7 +2439,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/magnitni-buri/utre/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -4059,13 +4059,13 @@
 
   <url>
     <loc>https://weatherpulse.eu/magnitni-buri/tazi-sedmitsa/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/magnitni-buri/vchera/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -4629,13 +4629,13 @@
 
   <url>
     <loc>https://weatherpulse.eu/en/magnitni-buri/dnes/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/en/magnitni-buri/utre/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -4647,13 +4647,13 @@
 
   <url>
     <loc>https://weatherpulse.eu/ro/furtuni-magnetice/azi/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/ro/furtuni-magnetice/maine/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.5</priority>
   </url>
 
