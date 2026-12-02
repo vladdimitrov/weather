@@ -398,3 +398,78 @@ html.premium .header-selectors select {
   box-shadow: none !important;
   color: var(--pm-ink) !important;
 }
+
+/* ---- magnetic storms and the Moon (owner, 2 Dec 2026): the same look on their pages ---- */
+html.premium .info-card,
+html.premium .kp-forecast,
+html.premium .storm-card,
+html.premium .moon-card,
+html.premium .sky-card {
+  background: var(--pm-card) !important;
+  border: 1px solid var(--pm-line) !important;
+  border-radius: var(--pm-radius) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+html.premium .storm-card.is-current { border-color: rgba(255, 213, 79, 0.45) !important; }
+html.premium .storm-kp { font-weight: 300 !important; letter-spacing: -0.03em; }
+html.premium .storm-intro,
+html.premium .info-card p { color: var(--pm-soft); }
+html.premium .breadcrumbs a { color: var(--pm-muted) !important; text-decoration: none !important; }
+html.premium .breadcrumbs a:hover { color: var(--pm-gold) !important; }
+
+/* the Kp gauge: a thin ring and a thin number, no glow */
+html.premium .storm-now-value {
+  width: 132px !important;
+  height: 132px !important;
+  border-width: 1.5px !important;
+  font-size: 3.6rem !important;
+  font-weight: 200 !important;
+  box-shadow: none !important;
+}
+
+/* tables: small grey capitals on top, hairlines between rows, no coloured header band */
+html.premium .kp-table,
+html.premium .climate-table,
+html.premium .info-card table,
+html.premium .kp-forecast table { border: 0 !important; background: transparent !important; box-shadow: none !important; }
+html.premium .kp-table th,
+html.premium .climate-table th,
+html.premium .info-card table th,
+html.premium .kp-forecast table th {
+  background: transparent !important;
+  color: var(--pm-muted) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 0 !important;
+  border-bottom: 1px solid var(--pm-line) !important;
+}
+html.premium .kp-table td,
+html.premium .climate-table td,
+html.premium .info-card table td,
+html.premium .kp-forecast table td {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--pm-line) !important;
+}
+html.premium .kp-table tr:nth-child(even) td,
+html.premium .info-card table tr:nth-child(even) td { background: transparent !important; }
+
+/* the Moon: the phase grid and the month calendar as quiet tiles */
+html.premium select {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--pm-line) !important;
+  border-radius: 12px !important;
+  color: var(--pm-ink) !important;
+  box-shadow: none !important;
+}
+html.premium .moon-next-card,
+html.premium .moon-strip-day {
+  background: var(--pm-card) !important;
+  border: 1px solid var(--pm-line) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+html.premium .moon-strip-day.is-today { border-color: rgba(255, 213, 79, 0.5) !important; }

@@ -19,7 +19,9 @@ const { LUNA } = require('./text-luna.js');
 const { PROMO } = require('./text-luna-promo.js');
 const { FULLMOON } = require('./text-fullmoon.js');
 const { sunTimes } = require('./sun.js');
-const { page, write, redirect, VERSION } = require('./build-pages.js');
+const { page: basePage, write, redirect, VERSION } = require('./build-pages.js');
+// the premium look on every page of this family (owner, 2 Dec 2026; css/premium.css)
+const page = options => basePage({ premium: true, ...options });
 
 const ROOT = process.cwd();
 const ZONE = 'Europe/Sofia';
