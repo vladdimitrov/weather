@@ -21,7 +21,8 @@ html.premium {
 }
 
 /* the night sky, unless the visitor picked a background of their own (background-selector.js) */
-html.premium body.bg-auto {
+html.premium body.bg-auto,
+html.premium body.bg-night {
   background: radial-gradient(120% 60% at 50% 0%, #16203f 0%, rgba(22, 32, 63, 0) 70%), linear-gradient(180deg, #0b1226 0%, #070b16 55%, #070b16 100%) !important;
   background-attachment: fixed !important;
 }
@@ -34,13 +35,14 @@ html.premium .hero-title, html.premium .features-title, html.premium .btn, html.
   font-family: var(--pm-font) !important;
   -webkit-font-smoothing: antialiased;
 }
-html.premium body { color: var(--pm-ink); }
+html.premium body { color: var(--pm-ink); font-weight: 400; }
+/* light weights need the 200 of Inter: the pages load Inter 200–700 */
 
 /* ---- headings: white, light and quiet; the small labels above blocks in capitals ---- */
 html.premium h1,
 html.premium .hero-title {
   color: var(--pm-ink) !important;
-  font-weight: 600 !important;
+  font-weight: 500 !important;
   letter-spacing: -0.02em;
   text-shadow: none !important;
   -webkit-text-fill-color: currentColor !important;
@@ -190,7 +192,7 @@ html.premium .now-day {
 }
 html.premium .now-day:first-child { border-top: 0 !important; }
 html.premium .now-day:hover { background: transparent !important; }
-html.premium .now-day .nd-name { color: var(--pm-ink) !important; font-weight: 500 !important; font-size: 1rem; }
+html.premium .now-day .nd-name { color: var(--pm-ink) !important; font-weight: 400 !important; font-size: 1rem; }
 html.premium .now-day .nd-temp { color: var(--pm-ink) !important; font-weight: 500 !important; font-size: 1rem; }
 
 /* home: search as a round field */
@@ -281,7 +283,7 @@ html.premium .weather-form .form-summary {
   border: 1px solid var(--pm-line) !important;
   box-shadow: none !important;
 }
-html.premium .weather-form .form-summary .fs-text { color: var(--pm-ink) !important; font-weight: 600 !important; font-size: 1.05rem !important; }
+html.premium .weather-form .form-summary .fs-text { color: var(--pm-ink) !important; font-weight: 500 !important; font-size: 1.05rem !important; }
 html.premium .weather-form .form-summary .fs-change { color: var(--pm-gold) !important; font-weight: 500 !important; font-size: 0.95rem !important; }
 html.premium .weather-form.collapsed { background: transparent !important; border: 0 !important; padding: 0 !important; }
 html.premium #selected-city { color: var(--pm-muted) !important; font-weight: 500 !important; font-size: 0.95rem !important; }
@@ -312,7 +314,7 @@ html.premium .day-details-toggle { color: var(--pm-muted) !important; background
 
 /* the day cards */
 html.premium #dayCards .day-card { color: var(--pm-ink) !important; }
-html.premium #dayCards .kp-day-name { color: var(--pm-ink) !important; font-weight: 600 !important; text-transform: capitalize; }
+html.premium #dayCards .kp-day-name { color: var(--pm-ink) !important; font-weight: 500 !important; text-transform: capitalize; }
 html.premium #dayCards .city-day-date { color: var(--pm-muted) !important; }
 html.premium #dayCards .dc-temp { font-weight: 500 !important; letter-spacing: -0.01em; color: var(--pm-ink) !important; }
 html.premium #dayCards .dc-range { background: rgba(255, 255, 255, 0.08) !important; height: 5px !important; border-radius: 3px !important; }

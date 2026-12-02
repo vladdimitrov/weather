@@ -21,20 +21,22 @@
     gold: GLOW + 'linear-gradient(135deg, #16100a 0%, #4a3414 50%, #a07c2c 100%)',
     teal: GLOW + 'linear-gradient(135deg, #021822 0%, #06506a 52%, #0f8fa3 100%)',
     rose: GLOW + 'linear-gradient(135deg, #240c1a 0%, #7a2a55 52%, #c8648e 100%)',
-    sunset: GLOW + 'linear-gradient(135deg, #160d33 0%, #692c6b 50%, #d8664e 100%)'
+    sunset: GLOW + 'linear-gradient(135deg, #160d33 0%, #692c6b 50%, #d8664e 100%)',
+    // the night sky of the premium look (css/premium.css draws it on the home page and /weather/)
+    night: 'radial-gradient(120% 60% at 50% 0%, #16203f 0%, rgba(22, 32, 63, 0) 70%), linear-gradient(180deg, #0b1226 0%, #070b16 55%, #070b16 100%)'
   };
   // Logo glow colour (r, g, b) on the home page for the newer backgrounds
   const AURA = { midnight: '90, 130, 230', gold: '230, 190, 90', teal: '40, 190, 210', rose: '230, 120, 170', sunset: '240, 130, 90' };
 
   const texts = {
-    en: { label: 'Background:', blue: 'Blue', default: 'Default (Purple)', dark: 'Dark', green: 'Green', purple: 'Purple', red: 'Red', midnight: 'Midnight', gold: 'Gold', teal: 'Teal', rose: 'Rose', sunset: 'Sunset' },
-    bg: { label: 'Фон:', blue: 'Син', default: 'Стандартен (лилав)', dark: 'Тъмен', green: 'Зелен', purple: 'Лилав', red: 'Червен', midnight: 'Полунощ', gold: 'Злато', teal: 'Морска вълна', rose: 'Розов', sunset: 'Залез' },
-    de: { label: 'Hintergrund:', blue: 'Blau', default: 'Standard (Lila)', dark: 'Dunkel', green: 'Grün', purple: 'Lila', red: 'Rot', midnight: 'Mitternacht', gold: 'Gold', teal: 'Türkis', rose: 'Rosé', sunset: 'Sonnenuntergang' },
-    it: { label: 'Sfondo:', blue: 'Blu', default: 'Predefinito (Viola)', dark: 'Scuro', green: 'Verde', purple: 'Viola', red: 'Rosso', midnight: 'Mezzanotte', gold: 'Oro', teal: 'Turchese', rose: 'Rosa', sunset: 'Tramonto' },
-    es: { label: 'Fondo:', blue: 'Azul', default: 'Predeterminado (Morado)', dark: 'Oscuro', green: 'Verde', purple: 'Morado', red: 'Rojo', midnight: 'Medianoche', gold: 'Oro', teal: 'Turquesa', rose: 'Rosa', sunset: 'Atardecer' },
-    fr: { label: 'Fond :', blue: 'Bleu', default: 'Par défaut (violet)', dark: 'Sombre', green: 'Vert', purple: 'Violet', red: 'Rouge', midnight: 'Minuit', gold: 'Or', teal: 'Turquoise', rose: 'Rose', sunset: 'Coucher de soleil' },
-    ro: { label: 'Fundal:', blue: 'Albastru', default: 'Implicit (violet)', dark: 'Închis', green: 'Verde', purple: 'Violet', red: 'Roșu', midnight: 'Miezul nopții', gold: 'Auriu', teal: 'Turcoaz', rose: 'Roz', sunset: 'Apus de soare' },
-    nl: { label: 'Achtergrond:', blue: 'Blauw', default: 'Standaard (paars)', dark: 'Donker', green: 'Groen', purple: 'Paars', red: 'Rood', midnight: 'Middernacht', gold: 'Goud', teal: 'Turquoise', rose: 'Roze', sunset: 'Zonsondergang' }
+    en: { label: 'Background:', blue: 'Blue', default: 'Default (Purple)', dark: 'Dark', green: 'Green', purple: 'Purple', red: 'Red', midnight: 'Midnight', gold: 'Gold', teal: 'Teal', rose: 'Rose', sunset: 'Sunset', night: 'Night sky' },
+    bg: { label: 'Фон:', blue: 'Син', default: 'Стандартен (лилав)', dark: 'Тъмен', green: 'Зелен', purple: 'Лилав', red: 'Червен', midnight: 'Полунощ', gold: 'Злато', teal: 'Морска вълна', rose: 'Розов', sunset: 'Залез', night: 'Нощно небе' },
+    de: { label: 'Hintergrund:', blue: 'Blau', default: 'Standard (Lila)', dark: 'Dunkel', green: 'Grün', purple: 'Lila', red: 'Rot', midnight: 'Mitternacht', gold: 'Gold', teal: 'Türkis', rose: 'Rosé', sunset: 'Sonnenuntergang', night: 'Nachthimmel' },
+    it: { label: 'Sfondo:', blue: 'Blu', default: 'Predefinito (Viola)', dark: 'Scuro', green: 'Verde', purple: 'Viola', red: 'Rosso', midnight: 'Mezzanotte', gold: 'Oro', teal: 'Turchese', rose: 'Rosa', sunset: 'Tramonto', night: 'Cielo notturno' },
+    es: { label: 'Fondo:', blue: 'Azul', default: 'Predeterminado (Morado)', dark: 'Oscuro', green: 'Verde', purple: 'Morado', red: 'Rojo', midnight: 'Medianoche', gold: 'Oro', teal: 'Turquesa', rose: 'Rosa', sunset: 'Atardecer', night: 'Cielo nocturno' },
+    fr: { label: 'Fond :', blue: 'Bleu', default: 'Par défaut (violet)', dark: 'Sombre', green: 'Vert', purple: 'Violet', red: 'Rouge', midnight: 'Minuit', gold: 'Or', teal: 'Turquoise', rose: 'Rose', sunset: 'Coucher de soleil', night: 'Ciel nocturne' },
+    ro: { label: 'Fundal:', blue: 'Albastru', default: 'Implicit (violet)', dark: 'Închis', green: 'Verde', purple: 'Violet', red: 'Roșu', midnight: 'Miezul nopții', gold: 'Auriu', teal: 'Turcoaz', rose: 'Roz', sunset: 'Apus de soare', night: 'Cer nocturn' },
+    nl: { label: 'Achtergrond:', blue: 'Blauw', default: 'Standaard (paars)', dark: 'Donker', green: 'Groen', purple: 'Paars', red: 'Rood', midnight: 'Middernacht', gold: 'Goud', teal: 'Turquoise', rose: 'Roze', sunset: 'Zonsondergang', night: 'Nachthemel' }
   };
 
   // A background the visitor picked wins; otherwise the default (Sunset)
