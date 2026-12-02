@@ -124,8 +124,23 @@
     bg.addColorStop(0, '#1b1f4a'); bg.addColorStop(1, '#4a2a6e');
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
     ctx.textBaseline = 'alphabetic';
+    // the logo beside the name, so a picture forwarded without its text still says where it is from
+    const logo = await new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = '/images/logo-256.webp';
+    });
+    let brandX = PAD;
+    if (logo) {
+      ctx.save();
+      ctx.beginPath(); ctx.arc(PAD + 28, 70, 28, 0, Math.PI * 2); ctx.clip();
+      ctx.drawImage(logo, PAD, 42, 56, 56);
+      ctx.restore();
+      brandX = PAD + 72;
+    }
     ctx.fillStyle = '#ffd54a'; ctx.font = `700 30px ${FONT}`;
-    ctx.fillText('Weather Pulse', PAD, 80);
+    ctx.fillText('Weather Pulse', brandX, 80);
     ctx.font = `800 52px ${FONT}`;
     titleLines.forEach((line, i) => ctx.fillText(line, PAD, 150 + i * 62));
     let y = 150 + titleLines.length * 62;
@@ -178,10 +193,13 @@
       snowRows.forEach((row, i) => row.slice(0, cols).forEach((text, col) => cell(text, col, y + 34 + (i + 1) * 64, `${col ? 700 : 600} 28px ${FONT}`, '#ffffff')));
       y += (snowRows.length + 1) * 64 + 20;
     }
-    ctx.fillStyle = '#c9c9e0'; ctx.font = `500 26px ${FONT}`;
+    // the address at the foot: white and bold, the part of the picture that brings people back
+    ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(PAD, H - 96, W - PAD * 2, 2);
+    ctx.fillStyle = '#ffffff'; ctx.font = `700 28px ${FONT}`;
     const stamp = new Date().toLocaleString(document.documentElement.lang || 'bg', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
     ctx.fillText(fit(ctx, url.replace(/^https?:\/\//, ''), W - PAD * 2 - 220), PAD, H - 50);
     ctx.textAlign = 'right';
+    ctx.fillStyle = '#c9c9e0'; ctx.font = `500 26px ${FONT}`;
     ctx.fillText(stamp, W - PAD, H - 50);
     return new Promise(resolve => canvas.toBlob(blob => resolve(blob), 'image/jpeg', 0.9));
   }
