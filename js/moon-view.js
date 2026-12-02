@@ -26,6 +26,17 @@
   // A realistic Moon: a soft terminator, limb darkening, blurred seas and bright craters on the lit part only,
   // a faint earthshine on the dark part. The ids depend only on the phase and size, so the same Moon drawn
   // twice on a page shares its definitions and the HTML stays the same from run to run.
+  // Every drawing gets its own ids: the same id on two moons of one page is invalid HTML, and when the
+  // first moon is hidden (display: none) browsers can lose its gradients for all the others. Deterministic
+  // (a generator run twice writes the same ids); "mw" in the browser so drawn moons never meet the built ones.
+  const ID_PREFIX = typeof document === 'undefined' ? 'mv' : 'mw';
+  const idCount = new Map();
+  function uniqueId(key) {
+    const n = (idCount.get(key) || 0) + 1;
+    idCount.set(key, n);
+    return `${ID_PREFIX}${key}${n > 1 ? '-' + n : ''}`;
+  }
+
   function svg(angle, size, label) {
     const a = norm(angle);
     const r = 48, c = 50;
@@ -36,7 +47,7 @@
     const back = waxing ? (k > 0 ? 0 : 1) : (k > 0 ? 1 : 0);
     const rx = Math.max(0.01, Math.abs(k) * r).toFixed(2);
     const lit = `M${c} ${c - r}A${r} ${r} 0 0 ${limb} ${c} ${c + r}A${rx} ${r} 0 0 ${back} ${c} ${c - r}Z`;
-    const id = `mv${Math.round(a * 10)}`;
+    const id = uniqueId(`${Math.round(a * 10)}s${size}`);
     const seas = MARIA.map(([x, y, sx, sy]) => `<ellipse cx="${(c + x * r).toFixed(1)}" cy="${(c + y * r).toFixed(1)}" rx="${(sx * r).toFixed(1)}" ry="${(sy * r).toFixed(1)}"/>`).join('');
     const craters = CRATERS.map(([x, y, s]) => `<circle cx="${(c + x * r).toFixed(1)}" cy="${(c + y * r).toFixed(1)}" r="${(s * r).toFixed(1)}"/>`).join('');
     const tx = (c - 0.1 * r).toFixed(1), ty = (c + 0.72 * r).toFixed(1);
@@ -44,18 +55,18 @@
     const title = label ? `<title>${label}</title>` : '';
     return `<svg class="moon-svg" viewBox="0 0 100 100" width="${size}" height="${size}" role="img"${label ? ` aria-label="${label}"` : ' aria-hidden="true"'}>${title}` +
       '<defs>' +
-      `<radialGradient id="mvLight" cx="46%" cy="42%" r="62%"><stop offset="0%" stop-color="#fbf7ea"/><stop offset="62%" stop-color="#ebe4cf"/><stop offset="100%" stop-color="#b9b09a"/></radialGradient>` +
-      `<radialGradient id="mvDark" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1c2440"/><stop offset="100%" stop-color="#0c1122"/></radialGradient>` +
-      `<filter id="mvSoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.1"/></filter>` +
-      `<filter id="mvSea" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.8"/></filter>` +
-      `<clipPath id="mvDisc"><circle cx="${c}" cy="${c}" r="${r}"/></clipPath>` +
-      `<clipPath id="${id}"><path d="${lit}"/></clipPath>` +
+      `<radialGradient id="${id}L" cx="46%" cy="42%" r="62%"><stop offset="0%" stop-color="#fbf7ea"/><stop offset="62%" stop-color="#ebe4cf"/><stop offset="100%" stop-color="#b9b09a"/></radialGradient>` +
+      `<radialGradient id="${id}D" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1c2440"/><stop offset="100%" stop-color="#0c1122"/></radialGradient>` +
+      `<filter id="${id}S" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.1"/></filter>` +
+      `<filter id="${id}E" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.8"/></filter>` +
+      `<clipPath id="${id}C"><circle cx="${c}" cy="${c}" r="${r}"/></clipPath>` +
+      `<clipPath id="${id}P"><path d="${lit}"/></clipPath>` +
       '</defs>' +
-      `<circle cx="${c}" cy="${c}" r="${r}" fill="url(#mvDark)"/>` +
-      `<g clip-path="url(#mvDisc)"><path d="${lit}" fill="url(#mvLight)" filter="url(#mvSoft)"/></g>` +
-      `<g clip-path="url(#${id})"><g fill="#8d8878" fill-opacity="0.34" filter="url(#mvSea)">${seas}</g>` +
+      `<circle cx="${c}" cy="${c}" r="${r}" fill="url(#${id}D)"/>` +
+      `<g clip-path="url(#${id}C)"><path d="${lit}" fill="url(#${id}L)" filter="url(#${id}S)"/></g>` +
+      `<g clip-path="url(#${id}P)"><g fill="#8d8878" fill-opacity="0.34" filter="url(#${id}E)">${seas}</g>` +
       `<g stroke="#fffaf0" stroke-opacity="0.16" stroke-width="0.8" stroke-linecap="round">${rays}</g>` +
-      `<g fill="#fffdf6" fill-opacity="0.45" filter="url(#mvSoft)">${craters}</g></g>` +
+      `<g fill="#fffdf6" fill-opacity="0.45" filter="url(#${id}S)">${craters}</g></g>` +
       `<circle cx="${c}" cy="${c}" r="${r - 0.4}" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="0.8"/></svg>`;
   }
 
