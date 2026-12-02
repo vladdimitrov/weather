@@ -35,6 +35,8 @@
     icon.setAttribute('aria-hidden', 'true');
     toggle.appendChild(icon);
 
+    // the top bar is the page's banner for screen readers (axe "region": the site name was outside every landmark)
+    if (!header.closest('header, [role="banner"]') && !document.querySelector('header, [role="banner"]')) header.setAttribute('role', 'banner');
     header.insertBefore(toggle, header.firstChild);
     header.insertBefore(brand, toggle);
 

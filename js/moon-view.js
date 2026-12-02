@@ -219,7 +219,7 @@
         ${cards}
       </div>
       <h3 class="moon-sub">${text.strip}</h3>
-      <div class="moon-strip">
+      <div class="moon-strip" role="group" tabindex="0" aria-label="${text.strip}">
         ${strip}
       </div>`;
   }
