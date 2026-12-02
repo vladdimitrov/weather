@@ -27,12 +27,16 @@
     .days .name { display: block; color: #FFD700; text-transform: capitalize; }
     .days .icon { display: block; font-size: 18px; }
     .footer { margin-top: auto; font-size: 12px; color: rgba(255, 255, 255, 0.9); text-align: right; text-decoration: underline; }
+    /* loading: the pulse line of the site (css/theme.css), self-contained here */
+    .wp-pulse { display: block; width: 100%; max-width: 220px; height: 34px; margin: 4px auto; background: linear-gradient(90deg, rgba(255,213,79,0.35) 0 34%, #ffd54f 45%, #fffbe8 50%, rgba(255,213,79,0.35) 56% 100%) 0 0 / 200% 100%; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 64'%3E%3Cpath d='M0 34H96l8-10 8 10h14l9-30 12 56 10-38 6 12h137' fill='none' stroke='%23000' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 64'%3E%3Cpath d='M0 34H96l8-10 8 10h14l9-30 12 56 10-38 6 12h137' fill='none' stroke='%23000' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; animation: wpPulseRun 1.6s linear 15; }
+    @keyframes wpPulseRun { from { background-position: 110% 0; } to { background-position: -40% 0; } }
+    @media (prefers-reduced-motion: reduce) { .wp-pulse { animation: none; } }
   </style>
 </head>
 <body>
   <div class="card" id="card">
     <a class="title" id="title" href="https://weatherpulse.eu/" target="_blank" rel="noopener">Времето</a>
-    <span class="now" id="now">…</span>
+    <span class="now" id="now"><span class="wp-pulse" aria-hidden="true"></span></span>
     <span class="days" id="days"></span>
     <a class="footer" id="footer" href="https://weatherpulse.eu/" target="_blank" rel="noopener">Прогноза: WeatherPulse →</a>
   </div>
