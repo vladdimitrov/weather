@@ -9,7 +9,7 @@ const path = require('path');
 const I18N = require('./i18n.js');
 
 const ROOT = process.cwd();
-const VERSION = { theme: 69, premium: 3, mobileNav: 26, languageSelector: 10, cityForecast: 27, moon: 5, lunaToday: 6, lunaLocal: 2, auroraKp: 3, placeContext: 3, skyLocal: 3, homeCities: 7, regionWeather: 9, passes: 4, share: 9 };
+const VERSION = { theme: 69, premium: 3, mobileNav: 27, languageSelector: 10, cityForecast: 27, moon: 5, lunaToday: 6, lunaLocal: 2, auroraKp: 3, placeContext: 3, skyLocal: 3, homeCities: 7, regionWeather: 9, passes: 4, share: 9 };
 
 const CITIES = require('./bg-cities.js');
 

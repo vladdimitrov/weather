@@ -298,16 +298,30 @@
       try { localStorage.setItem('installDismissedAt', String(Date.now())); } catch (e) { /* storage blocked */ }
     });
 
+    // The cookie banner (cookie-consent.js) sits at the bottom too, above everything: on a first visit it
+    // hid the install button. Show the button once the banner is answered.
+    function show() {
+      // after the deferred scripts, so the banner of a first visit is already on the page
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', () => setTimeout(show, 0)); return; }
+      render();
+      const banner = document.querySelector('.cc-banner');
+      if (!banner) { box.hidden = false; return; }
+      const watch = new MutationObserver(() => {
+        if (document.querySelector('.cc-banner')) return;
+        watch.disconnect();
+        box.hidden = false;
+      });
+      watch.observe(document.body, { childList: true });
+    }
+
     if (iosSafari) {
       // No install event on iPhone: show the steps on the first visit
-      render();
-      box.hidden = false;
+      show();
     } else {
       window.addEventListener('beforeinstallprompt', event => {
         event.preventDefault();
         deferred = event;
-        render();
-        box.hidden = false;
+        show();
       });
     }
     window.addEventListener('appinstalled', () => {
