@@ -8,11 +8,18 @@ html, body {
   height: 100%;
 }
 
+/* The colour of the page before js/background-selector.js puts the real background on the body (it runs at
+   the end of the page): dark like the night sky and the start of the other backgrounds, so switching pages
+   no longer flashes bright blue (or white between two pages) */
+html {
+  background: #0b1226;
+}
+
 body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  background: linear-gradient(180deg, #0b1226 0%, #070b16 100%);
   background-repeat: repeat;
   background-size: cover; /* Changed back to cover for better filling */
   color: #FFD700;
