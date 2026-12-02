@@ -395,6 +395,9 @@ function monthPage(lang, year, month, years) {
   // the first full moon of the month as "24 декември, 03:28 ч." (title)
   const firstFullEvent = byType(2)[0];
   const firstFull = firstFullEvent ? (s => `${dayMonth(lang, s.year, s.month, s.day)}, ${T.clock(hhmm(firstFullEvent.time))}`)(sofia(firstFullEvent.time)) : '';
+  // the day of the new Moon for the Bulgarian title ("новолуние 9 декември": ~140 impressions in 28 days, Dec 2026)
+  const firstNewEvent = byType(0)[0];
+  const firstNew = firstNewEvent ? (s => dayMonth(lang, s.year, s.month, s.day))(sofia(firstNewEvent.time)) : '';
   const fresh = byType(0).length ? phrase(0) : '';
   const url = monthUrl(year, month);
   const prev = month === 0 ? (years.includes(year - 1) ? [year - 1, 11] : null) : [year, month - 1];
@@ -433,7 +436,7 @@ function monthPage(lang, year, month, years) {
     ...(past ? { indexed: [] } : {}),
     scripts: SCRIPTS + `<script src="/js/moon-grid.js?v=4" defer></script>
 `,
-    title: esc(T.monthTitle(name, year, Boolean(full), firstFull)),
+    title: esc(T.monthTitle(name, year, Boolean(full), firstFull, firstNew)),
     description: esc(T.monthDescription({ name, year, full, fresh, fullDates: full || dates(2), freshDates: fresh || dates(0) }).replace(/(г|ч|h)\.\./g, '$1.')),
     jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], [`${T.cal} ${year}`, `/luna/${year}/`], [`${name} ${year}`, url]]),
     body: `    <p class="breadcrumbs"><a href="${calUrl}">${T.cal}</a> › <a href="${L(lang, `/luna/${year}/`)}">${year}</a> › ${name}</p>
