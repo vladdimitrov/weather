@@ -44,6 +44,10 @@
     if (backgrounds[saved]) return saved;
     return DEFAULT_BACKGROUND;
   }
+  // bg-auto: nothing picked yet, so a page may show its own default (the night sky of css/premium.css)
+  function pickedBackground() {
+    try { return Boolean(backgrounds[localStorage.getItem(STORAGE_KEY)]); } catch (e) { return false; }
+  }
 
   function saveBackground(background) {
     try { localStorage.setItem(STORAGE_KEY, background); } catch (e) { /* storage blocked */ }
@@ -56,6 +60,7 @@
     if (animate) body.style.transition = 'background 0.5s ease';
     body.style.background = backgrounds[background];
     body.classList.add('bg-' + background);
+    body.classList.toggle('bg-auto', !pickedBackground());
     if (AURA[background]) body.style.setProperty('--aura', AURA[background]);
     body.style.backgroundAttachment = 'fixed';
 
