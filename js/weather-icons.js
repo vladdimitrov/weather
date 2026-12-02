@@ -69,6 +69,9 @@ window.WeatherIcons = (function () {
     sun: `<circle cx="24" cy="24" r="7.5" fill="none" stroke="#ffd54f" stroke-width="2.4"/>${stroke(SUN_RAYS, '#ffd54f')}`,
     cloudSun: `<circle cx="18" cy="17" r="6" fill="none" stroke="#ffd54f" stroke-width="2.2"/>${stroke('M18 5v2.5M6 17h2.5M9.5 8.5l1.8 1.8M26.5 8.5l-1.8 1.8', '#ffd54f', 2.2)}${stroke('M20 37h14a6 6 0 0 0 .5-12 8 8 0 0 0-15.4 1.8A5 5 0 0 0 20 37z', '#d5dbea')}`,
     cloud: stroke(CLOUD, '#d5dbea'),
+    // night (the hourly strip of the home page): a crescent instead of the sun
+    night: stroke('M27 10.5A14 14 0 1 0 37.5 31 11 11 0 0 1 27 10.5z', '#ffe08a'),
+    cloudNight: `${stroke('M20 6.5A9 9 0 1 0 28.5 19 7 7 0 0 1 20 6.5z', '#ffe08a', 2.2)}${stroke('M20 37h14a6 6 0 0 0 .5-12 8 8 0 0 0-15.4 1.8A5 5 0 0 0 20 37z', '#d5dbea')}`,
     rain: stroke(LOW_CLOUD, '#d5dbea') + stroke('M18 33l-2 5M25 33l-2 5M32 33l-2 5', '#6fb7ff'),
     drizzle: stroke(LOW_CLOUD, '#d5dbea') + stroke('M18 34v.1M25 37v.1M32 34v.1', '#8fc4ff', 3.2),
     snow: stroke(LOW_CLOUD, '#d5dbea') + stroke('M18 34v.1M25 38v.1M32 34v.1M21.5 40v.1M28.5 40v.1', '#e6f0ff', 3.4),

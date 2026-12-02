@@ -29,6 +29,8 @@
     { en: 'Today', bg: 'Днес', de: 'Heute', it: 'Oggi', es: 'Hoy', fr: 'Aujourd’hui', ro: 'Azi', nl: 'Vandaag' },
     { en: 'Tomorrow', bg: 'Утре', de: 'Morgen', it: 'Domani', es: 'Mañana', fr: 'Demain', ro: 'Mâine', nl: 'Morgen' }
   ];
+  const nowText = { en: 'Now', bg: 'Сега', de: 'Jetzt', it: 'Ora', es: 'Ahora', fr: 'Maint.', ro: 'Acum', nl: 'Nu' };
+  const hoursText = { en: 'The next 12 hours', bg: 'Следващите 12 часа', de: 'Die nächsten 12 Stunden', it: 'Le prossime 12 ore', es: 'Las próximas 12 horas', fr: 'Les 12 prochaines heures', ro: 'Următoarele 12 ore', nl: 'De komende 12 uur' };
   const searchText = { en: 'Search for a city…', bg: 'Търси град…', de: 'Stadt suchen…', it: 'Cerca una città…', es: 'Buscar una ciudad…', fr: 'Rechercher une ville…', ro: 'Caută un oraș…', nl: 'Zoek een stad…' };
   const locales = { en: 'en-GB', bg: 'bg-BG', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', ro: 'ro-RO', nl: 'nl-NL' };
   // on a translated home page (/en/, /de/ ...) the links open the forecast page in that language
@@ -42,6 +44,7 @@
 
   let weather = null;
   let daily = null;
+  let hourly = null;
   let kp = null;
 
   function element(className, text) {
@@ -83,7 +86,45 @@
 
     card.appendChild(element('now-more', pickText(moreText)));
     card.hidden = false;
+    renderHours(place);
     renderDays(place);
+  }
+
+  // The next 12 hours as a row that scrolls sideways; each hour opens the forecast of its day.
+  // At night a clear or partly cloudy sky gets the Moon, not the Sun.
+  const hoursBox = document.getElementById('nowHours');
+  const HOURS = 12;
+  function renderHours(place) {
+    if (!hoursBox || !hourly || !hourly.time) return;
+    const hourOf = text => (text || '').slice(0, 13);
+    const start = hourly.time.findIndex(t => hourOf(t) === hourOf(weather.time));
+    if (start < 0) return;
+    const rainOf = i => (hourly.precipitation_probability ? hourly.precipitation_probability[i] : null);
+    // the chance of rain or snow only when it matters; then every hour gets the line, so the row stays even
+    const showRain = hourly.time.slice(start, start + HOURS).some((t, k) => rainOf(start + k) >= 30);
+    const items = hourly.time.slice(start, start + HOURS).map((time, k) => {
+      const i = start + k;
+      // "now" is the same as the big card above (the weather of the moment, not the hour's forecast)
+      const code = k === 0 ? weather.weather_code : hourly.weather_code[i];
+      const condition = conditions.find(c => c.codes.includes(code)) || conditions[2];
+      let key = condition.key;
+      if (hourly.is_day && hourly.is_day[i] === 0 && (key === 'sun' || key === 'cloudSun')) key = key === 'sun' ? 'night' : 'cloudNight';
+      const link = document.createElement('a');
+      link.className = 'now-hour';
+      link.href = `${forecastPage}?${placeQuery(place)}&date=${time.slice(0, 10)}`;
+      const rain = rainOf(i);
+      link.append(
+        element('nh-time', k === 0 ? pickText(nowText) : `${Number(time.slice(11, 13))}:00`),
+        WeatherIcons.node('', key, pickText(condition.text), 'sm'),
+        element('nh-temp', `${Math.round(k === 0 ? weather.temperature_2m : hourly.temperature_2m[i])}°`)
+      );
+      if (showRain) link.append(element('nh-rain', typeof rain === 'number' && rain >= 30 ? `${Math.round(rain)}%` : ''));
+      return link;
+    });
+    if (items.length < 2) return;
+    hoursBox.setAttribute('aria-label', pickText(hoursText));
+    hoursBox.replaceChildren(...items);
+    hoursBox.hidden = false;
   }
 
   // The next three days under the card; each opens the hourly forecast of that day
@@ -139,6 +180,7 @@
     const place = CitySearch.startPlace();
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}` +
       '&current=temperature_2m,apparent_temperature,weather_code' +
+      '&hourly=temperature_2m,weather_code,precipitation_probability,is_day' +
       '&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=3&timezone=auto';
     try {
       // the same forecast as the other pages: the median of three models (/js/forecast-core.js)
@@ -149,6 +191,7 @@
       if (!data || !data.current) throw new Error('no current weather in the answer');
       weather = data.current;
       daily = data.daily || null;
+      hourly = data.hourly || null;
       // A broken answer of NOAA leaves the card without Kp, not without the weather
       if (kpResponse && kpResponse.ok) {
         try {
