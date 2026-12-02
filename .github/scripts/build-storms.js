@@ -106,10 +106,10 @@ function table(lang, days, today) {
   const date = (iso, options) => new Date(iso + 'T12:00:00Z').toLocaleDateString(locale, { timeZone: 'UTC', ...options });
   // the 3-hour interval of the highest Kp of the day (Sofia time), the first one when several are equal
   const peakOf = slots => (slots && slots.length ? slots.reduce((best, slot) => (slot[2] > best[2] ? slot : best), slots[0]) : null);
-  const color = kp => (Math.round(kp) >= 5 ? '#e74c3c' : Math.round(kp) >= 4 ? '#f1c40f' : '#2ecc71');
+  const { kpColor: color, kpCell } = require('./kp-colors.js');
   const rows = days.map(({ day, kp, slots }) => {
     const top = peakOf(slots);
-    return `            <tr><td>${esc(date(day, { weekday: 'long', day: 'numeric', month: 'long' }))}</td><td>${(Math.round(kp * 10) / 10).toFixed(1)}</td><td><span style="color:${color(kp)}">●</span> ${esc(word(T, levelKey(kp), lang))}</td><td>${top ? `${top[0]}–${top[1]}` : '–'}</td></tr>`;
+    return `            <tr><td>${esc(date(day, { weekday: 'long', day: 'numeric', month: 'long' }))}</td><td style="white-space:nowrap">${kpCell(kp, (Math.round(kp * 10) / 10).toFixed(1))}</td><td><span style="color:${color(kp)}">●</span> ${esc(word(T, levelKey(kp), lang))}</td><td>${top ? `${top[0]}–${top[1]}` : '–'}</td></tr>`;
   }).join('\n');
   const level = lang === 'bg' ? 'Ниво' : word(PAGE, 'thLevel', lang);
   // Deeper than the page's own lines, between the marks build-main.js looks for
