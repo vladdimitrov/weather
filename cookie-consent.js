@@ -1,5 +1,6 @@
 // Cookie consent banner. Google Analytics is loaded only after the visitor accepts.
-// The choice is stored in localStorage; the 🍪 button lets the visitor change it later.
+// The choice is stored in localStorage; the link "Бисквитки" in the footer (after "Поверителност")
+// lets the visitor change it later. No floating button: it covered the cards on phones.
 (function () {
   // /weather/index.html -> /weather/ (query and hash kept), before Analytics reads the address,
   // so one page is one address in the reports and in shared links
@@ -14,6 +15,7 @@
 
   const texts = {
     en: {
+      link: 'Cookies',
       more: 'Privacy policy',
       message: 'We use analytics cookies (Google Analytics) to understand how the site is used. They are only set if you accept.',
       accept: 'Accept',
@@ -21,6 +23,7 @@
       settings: 'Cookie settings'
     },
     bg: {
+      link: 'Бисквитки',
       more: 'Политика за поверителност',
       message: 'Използваме бисквитки за анализ (Google Analytics), за да разберем как се използва сайтът. Те се записват само ако ги приемете.',
       accept: 'Приемам',
@@ -28,6 +31,7 @@
       settings: 'Настройки за бисквитки'
     },
     de: {
+      link: 'Cookies',
       more: 'Datenschutzerklärung',
       message: 'Wir verwenden Analyse-Cookies (Google Analytics), um zu verstehen, wie die Website genutzt wird. Sie werden nur gesetzt, wenn Sie zustimmen.',
       accept: 'Akzeptieren',
@@ -35,6 +39,7 @@
       settings: 'Cookie-Einstellungen'
     },
     it: {
+      link: 'Cookie',
       more: 'Informativa sulla privacy',
       message: 'Utilizziamo cookie analitici (Google Analytics) per capire come viene utilizzato il sito. Vengono impostati solo se accetti.',
       accept: 'Accetta',
@@ -42,6 +47,7 @@
       settings: 'Impostazioni cookie'
     },
     es: {
+      link: 'Cookies',
       more: 'Política de privacidad',
       message: 'Usamos cookies analíticas (Google Analytics) para entender cómo se usa el sitio. Solo se instalan si las aceptas.',
       accept: 'Aceptar',
@@ -49,6 +55,7 @@
       settings: 'Configuración de cookies'
     },
     fr: {
+      link: 'Cookies',
       more: 'Politique de confidentialité',
       message: 'Nous utilisons des cookies de mesure d’audience (Google Analytics) pour comprendre comment le site est utilisé. Ils ne sont déposés que si vous acceptez.',
       accept: 'Accepter',
@@ -56,6 +63,7 @@
       settings: 'Réglages des cookies'
     },
     ro: {
+      link: 'Cookie-uri',
       more: 'Politica de confidențialitate',
       message: 'Folosim cookie-uri de analiză (Google Analytics) pentru a înțelege cum este folosit site-ul. Ele sunt plasate numai dacă sunteți de acord.',
       accept: 'Accept',
@@ -63,6 +71,7 @@
       settings: 'Setări cookie'
     },
     nl: {
+      link: 'Cookies',
       more: 'Privacybeleid',
       message: 'We gebruiken analytische cookies (Google Analytics) om te begrijpen hoe de site wordt gebruikt. Ze worden alleen geplaatst als u akkoord gaat.',
       accept: 'Accepteren',
@@ -190,65 +199,39 @@
         .cc-buttons { flex: 1 1 100%; }
         .cc-btn { flex: 1 1 0; min-height: 44px; padding: 8px 12px; }
       }
-      .cc-settings {
-        position: fixed;
-        right: 12px;
-        bottom: calc(var(--footer-height, 50px) + 12px);
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        border: 1px solid rgba(255, 215, 0, 0.6);
-        background: rgba(10, 25, 60, 0.7);
-        font-size: 15px;
-        line-height: 1;
-        cursor: pointer;
-        opacity: 0.6;
-        z-index: 10000;
-        transition: opacity 0.25s ease, transform 0.25s ease;
-      }
-      .cc-settings.cc-away { opacity: 0; transform: translateY(12px); pointer-events: none; }
-      .cc-settings:hover {
-        opacity: 1;
-      }
       @media print {
-        .cc-banner, .cc-settings { display: none; }
+        .cc-banner { display: none; }
       }
     `;
     document.head.appendChild(style);
   }
 
-  let settingsButton = null;
-  function showSettingsButton() {
-    if (settingsButton) {
-      settingsButton.style.display = '';
-      return;
-    }
-    settingsButton = document.createElement('button');
-    settingsButton.className = 'cc-settings';
-    settingsButton.type = 'button';
-    settingsButton.textContent = '🍪';
-    settingsButton.title = t().settings;
-    settingsButton.setAttribute('aria-label', t().settings);
-    settingsButton.addEventListener('click', function () {
-      settingsButton.style.display = 'none';
-      showBanner();
-    });
-    document.body.appendChild(settingsButton);
-    // out of the way while the page scrolls down, back when it scrolls up or stops
-    let lastY = window.scrollY, idle = null;
-    window.addEventListener('scroll', function () {
-      const y = window.scrollY;
-      if (y > lastY + 4 && y > 200) settingsButton.classList.add('cc-away');
-      else if (y < lastY - 4) settingsButton.classList.remove('cc-away');
-      lastY = y;
-      clearTimeout(idle);
-      idle = setTimeout(function () { settingsButton.classList.remove('cc-away'); }, 1200);
-    }, { passive: true });
+  // "· Бисквитки" after the privacy link of the footer; any [data-cookie-settings] element opens the banner too
+  function addFooterLink() {
+    if (document.querySelector('.cc-link')) return;
+    const privacy = document.querySelector('footer a[data-nav="privacy"]');
+    if (!privacy) return;
+    const link = document.createElement('a');
+    link.href = privacyUrl();
+    link.className = 'footer-link cc-link';
+    link.setAttribute('data-cookie-settings', '');
+    link.textContent = t().link;
+    link.title = t().settings;
+    privacy.after(document.createTextNode(' · '), link);
   }
+
+  let openBanner = null;
+  document.addEventListener('click', function (event) {
+    const trigger = event.target.closest && event.target.closest('[data-cookie-settings]');
+    if (!trigger) return;
+    event.preventDefault();
+    if (!openBanner || !openBanner.isConnected) showBanner();
+  });
 
   function showBanner() {
     const text = t();
     const banner = document.createElement('div');
+    openBanner = banner;
     banner.className = 'cc-banner';
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', text.settings);
@@ -273,7 +256,6 @@
       setConsent('rejected');
       deleteAnalyticsCookies();
       banner.remove();
-      showSettingsButton();
       // GA is already running on this page - reload so it stops
       if (wasAccepted && gaLoaded) location.reload();
     });
@@ -286,7 +268,6 @@
       setConsent('accepted');
       loadAnalytics();
       banner.remove();
-      showSettingsButton();
     });
 
     buttons.appendChild(reject);
@@ -305,14 +286,9 @@
   function init() {
     addStyles();
     const consent = getConsent();
-    if (consent === 'accepted') {
-      loadAnalytics();
-      showSettingsButton();
-    } else if (consent === 'rejected') {
-      showSettingsButton();
-    } else {
-      showBanner();
-    }
+    addFooterLink();
+    if (consent === 'accepted') loadAnalytics();
+    else if (consent !== 'rejected') showBanner();
   }
 
   if (document.readyState === 'loading') {
