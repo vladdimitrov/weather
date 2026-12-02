@@ -46,6 +46,7 @@
   let daily = null;
   let hourly = null;
   let kp = null;
+  let kpTime = null; // the minute of the NOAA value (UTC in the file), shown as local time
 
   function element(className, text) {
     const span = document.createElement('span');
@@ -68,7 +69,8 @@
     );
 
     if (kp !== null) {
-      const kpElement = element('now-kp', `Kp ${kp}`);
+      const language = locales[document.documentElement.lang] ? document.documentElement.lang : 'en';
+      const kpElement = element('now-kp', `Kp ${language === 'en' ? kp : String(kp).replace('.', ',')}`);
       const scale = document.createElement('span');
       scale.className = 'kp-scale';
       scale.setAttribute('role', 'img');
@@ -79,8 +81,10 @@
         scale.appendChild(segment);
       }
       kpElement.appendChild(scale);
-      const status = kp >= 7 ? kpStatus.storm : kp >= 5 ? kpStatus.active : kpStatus.calm;
-      kpElement.appendChild(document.createTextNode(pickText(status)));
+      // the levels of the storm page (NOAA): below 4 calm, 4 active, from 5 a storm (G1)
+      const status = kp >= 5 ? kpStatus.storm : kp >= 4 ? kpStatus.active : kpStatus.calm;
+      const time = kpTime && !isNaN(kpTime) ? ` · ${kpTime.toLocaleTimeString(locales[language], { hour: '2-digit', minute: '2-digit' })}` : '';
+      kpElement.appendChild(document.createTextNode(pickText(status) + time));
       card.appendChild(kpElement);
     }
 
@@ -197,7 +201,10 @@
         try {
           const kpData = await kpResponse.json();
           const last = kpData[kpData.length - 1];
-          if (last) kp = Math.round(parseFloat(last.estimated_kp ?? last.kp_index) * 10) / 10;
+          if (last) {
+            kp = Math.round(parseFloat(last.estimated_kp ?? last.kp_index) * 10) / 10;
+            kpTime = last.time_tag ? new Date(last.time_tag.replace(/Z?$/, 'Z')) : null;
+          }
         } catch (e) { kp = null; }
       }
       render();
@@ -260,6 +267,28 @@
     } catch (err) { /* the links work without temperatures */ }
   }
 
+  // The temperature now beside the ski resorts (links with data-lat/data-lon in a [data-temp-now] list):
+  // one request for all, the median of the same three models as the card and the resort pages
+  async function loadPlaceTemperatures() {
+    const links = [...document.querySelectorAll('[data-temp-now] a[data-lat][data-lon]')];
+    if (!links.length) return;
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + links.map(a => a.dataset.lat).join(',') +
+      '&longitude=' + links.map(a => a.dataset.lon).join(',') + '&current=temperature_2m&timezone=auto';
+    const core = window.ForecastCore;
+    try {
+      const response = await fetch(core ? url + '&models=' + core.MODELS.join(',') : url);
+      if (!response.ok) return;
+      const data = await response.json();
+      const results = Array.isArray(data) ? data : [data];
+      links.forEach((link, i) => {
+        const result = results[i] && (core ? core.collapse(results[i]) : results[i]);
+        const value = result && result.current && result.current.temperature_2m;
+        if (typeof value !== 'number' || link.querySelector('.fav-temp')) return;
+        link.appendChild(element('fav-temp', ` ${Math.round(value)}°`));
+      });
+    } catch (err) { /* the links work without temperatures */ }
+  }
+
   const languageSelect = document.getElementById('language');
   if (languageSelect) {
     languageSelect.addEventListener('change', render);
@@ -318,6 +347,7 @@
   if (languageSelect) languageSelect.addEventListener('change', renderCountryCities);
 
   load();
+  loadPlaceTemperatures();
   renderFavorites();
   renderCountryCities();
 })();

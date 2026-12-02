@@ -702,6 +702,14 @@
    .now-day .nd-temp { font-weight: 700; white-space: nowrap; }
    /* keeps its room while it loads, so the page does not jump */
    #nowDays[hidden] { display: flex !important; visibility: hidden; min-height: 94px; }
+   /* "Share" as a round icon in the top bar, beside the menu button (moved there by the script at the end
+      of this page), so the forecast starts higher on a phone; the word stays for screen readers */
+   .nav-header .nav-share { display: flex; align-items: center; margin: 0 0 0 auto; text-align: left; }
+   .nav-header .nav-share + .nav-menu-toggle { margin-left: 8px !important; }
+   .nav-header .nav-share .share-btn { width: 40px; height: 40px; margin: 0; padding: 0; justify-content: center; border-radius: 50%; gap: 0; }
+   .nav-header .nav-share .share-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+   /* the temperature now beside the ski resorts (js/home-weather.js), on the same line as the name */
+   [data-temp-now] .fav-temp { display: inline !important; margin-left: 6px; font-weight: 400; color: var(--pm-gold, #ffd54f); }
    /* the next 12 hours: one row that scrolls sideways (js/home-weather.js) */
    .now-hours { display: flex; gap: 2px; max-width: 560px; margin: 10px auto; padding: 10px 6px; box-sizing: border-box;
      overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch;
@@ -1228,11 +1236,29 @@
 <script src="/js/city-search.js?v=15"></script>
 <script src="/js/weather-icons.js?v=14"></script>
 <script src="/js/forecast-core.js?v=6"></script>
-<script src="/js/home-weather.js?v=13"></script>
+<script src="/js/home-weather.js?v=14"></script>
+<script>
+  // "Share" (js/share.js, loaded by mobile-nav.js, puts it beside the main title) goes to the top bar, before the menu button
+  (function () {
+    const header = document.querySelector('.nav-header');
+    if (!header) return;
+    const move = () => {
+      const button = document.querySelector('.share-btn');
+      const box = button && button.closest('[data-share]');
+      if (!box || header.contains(box)) return !!box;
+      box.classList.add('nav-share');
+      header.insertBefore(box, header.querySelector('.nav-menu-toggle'));
+      return true;
+    };
+    if (move()) return;
+    const watch = new MutationObserver(() => { if (move()) watch.disconnect(); });
+    watch.observe(document.body, { childList: true, subtree: true });
+  })();
+</script>
 <script src="/js/place-context.js?v=3"></script>
 <script src="/js/home-cities.js?v=7"></script>
 <script src="/js/moon.js?v=5"></script>
-<script src="/js/home-today.js?v=6"></script>
+<script src="/js/home-today.js?v=7"></script>
 
 <script>
   // Listen for language changes from the language-switcher.js
