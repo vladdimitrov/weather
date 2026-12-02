@@ -59,11 +59,33 @@ window.WeatherIcons = (function () {
     return `<svg viewBox="0 0 48 48" aria-hidden="true">${body}</svg>`;
   }
 
+  // Thin line icons for the premium look (html.premium: home and /weather/, css/premium.css); the other
+  // keys (Moon, sunrise ...) keep their medallion
+  const SUN_RAYS = 'M24 7v4M24 37v4M7 24h4M37 24h4M12 12l2.8 2.8M33.2 33.2 36 36M12 36l2.8-2.8M33.2 14.8 36 12';
+  const CLOUD = 'M15 33h18.5a7 7 0 0 0 .7-14 9.5 9.5 0 0 0-18.4 2.2A5.9 5.9 0 0 0 15 33z';
+  const LOW_CLOUD = 'M15 28h18.5a6.5 6.5 0 0 0 .7-13 9 9 0 0 0-17.6 2A5.5 5.5 0 0 0 15 28z';
+  const stroke = (d, color, width) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width || 2.4}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const LINES = {
+    sun: `<circle cx="24" cy="24" r="7.5" fill="none" stroke="#ffd54f" stroke-width="2.4"/>${stroke(SUN_RAYS, '#ffd54f')}`,
+    cloudSun: `<circle cx="18" cy="17" r="6" fill="none" stroke="#ffd54f" stroke-width="2.2"/>${stroke('M18 5v2.5M6 17h2.5M9.5 8.5l1.8 1.8M26.5 8.5l-1.8 1.8', '#ffd54f', 2.2)}${stroke('M20 37h14a6 6 0 0 0 .5-12 8 8 0 0 0-15.4 1.8A5 5 0 0 0 20 37z', '#d5dbea')}`,
+    cloud: stroke(CLOUD, '#d5dbea'),
+    rain: stroke(LOW_CLOUD, '#d5dbea') + stroke('M18 33l-2 5M25 33l-2 5M32 33l-2 5', '#6fb7ff'),
+    drizzle: stroke(LOW_CLOUD, '#d5dbea') + stroke('M18 34v.1M25 37v.1M32 34v.1', '#8fc4ff', 3.2),
+    snow: stroke(LOW_CLOUD, '#d5dbea') + stroke('M18 34v.1M25 38v.1M32 34v.1M21.5 40v.1M28.5 40v.1', '#e6f0ff', 3.4),
+    fog: stroke('M9 18h30M7 24h34M9 30h30M13 36h22', '#b9c3da'),
+    thunder: stroke('M15 27h18.5a6.5 6.5 0 0 0 .7-13 9 9 0 0 0-17.6 2A5.5 5.5 0 0 0 15 27z', '#d5dbea') + stroke('M25 29l-5 7h5l-3 6', '#ffd54f'),
+    frost: stroke('M24 8v32M10.1 16l27.8 16M37.9 16 10.1 32M20 11l4 3 4-3M20 37l4-3 4 3', '#8fd3ff', 2.2),
+    wind: stroke('M7 18h20a5 5 0 1 0-5-5M7 26h28a5 5 0 1 1-5 5M7 34h13', '#b9c3da'),
+    heat: stroke('M20.5 9a3.5 3.5 0 0 1 7 0v20.5a7 7 0 1 1-7 0z', '#ff8a6c') + stroke('M24 18v13', '#ff8a6c', 3)
+  };
+  const premium = () => document.documentElement.classList.contains('premium');
+
   // A medallion: size is 'lg' (table) or 'sm' (inside a warning badge)
   function medal(key, title, size) {
     const bg = BACKGROUNDS[key] || (key.startsWith('moon') ? BACKGROUNDS.moon : BACKGROUNDS.cloud);
     const cls = size === 'sm' ? 'wx-medal wx-medal-sm' : size === 'md' ? 'wx-medal wx-medal-md' : size === 'xl' ? 'wx-medal wx-medal-xl' : 'wx-medal';
     const titleAttr = title ? ` role="img" title="${title}" aria-label="${title}"` : '';
+    if (premium() && LINES[key]) return `<span class="${cls} wx-line"${titleAttr}><svg viewBox="0 0 48 48" aria-hidden="true">${LINES[key]}</svg></span>`;
     return `<span class="${cls}" style="--bg:${bg}"${titleAttr}>${glyph(key)}</span>`;
   }
 

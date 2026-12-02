@@ -1,0 +1,398 @@
+/* Premium look (Dec 2026, owner's choice after the "WeatherPulse премиум визия" mock-up): home page and
+   /weather/ only (html.premium; build-main.js copies it into their translations). One plain font (Inter),
+   a calm night sky, quiet glass cards, gold only as the accent, the big temperature as the centre of the
+   screen and thin line icons (js/weather-icons.js draws them under html.premium).
+   Loaded after every other stylesheet of these pages; !important beats their older inline and !important rules.
+   The measure: engagement time and returning visitors of these two pages in Analytics (see CLAUDE.md). */
+
+html.premium {
+  --pm-ink: #f4f6fb;
+  --pm-soft: #d5dbea;
+  --pm-muted: #9aa6c4;
+  --pm-card: rgba(255, 255, 255, 0.045);
+  --pm-card-hover: rgba(255, 255, 255, 0.075);
+  --pm-line: rgba(255, 255, 255, 0.08);
+  --pm-gold: #ffd54f;
+  --pm-radius: 20px;
+  --pm-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-text: var(--pm-font);
+  --font-display: var(--pm-font);
+  --gold: var(--pm-gold);
+}
+
+/* the night sky, unless the visitor picked a background of their own (background-selector.js) */
+html.premium body.bg-auto {
+  background: radial-gradient(120% 60% at 50% 0%, #16203f 0%, rgba(22, 32, 63, 0) 70%), linear-gradient(180deg, #0b1226 0%, #070b16 55%, #070b16 100%) !important;
+  background-attachment: fixed !important;
+}
+
+html.premium body,
+html.premium body p, html.premium body li, html.premium body td, html.premium body th, html.premium body label,
+html.premium body input, html.premium body select, html.premium body button,
+html.premium h1, html.premium h2, html.premium h3,
+html.premium .hero-title, html.premium .features-title, html.premium .btn, html.premium .orbit-button .label {
+  font-family: var(--pm-font) !important;
+  -webkit-font-smoothing: antialiased;
+}
+html.premium body { color: var(--pm-ink); }
+
+/* ---- headings: white, light and quiet; the small labels above blocks in capitals ---- */
+html.premium h1,
+html.premium .hero-title {
+  color: var(--pm-ink) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em;
+  text-shadow: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
+  animation: none !important;
+}
+html.premium .hero-title { font-size: clamp(1.5rem, 4.4vw, 2.3rem) !important; line-height: 1.2 !important; max-width: 760px; margin-inline: auto !important; }
+html.premium #main-content > h1 { font-size: clamp(1.45rem, 4vw, 2rem) !important; margin-bottom: 4px !important; }
+html.premium h2,
+html.premium .features-title,
+html.premium .today-strip h2,
+html.premium .home-sections h2,
+html.premium .home-cities h2,
+html.premium #hourlyTableBlock > h2 {
+  color: var(--pm-muted) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase;
+  text-shadow: none !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html.premium .hero-tagline { color: var(--pm-ink); font-weight: 500; letter-spacing: 0.01em; }
+html.premium .hero-tagline-sub { color: var(--pm-muted); opacity: 1; }
+html.premium .title-link a,
+html.premium .storms-link { color: var(--pm-muted) !important; text-decoration: none !important; font-size: 0.95rem; }
+html.premium .title-link a:hover { color: var(--pm-gold) !important; }
+
+/* ---- cards: quiet glass, one border, no glow ---- */
+html.premium .now-card,
+html.premium .now-day,
+html.premium .today-chip,
+html.premium .home-tile,
+html.premium .features-section,
+html.premium .home-cities,
+html.premium .home-sections,
+html.premium .form-container,
+html.premium #dayCards .day-card,
+html.premium #dayCards .day-skel,
+html.premium #hourlyTableBlock .table-container,
+html.premium .model-compare,
+html.premium details {
+  background: var(--pm-card) !important;
+  border: 1px solid var(--pm-line) !important;
+  border-radius: var(--pm-radius) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+html.premium .home-sections,
+html.premium .home-cities,
+html.premium .features-section { background: transparent !important; border: 0 !important; padding-inline: 0 !important; }
+html.premium a.now-card:hover,
+html.premium .now-day:hover,
+html.premium .today-chip:hover,
+html.premium .home-tile:hover,
+html.premium #dayCards .day-card:hover { background: var(--pm-card-hover) !important; border-color: rgba(255, 213, 79, 0.35) !important; transform: none !important; }
+
+/* buttons and pills: round, no glow */
+html.premium .btn,
+html.premium .recent-place,
+html.premium .city-links a {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--pm-line) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  color: var(--pm-ink) !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
+  animation: none !important;
+}
+html.premium .btn:hover,
+html.premium .recent-place:hover,
+html.premium .city-links a:hover { background: rgba(255, 255, 255, 0.1) !important; border-color: rgba(255, 213, 79, 0.45) !important; }
+html.premium .city-actions .btn { border-radius: 16px !important; }
+html.premium .btn-primary { background: var(--pm-gold) !important; color: #0b1226 !important; border-color: var(--pm-gold) !important; }
+
+/* ---- the "now" card (home) and block (/weather/): the big, thin temperature in the middle ---- */
+html.premium .now-card {
+  display: grid !important;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 2px !important;
+  padding: 22px 20px 18px !important;
+  text-align: center;
+  color: var(--pm-ink) !important;
+}
+html.premium .now-card > * { grid-column: 1; }
+html.premium .now-card .now-place { order: 1; font-size: 1.05rem !important; font-weight: 500 !important; color: var(--pm-soft) !important; }
+html.premium .now-card .now-icon,
+html.premium .now-card .now-radar-icon { order: 2; margin: 6px 0 0 !important; }
+html.premium .now-card .now-temp {
+  order: 3;
+  font-size: clamp(4.6rem, 22vw, 6.4rem) !important;
+  font-weight: 200 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.05em;
+  color: var(--pm-ink) !important;
+  text-shadow: none !important;
+  margin: 0 !important;
+}
+html.premium .now-card .now-desc { order: 4; font-size: 1rem !important; color: var(--pm-soft) !important; opacity: 1 !important; }
+html.premium .now-card .now-meta { order: 5; margin-top: 6px; font-size: 0.85rem !important; color: var(--pm-muted) !important; opacity: 1 !important; }
+html.premium .now-card .now-kp {
+  order: 6;
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px !important;
+  padding-top: 12px;
+  border-top: 1px solid var(--pm-line);
+  width: 100%;
+  justify-content: center;
+  font-size: 0.9rem !important;
+  color: var(--pm-soft) !important;
+}
+html.premium .now-card .now-more { order: 7; margin-top: 10px !important; color: var(--pm-gold) !important; font-weight: 500; font-size: 0.95rem !important; }
+html.premium .kp-scale span { background: rgba(255, 255, 255, 0.12) !important; border-radius: 2px; box-shadow: none !important; }
+html.premium .kp-scale span.on { background: #34c77b !important; }
+html.premium #nowBlock .now-place { text-transform: none; }
+
+/* home: the next three days as rows, like a list */
+html.premium .now-days {
+  display: flex !important;
+  flex-direction: column;
+  gap: 0 !important;
+  max-width: 560px;
+  margin-inline: auto;
+  padding: 4px 18px !important;
+  background: var(--pm-card);
+  border: 1px solid var(--pm-line);
+  border-radius: var(--pm-radius);
+}
+html.premium .now-days[hidden] { background: transparent; border-color: transparent; }
+html.premium .now-day {
+  display: grid !important;
+  grid-template-columns: 1fr 34px auto;
+  align-items: center;
+  gap: 12px !important;
+  min-height: 50px;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--pm-line) !important;
+  border-radius: 0 !important;
+  text-align: left;
+}
+html.premium .now-day:first-child { border-top: 0 !important; }
+html.premium .now-day:hover { background: transparent !important; }
+html.premium .now-day .nd-name { color: var(--pm-ink) !important; font-weight: 500 !important; font-size: 1rem; }
+html.premium .now-day .nd-temp { color: var(--pm-ink) !important; font-weight: 500 !important; font-size: 1rem; }
+
+/* home: search as a round field */
+html.premium .home-search input {
+  height: 52px;
+  border-radius: 26px !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid var(--pm-line) !important;
+  box-shadow: none !important;
+  padding-left: 20px !important;
+  font-size: 16px !important;
+  color: var(--pm-ink) !important;
+}
+html.premium .home-search input:focus { border-color: rgba(255, 213, 79, 0.6) !important; outline: none; }
+
+/* home: "Днес в България" and the tiles: text, no shadows */
+html.premium .today-chip,
+html.premium .home-tile { padding: 14px 16px !important; }
+html.premium .today-chip .tc-label,
+html.premium .home-tile .ht-title { color: var(--pm-ink) !important; font-weight: 500 !important; }
+html.premium .today-chip .tc-value,
+html.premium .home-tile .ht-live { color: var(--pm-muted) !important; }
+html.premium .features-description { color: var(--pm-muted) !important; }
+
+/* home: the five sections as a row of round buttons instead of the glowing orbit */
+html.premium .circular-nav {
+  width: auto !important;
+  height: auto !important;
+  max-width: 640px;
+  margin: 28px auto 8px !important;
+  padding: 0 !important;
+  background: none !important;
+  animation: none !important;
+}
+html.premium .circular-nav .sun-center { display: none !important; }
+html.premium .circular-nav .orbit-container {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  border: 0 !important;
+  transform: none !important;
+  animation: none !important;
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+html.premium .circular-nav .orbit-button {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  animation: none !important;
+  width: auto !important;
+  height: 44px !important;
+  min-width: 0 !important;
+  padding: 0 18px !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--pm-line) !important;
+  box-shadow: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+html.premium .circular-nav .orbit-button::before,
+html.premium .circular-nav .orbit-button::after { display: none !important; }
+html.premium .circular-nav .orbit-button:hover { background: rgba(255, 255, 255, 0.1) !important; border-color: rgba(255, 213, 79, 0.45) !important; }
+html.premium .circular-nav .orbit-button .label {
+  position: static !important;
+  transform: none !important;
+  color: var(--pm-ink) !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: lowercase !important;
+  text-shadow: none !important;
+  display: inline-block !important;
+}
+html.premium .circular-nav .orbit-button .label::first-letter { text-transform: uppercase; }
+
+/* ---- /weather/ ---- */
+html.premium .weather-form .form-summary {
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--pm-line) !important;
+  box-shadow: none !important;
+}
+html.premium .weather-form .form-summary .fs-text { color: var(--pm-ink) !important; font-weight: 600 !important; font-size: 1.05rem !important; }
+html.premium .weather-form .form-summary .fs-change { color: var(--pm-gold) !important; font-weight: 500 !important; font-size: 0.95rem !important; }
+html.premium .weather-form.collapsed { background: transparent !important; border: 0 !important; padding: 0 !important; }
+html.premium #selected-city { color: var(--pm-muted) !important; font-weight: 500 !important; font-size: 0.95rem !important; }
+
+/* 3 / 7 / 14 days as a segmented control */
+html.premium .quick-days {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 4px !important;
+  max-width: 560px;
+  margin-inline: auto !important;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+}
+html.premium .quick-days button {
+  height: 40px;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  color: var(--pm-soft) !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+html.premium .quick-days button[aria-pressed="true"] { background: var(--pm-ink) !important; color: #0b1226 !important; font-weight: 600 !important; }
+html.premium .quick-days .qd-share { color: var(--pm-gold) !important; padding-inline: 12px !important; }
+html.premium .day-details-toggle { color: var(--pm-muted) !important; background: none !important; border: 0 !important; text-decoration: none !important; }
+
+/* the day cards */
+html.premium #dayCards .day-card { color: var(--pm-ink) !important; }
+html.premium #dayCards .kp-day-name { color: var(--pm-ink) !important; font-weight: 600 !important; text-transform: capitalize; }
+html.premium #dayCards .city-day-date { color: var(--pm-muted) !important; }
+html.premium #dayCards .dc-temp { font-weight: 500 !important; letter-spacing: -0.01em; color: var(--pm-ink) !important; }
+html.premium #dayCards .dc-range { background: rgba(255, 255, 255, 0.08) !important; height: 5px !important; border-radius: 3px !important; }
+html.premium #dayCards .dc-range i { background: linear-gradient(90deg, #6fb7ff, var(--pm-gold)) !important; border-radius: 3px !important; }
+html.premium #dayCards .dc-cond,
+html.premium #dayCards .dc-line,
+html.premium #dayCards .dc-sun { color: var(--pm-soft) !important; }
+html.premium #dayCards .day-card .tag,
+html.premium #dayCards .day-card [class*="badge"] {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: none !important;
+  color: var(--pm-soft) !important;
+}
+html.premium #dayCards .day-card .day-hourly,
+html.premium #dayCards .day-card [class*="hourly"] { border-color: rgba(255, 213, 79, 0.4) !important; color: var(--pm-gold) !important; }
+
+/* our own forecast hints (forecast-extras.js; not official codes): outlined, grey */
+html.premium .wx-warning {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: none !important;
+  color: var(--pm-soft) !important;
+  text-shadow: none !important;
+}
+html.premium .wx-warning .wx-medal { background: none !important; box-shadow: none !important; border: 0 !important; }
+
+/* the hourly table: lines instead of boxes */
+html.premium #hourlyTable,
+html.premium #weatherTable { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+html.premium #hourlyTable th,
+html.premium #weatherTable th {
+  background: transparent !important;
+  color: var(--pm-muted) !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 0 !important;
+  border-bottom: 1px solid var(--pm-line) !important;
+}
+html.premium #hourlyTable td,
+html.premium #weatherTable td {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--pm-line) !important;
+  color: var(--pm-ink) !important;
+}
+
+/* ---- thin line icons (js/weather-icons.js): no medallion behind them ---- */
+html.premium .wx-medal.wx-line {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html.premium .wx-medal.wx-line::before,
+html.premium .wx-medal.wx-line::after { display: none !important; }
+html.premium .wx-medal.wx-line svg { width: 100% !important; height: 100% !important; filter: none !important; }
+html.premium .now-card .wx-medal.now-icon { width: 52px !important; height: 52px !important; }
+
+/* ---- footer and language links ---- */
+html.premium footer { background: rgba(7, 11, 22, 0.92) !important; box-shadow: none !important; border-top: 1px solid var(--pm-line) !important; }
+html.premium .nav-header { background: rgba(7, 11, 22, 0.88) !important; backdrop-filter: saturate(140%) blur(14px); -webkit-backdrop-filter: saturate(140%) blur(14px); border-bottom: 1px solid var(--pm-line) !important; box-shadow: none !important; }
+html.premium #weather-orbit-label, html.premium #magnetic-orbit-label, html.premium #holiday-calendar-label,
+html.premium #moon-orbit-label, html.premium #maps-orbit-label { font-size: 0.9rem !important; }
+
+/* the menu on wide screens: plain links, the gold only on hover */
+html.premium .nav-links .nav-link {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--pm-soft) !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
+}
+html.premium .nav-links .nav-link:hover { color: var(--pm-gold) !important; }
+html.premium .header-selectors select {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--pm-line) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  color: var(--pm-ink) !important;
+}
