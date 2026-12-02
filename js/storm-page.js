@@ -390,11 +390,16 @@
     }).join('');
     const grid = [0, 5, 9].map(kp => `<line x1="${pad.left}" x2="${width - pad.right}" y1="${y(kp)}" y2="${y(kp)}" class="chart-grid"/><text x="${pad.left - 6}" y="${y(kp) + 4}" text-anchor="end">${kp}</text>`).join('');
 
+    // the links of the static block (today, tomorrow, the month, the Kp index, the hourly forecast) stay under
+    // the live chart: before Dec 2026 the chart replaced them and the page had no link to the month forecast
+    if (box.dataset.links === undefined) {
+      box.dataset.links = [...box.querySelectorAll('p.city-actions, p.storm-updated')].filter(p => p.querySelector('a')).map(p => p.outerHTML).join('');
+    }
     box.innerHTML =
       `<h3>${t('forecastTitle')}</h3>` +
       `<div class="kp-days">${dayCards}</div>` +
       `<div class="hourly-chart storm-chart"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${t('chartLabel')}">${grid}${separators}${bars}${dayLabels}</svg>` +
-      `<div class="chart-legend">${legendHtml()}</div></div>`;
+      `<div class="chart-legend">${legendHtml()}</div></div>` + box.dataset.links;
     box.hidden = false;
   }
 
