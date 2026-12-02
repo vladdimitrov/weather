@@ -41,20 +41,23 @@ const monthTitle = iso => `${I18N.monthName('bg', Number(iso.slice(5, 7)) - 1)} 
 const KP_WIDGET_EN = `
     <section class="info-card">
       <h2>Kp index now</h2>
-      <iframe src="/widget/kp.html?lang=en" width="320" height="190" style="border:0;max-width:100%" title="Kp index now" loading="lazy"></iframe>
-      <p class="storm-updated">The value is updated every few minutes from NOAA data. Detailed chart, solar wind and storm alerts: <a href="/en/magnitni-buri/">Magnetic storms</a>.</p>
+      <iframe src="/widget/kp.html?lang=en" width="320" height="190" style="border:0;max-width:100%;display:block;margin:0 auto" title="Kp index now" loading="lazy"></iframe>
+      <p class="city-actions" style="text-align:center"><a class="btn" href="/en/magnitni-buri/">Kp in real time, chart and solar wind →</a></p>
+      <p class="storm-updated" style="text-align:center">Updated every few minutes from NOAA data.</p>
     </section>`;
 const KP_WIDGET_RO = `
     <section class="info-card">
       <h2>Indicele Kp acum</h2>
-      <iframe src="/widget/kp.html?lang=ro" width="320" height="190" style="border:0;max-width:100%" title="Indicele Kp acum" loading="lazy"></iframe>
-      <p class="storm-updated">Valoarea se actualizează la câteva minute după datele NOAA. Grafic detaliat, vântul solar și alerte la furtună: <a href="/ro/furtuni-magnetice/">Furtuni magnetice</a>.</p>
+      <iframe src="/widget/kp.html?lang=ro" width="320" height="190" style="border:0;max-width:100%;display:block;margin:0 auto" title="Indicele Kp acum" loading="lazy"></iframe>
+      <p class="city-actions" style="text-align:center"><a class="btn" href="/ro/furtuni-magnetice/">Kp în timp real, grafic și vântul solar →</a></p>
+      <p class="storm-updated" style="text-align:center">Se actualizează la câteva minute după datele NOAA.</p>
     </section>`;
 const KP_WIDGET = `
     <section class="info-card">
       <h2>Kp индекс сега</h2>
-      <iframe src="/widget/kp.html?lang=bg" width="320" height="190" style="border:0;max-width:100%" title="Kp индекс сега" loading="lazy"></iframe>
-      <p class="storm-updated">Стойността се обновява на всеки няколко минути по данни на NOAA. Подробна графика, слънчев вятър и известия при буря: <a href="/magnitni-buri/">Магнитни бури</a>.</p>
+      <iframe src="/widget/kp.html?lang=bg" width="320" height="190" style="border:0;max-width:100%;display:block;margin:0 auto" title="Kp индекс сега" loading="lazy"></iframe>
+      <p class="city-actions" style="text-align:center"><a class="btn" href="/magnitni-buri/">Kp в реално време, графика и слънчев вятър →</a></p>
+      <p class="storm-updated" style="text-align:center">Обновява се на всеки няколко минути по данни на NOAA.</p>
     </section>`;
 
 function breadcrumbs(items) {
