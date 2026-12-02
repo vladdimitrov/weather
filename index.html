@@ -707,6 +707,19 @@
    .now-day .nd-temp { font-weight: 700; white-space: nowrap; }
    /* keeps its room while it loads, so the page does not jump */
    #nowDays[hidden] { display: flex !important; visibility: hidden; min-height: 94px; }
+   /* the next 12 hours: one row that scrolls sideways (js/home-weather.js) */
+   .now-hours { display: flex; gap: 2px; max-width: 560px; margin: 10px auto; padding: 10px 6px; box-sizing: border-box;
+     overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+     background: var(--pm-card, rgba(255,255,255,0.05)); border: 1px solid var(--pm-line, rgba(255,255,255,0.1)); border-radius: var(--pm-radius, 18px); }
+   .now-hours::-webkit-scrollbar { display: none; }
+   #nowHours[hidden] { display: flex !important; visibility: hidden; min-height: 96px; }
+   .now-hour { flex: 0 0 auto; min-width: 48px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+     padding: 2px 4px; scroll-snap-align: start; color: var(--pm-ink, #fff); text-decoration: none; font-family: var(--font-text); }
+   .now-hour .nh-time { font-size: 0.8rem; color: var(--pm-muted, #aab); }
+   .now-hour:first-child .nh-time { color: var(--pm-gold, #ffd54f); font-weight: 500; }
+   .now-hour .nh-temp { font-size: 1rem; font-weight: 500; }
+   .now-hour .nh-rain { font-size: 0.75rem; color: #6fb7ff; min-height: 1.1em; }
+   .now-hour .wx-medal { width: 30px; height: 30px; }
    /* the room theme.css keeps for the "now" card is its whole height, padding included */
    .hero-section #nowCard[hidden] { box-sizing: border-box; }
    .home-search {
@@ -811,6 +824,7 @@
         Прогноза за 16 дни от три модела с оценка колко можете да ѝ вярвате, плюс Луна, магнитни бури и празници за всяка точка по света.
       </p>
       <a class="now-card" id="nowCard" href="/weather/" hidden></a>
+      <div class="now-hours" id="nowHours" role="group" hidden></div>
       <div class="now-days" id="nowDays" hidden></div>
       <div class="home-search" id="homeSearch"></div>
     </div>
@@ -1251,9 +1265,9 @@
 <script src="/language-switcher.js?v=16"></script>
 <script src="/js/background-selector.js?v=8"></script>
 <script src="/js/city-search.js?v=15"></script>
-<script src="/js/weather-icons.js?v=13"></script>
+<script src="/js/weather-icons.js?v=14"></script>
 <script src="/js/forecast-core.js?v=6"></script>
-<script src="/js/home-weather.js?v=12"></script>
+<script src="/js/home-weather.js?v=13"></script>
 <script src="/js/place-context.js?v=3"></script>
 <script src="/js/home-cities.js?v=7"></script>
 <script src="/js/moon.js?v=5"></script>
