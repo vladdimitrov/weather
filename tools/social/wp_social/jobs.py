@@ -164,6 +164,15 @@ def _as_jpeg(item: Path, out_dir: Path) -> Path:
     return out
 
 
+def _queue_to_channels(cfg, now=None):
+    """Whether a queue picture goes to the channels too (config `channels.queue`, default "evening")."""
+    mode = (cfg.get("channels") or {}).get("queue", "evening")
+    if mode == "evening":
+        now = now or datetime.now(ZoneInfo(cfg.get("timezone", "Europe/Sofia")))
+        return now.hour >= 15
+    return bool(mode)
+
+
 def run_queue(cfg, dry_run=False, force=False):
     qcfg = cfg["queue"]
     qdir = Path(qcfg["dir"])
@@ -212,9 +221,10 @@ def run_queue(cfg, dry_run=False, force=False):
         done["instagram"] = client.ig_reel(url, ig_caption) if is_video else client.ig_image(url, ig_caption)
         save()
         log.info("Instagram: %s", done["instagram"])
-    # Approved warning drafts (name "...-warning-...") also go to the Telegram/Viber channels; other queue
-    # items stay on Facebook/Instagram. Recorded like the platforms, so a retry never posts twice.
-    if "-warning-" in item.name and not is_video and channels.enabled():
+    # The Telegram/Viber channels get approved warning drafts (name "...-warning-...") always, and the other
+    # pictures by `channels: {queue: ...}` (evening: only the run after 15:00 Sofia time, so one a day; true: every
+    # one; false: none). Videos stay on Facebook/Instagram. Recorded like the platforms: a retry never posts twice.
+    if not is_video and channels.enabled() and ("-warning-" in item.name or _queue_to_channels(cfg)):
         sent = done.setdefault("channels", {})
         url = None
         if "viber" in channels.enabled() and "viber" not in sent and host.enabled:

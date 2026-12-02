@@ -3,7 +3,7 @@
 
   python main.py forecast [--dry-run] [--sample] [--tomorrow]   # daily forecast image -> FB + IG
   python main.py queue    [--dry-run]                            # post next photo/video from queue/
-  python main.py alerts   [--dry-run] [--sample] [--today]               # magnetic storm / full Moon tomorrow
+  python main.py alerts   [--dry-run] [--sample] [--today]               # magnetic storm / phase of the Moon tomorrow
   python main.py cards    [--sample] [--static] [--force]         # share cards (og:image) of passes, storms, air
   python main.py warnings [--dry-run] [--sample] [--notify]       # DRAFTS for orange/red warnings of NIMH (nothing is posted)
   python main.py channels --test                                 # a test message to every Telegram/Viber channel with a token
@@ -77,9 +77,9 @@ def main():
     q = sub.add_parser("queue")
     q.add_argument("--dry-run", action="store_true")
     q.add_argument("--force", action="store_true", help="post even if the last queue post was recent")
-    al = sub.add_parser("alerts", help="magnetic storm / full Moon tomorrow")
+    al = sub.add_parser("alerts", help="magnetic storm / phase of the Moon tomorrow")
     al.add_argument("--dry-run", action="store_true")
-    al.add_argument("--sample", action="store_true", help="sample storm and full Moon (no internet)")
+    al.add_argument("--sample", action="store_true", help="sample storm and the four Moon phases (no internet)")
     al.add_argument("--force", action="store_true")
     al.add_argument("--today", action="store_true", help="morning run: a magnetic storm expected today (skipped if the evening run already posted it)")
     cd = sub.add_parser("cards", help="share cards for passes, storms and air (images/cards/)")
