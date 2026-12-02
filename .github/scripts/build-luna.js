@@ -29,7 +29,7 @@ const SLUGS = ['yanuari', 'fevruari', 'mart', 'april', 'may', 'yuni', 'yuli', 'a
 const ICONS = Moon.ICONS;
 const HEAD = '  <link rel="stylesheet" href="/css/luna.css?v=5">\n';
 const SCRIPTS = `<script src="/js/moon.js?v=${VERSION.moon}" defer></script>
-<script src="/js/moon-view.js?v=3" defer></script>
+<script src="/js/moon-view.js?v=4" defer></script>
 <script src="/js/place-context.js?v=${VERSION.placeContext}" defer></script>
 <script src="/js/luna-today.js?v=${VERSION.lunaToday}" defer></script>
 <script src="/js/luna-local.js?v=${VERSION.lunaLocal}" defer></script>\n`;

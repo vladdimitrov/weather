@@ -16,9 +16,16 @@
   const DAY = 86400000;
 
   // ---- drawing ----
-  // Dark seas (maria) of the near side, roughly where they are: [x, y, radius] in units of the disc radius
-  const MARIA = [[-0.32, -0.38, 0.26], [0.2, -0.42, 0.2], [0.42, -0.1, 0.17], [-0.5, 0.05, 0.2], [-0.12, 0.02, 0.15], [0.12, 0.3, 0.13], [-0.3, 0.42, 0.1]];
+  // Dark seas (maria) of the near side, roughly where they are: [x, y, rx, ry] in units of the disc radius
+  // (Imbrium, Serenitatis, Tranquillitatis, Crisium, Procellarum, Nubium, Fecunditatis, Nectaris, Frigoris)
+  const MARIA = [[-0.3, -0.36, 0.26, 0.2], [0.14, -0.34, 0.15, 0.14], [0.24, -0.06, 0.2, 0.16], [0.62, -0.18, 0.11, 0.1],
+    [-0.56, 0.02, 0.24, 0.36], [-0.18, 0.4, 0.16, 0.12], [0.5, 0.18, 0.11, 0.15], [0.32, 0.3, 0.08, 0.08], [-0.05, -0.66, 0.32, 0.09]];
+  // Bright young craters: Tycho (with its rays), Copernicus, Kepler, Aristarchus
+  const CRATERS = [[-0.1, 0.72, 0.045], [-0.26, -0.12, 0.04], [-0.5, -0.06, 0.028], [-0.64, -0.34, 0.025]];
 
+  // A realistic Moon: a soft terminator, limb darkening, blurred seas and bright craters on the lit part only,
+  // a faint earthshine on the dark part. The ids depend only on the phase and size, so the same Moon drawn
+  // twice on a page shares its definitions and the HTML stays the same from run to run.
   function svg(angle, size, label) {
     const a = norm(angle);
     const r = 48, c = 50;
@@ -29,15 +36,27 @@
     const back = waxing ? (k > 0 ? 0 : 1) : (k > 0 ? 1 : 0);
     const rx = Math.max(0.01, Math.abs(k) * r).toFixed(2);
     const lit = `M${c} ${c - r}A${r} ${r} 0 0 ${limb} ${c} ${c + r}A${rx} ${r} 0 0 ${back} ${c} ${c - r}Z`;
-    const seas = MARIA.map(([x, y, s]) => `<circle cx="${(c + x * r).toFixed(1)}" cy="${(c + y * r).toFixed(1)}" r="${(s * r).toFixed(1)}"/>`).join('');
+    const id = `mv${Math.round(a * 10)}`;
+    const seas = MARIA.map(([x, y, sx, sy]) => `<ellipse cx="${(c + x * r).toFixed(1)}" cy="${(c + y * r).toFixed(1)}" rx="${(sx * r).toFixed(1)}" ry="${(sy * r).toFixed(1)}"/>`).join('');
+    const craters = CRATERS.map(([x, y, s]) => `<circle cx="${(c + x * r).toFixed(1)}" cy="${(c + y * r).toFixed(1)}" r="${(s * r).toFixed(1)}"/>`).join('');
+    const tx = (c - 0.1 * r).toFixed(1), ty = (c + 0.72 * r).toFixed(1);
+    const rays = [200, 235, 265, 300, 330, 20, 60, 110, 150].map(d => `<path d="M${tx} ${ty}l${(Math.cos(d * RAD) * r * 0.55).toFixed(1)} ${(Math.sin(d * RAD) * r * 0.55).toFixed(1)}"/>`).join('');
     const title = label ? `<title>${label}</title>` : '';
     return `<svg class="moon-svg" viewBox="0 0 100 100" width="${size}" height="${size}" role="img"${label ? ` aria-label="${label}"` : ' aria-hidden="true"'}>${title}` +
-      `<defs><radialGradient id="mvShade" cx="50%" cy="50%" r="50%"><stop offset="72%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity="0.38"/></radialGradient></defs>` +
-      `<circle cx="${c}" cy="${c}" r="${r}" fill="#1a2036"/>` +
-      `<path d="${lit}" fill="#f1ecd9"/>` +
-      `<g fill="#3d4663" fill-opacity="0.2">${seas}</g>` +
-      `<circle cx="${c}" cy="${c}" r="${r}" fill="url(#mvShade)"/>` +
-      `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/></svg>`;
+      '<defs>' +
+      `<radialGradient id="mvLight" cx="46%" cy="42%" r="62%"><stop offset="0%" stop-color="#fbf7ea"/><stop offset="62%" stop-color="#ebe4cf"/><stop offset="100%" stop-color="#b9b09a"/></radialGradient>` +
+      `<radialGradient id="mvDark" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1c2440"/><stop offset="100%" stop-color="#0c1122"/></radialGradient>` +
+      `<filter id="mvSoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.1"/></filter>` +
+      `<filter id="mvSea" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.8"/></filter>` +
+      `<clipPath id="mvDisc"><circle cx="${c}" cy="${c}" r="${r}"/></clipPath>` +
+      `<clipPath id="${id}"><path d="${lit}"/></clipPath>` +
+      '</defs>' +
+      `<circle cx="${c}" cy="${c}" r="${r}" fill="url(#mvDark)"/>` +
+      `<g clip-path="url(#mvDisc)"><path d="${lit}" fill="url(#mvLight)" filter="url(#mvSoft)"/></g>` +
+      `<g clip-path="url(#${id})"><g fill="#8d8878" fill-opacity="0.34" filter="url(#mvSea)">${seas}</g>` +
+      `<g stroke="#fffaf0" stroke-opacity="0.16" stroke-width="0.8" stroke-linecap="round">${rays}</g>` +
+      `<g fill="#fffdf6" fill-opacity="0.45" filter="url(#mvSoft)">${craters}</g></g>` +
+      `<circle cx="${c}" cy="${c}" r="${r - 0.4}" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="0.8"/></svg>`;
   }
 
   // ---- numbers ----
