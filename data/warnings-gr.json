@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-01T23:04Z",
+ "checked": "2026-12-02T18:10Z",
  "regions": {
   "attiki": [
    {
@@ -16,46 +16,57 @@
     ]
    }
   ],
-  "east-sterea": [
-   {
-    "level": "yellow",
-    "type": "wind",
-    "event": {
-     "el": "Προειδοποίηση για ανέμους",
-     "en": "Moderate Wind warning"
-    },
-    "onset": "2026-12-01T22:00:00+00:00",
-    "expires": "2026-12-02T08:00:00+00:00",
-    "types": [
-     "wind"
-    ]
-   }
-  ],
   "kriti": [
    {
     "level": "orange",
-    "type": "wind",
+    "type": "thunderstorm",
     "event": {
-     "el": "Προειδοποίηση για άνεμο",
-     "en": "Severe Wind warning"
+     "el": "Προειδοποίηση για Καταιγίδες",
+     "en": "Severe Thunderstorm warning"
     },
-    "onset": "2026-12-01T12:30:00+00:00",
-    "expires": "2026-12-02T10:00:00+00:00",
+    "onset": "2026-12-03T04:00:00+00:00",
+    "expires": "2026-12-03T21:00:00+00:00",
     "types": [
-     "wind"
+     "thunderstorm"
+    ]
+   },
+   {
+    "level": "orange",
+    "type": "rain",
+    "event": {
+     "el": "Προειδοποίηση για Βροχές",
+     "en": "Severe Rain warning"
+    },
+    "onset": "2026-12-03T04:00:00+00:00",
+    "expires": "2026-12-03T21:59:00+00:00",
+    "types": [
+     "rain"
     ]
    }
   ],
   "kyklades": [
    {
-    "level": "orange",
+    "level": "yellow",
+    "type": "thunderstorm",
+    "event": {
+     "el": "Προειδοποίηση για Καταιγίδες",
+     "en": "Moderate Thunderstorm warning"
+    },
+    "onset": "2026-12-02T21:00:00+00:00",
+    "expires": "2026-12-03T09:00:00+00:00",
+    "types": [
+     "thunderstorm"
+    ]
+   },
+   {
+    "level": "yellow",
     "type": "wind",
     "event": {
-     "el": "Προειδοποίηση για άνεμο",
-     "en": "Severe Wind warning"
+     "el": "Προειδοποίηση για Άνεμος",
+     "en": "Moderate Wind warning"
     },
-    "onset": "2026-12-01T12:30:00+00:00",
-    "expires": "2026-12-02T10:00:00+00:00",
+    "onset": "2026-12-02T21:59:00+00:00",
+    "expires": "2026-12-03T21:59:00+00:00",
     "types": [
      "wind"
     ]
@@ -73,6 +84,34 @@
     "expires": "2026-12-02T22:59:00+00:00",
     "types": [
      "wind"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "wind",
+    "event": {
+     "el": "Προειδοποίηση για Άνεμος",
+     "en": "Moderate Wind warning"
+    },
+    "onset": "2026-12-02T21:59:00+00:00",
+    "expires": "2026-12-03T21:59:00+00:00",
+    "types": [
+     "wind"
+    ]
+   }
+  ],
+  "west-makedonia": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "el": "Προειδοποίηση για Χαμηλές θερμοκρασίες",
+     "en": "Moderate low-temperature warning"
+    },
+    "onset": "2026-12-02T21:59:00+00:00",
+    "expires": "2026-12-03T07:00:00+00:00",
+    "types": [
+     "low-temperature"
     ]
    }
   ]
