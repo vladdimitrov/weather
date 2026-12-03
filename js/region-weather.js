@@ -10,7 +10,7 @@
 //   ski        the ski resorts hub (Bulgarian only): snow depth now, new snow in the last 24 h / next 3 and 7 days,
 //              temperature up there, gusts in 24 h and a short verdict; the resorts with the most new snow first
 //   firstsnow  the first day with 1 cm of new snow or more in 16 days, and the total
-//   air        the European Air Quality Index now (window.WeatherAir of js/city-forecast.js: levels,
+//   air        (no page uses it since Dec 2026: /vremeto/kachestvo-na-vazduha/ has js/air.js) the European Air Quality Index now (window.WeatherAir of js/city-forecast.js: levels,
 //              colours, words), PM2.5, PM10 and the worst index of the next 48 hours; the places
 //              with the worst air now first
 //   warnings   the official warnings of NIMH for the province of the row (data-warn, from

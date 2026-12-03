@@ -3,7 +3,7 @@
 //   /vremeto/<city>/10-dni/          "времето в Търново за 10 дни" (Bulgarian only, every Bulgarian city)
 //   /vremeto/<city>/uikend/          "времето в Банско през уикенда" (Bulgarian only, the tourist places)
 //   /vremeto/chernomorie/, /vremeto/morska-voda/, /vremeto/snyag-kurorti/, /vremeto/zhegi/, /vremeto/preduprezhdeniya/,
-//   /vremeto/kachestvo-na-vazduha/,
+//   /vremeto/kachestvo-na-vazduha/ (air-page.js: the numbers of the day, also written by build-air.js),
 //   /vremeto/parvi-snyag/            regional and seasonal pages (Bulgarian only); live tables: /js/region-weather.js
 //   /europe/greece/belomorie/, /europe/greece/halkidiki/, /europe/greece/more/, /europe/turkey/more/
 //                                    resorts abroad: 7 days and sea water (Bulgarian only)
@@ -318,12 +318,6 @@ ${liveTable('heat', [], CITIES.map(city => row(placeLink(city.name, city.slug), 
 ${ranking(6, 'high', 1)}
       <p class="storm-updated">${R.rankNote(CLIMATE.years)}</p>
     </section>`;
-  } else if (slug === 'kachestvo-na-vazduha') {
-    main = `
-    <section class="info-card">
-      <h2>${R.tableH}</h2>
-${liveTable('air', BG.tableHead.air, CITIES.map(city => row(placeLink(city.name, city.slug), city.lat, city.lon)), R.tableNote)}
-    </section>`;
   } else if (slug === 'preduprezhdeniya') {
     main = `
     <p class="storm-intro" id="warnSummary" role="status"></p>
@@ -352,7 +346,6 @@ ${ranking(0, 'low', -1)}
     url,
     title: R.title,
     description: R.description,
-    ...(slug === 'kachestvo-na-vazduha' ? { image: '/images/cards/air.png' } : {}),
     jsonLd: breadcrumbs('bg', [['Weather Pulse', '/'], [TXT.bg.hubName, '/vremeto/'], [R.h1, url]]),
     body: `    ${REGION_STYLE}
     <p class="breadcrumbs"><a href="/vremeto/">${TXT.bg.hubName}</a> › ${R.h1}</p>
@@ -667,9 +660,11 @@ CITIES.forEach(city => {
 });
 // the warnings page carries the official code of the day in its title (warnings-head.js, also run by build-warnings.js)
 const WarningsHead = require('./warnings-head.js');
+// the air quality page has the numbers of the day (air-page.js, also written by build-air.js every morning)
+const AirPage = require('./air-page.js');
 Object.keys(BG.regions).forEach(slug => write(`vremeto/${slug}`, slug === 'preduprezhdeniya'
   ? WarningsHead.apply(regionPage(slug), BG.regions[slug], WarningsHead.read())
-  : regionPage(slug)));
+  : slug === AirPage.SLUG ? AirPage.render(AirPage.read()) : regionPage(slug)));
 Object.keys(BG.abroad).forEach(key => write(`europe/${key}`, abroadPage(key)));
 const years = Object.keys(HOLIDAYS).map(Number).sort().slice(-2);
 write('uidzhet', widgetPage());
