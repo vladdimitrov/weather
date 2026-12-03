@@ -47,6 +47,12 @@ const SKI_POINTS = {
   chepelare: [['Чепеларе', 'Chepelare', 41.7247, 24.6853, 1150], ['Мечи чал', 'Mechi Chal', 41.7050, 24.6450, 1700]],
   dobrinishte: [['Добринище', 'Dobrinishte', 41.8222, 23.5631, 850], ['Безбог', 'Bezbog', 41.7350, 23.5250, 2200]],
   aleko: [['Алеко', 'Aleko', 42.5860, 23.2910, 1800], ['Черни връх', 'Cherni Vrah', 42.5625, 23.2788, 2290]],
+  malyovitsa: [['Мальовица', 'Malyovitsa', 42.1960, 23.3800, 1750]],
+  panichishte: [['Паничище', 'Panichishte', 42.2200, 23.3000, 1350], ['Паничище (горе)', 'Panichishte (top)', 42.2150, 23.2900, 2000]],
+  semkovo: [['Семково', 'Semkovo', 42.0439, 23.5339, 1650]],
+  'tsigov-chark': [['Цигов чарк', 'Tsigov Chark', 41.9900, 24.2300, 1100]],
+  osogovo: [['Осогово', 'Osogovo', 42.1400, 22.5500, 1700]],
+  uzana: [['Узана', 'Uzana', 42.7560, 25.2330, 1300]],
   kartala: [['Бодрост', 'Bodrost', 42.0453, 23.3378, 1450], ['Картала (горе)', 'Kartala (top)', 42.0400, 23.3600, 2250]]
 };
 // Seaside towns: a ski-like title about the sea and a live sea table (data-mode="sea") for a point in the
@@ -111,7 +117,7 @@ const skiLinks = except => Object.keys(SKI_POINTS).filter(slug => slug !== excep
 const REGION_OF = { varna: ['chernomorie', 'morska-voda'], burgas: ['chernomorie', 'morska-voda'], sozopol: ['chernomorie', 'morska-voda'], nesebar: ['chernomorie', 'morska-voda'], bansko: ['snyag-kurorti'], borovets: ['snyag-kurorti'], pamporovo: ['snyag-kurorti'],
   'slanchev-bryag': ['chernomorie', 'morska-voda'], 'zlatni-pyasatsi': ['chernomorie', 'morska-voda'], albena: ['chernomorie', 'morska-voda'], primorsko: ['chernomorie', 'morska-voda'],
   kiten: ['chernomorie', 'morska-voda'], obzor: ['chernomorie', 'morska-voda'], pomorie: ['chernomorie', 'morska-voda'], balchik: ['chernomorie', 'morska-voda'],
-  chepelare: ['snyag-kurorti'], dobrinishte: ['snyag-kurorti'], aleko: ['snyag-kurorti'], kartala: ['snyag-kurorti'] };
+  chepelare: ['snyag-kurorti'], dobrinishte: ['snyag-kurorti'], aleko: ['snyag-kurorti'], kartala: ['snyag-kurorti'], uzana: ['snyag-kurorti'], malyovitsa: ['snyag-kurorti'], panichishte: ['snyag-kurorti'], semkovo: ['snyag-kurorti'], 'tsigov-chark': ['snyag-kurorti'], osogovo: ['snyag-kurorti'] };
 const L = (lang, url) => I18N.localUrl(lang, url);
 const linkTo = (url, text) => `<a href="${url}">${text}</a>`;
 
