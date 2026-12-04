@@ -22,9 +22,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # the commit before the push, for its sitemap.xml (only new or changed pages are sent)
+      - name: Fetch the previous commit
+        if: github.event.before != ''
+        run: git fetch --no-tags --depth=1 origin "${{ github.event.before }}" || true
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - name: Wait for GitHub Pages to publish
         run: sleep 120
       - run: node .github/scripts/indexnow.js
+        env:
+          # empty when run by hand: then every page is sent
+          BEFORE_SHA: ${{ github.event.before }}
