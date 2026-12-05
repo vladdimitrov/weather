@@ -138,6 +138,10 @@ const KEEP_TEXT = ['pernik'];
 function forecastPage(city, kind) {
   const T = KEEP_TEXT.includes(city.slug) && (kind === 'tenDays' || kind === 'fourteenDays') ? BG[kind + 'Legacy'] : BG[kind];
   const url = `/vremeto/${city.slug}/${FORECAST_SLUG[kind]}/`;
+  const isSki = SKI.some(resort => resort[4] === city.slug);
+  // the short summary of the 10- and 14-day pages (build-forecast.js fills it every morning, between the volatile marks)
+  const lead = kind !== 'weekend' && !KEEP_TEXT.includes(city.slug)
+    ? `    <!-- volatile --><p class="storm-intro city-lead" id="cityLead" style="font-weight:600" hidden></p><!-- /volatile -->\n` : '';
   const params = new URLSearchParams({ city: city.name, lat: city.lat.toFixed(4), lon: city.lon.toFixed(4), cc: 'BG' });
   const extra = kind === 'tenDays' ? ' data-days="10"' : kind === 'fourteenDays' ? ' data-days="14"' : ' data-days="10" data-weekend="1"';
   const tip = kind === 'weekend' && T.tips[city.slug] ? `
@@ -165,13 +169,13 @@ function forecastPage(city, kind) {
   return page({
     ...ONLY_BG,
     url,
-    title: T.title(city.name),
-    description: T.description(city.name),
+    title: T.title(city.name, isSki),
+    description: T.description(city.name, isSki),
     jsonLd: breadcrumbs('bg', [['Weather Pulse', '/'], [TXT.bg.hubName, '/vremeto/'], [TXT.bg.cityName(TXT.bg.where(city.name)), `/vremeto/${city.slug}/`], [T.h1(city.name), url]]) +
       placeJson({ title: T.h1(city.name), name: city.name, country: 'BG', lat: city.lat, lon: city.lon, url, lang: 'bg' }),
     body: `    <p class="breadcrumbs"><a href="/vremeto/">${TXT.bg.hubName}</a> › <a href="/vremeto/${city.slug}/">${esc(city.name)}</a> › ${T.crumb}</p>
     <h1>${T.h1(city.name)}</h1>
-    <p class="storm-intro">${T.intro(city.name)}</p>
+${lead}    <p class="storm-intro">${T.intro(city.name)}</p>
 
     <div class="city-forecast" id="cityForecast" data-name="${esc(city.name)}" data-lat="${city.lat}" data-lon="${city.lon}" data-query="${params}" data-warn="${provinceOf(city.slug)}"${extra}>
       <div class="kp-forecast city-now" id="cityNow"><p class="storm-loading">${TXT.bg.loading}</p></div>
