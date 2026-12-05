@@ -327,9 +327,11 @@
   window.UiExtras = {
     skeleton,
     rangeBar,
-    // visible condition text for a day card, from the WMO weather code
-    condition(code) {
-      const condition = conditionOf(code);
+    // visible condition text for a day card, from the WMO weather code; for clear/cloudy codes (0-3) from
+    // the sky key of the icon (WeatherIcons.skyKey), so the text and the icon always agree
+    condition(code, sky) {
+      const bySky = sky && code <= 3 ? conditions.find(c => c.key === sky) : null;
+      const condition = bySky || conditionOf(code);
       // fog already has its own badge on the card
       return condition && condition.key !== 'fog' ? `<span class="dc-cond">${pick(condition.text)}</span>` : '';
     }

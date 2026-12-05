@@ -303,28 +303,12 @@ function getWeatherIcon(cloudcover, precipitation, temperature, sky) {
     icons.push(WeatherIcons.medal('rain', _t('iconRain')));
   }
 
-  // Enough sunshine: the sun (with a cloud if it rains or was only part of the time), whatever the cloud cover
-  if (sky) {
-    if (sky === 'sun' && precipitation === 0) icons.push(WeatherIcons.medal('sun', _t('iconSun')));
-    else icons.push(WeatherIcons.medal('cloudSun', _t('iconSunCloud')));
-    return icons.join(' ');
-  }
+  // The sky: the same rule as the text under the day cards (WeatherIcons.skyKey)
+  const skyKey = WeatherIcons.skyKey(cloudcover, precipitation, sky);
+  if (skyKey === 'sun') icons.push(WeatherIcons.medal('sun', _t('iconSun')));
+  else if (skyKey === 'cloudSun') icons.push(WeatherIcons.medal('cloudSun', _t('iconSunCloud')));
+  else if (skyKey === 'cloud') icons.push(WeatherIcons.medal('cloud', _t('iconCloud')));
 
-  // Cloud icon if cloudiness is high
-  if (cloudcover > 70) {
-    icons.push(WeatherIcons.medal('cloud', _t('iconCloud')));
-  }
-
-  // Partly cloudy icon if cloudiness is moderate
-  if (cloudcover > 30 && cloudcover <= 70) {
-    icons.push(WeatherIcons.medal('cloudSun', _t('iconSunCloud')));
-  }
-
-  // Sun icon if cloudiness is low and no precipitation
-  if (cloudcover <= 30 && precipitation === 0) {
-    icons.push(WeatherIcons.medal('sun', _t('iconSun')));
-  }
-  
   return icons.join(' ');
 }
 
