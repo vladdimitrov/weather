@@ -118,5 +118,15 @@ window.WeatherIcons = (function () {
     return null;
   }
 
-  return { medal, glyph, node, skyFromSun };
+  // The one rule for the sky part of a day/hour icon (cards, hourly table) and of the text under it:
+  // 'sun', 'cloudSun' or 'cloud' (null: nothing to say, e.g. dry and cloud cover 30 % is 'sun', rain with
+  // little cloud has no sky icon). sky is the result of skyFromSun (or null).
+  function skyKey(cloudcover, precipitation, sky) {
+    if (sky) return sky === 'sun' && !(precipitation > 0) ? 'sun' : 'cloudSun';
+    if (cloudcover > 70) return 'cloud';
+    if (cloudcover > 30) return 'cloudSun';
+    return precipitation > 0 ? null : 'sun';
+  }
+
+  return { medal, glyph, node, skyFromSun, skyKey };
 })();
