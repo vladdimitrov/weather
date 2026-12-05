@@ -21,6 +21,7 @@ const DATA_FILE = path.join(__dirname, 'storms-data.json');
 const ONLY_BG = { lang: 'bg', multi: true, langs: ['bg'] };
 const esc = I18N.esc;
 // Same folder names as the Moon calendar (/luna/2026/noemvri/)
+const addDays = (iso, n) => new Date(new Date(iso + 'T12:00:00Z').getTime() + n * 86400000).toISOString().slice(0, 10);
 const MONTH_SLUG = ['yanuari', 'fevruari', 'mart', 'april', 'may', 'yuni', 'yuli', 'avgust', 'septemvri', 'oktomvri', 'noemvri', 'dekemvri'];
 const LEVELS = [
   [9, 'Изключителна магнитна буря', 'G5'], [8, 'Много силна магнитна буря', 'G4'], [7, 'Силна магнитна буря', 'G3'],
@@ -82,7 +83,10 @@ const faqJson = items => `  <script type="application/ld+json">
   </script>
 `;
 
-const monthsOf = data => [...new Set([data.issued, ...(data.outlook || []).map(d => d.day), ...data.days.map(d => d.day)].map(d => d.slice(0, 7)))].sort();
+// The next month gets its page as soon as it is 27 days ahead (the reach of NOAA's outlook), even before the
+// outlook covers it: the page for the turn of the year must be indexed before the peak of searches (Dec 2026)
+// (and the month before stays, with a banner to the current one: it still gets the Google visitors)
+const monthsOf = data => [...new Set([addDays(data.issued.slice(0, 7) + '-01', -1), data.issued, addDays(data.issued.slice(0, 10), 27), ...(data.outlook || []).map(d => d.day), ...data.days.map(d => d.day)].map(d => d.slice(0, 7)))].sort();
 
 function links(current, data, lang = 'bg') {
   if (lang !== 'bg') {
@@ -393,28 +397,34 @@ function monthPage(data, month) {
   const maybeText = maybe.length ? ` Възможна буря по 27-дневната прогноза: ${dayList(maybe)}.` : '';
   const past = days.filter(d => d.observed);
   const future = days.filter(d => !d.observed);
+  const nothing = !days.length;
+  const thisMonth = data.issued.slice(0, 7);
+  const prev = addDays(month + '-01', -1), next = addDays(month + '-28', 5).slice(0, 7);
   const parts = [past.length && 'за изминалите дни – измереният най-висок Kp индекс по данни на NOAA', future.length && 'за предстоящите – прогнозата на NOAA'].filter(Boolean);
   // The first sentence answers the search (Google showed it as the snippet, Dec 2026): sure storms and the
   // 27-day outlook kept apart, as in the title and description, and the date of the data
   const issuedText = date(data.issued, { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s*г\.$/, '');
-  const intro = `Магнитни бури през ${name} г. по дни: ${sure.length ? `магнитна буря (Kp 5 и повече) на ${stormDays}, Kp до ${kpText(maxKp)}.` : 'засега няма измерена буря и няма буря в 3-дневната прогноза.'}${maybe.length ? ` Възможна буря по 27-дневната прогноза на NOAA: ${dayList(maybe)}.` : ''} За изминалите дни – измереният Kp индекс, за предстоящите – прогнозата на NOAA (обновено на ${issuedText} г.).`;
+  const intro = nothing ? `Магнитни бури през ${name} г.: прогнозата на NOAA за този месец още не стига дотук. Тя се обновява всяка седмица и дните с буря (Kp 5 и повече) се отбелязват тук автоматично; Kp индексът за днес и утре е на <a href="/magnitni-buri/dnes/">страницата за днес</a>.` : `Магнитни бури през ${name} г. по дни: ${sure.length ? `магнитна буря (Kp 5 и повече) на ${stormDays}, Kp до ${kpText(maxKp)}.` : 'засега няма измерена буря и няма буря в 3-дневната прогноза.'}${maybe.length ? ` Възможна буря по 27-дневната прогноза на NOAA: ${dayList(maybe)}.` : ''} За изминалите дни – измереният Kp индекс, за предстоящите – прогнозата на NOAA (обновено на ${issuedText} г.).`;
   return page({
     ...ONLY_BG,
     url,
     // the storm days in the title and first in the description (Nov 2026: "магнитни бури ноември 2026" had 614
     // impressions at position 8 and a CTR of 2 %); they change only when the data does, not every day
     // "година": Dec 2026, "магнитни бури декември 2026 година" was searched too and Google wrote "Missing: година"
-    title: sure.length && sure.length <= 4 ? `Магнитни бури ${name} година – буря на ${stormDays}`
+    title: nothing ? `Магнитни бури ${name} година – прогноза по дни` : sure.length && sure.length <= 4 ? `Магнитни бури ${name} година – буря на ${stormDays}`
       : sure.length ? `Магнитни бури ${name} година – ${sure.length} дни с буря (Kp до ${kpText(maxKp)})`
       : `Магнитни бури ${name} година – календар по дни`,
-    description: `${sure.length ? `Дни с магнитна буря през ${name}: ${stormDays} (Kp до ${kpText(maxKp)}).` : `Засега няма дни с магнитна буря през ${name}.`}${maybeText} Kp индекс за всеки ден по данни и прогноза на NOAA.`,
+    description: nothing ? `Магнитни бури през ${name}: Kp индекс за всеки ден и дните с буря по прогнозата на NOAA за 27 дни. Страницата се обновява всяка седмица.` : `${sure.length ? `Дни с магнитна буря през ${name}: ${stormDays} (Kp до ${kpText(maxKp)}).` : `Засега няма дни с магнитна буря през ${name}.`}${maybeText} Kp индекс за всеки ден по данни и прогноза на NOAA.`,
     // the date of the data, so search results can show how fresh the page is (between volatile marks below)
     jsonLd: breadcrumbs([['Weather Pulse', '/'], ['Магнитни бури', '/magnitni-buri/'], [`Магнитни бури ${name}`, url]]) +
       `  <!-- volatile --><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: `Магнитни бури през ${name}`, url: `https://weatherpulse.eu${url}`, inLanguage: 'bg', dateModified: data.issued.slice(0, 10) })}</script><!-- /volatile -->\n`,
     body: `    <p class="breadcrumbs"><a href="/magnitni-buri/">Магнитни бури</a> › ${name}</p>
-    <h1>Магнитни бури през ${name}</h1>
+    <h1>Магнитни бури през ${name}</h1>${month < thisMonth ? `
+    <section class="info-card">
+      <p><strong>Това е архив за ${name}.</strong> Какво е сега: <a href="${monthUrl(thisMonth + '-01')}">магнитни бури през ${monthTitle(thisMonth + '-01')}</a> · <a href="/magnitni-buri/dnes/">магнитни бури днес</a> · <a href="/magnitni-buri/">Kp индекс в момента</a>.</p>
+    </section>` : ''}
     <p class="storm-intro">${intro}</p>
-
+${nothing ? '' : `
     <section class="info-card">
       <h2>Kp индекс по дни – ${name}</h2>
       <div class="table-scroll">
@@ -426,7 +436,8 @@ ${days.map(d => `          <tr${Math.round(d.kp) >= 5 ? ' class="weekend"' : ''}
       </table>
       </div>
       <p class="storm-updated">Измерено: най-високият 3-часов Kp за деня (оценка на NOAA). Прогноза: 3-дневната и 27-дневната прогноза на NOAA SWPC от ${date(data.issued, { day: 'numeric', month: 'long', year: 'numeric' })} г. Прогнозата за повече от 3 дни напред се основава на въртенето на Слънцето (27 дни) и е ориентировъчна.</p>
-    </section>
+    </section>`}
+    <p class="city-actions">${monthsOf(data).includes(prev.slice(0, 7)) ? `<a class="btn" href="${monthUrl(prev)}">← ${monthTitle(prev)}</a> ` : ''}${monthsOf(data).includes(next) ? `<a class="btn" href="${monthUrl(next + '-01')}">${monthTitle(next + '-01')} →</a>` : ''}</p>
 ${KP_WIDGET}
 ${links(url, data)}`
   });
@@ -512,8 +523,6 @@ ${links(url, data)}`
 }
 
 // ---- Yesterday and this week ----
-const addDays = (iso, n) => new Date(new Date(iso + 'T12:00:00Z').getTime() + n * 86400000).toISOString().slice(0, 10);
-
 // Every day we know about, observed or forecast, by date (an observed value wins over a forecast)
 function dayMap(data) {
   const map = {};

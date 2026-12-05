@@ -2421,31 +2421,31 @@
 
   <url>
     <loc>https://weatherpulse.eu/magnitni-buri/dnes/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/magnitni-buri/kp-indeks/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/magnitni-buri/noemvri-2026/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/magnitni-buri/utre/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/magnitni-buri/zdrave/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -4823,6 +4823,12 @@
     <loc>https://weatherpulse.eu/vremeto/uzana/14-dni/</loc>
     <lastmod>2026-12-03</lastmod>
     <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/magnitni-buri/yanuari-2027/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.6</priority>
   </url>
 
 </urlset>
