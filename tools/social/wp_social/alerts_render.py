@@ -111,8 +111,10 @@ def _aurora(kp, seed):
     return np.asarray(Image.fromarray(np.clip(glow, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3)), np.float32)
 
 
-def render_storm(day: date, slots, max_kp: float, level: str, scale: str, site_label: str, out_path: Path):
-    """slots: [(start 'HH:MM', end 'HH:MM', kp), ...] in Bulgarian time for `day`."""
+def render_storm(day: date, slots, max_kp: float, level: str, scale: str, site_label: str, out_path: Path,
+                 when_word: str = "утре"):
+    """slots: [(start 'HH:MM', end 'HH:MM', kp), ...] in Bulgarian time for `day`; when_word: "утре" (evening run)
+    or "днес" (morning run), the same word as the caption."""
     seed = day.toordinal()
     sky = _sky((4, 8, 22), (14, 26, 40), seed, 700, avoid=[(60, 220), (260, 510)]) + _aurora(max_kp, seed)
     img = _land(sky, _ridge(seed + 10, 680, 120, 0.5), (16, 24, 36))
@@ -123,7 +125,7 @@ def render_storm(day: date, slots, max_kp: float, level: str, scale: str, site_l
     image = Image.alpha_composite(image.convert("RGBA"), panel).convert("RGB")
     d = ImageDraw.Draw(image)
 
-    _text(d, (W / 2, 110), "МАГНИТНА БУРЯ УТРЕ", _font(66, True), "white")
+    _text(d, (W / 2, 110), f"МАГНИТНА БУРЯ {when_word.upper()}", _font(66, True), "white")
     _text(d, (W / 2, 185), bg_date(day), _font(36), (220, 228, 255))
     _text(d, (W / 2, 350), f"Kp {round(max_kp)}", _font(170, True), _kp_color(max_kp))  # NOAA thirds: 6.33 = 6+
     _text(d, (W / 2, 485), f"{level}{f' ({scale})' if scale else ''}", _font(46, True), "white")
