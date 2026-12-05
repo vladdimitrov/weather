@@ -131,6 +131,8 @@ ${rows}
 
 // The title and description of the Bulgarian /magnitni-buri/ carry the Kp of today (Nov 2026: 1 278 impressions
 // a week at position 9, the queries "магнитни бури сега" and "... в реално време"), like /dnes/ and /utre/.
+// Dec 2026: "магнитни бури в момента" in the title, and the first sentence answers "има ли магнитни бури в момента"
+// (the page was at position 9–14 for the general queries, the month page at 3–4).
 // Between <!-- volatile --> marks (the lastmod does not move every day); build-main.js takes the marks
 // out when it makes the translations from this page.
 const STATIC_DESCRIPTION = 'Магнитни бури в реално време: Kp индекс сега, слънчев вятър, слънчеви изригвания днес и прогноза на NOAA за 3 дни. Обновява се автоматично. Известие при буря.';
@@ -138,8 +140,9 @@ function hubHead(html, days) {
   const kp = kp => (Math.round(kp * 10) / 10).toFixed(1);
   const lower = text => text.charAt(0).toLocaleLowerCase('bg-BG') + text.slice(1);
   const date = new Date(days[0].day + 'T12:00:00Z').toLocaleDateString('bg-BG', { timeZone: 'UTC', day: 'numeric', month: 'long' });
-  const title = `Магнитни бури сега и в реално време – днес Kp до ${kp(days[0].kp)}`;
-  const description = `Днес (${date}): Kp до ${kp(days[0].kp)}, ${lower(word(T, levelKey(days[0].kp), 'bg'))}. ` +
+  const title = `Магнитни бури в момента и днес – Kp индекс сега до ${kp(days[0].kp)}`;
+  const storm = days[0].kp >= 5;
+  const description = `${storm ? 'Да, днес има магнитна буря.' : 'Има ли магнитни бури в момента?'} Днес (${date}): Kp до ${kp(days[0].kp)}, ${lower(word(T, levelKey(days[0].kp), 'bg'))}. ` +
     (days[1] ? `Утре: Kp до ${kp(days[1].kp)}, ${lower(word(T, levelKey(days[1].kp), 'bg'))}. ` : '') + STATIC_DESCRIPTION;
   const set = (pattern, tag, what) => {
     const marked = new RegExp(`(?:<!-- volatile -->)?${pattern.source}(?:<!-- /volatile -->)?`);
@@ -150,6 +153,13 @@ function hubHead(html, days) {
   set(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(description)}">`, 'description');
   set(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(title)}">`, 'og:title');
   set(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(description)}">`, 'og:description');
+  // the first sentence of the page (Google often takes it as the snippet): the answer of the day
+  const level = lower(word(T, levelKey(days[0].kp), 'bg'));
+  const intro = `${storm ? `Да – днес (${date}) NOAA очаква ${level} (Kp до ${kp(days[0].kp)}).` : `Магнитни бури в момента: днес (${date}) NOAA очаква Kp до ${kp(days[0].kp)} – ${level}, без буря.`} ` +
+    'Буря има при Kp 5 и повече. Kp индексът сега (обновява се всяка минута) и прогнозата за 3 дни са по-долу.';
+  const introTag = /(<p class="storm-intro" data-i18n="intro">)(?:<!-- volatile -->)?[\s\S]*?(?:<!-- \/volatile -->)?(<\/p>)/;
+  if (!introTag.test(html)) throw new Error('magnitni-buri/index.html: the intro was not found');
+  html = html.replace(introTag, (m, open, close) => `${open}<!-- volatile -->${esc(intro)}<!-- /volatile -->${close}`);
   return html;
 }
 
