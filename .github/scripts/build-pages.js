@@ -553,7 +553,11 @@ function cityPage(city, lang) {
     <div class="city-forecast" id="cityForecast" data-name="${name}" data-lat="${city.lat}" data-lon="${city.lon}" data-query="${params}" data-warn="${provinceOf(city.slug)}">
       <div class="kp-forecast city-now" id="cityNow"><p class="storm-loading">${T.loading}</p></div>
       <div class="kp-forecast" id="cityDays" hidden></div>
-    </div>
+    </div>${lang === 'bg' ? `
+    <p class="city-actions city-more">
+      <a class="btn" href="/vremeto/${city.slug}/10-dni/">Времето ${where} за 10 дни →</a>
+      <a class="btn" href="/vremeto/${city.slug}/14-dni/">Времето ${where} за 14 дни →</a>
+    </p>` : ''}
 ${snowSection(city, lang)}${BG_SEA[city.slug] ? seaSection([[cityName(city, lang), ...BG_SEA[city.slug]]], lang, where) : ''}${LOCAL_WIND[city.slug] ? `
     <section class="info-card city-local-wind">
       <p>${LOCAL_WIND[city.slug][lang]}</p>${MOUNTAIN_LINK[city.slug] && MOUNTAIN_LINK[city.slug][lang] ? `
@@ -562,8 +566,7 @@ ${snowSection(city, lang)}${BG_SEA[city.slug] ? seaSection([[cityName(city, lang
 ` : ''}
     <p class="city-actions">
       <a class="btn" href="/weather/?${params}">${T.hourly}</a>${lang === 'bg' ? `
-      <a class="btn" href="/vremeto/${city.slug}/10-dni/">${BG_ONLY.tenDaysLink}</a>
-      <a class="btn" href="/vremeto/${city.slug}/14-dni/">${BG_ONLY.fourteenDaysLink}</a>${PLACES.weekendUrl(city.slug) ? `
+${PLACES.weekendUrl(city.slug) ? `
       <a class="btn" href="${PLACES.weekendUrl(city.slug)}">${BG_ONLY.weekendLink}</a>` : ''}${(REGION_OF[city.slug] || []).map(region => `
       <a class="btn" href="/vremeto/${region}/">${BG_ONLY.regionLinks[region]} →</a>`).join('')}${nearPasses(city).map(pass => `
       <a class="btn" href="/prohodi/${pass.slug}/">${I18N.esc(pass.title[0].toUpperCase() + pass.title.slice(1))} →</a>`).join('')}` : ''}

@@ -240,6 +240,10 @@ function snapshot(page, data, today) {
     const mean = shown.reduce((sum, i) => sum + daily.temperature_2m_max[i], 0) / shown.length;
     summary += S.normal(mean - normal >= 2 ? 2 : normal - mean >= 2 ? 0 : 1, I18N.monthName(lang, month), whole(normal));
   }
+  // the line at the top of the 10- and 14-day pages (Bulgarian, #cityLead): the summary and the snow of those days
+  const snowDays = shown.filter(i => ((daily.snowfall_sum || [])[i] || 0) >= 0.5);
+  const snowTotal = Math.round(shown.reduce((sum, i) => sum + ((daily.snowfall_sum || [])[i] || 0), 0));
+  page.lead = lang === 'bg' ? summary + (snowDays.length ? ` Сняг се очаква в ${snowDays.length} от дните${snowTotal >= 1 ? ` (общо около ${snowTotal} см)` : ''}.` : '') : '';
   // and whether the models agree on the days shown
   const sureText = CONFIDENCE.summary(data.spread, shown, lang,
     i => (i < 2 ? [text.today, text.tomorrow][i].toLowerCase() : longDay(daily.time[i])));
@@ -384,6 +388,7 @@ function fillSnow(html, values, lang) {
 
 // "Today here and in Sofia" (Bulgarian pages of cities abroad, build-europe.js): today and tomorrow in the city and
 // in Sofia, between <!-- volatile --> so that a new day is not a new lastmod
+const LEAD = /<!-- volatile --><p class="storm-intro city-lead" id="cityLead"[^>]*>[^<]*<\/p><!-- \/volatile -->/;
 const ABROAD_TABLE = /(<table class="kp-table" id="abroadTable">[\s\S]*?<tbody>)<!-- volatile -->[\s\S]*?<!-- \/volatile -->/;
 function fillAbroad(html, name, here, home) {
   const cell = (data, i) => {
@@ -433,6 +438,7 @@ function fillAbroad(html, name, here, home) {
       return open + snapshot(page, data.get(page.key), today) + close;
     });
     if (count !== 1) throw new Error(`${path.relative(ROOT, page.file)}: the forecast block was not found`);
+    if (page.lead && page.days >= 10 && !page.weekend) html = html.replace(LEAD, () => `<!-- volatile --><p class="storm-intro city-lead" id="cityLead" style="font-weight:600">${esc(page.lead)}</p><!-- /volatile -->`);
     if (ABROAD_TABLE.test(html)) html = fillAbroad(html, page.name, data.get(page.key), data.get(sofia.key));
     // the most snow of the places of the resort (the highest one) and the new snow there
     const top = page.snow && page.snow.filter(v => v.depth !== null).sort((a, b) => b.depth - a.depth)[0];
