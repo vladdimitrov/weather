@@ -559,7 +559,7 @@ function hubPage(lang, years, now) {
     lang,
     multi: true,
     indexed: INDEXED,
-    title: T.hubTitle,
+    title: typeof T.hubTitle === 'function' ? T.hubTitle(years) : T.hubTitle,
     description: esc(T.hubDescription(years.join(T.joiner))),
     image: ogImage(lang),
     jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/']]) + faq.json,
