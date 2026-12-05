@@ -152,8 +152,8 @@ def run_alerts(cfg, make_client, dry_run=False, sample=False, force=False, today
         if round(max_kp) >= min_kp and (dry_run or force or not host.already_published("-" + name)):
             level, scale = level_of(max_kp)
             peak = max(slots, key=lambda s: s[2])
-            img = render_storm(day, slots, max_kp, level, scale, label, out / name)
             when_word, page = ("днес", "dnes") if today else ("утре", "utre")
+            img = render_storm(day, slots, max_kp, level, scale, label, out / name, when_word)
             caption = (f"🧲 Магнитна буря {when_word} – {bg_date(day)}\n\n"
                        f"Очакван Kp до {round(max_kp)} – {level.lower()}{f' ({scale})' if scale else ''}.\n"
                        f"Най-силна активност: {peak[0]}–{peak[1]} ч.\n\n"
