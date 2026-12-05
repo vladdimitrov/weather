@@ -82,8 +82,12 @@ self.addEventListener('fetch', event => {
   }
 
   const key = sameOrigin ? request : offlineKey(url);
+  // Pages are asked again at the server every time (a cheap 304 when nothing changed): GitHub Pages lets
+  // the browser keep a page for 10 minutes, so after a deploy a visitor kept the old page, with the old
+  // ?v= addresses of the scripts, until a reload
+  const network = request.mode === 'navigate' ? fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(request);
   event.respondWith(
-    fetch(request)
+    network
       .then(response => {
         if (response.ok) {
           const copy = response.clone();
