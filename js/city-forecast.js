@@ -432,8 +432,8 @@
       day.title = text.hourly;
       const name = i === 0 ? text.today : i === 1 ? text.tomorrow
         : new Date(date + 'T12:00:00').toLocaleDateString(text.locale, { weekday: 'short', day: 'numeric' });
-      const dayCondition = sunnyCondition(forecast.daily.weather_code[i],
-        forecast.daily.sunshine_duration && forecast.daily.sunshine_duration[i], forecast.daily.daylight_duration && forecast.daily.daylight_duration[i]);
+      // the day follows the weather code (cloud cover), not the sunshine total, which can read 'sunny' on a grey day
+      const dayCondition = condition(forecast.daily.weather_code[i]);
       const rain = forecast.daily.precipitation_probability_max[i];
       const amount = forecast.daily.precipitation_sum[i];
       day.append(
