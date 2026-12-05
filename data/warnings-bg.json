@@ -1,4 +1,436 @@
 {
- "checked": "2026-12-05T02:02Z",
- "provinces": {}
+ "checked": "2026-12-05T10:33Z",
+ "provinces": {
+  "burgas": [
+   {
+    "level": "yellow",
+    "type": "wind",
+    "event": {
+     "bg": "Силен вятър, леден ден!",
+     "en": "Strong wind, ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "wind"
+    ]
+   }
+  ],
+  "dobrich": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "wind",
+    "event": {
+     "bg": "Силен вятър, леден ден!",
+     "en": "Strong wind, ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "wind"
+    ]
+   }
+  ],
+  "gabrovo": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "haskovo": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "kardzhali": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "kyustendil": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "lovech": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "montana": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "pazardzhik": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "pernik": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "pleven": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "plovdiv": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "razgrad": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "ruse": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "shumen": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "silistra": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "sliven": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "smolyan": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "sofia-city": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "sofia-province": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "stara-zagora": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "targovishte": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "varna": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "wind",
+    "event": {
+     "bg": "Силен вятър, леден ден!",
+     "en": "Strong wind, ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "wind"
+    ]
+   }
+  ],
+  "veliko-tarnovo": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "vidin": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "vratsa": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "yambol": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "bg": "Леден ден!",
+     "en": "Ice day!"
+    },
+    "onset": "2026-12-06T00:00:01+02:00",
+    "expires": "2026-12-07T00:00:00+02:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ]
+ }
 }
