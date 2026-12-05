@@ -162,7 +162,9 @@ function renderDayCards() {
     const day = new Date(date + "T12:00:00");
     const name = day.toLocaleDateString(language, { weekday: "short" });
     const shortDate = date.slice(5).split("-").reverse().join(".");
-    const sky = daily.sunshine_duration && daily.daylight_duration && WeatherIcons.skyFromSun ? WeatherIcons.skyFromSun(daily.sunshine_duration[i], daily.daylight_duration[i]) : null;
+    // the day's icon and text follow the cloud cover and the weather code, not the sunshine: the sunshine total can read
+    // 'sunny' on a day that is grey all day (Sofia, 5 Dec 2026: 'Ясно' under a solid overcast); the hourly table still uses it
+    const sky = null;
     const icons = getDailyWeatherIcons(daily.cloudcover_mean[i], daily.precipitation_sum[i], daily.temperature_2m_mean[i], daily.weather_code[i], sky);
     const chance = daily.precipitation_probability_max && daily.precipitation_probability_max[i];
     const amount = daily.precipitation_sum[i];
