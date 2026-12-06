@@ -18,6 +18,8 @@
   // when the models are split on the weather symbol, the one with the finer grid wins
   const PRIORITY = ['icon_seamless', 'ecmwf_ifs', 'gfs_seamless'];
 
+  const SNOW = new Set([71, 73, 75, 77, 85, 86]);
+
   const group = code => {
     if (code === null || code === undefined) return null;
     if (code <= 0) return 0;
@@ -82,6 +84,18 @@
       const series = (/^wind_gusts/.test(base) ? GUST_MODELS : MODELS).map(model => source[base + '_' + model] || null);
       const length = (source.time || series.find(Boolean) || []).length;
       out[base] = Array.from({ length }, (_, i) => pick(base, series.map(s => (s ? s[i] : null))));
+      // Light snow that only some models see (a median of 0 mm hides it): how many models say snow
+      // (weather symbol 71-77, 85, 86) and the highest chance of precipitation of any model
+      if (base === 'weather_code' && source.time) {
+        const codes = MODELS.map(model => source['weather_code_' + model] || null);
+        out.snow_models = Array.from({ length }, (_, i) => codes.filter(s => s && SNOW.has(s[i])).length);
+      }
+      if (base === 'precipitation_probability') {
+        out.precipitation_probability_max = Array.from({ length }, (_, i) => {
+          const list = series.map(s => (s ? s[i] : null)).filter(v => typeof v === 'number');
+          return list.length ? Math.max(...list) : null;
+        });
+      }
       if (spread && /^(temperature|precipitation_sum|wind)/.test(base)) {
         spread[base] = { min: [], max: [] };
         for (let i = 0; i < length; i++) {
