@@ -10,6 +10,11 @@
 // The dates are the ones of the Labour Code (art. 154), from Nager.Date (holidays-BG.json, refreshed by
 // build-pages.js). Days off that the Council of Ministers adds (bridge days worked off on a Saturday) are NOT
 // invented: COUNCIL below says, per year, whether the decision is known.
+// The weather of the next long weekend (Dec 2026): when it starts within 10 days, /praznici/ gets a table
+// "Времето за Коледа (24 – 28 декември)" written here, so Google sees it (before, the numbers came only in the
+// browser, js/holiday-weather.js). Median of the models of js/forecast-core.js, Open-Meteo through the day's
+// cache (OmCache), between <!-- volatile --> marks; the forecast workflow runs this script every day. When
+// Open-Meteo does not answer, the block of the day before stays if it is for the same days.
 // Run after build-pages.js: node .github/scripts/build-praznici.js, then build-forecast.js and build-sitemap.js.
 const fs = require('fs');
 const path = require('path');
@@ -17,6 +22,8 @@ const I18N = require('./i18n.js');
 const { page, write, VERSION, daysOff, FIXED } = require('./build-pages.js');
 const PLACES = require('./places.js');
 const { TXT } = require('./text-pages.js');
+const vm = require('vm');
+const OmCache = require('./om-cache.js');
 
 const ROOT = process.cwd();
 const HOLIDAYS = JSON.parse(fs.readFileSync(path.join(__dirname, 'holidays-BG.json'), 'utf8'));
@@ -240,11 +247,11 @@ ${COUNCIL[year] === null ? `    <section class="info-card holiday-pending">
       <p><strong>${PENDING}.</strong> Министерският съвет определя с решение допълнителните почивни дни (мостове), които се отработват в събота. За ${year} г. такова решение още не е публикувано, затова по-долу са само дните по Кодекса на труда (чл. 154), без мостове и без отработване. Страницата ще бъде допълнена след решението.</p>
     </section>
 ` : ''}
-    <section class="info-card holiday-upcoming" id="upcoming" data-holiday-next data-holidays="${esc(JSON.stringify(holidayDates))}" data-places="${esc(placeJson(BIG))}" hidden>
+${main && UPCOMING ? UPCOMING : `    <section class="info-card holiday-upcoming" id="upcoming" data-holiday-next data-holidays="${esc(JSON.stringify(holidayDates))}" data-places="${esc(placeJson(BIG))}" hidden>
       <h2>Времето за най-близкия празник</h2>
       <div class="holiday-forecast"></div>
     </section>
-
+`}
     <section class="info-card" id="y${year}">
       <h2>Официални празници и почивни дни през ${year} г.</h2>
       <div class="table-scroll">
@@ -284,7 +291,7 @@ ${months.map(({ m, work: w, off }) => `          <tr><td>${I18N.monthName('bg', 
 ${questions.map(([qq, a]) => `      <h3>${esc(qq)}</h3>\n      <p>${esc(a)}</p>`).join('\n')}
     </section>
 
-    <p class="storm-updated">Източник на празниците: <a href="https://date.nager.at/" target="_blank" rel="noopener">Nager.Date</a>, проверено на ${NOW.getDate()}.${String(NOW.getMonth() + 1).padStart(2, '0')}.${NOW.getFullYear()}.</p>`,
+    <p class="storm-updated">Източник на празниците: <a href="https://date.nager.at/" target="_blank" rel="noopener">Nager.Date</a><!-- volatile -->, проверено на ${NOW.getDate()}.${String(NOW.getMonth() + 1).padStart(2, '0')}.${NOW.getFullYear()}<!-- /volatile -->.</p>`,
     questions,
     other
   };
@@ -383,6 +390,103 @@ ${extra}  <script>location.replace(${JSON.stringify(to)} + location.search + loc
 `);
 }
 
+
+// ---------- the weather of the next long weekend, written into the page ----------
+const UP_DAYS = 10;   // the block appears when the long weekend starts at most this many days ahead
+const UP_START = '<!-- holiday-forecast -->';
+const UP_END = '<!-- /holiday-forecast -->';
+const API = 'https://api.open-meteo.com/v1/forecast';
+const browser = { window: {}, console, document: { documentElement: { lang: 'bg' } } };
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'js/forecast-core.js'), 'utf8'), browser);
+const Core = browser.window.ForecastCore;
+const sofiaToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Sofia' }).format(new Date());
+const addDays = (iso, n) => { const d = parse(iso); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const degrees = v => `${v < 0 ? '−' : ''}${Math.abs(Math.round(v))}°`;
+const occasion = reasons => (/Рождество|Бъдни/.test(reasons) ? 'Коледа' : /Нова година/.test(reasons) ? 'Нова година' : /Великден/.test(reasons) ? 'Великден' : 'дългия уикенд');
+
+function nextLongWeekend(today) {
+  const limit = addDays(today, UP_DAYS);
+  for (const year of YEARS) {
+    const run = yearData(year).long.find(r => r[r.length - 1].date >= today && r[0].date <= limit);
+    if (run) return run;
+  }
+  return null;
+}
+
+// '' when no long weekend is near, null when Open-Meteo did not answer
+async function upcomingBlock(today) {
+  const run = nextLongWeekend(today);
+  if (!run) return '';
+  const from = run[0].date, to = run[run.length - 1].date;
+  const last = addDays(today, 15);
+  const dates = run.map(day => day.date).filter(date => date >= today && date <= last);
+  const urls = [...BIG, ...GO[SEASON(parse(from).getUTCMonth())].weather];
+  const places = urls.map(place);
+  const url = `${API}?latitude=${places.map(p => p.lat).join(',')}&longitude=${places.map(p => p.lon).join(',')}` +
+    `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum&forecast_days=16&timezone=Europe%2FSofia&models=${Core.MODELS.join(',')}`;
+  let answers;
+  try {
+    const json = await OmCache.json(url, async () => {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`Open-Meteo answered ${response.status}`);
+      return response.json();
+    });
+    answers = (Array.isArray(json) ? json : [json]).map(answer => Core.collapse(answer).daily);
+    if (answers.length !== places.length) throw new Error(`${answers.length} answers for ${places.length} places`);
+  } catch (error) {
+    console.log(`Holiday forecast: ${error.message}; the page keeps the block it has.`);
+    return null;
+  }
+  const reasons = [...new Set(run.filter(day => day.holiday).flatMap(day => day.holiday.split('; ')))].join('; ');
+  const name = occasion(reasons);
+  const value = (daily, key, date) => { const i = daily.time.indexOf(date); return i < 0 ? null : daily[key][i]; };
+  const cell = (daily, date) => {
+    const max = value(daily, 'temperature_2m_max', date), min = value(daily, 'temperature_2m_min', date);
+    if (typeof max !== 'number' || typeof min !== 'number') return '<td>–</td>';
+    const rain = value(daily, 'precipitation_sum', date), snow = value(daily, 'snowfall_sum', date);
+    const fall = snow >= 1 ? ` <span class="hf-rain">${Math.round(snow)} см сняг</span>` : rain >= 1 ? ` <span class="hf-rain">${Math.round(rain)} мм</span>` : '';
+    return `<td>${degrees(max)} <span class="hf-min">/ ${degrees(min)}</span>${fall}</td>`;
+  };
+  const rows = places.map((p, i) => `          <tr><td><a href="${p.url}">${esc(p.name.bg)}</a></td>${dates.map(date => cell(answers[i], date)).join('')}</tr>`).join('\n');
+  // one sentence for people and for the snippet: Sofia and the snow in the resorts
+  const sofia = answers[0];
+  const highs = dates.map(d => value(sofia, 'temperature_2m_max', d)).filter(v => typeof v === 'number');
+  const lows = dates.map(d => value(sofia, 'temperature_2m_min', d)).filter(v => typeof v === 'number');
+  const snowAt = places.map((p, i) => ({ p, cm: Math.round(dates.reduce((sum, d) => sum + (value(answers[i], 'snowfall_sum', d) || 0), 0)) }))
+    .filter(x => x.cm >= 1 && !BIG.includes(x.p.url));
+  const summary = highs.length ? `В София: от ${degrees(Math.min(...lows))} нощем до ${degrees(Math.max(...highs))} денем.${snowAt.length ? ` Нов сняг: ${snowAt.map(x => `${esc(x.p.name.bg)} ${x.cm} см`).join(', ')}.` : ''}` : '';
+  const partial = dates.length < run.length ? ' Последните дни още са извън прогнозата (16 дни) и ще се добавят.' : '';
+  return `${UP_START}<!-- volatile -->
+    <section class="info-card holiday-upcoming" id="upcoming" data-from="${from}" data-to="${to}">
+      <h2>Времето за ${name} (${dm(from)} – ${dm(to)})</h2>
+      <p>${days(run.length)} почивка: ${dmShort(from)} – ${dmShort(to)}. ${summary}</p>
+      <div class="table-scroll">
+      <table class="kp-table">
+        <thead><tr><th>Град / курорт</th>${dates.map(d => `<th>${dmShort(d)}</th>`).join('')}</tr></thead>
+        <tbody>
+${rows}
+        </tbody>
+      </table>
+      </div>
+      <p class="storm-updated">Прогноза от ${dm(today)}: медиана на моделите ECMWF, ICON и GFS (Open-Meteo), максимална / минимална температура, валеж от 1 мм и нов сняг. Обновява се всяка сутрин.${partial}</p>
+    </section>
+<!-- /volatile -->${UP_END}
+`;
+}
+
+let UPCOMING = '';
+
+(async function main() {
+  const today = process.env.WP_TODAY || sofiaToday();  // WP_TODAY=2026-12-20: a test on another day
+  UPCOMING = await upcomingBlock(today);
+  if (UPCOMING === null) {
+    const file = path.join(ROOT, 'praznici', 'index.html');
+    const old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+    const i = old.indexOf(UP_START), j = old.indexOf(UP_END);
+    const run = nextLongWeekend(today);
+    const kept = i >= 0 && j > i ? old.slice(i, j + UP_END.length) + '\n' : '';
+    UPCOMING = run && kept.includes(`data-from="${run[0].date}"`) ? kept : '';
+  }
 const years = YEARS.slice(YEARS.indexOf(CURRENT));
 const datas = Object.fromEntries(years.map(y => [y, dataFor(y)]));
 years.forEach(year => {
@@ -399,4 +503,5 @@ moved('holliday_calendar', '/praznici/', `  <script>
     } catch (e) { /* storage blocked */ }
   </script>
 `);
-console.log(`Wrote /praznici/ (${CURRENT}), ${years.slice(1).map(y => `/praznici/${y}/`).join(', ')}, the calendar files and the pages of the old addresses.`);
+console.log(`Wrote /praznici/ (${CURRENT}), ${years.slice(1).map(y => `/praznici/${y}/`).join(', ')}, the calendar files and the pages of the old addresses${UPCOMING ? ', with the forecast of the next long weekend' : ''}.`);
+})();
