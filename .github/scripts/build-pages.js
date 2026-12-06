@@ -798,12 +798,18 @@ ${holidayRows(daysOff(data[i], year), year, lang)}
       </table>
     </section>`).join('\n');
   const checked = localDate(lang, new Date().toISOString().slice(0, 10), { day: 'numeric', month: 'long', year: 'numeric' });
+  // Dec 2026: foreigners search the date of Easter in Bulgaria ("pasqua 2027 bulgaria", "feestdagen bulgarije");
+  // the Orthodox Easter differs from theirs, so its dates lead the title (the next one) and the description (both)
+  const easter = data.map(list => (list.find(h => h.name === 'Easter Sunday') || {}).date).filter(Boolean);
+  const today = new Date().toISOString().slice(0, 10);
+  const easterText = date => localDate(lang, date, { day: 'numeric', month: 'long', year: 'numeric' });
+  const nextEaster = easter.find(date => date >= today) || easter[easter.length - 1];
   return page({
     url: '/praznici/',
     lang,
     multi: true,
-    title: T.holidaysTitle(years[0], years[1]),
-    description: T.holidaysDescription(years[0], years[1]),
+    title: T.holidaysTitle(years[0], years[1], easterText(nextEaster)),
+    description: T.holidaysDescription(years[0], years[1], easter.map(easterText).join(' ' + ({ en: 'and', de: 'und', it: 'e', es: 'y', fr: 'et', nl: 'en' })[lang] + ' ')),
     body: `    <h1>${T.holidaysH1(years[0], years[1])}</h1>
     <p class="storm-intro">${T.holidaysIntro}</p>
     <p class="city-actions">${years.map(year => `<a class="btn" href="#y${year}">${year}</a>`).join(' ')} <a class="btn" href="${lang === 'bg' ? '/praznici/darzhavi/' : '/holliday_calendar/'}">${T.holidaysOther}</a>${lang === 'bg' ? years.map(year => ` <a class="btn" href="/praznici/pochivni-dni-${year}/">Почивни дни ${year}</a>`).join('') : ''}</p>
