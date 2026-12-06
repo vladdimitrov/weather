@@ -14,6 +14,11 @@
 //   - the numbers of today and tomorrow in the description of a city page (data-description)
 //   - the numbers of the day in the title of a ski resort or a seaside place (data-title)
 //   - the year in the footer
+// Exception: a page whose main content is the forecast (it has #cityForecast) gets a new <lastmod> at
+// least every FORECAST_DAYS days even when nothing else changed, because its forecast is then really for
+// other days. Google had kept the copy of 20 Nov of /vremeto/bansko/10-dni/ until December, when its
+// 10 days were over, and the resort pages fell from position ~10 to ~25 (Search Console, 29 Nov - 5 Dec 2026).
+// Not every day: a date that moves every day is not trusted.
 // Run it after the generators (the daily workflow runs it after build-forecast.js and build-storms.js).
 const fs = require('fs');
 const path = require('path');
@@ -25,6 +30,8 @@ const SITEMAP = path.join(ROOT, 'sitemap.xml');
 const HASHES = path.join(__dirname, 'sitemap-hashes.json');
 const SEED = process.argv.includes('--seed');
 const today = new Date().toISOString().slice(0, 10);
+const FORECAST_DAYS = 7;
+const daysSince = date => Math.round((Date.parse(today) - Date.parse(date)) / 86400000);
 
 function walk(dir, found = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -62,7 +69,7 @@ function indexable(file) {
   const canonical = (head.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
   if (canonical !== SITE + url) return null;
   if (/<meta http-equiv="refresh"/i.test(head) || /<meta name="robots" content="[^"]*noindex/i.test(head)) return null;
-  return { url, hash: crypto.createHash('sha1').update(content(html)).digest('hex').slice(0, 16) };
+  return { url, forecast: /id="cityForecast"/.test(html), hash: crypto.createHash('sha1').update(content(html)).digest('hex').slice(0, 16) };
 }
 
 // Priority of a new page; pages already in the sitemap keep theirs
@@ -84,7 +91,8 @@ const hashes = fs.existsSync(HASHES) ? JSON.parse(fs.readFileSync(HASHES, 'utf8'
 const pages = walk(ROOT).map(indexable).filter(Boolean);
 const newHashes = {};
 let changed = 0;
-const entries = pages.map(({ url, hash }) => {
+let refreshed = 0;
+const entries = pages.map(({ url, hash, forecast }) => {
   newHashes[url] = hash;
   const before = old.get(url);
   let lastmod = before ? before.lastmod : today;
@@ -92,6 +100,10 @@ const entries = pages.map(({ url, hash }) => {
     if (hashes[url] || !before) changed++;
     // a page seen for the first time keeps the date it had in the sitemap
     if (hashes[url] || !before) lastmod = today;
+  }
+  if (!SEED && forecast && lastmod !== today && daysSince(lastmod) >= FORECAST_DAYS) {
+    lastmod = today;
+    refreshed++;
   }
   return { url, lastmod, priority: (before && before.priority) || priority(url) };
 });
@@ -122,5 +134,5 @@ ${entries.map(e => `
 `;
   fs.writeFileSync(SITEMAP, xml);
   const removed = [...old.keys()].filter(url => !newHashes[url]).length;
-  console.log(`sitemap.xml: ${entries.length} pages, ${changed} with new content (lastmod ${today}), ${removed} removed.`);
+  console.log(`sitemap.xml: ${entries.length} pages, ${changed} with new content and ${refreshed} forecast pages older than ${FORECAST_DAYS} days (lastmod ${today}), ${removed} removed.`);
 }
