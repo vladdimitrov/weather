@@ -3,6 +3,10 @@
 // from Bulgaria. Events are in sky-events.json (kept by hand, every event with its source, texts
 // in the seven languages); page texts are in text-nebeto.js. The Moon at each meteor peak is
 // computed by js/moon.js. A small script greys out events that have already happened.
+// Bulgarian page only: when a big meteor shower (ZHR 80 or more) peaks within 10 days, a block
+// "Ще се виждат ли <поток>?" with the cloud cover of the two nights around the peak in 5 cities
+// (Open-Meteo through the day's cache, like the full moon block of build-luna.js). It runs every day in
+// the forecast workflow; when Open-Meteo does not answer the page keeps the block of the day before.
 // Run from the repository root: node .github/scripts/build-nebeto.js [--sitemap]
 const fs = require('fs');
 const path = require('path');
@@ -12,9 +16,13 @@ const { NEBETO } = require('./text-nebeto.js');
 const { page, write, VERSION } = require('./build-pages.js');
 // Medallion icons from the forecast (js/weather-icons.js), drawn into the static HTML
 global.window = global.window || {};
+// weather-icons.js asks the page whether it has the premium look (2 Dec 2026); /nebeto/ has the old look
+global.document = global.document || { documentElement: { classList: { contains: () => false } } };
 require('../../js/weather-icons.js');
 const Icons = global.window.WeatherIcons;
 const EVENTS = require('./sky-events.json');
+const OmCache = require('./om-cache.js');
+const { PLACES } = require('./places.js');
 
 const ROOT = process.cwd();
 const ZONE = 'Europe/Sofia';
@@ -50,7 +58,81 @@ function moonCondition(T, date) {
   return `${lit}% (${verdict})`;
 }
 
-function nebetoPage(lang) {
+// ---------- will the meteor shower be visible? (Bulgarian page) ----------
+const CLOUD_CITIES = ['sofia', 'plovdiv', 'varna', 'burgas', 'ruse'].map(slug => {
+  const place = PLACES.find(p => p.url === `/vremeto/${slug}/`);
+  if (!place) throw new Error(`build-nebeto.js: no place ${slug}`);
+  return { url: place.url, name: place.name.bg, lat: place.lat, lon: place.lon };
+});
+const SHOWER_DAYS = 10;   // the block appears when the peak is at most this many days ahead
+const SHOWER_MIN_ZHR = 80; // only the big showers (Geminids, Quadrantids, Perseids)
+const CLOUD_START = '<!-- meteor-visibility --><!-- volatile -->';
+const CLOUD_END = '<!-- /volatile --><!-- /meteor-visibility -->';
+const day = date => { const p = parts(date); return Date.UTC(p.year, p.month - 1, p.day); };
+const isoDay = ms => new Date(ms).toISOString().slice(0, 10);
+const dayMonth = ms => new Intl.DateTimeFormat('bg-BG', { timeZone: 'UTC', day: 'numeric', month: 'long' }).format(new Date(ms + 12 * 3600000));
+
+function nextShower(now) {
+  return EVENTS.meteors.find(m => Number(m.zhr.value) >= SHOWER_MIN_ZHR && day(m.max) >= day(now) - 86400000 &&
+    day(m.max) - day(now) <= SHOWER_DAYS * 86400000) || null;
+}
+
+// '' when no big shower is near, null when Open-Meteo did not answer (the page keeps its block)
+async function showerBlock(now) {
+  const m = nextShower(now);
+  if (!m) return '';
+  const peak = day(m.max);
+  const ahead = Math.round((peak - day(now)) / 86400000);
+  const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + CLOUD_CITIES.map(c => c.lat).join(',') + '&longitude=' + CLOUD_CITIES.map(c => c.lon).join(',') +
+    `&hourly=cloud_cover&timezone=Europe%2FSofia&past_days=1&forecast_days=${Math.min(16, Math.max(1, ahead) + 3)}`;
+  let json;
+  try {
+    json = await OmCache.json(url, async () => {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`Open-Meteo answered ${response.status}`);
+      return response.json();
+    });
+  } catch (error) {
+    console.log(`Meteor shower visibility: ${error.message}; the page keeps the block it has.`);
+    return null;
+  }
+  const answers = Array.isArray(json) ? json : [json];
+  if (answers.length !== CLOUD_CITIES.length) return null;
+  // the night before the day of the peak and the night of that day (Sofia dates), 21:00-05:00
+  const nights = [peak - 86400000, peak];
+  const hoursOf = night => [21, 22, 23].map(h => `${isoDay(night)}T${h}:00`)
+    .concat([0, 1, 2, 3, 4, 5].map(h => `${isoDay(night + 86400000)}T0${h}:00`));
+  const verdict = mean => (mean < 30 ? ['ясно', 'добри условия'] : mean < 70 ? ['разкъсана облачност', 'на моменти'] : ['облачно', 'малък шанс']);
+  const cell = (answer, night) => {
+    const index = new Map(answer.hourly.time.map((t, i) => [t, i]));
+    const hours = hoursOf(night).filter(t => index.has(t) && typeof answer.hourly.cloud_cover[index.get(t)] === 'number');
+    if (hours.length < 7) return '<td>–</td>';
+    const values = hours.map(t => answer.hourly.cloud_cover[index.get(t)]);
+    const mean = Math.round(values.reduce((a, b) => a + b, 0) / values.length);
+    const best = hours[values.indexOf(Math.min(...values))].slice(11, 16);
+    const [word, sentence] = verdict(mean);
+    return `<td><strong>${word}</strong> · ${mean}%<br><span class="storm-updated">${sentence}${mean >= 30 ? `; най-ясно около ${best} ч.` : ''}</span></td>`;
+  };
+  const rows = CLOUD_CITIES.map((city, i) => `          <tr><td><a href="${city.url}">${city.name}</a></td>${nights.map(n => cell(answers[i], n)).join('')}</tr>`).join('\n');
+  const name = m.name.bg.endsWith('и') ? m.name.bg + 'те' : m.name.bg;  // Геминиди -> Геминидите
+  return `${CLOUD_START}
+    <section class="info-card" id="shte-se-vidyat-li">
+      <h2>Ще се виждат ли ${esc(name)}?</h2>
+      <p>Максимумът на ${esc(name)} е на ${dateText('bg', m.max)}${m.dateOnly ? '' : ` около ${clock(m.max)} ч`}. Осветеност на Луната: ${moonCondition(NEBETO.bg, m.max)}. Най-много метеори се виждат след полунощ, когато радиантът е високо, далеч от градските светлини и с поглед нагоре, без телескоп. Средна облачност от 21:00 до 05:00 ч. в двете нощи около максимума:</p>
+      <div class="table-scroll">
+      <table class="kp-table">
+        <thead><tr><th>Град</th>${nights.map(n => `<th>Нощта ${dayMonth(n)} → ${dayMonth(n + 86400000)}</th>`).join('')}</tr></thead>
+        <tbody>
+${rows}
+        </tbody>
+      </table>
+      </div>
+      <p class="storm-updated">По прогнозата на Open-Meteo, обновява се всяка сутрин.${ahead > 5 ? ' Максимумът е след повече от 5 дни, затова прогнозата е ориентировъчна и ще се уточнява.' : ''} Почасовата облачност е в прогнозата на всеки град.</p>
+    </section>
+${CLOUD_END}`;
+}
+
+function nebetoPage(lang, shower = '') {
   const T = NEBETO[lang];
   const url = '/nebeto/';
   const kmFormat = new Intl.NumberFormat(I18N.LOCALE[lang]);
@@ -101,7 +183,7 @@ function nebetoPage(lang) {
     <p class="storm-intro">${T.intro}</p>
     <p id="skyPlace" class="storm-updated" style="margin:6px auto 14px;max-width:900px;padding:0 16px;text-align:center"></p>
     <p class="city-actions"><a class="btn" href="${L(lang, '/luna/')}">${T.calBtn}</a> <a class="btn" href="/magnitni-buri/">${T.stormsBtn}</a></p>
-
+${lang === 'bg' && shower ? shower + '\n' : ''}
     <section class="info-card" id="meteorni-potoci">
       ${head('meteor', T.meteorH)}
       <p>${T.meteorText}</p>
@@ -163,8 +245,18 @@ ${supermoonRows}
   });
 }
 
-I18N.LANGS.forEach(lang => write(L(lang, '/nebeto/').slice(1), nebetoPage(lang)));
-console.log(`Wrote /nebeto/ in ${I18N.LANGS.length} languages (${EVENTS.meteors.length} meteor showers, ${EVENTS.eclipses.length} eclipse, ${EVENTS.supermoons.length} supermoons).`);
+(async function run() {
+  let shower = await showerBlock(new Date());
+  if (shower === null) {
+    const file = path.join(ROOT, 'nebeto', 'index.html');
+    const old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+    const i = old.indexOf(CLOUD_START), j = old.indexOf(CLOUD_END);
+    shower = i >= 0 && j > i ? old.slice(i, j + CLOUD_END.length) : '';
+  }
+  I18N.LANGS.forEach(lang => write(L(lang, '/nebeto/').slice(1), nebetoPage(lang, shower)));
+  console.log(`Wrote /nebeto/ in ${I18N.LANGS.length} languages (${EVENTS.meteors.length} meteor showers, ${EVENTS.eclipses.length} eclipse, ${EVENTS.supermoons.length} supermoons)${shower ? ', with the cloud block of the next meteor shower' : ''}.`);
+  OmCache.report && OmCache.report('build-nebeto.js');
+})();
 
 if (process.argv.includes('--sitemap')) {
   const today = new Date().toISOString().slice(0, 10);
