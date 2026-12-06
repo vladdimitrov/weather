@@ -117,7 +117,7 @@ function updateHourlyForecast(selectedDate) {
 
       let i = 0;
       let allWeatherCodes = []; // Declare weatherCodes here
-      let allSunshines = [], allIsDays = [];
+      let allSunshines = [], allIsDays = [], allSnowModels = [], allProbMax = [];
       while (allTimes.length < hours) {
         let currentDate;
         
@@ -152,7 +152,7 @@ function updateHourlyForecast(selectedDate) {
         const totalDataPoints = days * dataPointsPerDay;
         let times, temperatures, cloudcovers, precipitations, precipitationProbabilities, windspeeds, gusts;
         let weatherCodes; // Declare weatherCodes here
-        let sunshines, isDays;
+        let sunshines, isDays, snowModels, probMax;
         if (parsedInterval <= 30) {
           times = hourlyData.minutely_15.time.slice(0, Math.min(totalDataPoints, hourlyData.minutely_15.time.length));
           temperatures = hourlyData.minutely_15.temperature_2m.slice(0, Math.min(totalDataPoints, hourlyData.minutely_15.temperature_2m.length));
@@ -164,6 +164,7 @@ function updateHourlyForecast(selectedDate) {
           weatherCodes = hourlyData.minutely_15.weather_code ? hourlyData.minutely_15.weather_code.slice(0, Math.min(totalDataPoints, hourlyData.minutely_15.weather_code.length)) : Array(times.length).fill(0);
           sunshines = hourlyData.minutely_15.sunshine_duration ? hourlyData.minutely_15.sunshine_duration.slice(0, totalDataPoints) : Array(times.length).fill(null);
           isDays = hourlyData.minutely_15.is_day ? hourlyData.minutely_15.is_day.slice(0, totalDataPoints) : Array(times.length).fill(null);
+          snowModels = []; probMax = [];
         } else {
           times = hourlyData.hourly.time.slice(0, Math.min(totalDataPoints, hourlyData.hourly.time.length));
           temperatures = hourlyData.hourly.temperature_2m.slice(0, Math.min(totalDataPoints, hourlyData.hourly.temperature_2m.length));
@@ -175,6 +176,8 @@ function updateHourlyForecast(selectedDate) {
           weatherCodes = hourlyData.hourly.weather_code ? hourlyData.hourly.weather_code.slice(0, Math.min(totalDataPoints, hourlyData.hourly.weather_code.length)) : Array(times.length).fill(0);
           sunshines = hourlyData.hourly.sunshine_duration ? hourlyData.hourly.sunshine_duration.slice(0, totalDataPoints) : Array(times.length).fill(null);
           isDays = hourlyData.hourly.is_day ? hourlyData.hourly.is_day.slice(0, totalDataPoints) : Array(times.length).fill(null);
+          snowModels = hourlyData.hourly.snow_models || [];
+          probMax = hourlyData.hourly.precipitation_probability_max || [];
         }
         
         for (let j = 0; j < times.length; j++) {
@@ -193,6 +196,8 @@ function updateHourlyForecast(selectedDate) {
             allWeatherCodes.push(weatherCodes[j]); // Corrected: push to allWeatherCodes
             allSunshines.push(sunshines[j]);
             allIsDays.push(isDays[j]);
+            allSnowModels.push(snowModels[j] || 0);
+            allProbMax.push(probMax[j]);
             totalHours++;
           }
         }
@@ -218,14 +223,17 @@ function updateHourlyForecast(selectedDate) {
         const cloudcover = allCloudcovers[i];
         const precipitation = allPrecipitations[i];
         // Set precipitation probability to 0 if cloudcover is 0
-        const precipitationProbability = cloudcover === 0 ? 0 : allPrecipitationProbabilities[i] || 0;
+        const temperature = allTemperatures[i];
+        // The median of the models says 0 mm, but a model sees snow: light snow is possible (flurries the median hides)
+        const snowPossible = !(allPrecipitations[i] > 0) && allSnowModels[i] > 0 && temperature <= 1;
+        const precipitationProbability = snowPossible ? Math.max(allPrecipitationProbabilities[i] || 0, allProbMax[i] || 0)
+          : cloudcover === 0 ? 0 : allPrecipitationProbabilities[i] || 0;
         const windspeed = allWindspeeds[i];
         const gust = allGusts[i];
-        const temperature = allTemperatures[i]; // Get temperature for hourly forecast
         const weatherCode = allWeatherCodes[i]; // Use allWeatherCodes here
         // sunshine_duration is per data point: 15 minutes in the 15/30 minute tables, an hour otherwise
         const sky = allIsDays[i] === 0 || !WeatherIcons.skyFromSun ? null : WeatherIcons.skyFromSun(allSunshines[i], stepMinutes <= 30 ? 900 : 3600);
-        const weatherIcon = getWeatherIcon(cloudcover, precipitation, temperature, sky);
+        const weatherIcon = getWeatherIcon(cloudcover, precipitation, temperature, sky, snowPossible);
         // Create precipitation probability bar for print view
         const precipProbBar = createPrecipProbabilityBar(precipitationProbability);
         
@@ -291,12 +299,15 @@ function isThunderstorm(weatherCode) {
 }
 
 // sky: 'sun' or 'cloudSun' when the sunshine of the period says so (WeatherIcons.skyFromSun), else null
-function getWeatherIcon(cloudcover, precipitation, temperature, sky) {
+function getWeatherIcon(cloudcover, precipitation, temperature, sky, snowPossible) {
   let icons = [];
   
   // Snow icon if there's precipitation and temperature is at or below 0°C
   if (precipitation > 0 && temperature <= 0) {
     icons.push(WeatherIcons.medal('snow', _t('iconSnow')));
+  }
+  else if (snowPossible) {
+    icons.push(WeatherIcons.medal('snow', _t('iconSnowPossible')));
   }
   // Rain icon if there's precipitation and temperature is above 0°C
   else if (precipitation > 0 && temperature > 0) {
