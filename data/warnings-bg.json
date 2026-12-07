@@ -1,48 +1,7 @@
 {
- "checked": "2026-12-06T17:47Z",
+ "checked": "2026-12-07T00:06Z",
  "provinces": {
-  "burgas": [
-   {
-    "level": "yellow",
-    "type": "wind",
-    "event": {
-     "bg": "Силен вятър, леден ден!",
-     "en": "Strong wind, ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "wind"
-    ]
-   }
-  ],
   "dobrich": [
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "wind",
-    "event": {
-     "bg": "Силен вятър, леден ден!",
-     "en": "Strong wind, ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "wind"
-    ]
-   },
    {
     "level": "yellow",
     "type": "low-temperature",
@@ -62,19 +21,6 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
      "bg": "Студено!",
      "en": "Cold weather!"
     },
@@ -85,35 +31,7 @@
     ]
    }
   ],
-  "haskovo": [
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   }
-  ],
   "kardzhali": [
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
    {
     "level": "yellow",
     "type": "low-temperature",
@@ -133,19 +51,6 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
      "bg": "Студено!",
      "en": "Cold weather!"
     },
@@ -157,19 +62,6 @@
    }
   ],
   "lovech": [
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
    {
     "level": "yellow",
     "type": "low-temperature",
@@ -189,19 +81,6 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
      "bg": "Студено!",
      "en": "Cold weather!"
     },
@@ -213,19 +92,6 @@
    }
   ],
   "pazardzhik": [
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
    {
     "level": "yellow",
     "type": "low-temperature",
@@ -245,19 +111,6 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
      "bg": "Студено!",
      "en": "Cold weather!"
     },
@@ -269,19 +122,6 @@
    }
   ],
   "pleven": [
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
    {
     "level": "yellow",
     "type": "low-temperature",
@@ -301,19 +141,6 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
      "bg": "Студено!",
      "en": "Cold weather!"
     },
@@ -325,19 +152,6 @@
    }
   ],
   "razgrad": [
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
    {
     "level": "yellow",
     "type": "low-temperature",
@@ -357,19 +171,6 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
      "bg": "Студено!",
      "en": "Cold weather!"
     },
@@ -381,19 +182,6 @@
    }
   ],
   "shumen": [
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
    {
     "level": "yellow",
     "type": "low-temperature",
@@ -413,19 +201,6 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
      "bg": "Студено!",
      "en": "Cold weather!"
     },
@@ -437,19 +212,6 @@
    }
   ],
   "sliven": [
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
    {
     "level": "yellow",
     "type": "low-temperature",
@@ -469,19 +231,6 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
      "bg": "Студено!",
      "en": "Cold weather!"
     },
@@ -493,19 +242,6 @@
    }
   ],
   "sofia-city": [
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
    {
     "level": "yellow",
     "type": "low-temperature",
@@ -525,19 +261,6 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
      "bg": "Студено!",
      "en": "Cold weather!"
     },
@@ -549,19 +272,6 @@
    }
   ],
   "stara-zagora": [
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
    {
     "level": "yellow",
     "type": "low-temperature",
@@ -581,19 +291,6 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
      "bg": "Студено!",
      "en": "Cold weather!"
     },
@@ -601,34 +298,6 @@
     "expires": "2026-12-08T00:00:00+02:00",
     "types": [
      "low-temperature"
-    ]
-   }
-  ],
-  "varna": [
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "wind",
-    "event": {
-     "bg": "Силен вятър, леден ден!",
-     "en": "Strong wind, ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "wind"
     ]
    }
   ],
@@ -637,39 +306,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
      "bg": "Студено!",
      "en": "Cold weather!"
     },
     "onset": "2026-12-07T00:00:01+02:00",
     "expires": "2026-12-08T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   }
-  ],
-  "vidin": [
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]
@@ -680,39 +321,11 @@
     "level": "yellow",
     "type": "low-temperature",
     "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
      "bg": "Студено!",
      "en": "Cold weather!"
     },
     "onset": "2026-12-07T00:00:01+02:00",
     "expires": "2026-12-08T00:00:00+02:00",
-    "types": [
-     "low-temperature"
-    ]
-   }
-  ],
-  "yambol": [
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
-     "bg": "Леден ден!",
-     "en": "Ice day!"
-    },
-    "onset": "2026-12-06T00:00:01+02:00",
-    "expires": "2026-12-07T00:00:00+02:00",
     "types": [
      "low-temperature"
     ]

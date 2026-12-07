@@ -1,21 +1,6 @@
 {
- "checked": "2026-12-06T17:47Z",
+ "checked": "2026-12-07T00:06Z",
  "regions": {
-  "east-sterea": [
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για Βροχές",
-     "en": "Moderate Rain warning"
-    },
-    "onset": "2026-12-06T00:00:00+00:00",
-    "expires": "2026-12-07T00:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   }
-  ],
   "epirus": [
    {
     "level": "yellow",
@@ -28,36 +13,6 @@
     "expires": "2026-12-07T06:00:00+00:00",
     "types": [
      "low-temperature"
-    ]
-   }
-  ],
-  "kriti": [
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για Βροχές",
-     "en": "Moderate Rain warning"
-    },
-    "onset": "2026-12-06T00:00:00+00:00",
-    "expires": "2026-12-07T00:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   }
-  ],
-  "thessalia": [
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για έντονα φαινόμενα βροχής",
-     "en": "Moderate Rain warning"
-    },
-    "onset": "2026-12-06T00:00:00+00:00",
-    "expires": "2026-12-07T00:00:00+00:00",
-    "types": [
-     "rain"
     ]
    }
   ],
