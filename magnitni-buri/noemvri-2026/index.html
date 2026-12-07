@@ -71,6 +71,34 @@
       <p><strong>Това е архив за ноември 2026.</strong> Какво е сега: <a href="/magnitni-buri/dekemvri-2026/">магнитни бури през декември 2026</a> · <a href="/magnitni-buri/dnes/">магнитни бури днес</a> · <a href="/magnitni-buri/">Kp индекс в момента</a>.</p>
     </section>
     <p class="storm-intro">Магнитни бури през ноември 2026 г. по дни: магнитна буря (Kp 5 и повече) на 7, 8, 19 и 28 ноември, Kp до 5.3. За изминалите дни – измереният Kp индекс, за предстоящите – прогнозата на NOAA (обновено на 6 декември 2026 г.).</p>
+    <!-- today-panel:start -->
+    <link rel="stylesheet" href="/css/today-panel.css?v=1">
+    <section class="today-panel" id="todayPanel" aria-labelledby="todayPanelTitle" data-tiles="4">
+      <h2 id="todayPanelTitle">Днес в WeatherPulse</h2>
+      <div class="today-tiles">
+      <a class="today-tile" href="/weather/" data-tile="weather">
+        <span class="tp-label">Времето сега</span>
+        <span class="tp-value" data-value="weather" hidden></span>
+        <span class="tp-hint">Прогноза по часове →</span>
+      </a>
+      <a class="today-tile" href="/luna/" data-tile="moon">
+        <span class="tp-label">Луната днес</span>
+        <span class="tp-value" data-value="moon" hidden></span>
+        <span class="tp-hint">Лунен календар →</span>
+      </a>
+      <a class="today-tile" href="/vremeto/preduprezhdeniya/" data-tile="warnings">
+        <span class="tp-label">Предупреждения</span>
+        <span class="tp-value" data-value="warnings" hidden></span>
+        <span class="tp-hint">Кодове на НИМХ →</span>
+      </a>
+      <a class="today-tile" href="/vremeto/kachestvo-na-vazduha/" data-tile="air">
+        <span class="tp-label">Качество на въздуха</span>
+        <span class="tp-value" data-value="air" hidden></span>
+        <span class="tp-hint">По градове →</span>
+      </a>
+      </div>
+    </section>
+    <!-- today-panel:end -->
 
     <section class="info-card">
       <h2>Kp индекс по дни – ноември 2026</h2>
@@ -152,5 +180,8 @@
 <script src="/js/mobile-nav.js?v=27" defer></script>
 <script src="/js/language-selector.js?v=10" defer></script>
 <script src="/js/background-selector.js?v=6" defer></script>
+<script src="/js/forecast-core.js?v=6" defer></script>
+<script src="/js/moon.js?v=5" defer></script>
+<script src="/js/today-panel.js?v=1" defer></script>
 </body>
 </html>

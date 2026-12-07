@@ -101,6 +101,35 @@
     <p class="storm-intro" id="lunaIntroGeneric" hidden></p>
     <p id="lunaPlace" class="storm-updated" style="margin:6px auto 14px;max-width:900px;padding:0 16px;text-align:center"></p>
 
+    <!-- today-panel:start -->
+    <link rel="stylesheet" href="/css/today-panel.css?v=1">
+    <section class="today-panel" id="todayPanel" aria-labelledby="todayPanelTitle" data-tiles="4">
+      <h2 id="todayPanelTitle">Днес в WeatherPulse</h2>
+      <div class="today-tiles">
+      <a class="today-tile" href="/weather/" data-tile="weather">
+        <span class="tp-label">Времето сега</span>
+        <span class="tp-value" data-value="weather" hidden></span>
+        <span class="tp-hint">Прогноза по часове →</span>
+      </a>
+      <a class="today-tile" href="/magnitni-buri/" data-tile="kp">
+        <span class="tp-label">Kp индекс сега</span>
+        <span class="tp-value" data-value="kp" hidden></span>
+        <span class="tp-hint">Магнитни бури →</span>
+      </a>
+      <a class="today-tile" href="/vremeto/preduprezhdeniya/" data-tile="warnings">
+        <span class="tp-label">Предупреждения</span>
+        <span class="tp-value" data-value="warnings" hidden></span>
+        <span class="tp-hint">Кодове на НИМХ →</span>
+      </a>
+      <a class="today-tile" href="/vremeto/kachestvo-na-vazduha/" data-tile="air">
+        <span class="tp-label">Качество на въздуха</span>
+        <span class="tp-value" data-value="air" hidden></span>
+        <span class="tp-hint">По градове →</span>
+      </a>
+      </div>
+    </section>
+    <!-- today-panel:end -->
+
     <section class="info-card">
       <h2>Фази на Луната през януари 2026</h2>
       <div class="table-scroll">
@@ -217,5 +246,7 @@
 <script src="/js/luna-today.js?v=6" defer></script>
 <script src="/js/luna-local.js?v=2" defer></script>
 <script src="/js/moon-grid.js?v=4" defer></script>
+<script src="/js/forecast-core.js?v=6" defer></script>
+<script src="/js/today-panel.js?v=1" defer></script>
 </body>
 </html>

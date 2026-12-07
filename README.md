@@ -35,6 +35,8 @@ Static site hosted on **GitHub Pages**.
 | `za-saita/`, `poveritelnost/` | `build-static.js`: About and Privacy (texts in `text-static.js`) |
 | `en/`, `de/`, `it/`, `es/` (home), `<lang>/magnitni-buri/`, `<lang>/weather/`, `<lang>/maps/`, `<lang>/holliday_calendar/` | `build-main.js`: translations of the hand-written pages. Home and storms are translated completely; the forecast, maps and holiday pages get their own address, title, description (`text-main.js`), heading and menu, and their scripts translate the rest when the page opens. The Bulgarian pages are the templates; the texts are the ones the pages use in the browser (`homepageTranslations` in `index.html`, `PAGE` and `T` in `js/storm-page.js`, `navTexts` in `js/mobile-nav.js`) |
 
+The panel "Днес в WeatherPulse" (four tiles: the weather now, Kp, the Moon, the NIMH codes; the air quality instead of the page's own topic) is on `/magnitni-buri/` and its month pages, `/luna/`, its month pages and `/luna/pylnolunie/`: the HTML comes from `text-panel.js` (`build-main.js`, `build-storm-pages.js`, `build-luna.js`), the numbers from `js/today-panel.js`, the look from `css/today-panel.css`; see CLAUDE.md.
+
 Share images with today's values (`images/cards/`: passes, storms, air) are drawn three times a day by `tools/social` (`python main.py cards`, workflow `cards.yml`); the Share button on those pages is `js/share.js`.
 
 Change the script or its data file and run it again; changes made directly in the generated HTML are overwritten.
