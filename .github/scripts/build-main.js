@@ -20,6 +20,13 @@ const vm = require('vm');
 const I18N = require('./i18n.js');
 const APP_TEXT = require('./text-main.js');
 const TodayPanel = require('./text-panel.js');
+const Channels = require('./channels.js');
+// The block with the channels (channels.js) of a Bulgarian page, written again from the addresses in channels.js
+function refreshChannels(file, cls) {
+  const html = read(file);
+  const next = html.replace(Channels.MARKS, () => `    ${Channels.block(cls)}`);
+  if (next !== html) fs.writeFileSync(path.join(ROOT, file), next);
+}
 
 const ROOT = process.cwd();
 const SITE = 'https://weatherpulse.eu';
@@ -134,6 +141,7 @@ Object.entries(LOCAL_WORDS).forEach(([lang, words]) => Object.entries(words).for
 
 // ---- Home ----
 function home() {
+  refreshChannels('index.html', 'home-cities');
   const template = holidaysLinkBack(read('index.html'));
   const texts = evaluate(
     ['homepageTranslations', 'elements', 'titles'].map(name => declaration(template, name, 'index.html')).join('\n'),
@@ -197,10 +205,11 @@ function storms() {
   // The panel "Днес в WeatherPulse" (text-panel.js) of the Bulgarian page is written here too, and each translation
   // gets its own (a placeholder keeps the links of the template from being rewritten by common())
   const bgFile = 'magnitni-buri/index.html';
+  refreshChannels(bgFile, 'kp-forecast');
   const bgPage = read(bgFile).replace(TodayPanel.MARKS, () => TodayPanel.panel({ lang: 'bg', topic: 'storms' }));
   if (bgPage !== read(bgFile)) fs.writeFileSync(path.join(ROOT, bgFile), bgPage);
   // (the Bulgarian title and description with the Kp of the day sit between volatile marks: build-storms.js)
-  const template = holidaysLinkBack(read(bgFile)).replace(TodayPanel.MARKS, '<!--TODAY-PANEL-->').replace(KP_BLOCK, KP_EMPTY)
+  const template = holidaysLinkBack(read(bgFile)).replace(TodayPanel.MARKS, '<!--TODAY-PANEL-->').replace(Channels.MARKS, '').replace(KP_BLOCK, KP_EMPTY)
     .replace(/<!-- volatile -->(<title>[^<]*<\/title>|<meta (?:name="description"|property="og:(?:title|description)") content="[^"]*">)<!-- \/volatile -->/g, '$1');
   const script = read('js/storm-page.js');
   const { PAGE, T } = evaluate(`${declaration(script, 'PAGE', 'js/storm-page.js')}\n${declaration(script, 'T', 'js/storm-page.js')}`, ['PAGE', 'T']);
