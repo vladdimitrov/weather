@@ -20,6 +20,7 @@ const RO = require('./text-ro.js');
 TXT.ro = RO.TXT;
 RO.RESORTS.forEach(slug => { CITY_TEXT[slug].ro = RO.CITY[slug]; });
 const BG_ONLY = require('./text-extra.js').BG;
+const Agro = require('./agro.js');
 const { provinceOf } = require('./bg-provinces.js');
 // What the forecast of a city cannot show: a local wind the models with a 7–25 km grid miss
 const LOCAL_WIND = {
@@ -573,7 +574,7 @@ ${PLACES.weekendUrl(city.slug) ? `
       <a class="btn" href="/magnitni-buri/">${T.storms}</a>
       <a class="btn" href="${L(lang, '/luna/')}">${T.moon}</a>
     </p>
-
+${Agro.on(city.slug, lang) ? Agro.section(city, where) : ''}
 ${sunSection(city, lang)}
 ${climateSection(city, lang)}
 ${bestTimeSection(CLIMATE && CLIMATE.cities[city.slug], lang, where)}
@@ -588,7 +589,7 @@ ${nearbySection({ lat: city.lat, lon: city.lon, url: `/vremeto/${city.slug}/`, c
     </section>`,
     scripts: `<script src="/js/weather-icons.js?v=12" defer></script>
 <script src="/js/moon.js?v=${VERSION.moon}" defer></script>
-<script src="/js/city-forecast.js?v=${VERSION.cityForecast}" defer></script>\n<script src="/js/share.js?v=${VERSION.share}" defer></script>\n${SKI_POINTS[city.slug] || BG_SEA[city.slug] ? `<script src="/js/region-weather.js?v=${VERSION.regionWeather}" defer></script>\n` : ''}`
+<script src="/js/city-forecast.js?v=${VERSION.cityForecast}" defer></script>\n<script src="/js/share.js?v=${VERSION.share}" defer></script>\n${Agro.on(city.slug, lang) ? Agro.script() : ''}${SKI_POINTS[city.slug] || BG_SEA[city.slug] ? `<script src="/js/region-weather.js?v=${VERSION.regionWeather}" defer></script>\n` : ''}`
   });
 }
 
