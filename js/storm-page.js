@@ -527,6 +527,9 @@
       renderFlares();
     } catch (err) {
       console.error('Error loading solar flares:', err);
+      // no data: say so, as the other blocks do, instead of "loading" for ever
+      const box = $('stormFlares');
+      if (box && !data.flares) box.innerHTML = `<p>${t('noData')}</p>`;
     }
   }
 
