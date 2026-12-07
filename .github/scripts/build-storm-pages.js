@@ -18,6 +18,7 @@ const { page: basePage, write, VERSION } = require('./build-pages.js');
 const page = options => basePage({ premium: true, ...options });
 
 const DATA_FILE = path.join(__dirname, 'storms-data.json');
+const TodayPanel = require('./text-panel.js');
 const ONLY_BG = { lang: 'bg', multi: true, langs: ['bg'] };
 const esc = I18N.esc;
 // Same folder names as the Moon calendar (/luna/2026/noemvri/)
@@ -424,6 +425,7 @@ function monthPage(data, month) {
       <p><strong>Това е архив за ${name}.</strong> Какво е сега: <a href="${monthUrl(thisMonth + '-01')}">магнитни бури през ${monthTitle(thisMonth + '-01')}</a> · <a href="/magnitni-buri/dnes/">магнитни бури днес</a> · <a href="/magnitni-buri/">Kp индекс в момента</a>.</p>
     </section>` : ''}
     <p class="storm-intro">${intro}</p>
+    ${TodayPanel.panel({ lang: 'bg', topic: 'storms' })}
 ${nothing ? '' : `
     <section class="info-card">
       <h2>Kp индекс по дни – ${name}</h2>
@@ -439,7 +441,8 @@ ${days.map(d => `          <tr${Math.round(d.kp) >= 5 ? ' class="weekend"' : ''}
     </section>`}
     <p class="city-actions">${monthsOf(data).includes(prev.slice(0, 7)) ? `<a class="btn" href="${monthUrl(prev)}">← ${monthTitle(prev)}</a> ` : ''}${monthsOf(data).includes(next) ? `<a class="btn" href="${monthUrl(next + '-01')}">${monthTitle(next + '-01')} →</a>` : ''}</p>
 ${KP_WIDGET}
-${links(url, data)}`
+${links(url, data)}`,
+    scripts: TodayPanel.scripts(VERSION)
   });
 }
 

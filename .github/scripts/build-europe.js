@@ -77,12 +77,19 @@ Object.entries(BG_ONLY.abroad).forEach(([key, region]) => (region.places || []).
   if (slug && sea) SEA_POINT[`${key.split('/')[0]}/${slug}`] = sea;
 }));
 
-// Bulgarians abroad (Bulgarian pages only): the countries where the pages get the "Today here and in Sofia" block.
-// The other countries stay as they are, as a control group for the check on 7 December 2026 (CLAUDE.md).
+// Bulgarians abroad (Bulgarian pages only): every Bulgarian city page of a country has the "Today here and in Sofia"
+// block (the test of Nov 2026 ended on 7 December 2026, CLAUDE.md). ABROAD is the list of countries on
+// /europe/balgari-v-chuzhbina/ (where the Bulgarians live), not a limit of the block.
 const ABROAD = ['DE', 'NL', 'FR', 'AT', 'BE', 'ES', 'IT', 'GB', 'IE'];
 // The cities with the most impressions in Search Console (Nov 2026), in that order
 const POPULAR = [['germany', 'munich'], ['austria', 'vienna'], ['germany', 'frankfurt'], ['netherlands', 'the-hague'],
   ['netherlands', 'rotterdam'], ['france', 'bordeaux'], ['france', 'nice']];
+// Cities whose Bulgarian title and H1 also give the local name in Latin letters ("Времето в Хага (Den Haag) днес и
+// утре – прогноза на български"): Bulgarians abroad search "времето den haag", "времето münchen" (Dec 2026, owner).
+// Only where the local name (field 3 of europe-data.js) differs from the Bulgarian name: not "Берлин (Berlin)", not
+// Greek or Turkish names. Bulgarian pages only; the description is unchanged.
+const LOCAL_IN_TITLE = ['vienna', 'brussels', 'antwerp', 'bruges', 'prague', 'copenhagen', 'munich', 'cologne', 'rome', 'naples',
+  'florence', 'venice', 'the-hague', 'warsaw', 'lisbon', 'bucharest', 'belgrade', 'seville', 'gothenburg', 'geneva', 'lucerne', 'zurich'];
 const ABROAD_URL = '/europe/balgari-v-chuzhbina/';
 const HOME_CITIES = [['sofia', 'София'], ['plovdiv', 'Пловдив'], ['varna', 'Варна'], ['burgas', 'Бургас']];
 
@@ -97,8 +104,10 @@ const behind = hours => (hours === 1 ? '1 час' : `${hours} часа`);
 function timeDifference(zone, name) {
   const diff = offsetHours('Europe/Sofia') - offsetHours(zone);
   const where = /^[ВФвф]/.test(name) ? `във ${name}` : `в ${name}`;
-  if (!Number.isInteger(diff) || diff < 0) throw new Error(`time difference of ${zone}: ${diff}`);
+  if (!Number.isInteger(diff)) throw new Error(`time difference of ${zone}: ${diff}`);
   if (diff === 0) return `${where[0].toUpperCase()}${where.slice(1)} часът е същият като в България.`;
+  // Turkey (UTC+3 all year) is ahead of Bulgaria in winter
+  if (diff < 0) return `${where[0].toUpperCase()}${where.slice(1)} е с ${behind(-diff)} по-късно от България. Когато в България е 12:00 ч., ${where} е ${String(12 - diff).padStart(2, '0')}:00 ч.`;
   const noon = `Когато в България е 12:00 ч., ${where} е ${String(12 - diff).padStart(2, '0')}:00 ч.`;
   return `${where[0].toUpperCase()}${where.slice(1)} е с ${behind(diff)} по-рано от България. ${noon}`;
 }
@@ -129,6 +138,9 @@ function cityPage(lang, country, city) {
   const params = new URLSearchParams({ city: name, lat: lat.toFixed(4), lon: lon.toFixed(4), cc: country.code });
   // "Meteo Napoli" first in the title only on the page in Italian; the other pages mention the local name in the text
   const search = localSearch(country, slug);
+  // the local name (Bulgarian page only) for the title and the H1
+  const inTitle = lang === 'bg' && LOCAL_IN_TITLE.includes(slug) ? local : '';
+  if (LOCAL_IN_TITLE.includes(slug) && !/^[\p{Script=Latin}\s'.-]+$/u.test(local)) throw new Error(`LOCAL_IN_TITLE: ${slug} has no Latin local name`);
   const term = search.word && search.lang === lang ? `${search.word} ${local}` : '';
   const localTerm = search.word && local !== name ? `${search.word} ${local}` : '';
   const selfIndexed = PLACES.europeIndexed(country.code, slug).includes(lang);
@@ -147,12 +159,12 @@ function cityPage(lang, country, city) {
     url,
     indexed: PLACES.europeIndexed(country.code, slug),
     // in Bulgarian the country goes into the title of a seaside place: people search "времето керамоти гърция"
-    title: esc(dublinEs ? 'El tiempo en Dublín hoy – clima y previsión a 7 días' : sea && !term ? TXT[lang].seaTitle(TXT[lang].where(name) + (lang === 'bg' ? `, ${k},` : '')) : T.cityTitle(name, term)),
+    title: esc(dublinEs ? 'El tiempo en Dublín hoy – clima y previsión a 7 días' : sea && !term ? TXT[lang].seaTitle(TXT[lang].where(name) + (lang === 'bg' ? `, ${k},` : '')) : T.cityTitle(name, term, inTitle)),
     description: esc(dublinEs ? 'El tiempo y el clima en Dublín, Irlanda hoy: previsión para mañana y los próximos 7 días con temperatura, lluvia y viento. Actualizado cada hora (datos: Open-Meteo).' : sea && !term ? TXT[lang].seaDescription(TXT[lang].where(name) + (lang === 'bg' ? `, ${k},` : '')) : T.cityDescription(name, k, term)),
-    jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.europeH1, '/europe/'], [k, `/europe/${country.slug}/`], [T.cityH1(name), url]]) +
-      placeJson({ title: T.cityH1(name), name, country: country.code, lat, lon, url: E(lang, url), lang }),
+    jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.europeH1, '/europe/'], [k, `/europe/${country.slug}/`], [T.cityH1(name, inTitle), url]]) +
+      placeJson({ title: T.cityH1(name, inTitle), name, country: country.code, lat, lon, url: E(lang, url), lang }),
     body: `    <p class="breadcrumbs"><a href="${E(lang, '/europe/')}">${T.europeH1}</a> › <a href="${E(lang, `/europe/${country.slug}/`)}">${esc(k)}</a> › ${esc(name)}</p>
-    <h1>${esc(T.cityH1(name))}</h1>
+    <h1>${esc(T.cityH1(name, inTitle))}</h1>
     <p class="storm-intro">${esc(T.cityIntro(name, k, localTerm, local))}</p>
 
     <div class="city-forecast" id="cityForecast" data-name="${esc(name)}" data-lat="${lat}" data-lon="${lon}" data-query="${params}"${warnGr}>
@@ -163,7 +175,7 @@ function cityPage(lang, country, city) {
     <p class="city-actions">
       <a class="btn" href="/weather/?${params}">${T.hourly}</a>
       <a class="btn" href="/magnitni-buri/">${T.storms}</a>${lang === 'bg' ? abroadButtons(abroadOf(country.slug, slug)) : ''}
-    </p>${lang === 'bg' && ABROAD.includes(country.code) ? abroadBlock(country, name) : ''}
+    </p>${lang === 'bg' ? abroadBlock(country, name) : ''}
 ${sea ? seaSection([[esc(name), ...sea]], lang, TXT[lang].where(name)) : ''}${sunSection({ lat, lon }, lang, { where: TXT[lang].where(name), zone: ZONES[country.code], note: SUN_NOTE[lang] })}
 ${climateSection({ slug: `${country.slug}/${slug}` }, lang, {
       climate, years: CLIMATE && CLIMATE.years, name, where: TXT[lang].where(name)
