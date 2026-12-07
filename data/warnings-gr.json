@@ -1,4 +1,110 @@
 {
- "checked": "2026-12-07T07:57Z",
- "regions": {}
+ "checked": "2026-12-07T21:45Z",
+ "regions": {
+  "central-makedonia": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "el": "Προειδοποίηση για Χαμηλές θερμοκρασίες",
+     "en": "Moderate low-temperature warning"
+    },
+    "onset": "2026-12-08T00:00:00+00:00",
+    "expires": "2026-12-08T06:00:00+00:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "east-makedonia": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "el": "Προειδοποίηση για Χαμηλές θερμοκρασίες",
+     "en": "Moderate low-temperature warning"
+    },
+    "onset": "2026-12-08T00:00:00+00:00",
+    "expires": "2026-12-08T06:00:00+00:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "east-sterea": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "el": "Κίτρινη Προειδοποίηση",
+     "en": "Yellow Warning"
+    },
+    "onset": "2026-12-08T00:00:00+00:00",
+    "expires": "2026-12-08T06:00:00+00:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "epirus": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "el": "Προειδοποίηση για Χαμηλές θερμοκρασίες",
+     "en": "Moderate low-temperature warning"
+    },
+    "onset": "2026-12-08T00:00:00+00:00",
+    "expires": "2026-12-08T06:00:00+00:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "thessalia": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "el": "Προειδοποίηση για Χαμηλές θερμοκρασίες",
+     "en": "Moderate low-temperature warning"
+    },
+    "onset": "2026-12-08T00:00:00+00:00",
+    "expires": "2026-12-08T06:00:00+00:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "thraki": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "el": "Προειδοποίηση για Χαμηλές θερμοκρασίες",
+     "en": "Moderate low-temperature warning"
+    },
+    "onset": "2026-12-08T00:00:00+00:00",
+    "expires": "2026-12-08T06:00:00+00:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ],
+  "west-makedonia": [
+   {
+    "level": "yellow",
+    "type": "low-temperature",
+    "event": {
+     "el": "Προειδοποίηση για Χαμηλές θερμοκρασίες",
+     "en": "Moderate low-temperature warning"
+    },
+    "onset": "2026-12-08T00:00:00+00:00",
+    "expires": "2026-12-08T06:00:00+00:00",
+    "types": [
+     "low-temperature"
+    ]
+   }
+  ]
+ }
 }
