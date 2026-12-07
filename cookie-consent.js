@@ -110,6 +110,15 @@
     return lang === 'bg' ? '/poveritelnost/' : '/' + (lang === 'ro' ? 'en' : lang) + '/poveritelnost/';
   }
 
+  // Clicks on the buttons to our Telegram/Viber channels (.github/scripts/channels.js): sent to Google Analytics only when
+  // the visitor has accepted the cookies (gtag exists only then)
+  document.addEventListener('click', function (event) {
+    const link = event.target.closest && event.target.closest('[data-channel]');
+    if (link && typeof window.gtag === 'function') {
+      window.gtag('event', 'channel_click', { channel: link.getAttribute('data-channel'), page_path: location.pathname, transport_type: 'beacon' });
+    }
+  });
+
   let gaLoaded = false;
   function loadAnalytics() {
     if (gaLoaded) return;

@@ -34,6 +34,7 @@ const SCRIPTS = `<script src="/js/moon.js?v=${VERSION.moon}" defer></script>
 <script src="/js/luna-today.js?v=${VERSION.lunaToday}" defer></script>
 <script src="/js/luna-local.js?v=${VERSION.lunaLocal}" defer></script>\n`;
 const TodayPanel = require('./text-panel.js');
+const Channels = require('./channels.js');
 const PANEL = lang => TodayPanel.panel({ lang, topic: 'moon' });
 const PANEL_SCRIPTS = TodayPanel.scripts({}, false);
 const L = (lang, url) => I18N.localUrl(lang, url);
@@ -591,6 +592,7 @@ ${`
       <p class="city-actions"><a class="btn" href="webcal://weatherpulse.eu${ICS_URL(lang)}">${P.subscribe.btn}</a> <a class="btn" href="${ICS_URL(lang)}" download>${P.subscribe.download}</a></p>
       <p class="storm-updated">${P.subscribe.how} <code>https://weatherpulse.eu${ICS_URL(lang)}</code></p>
     </section>`}
+    ${lang === 'bg' ? Channels.block('info-card') : ''}
 ${skyCards(lang, now)}
     <section class="info-card moon-about">
       <h2>${T.aboutH}</h2>
