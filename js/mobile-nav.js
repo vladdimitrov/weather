@@ -117,7 +117,7 @@
     moon: { en: 'Moon Calendar', bg: 'Лунен календар', de: 'Mondkalender', it: 'Calendario lunare', es: 'Calendario lunar', fr: 'Calendrier lunaire', ro: 'Calendar lunar', nl: 'Maankalender' },
     allSections: { en: 'All sections', bg: 'Всички раздели', de: 'Alle Bereiche', it: 'Tutte le sezioni', es: 'Todas las secciones', fr: 'Toutes les rubriques', ro: 'Toate secțiunile', nl: 'Alle onderdelen' },
     sky: { en: 'The Sky', bg: 'Небето', de: 'Himmel', it: 'Il cielo', es: 'El cielo', fr: 'Le ciel', ro: 'Cerul', nl: 'De hemel' },
-    auroraLink: { en: '🌌 Northern lights & the sky →', bg: '🌌 Северно сияние и небето →', de: '🌌 Polarlichter & Himmel →', it: '🌌 Aurora e cielo →', es: '🌌 Auroras y el cielo →', fr: '🌌 Aurores boréales et ciel →', ro: '🌌 Aurora boreală și cerul →', nl: '🌌 Noorderlicht en de hemel →' },
+    auroraLink: { en: 'Northern lights & the sky →', bg: 'Северно сияние и небето →', de: 'Polarlichter & Himmel →', it: 'Aurora e cielo →', es: 'Auroras y el cielo →', fr: 'Aurores boréales et ciel →', ro: 'Aurora boreală și cerul →', nl: 'Noorderlicht en de hemel →' },
     resorts: { en: 'Resorts', bg: 'Курорти', de: 'Urlaubsorte', it: 'Località', es: 'Destinos', fr: 'Stations', ro: 'Stațiuni', nl: 'Vakantieoorden' },
     storms: { en: 'Magnetic Storms', bg: 'Магнитни бури', de: 'Magnetstürme', it: 'Tempeste magnetiche', es: 'Tormentas magnéticas', fr: 'Tempêtes magnétiques', ro: 'Furtuni magnetice', nl: 'Magnetische stormen' },
     about: { en: 'About', bg: 'За сайта', de: 'Über uns', it: 'Chi siamo', es: 'Acerca de', fr: 'À propos', ro: 'Despre site', nl: 'Over ons' },

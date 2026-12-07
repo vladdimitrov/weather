@@ -48,7 +48,7 @@
     },
     kpNow: { en: 'Kp index now', de: 'Kp-Index aktuell', it: 'Indice Kp ora', es: 'Índice Kp ahora', fr: 'Indice Kp actuel', nl: 'Kp-index nu', ro: 'Indicele Kp acum' },
     loading: { en: 'Loading…', de: 'Wird geladen…', it: 'Caricamento…', es: 'Cargando…', fr: 'Chargement…', nl: 'Laden…', ro: 'Se încarcă…' },
-    alertsTitle: { en: '🔔 Magnetic storm alert', de: '🔔 Benachrichtigung bei Magnetsturm', it: '🔔 Avviso di tempesta magnetica', es: '🔔 Aviso de tormenta magnética', fr: '🔔 Alerte tempête magnétique', nl: '🔔 Waarschuwing voor magnetische storm', ro: '🔔 Alertă de furtună magnetică' },
+    alertsTitle: { en: 'Magnetic storm alert', de: 'Benachrichtigung bei Magnetsturm', it: 'Avviso di tempesta magnetica', es: 'Aviso de tormenta magnética', fr: 'Alerte tempête magnétique', nl: 'Waarschuwing voor magnetische storm', ro: 'Alertă de furtună magnetică' },
     alertsText: {
       en: 'Get a notification on your phone when a storm (Kp 5 or more) is expected in the next 24 hours.',
       de: 'Erhalten Sie eine Benachrichtigung auf dem Handy, wenn in den nächsten 24 Stunden ein Sturm (Kp 5 oder mehr) erwartet wird.',
@@ -124,7 +124,7 @@
       nl: 'Zelden, alleen bij extreme stormen met Kp 8–9. Dat gebeurde in mei 2024, toen het noorderlicht in heel Bulgarije laag boven de noordelijke horizon te zien was.',
       ro: 'Rar, doar la furtuni extreme cu Kp 8–9. Așa s-a întâmplat în mai 2024, când aurora a fost văzută în toată România și Bulgaria, jos deasupra orizontului de nord.'
     },
-    flaresTitle: { en: '☀️ Solar flares today', de: '☀️ Sonneneruptionen heute', it: '☀️ Brillamenti solari oggi', es: '☀️ Fulguraciones solares hoy', fr: '☀️ Éruptions solaires aujourd’hui', nl: '☀️ Zonnevlammen vandaag', ro: '☀️ Erupții solare azi' },
+    flaresTitle: { en: 'Solar flares today', de: 'Sonneneruptionen heute', it: 'Brillamenti solari oggi', es: 'Fulguraciones solares hoy', fr: 'Éruptions solaires aujourd’hui', nl: 'Zonnevlammen vandaag', ro: 'Erupții solare azi' },
     flaresIntro: {
       en: 'A solar flare is a sudden flash of X-rays from the Sun, measured by NOAA’s GOES satellites. Flares are graded A, B, C, M and X, each class ten times stronger than the one before. M and X flares disturb shortwave radio on the sunlit side of the Earth for minutes to hours (NOAA R scale). A flare alone does not cause a magnetic storm: if it throws a cloud of plasma (CME) towards the Earth, the storm comes 1–3 days later and is in the NOAA forecast above.',
       de: 'Eine Sonneneruption ist ein plötzlicher Röntgenblitz der Sonne, gemessen von den GOES-Satelliten der NOAA. Eruptionen werden in die Klassen A, B, C, M und X eingeteilt, jede zehnmal stärker als die vorige. M- und X-Eruptionen stören den Kurzwellenfunk auf der Tagseite der Erde für Minuten bis Stunden (NOAA-R-Skala). Eine Eruption allein verursacht keinen Magnetsturm: Schleudert sie eine Plasmawolke (CME) zur Erde, kommt der Sturm 1–3 Tage später und steht in der NOAA-Vorhersage oben.',
@@ -172,11 +172,11 @@
       nl: 'Kp elke 3 uur · groen — rustig, geel — storm G1–G2, rood — sterke storm',
       ro: 'Kp la fiecare 3 ore · verde — calm, galben — furtună G1–G2, roșu — furtună puternică'
     },
-    windTitle: { bg: '☀️ Слънчев вятър сега', en: '☀️ Solar wind now', de: '☀️ Sonnenwind aktuell', it: '☀️ Vento solare ora', es: '☀️ Viento solar ahora', fr: '☀️ Vent solaire en ce moment', nl: '☀️ Zonnewind nu', ro: '☀️ Vântul solar acum' },
+    windTitle: { bg: 'Слънчев вятър сега', en: 'Solar wind now', de: 'Sonnenwind aktuell', it: 'Vento solare ora', es: 'Viento solar ahora', fr: 'Vent solaire en ce moment', nl: 'Zonnewind nu', ro: 'Vântul solar acum' },
     speed: { bg: 'Скорост', en: 'Speed', de: 'Geschwindigkeit', it: 'Velocità', es: 'Velocidad', fr: 'Vitesse', nl: 'Snelheid', ro: 'Viteză' },
     windCalm: { bg: 'Спокойно, без буря в следващия час', en: 'Quiet, no storm expected in the next hour', de: 'Ruhig, kein Sturm in der nächsten Stunde erwartet', it: 'Calmo, nessuna tempesta prevista nella prossima ora', es: 'Tranquilo, sin tormenta en la próxima hora', fr: 'Calme, pas de tempête attendue dans l’heure', nl: 'Rustig, geen storm verwacht in het komende uur', ro: 'Liniște, nu se așteaptă furtună în următoarea oră' },
     windWatch: { bg: 'Възможна повишена активност до час', en: 'Increased activity possible within the hour', de: 'Erhöhte Aktivität innerhalb einer Stunde möglich', it: "Possibile aumento dell'attività entro un'ora", es: 'Posible aumento de actividad en la próxima hora', fr: 'Activité accrue possible dans l’heure', nl: 'Verhoogde activiteit mogelijk binnen een uur', ro: 'Posibilă activitate crescută în următoarea oră' },
-    windStorm: { bg: '⚠️ Възможна магнитна буря до час', en: '⚠️ Magnetic storm possible within the hour', de: '⚠️ Magnetsturm innerhalb einer Stunde möglich', it: "⚠️ Possibile tempesta magnetica entro un'ora", es: '⚠️ Posible tormenta magnética en la próxima hora', fr: '⚠️ Tempête magnétique possible dans l’heure', nl: '⚠️ Magnetische storm mogelijk binnen een uur', ro: '⚠️ Posibilă furtună magnetică în următoarea oră' },
+    windStorm: { bg: 'Възможна магнитна буря до час', en: 'Magnetic storm possible within the hour', de: 'Magnetsturm innerhalb einer Stunde möglich', it: "Possibile tempesta magnetica entro un'ora", es: 'Posible tormenta magnética en la próxima hora', fr: 'Tempête magnétique possible dans l’heure', nl: 'Magnetische storm mogelijk binnen een uur', ro: 'Posibilă furtună magnetică în următoarea oră' },
     windNote: {
       bg: 'Измерено от спътника DSCOVR на 1,5 млн. км от Земята; достига до нас за 30–60 минути. Бърз вятър с отрицателно (южно) Bz предизвиква бури. Обновява се на всеки 5 минути.',
       en: 'Measured by the DSCOVR satellite 1.5 million km from the Earth; it reaches us in 30–60 minutes. Fast wind with negative (southward) Bz causes storms. Updated every 5 minutes.',
@@ -187,7 +187,7 @@
       nl: 'Gemeten door de satelliet DSCOVR op 1,5 miljoen km van de aarde; de wind bereikt ons in 30–60 minuten. Snelle wind met negatieve (zuidelijke) Bz veroorzaakt stormen. Elke 5 minuten bijgewerkt.',
       ro: 'Măsurat de satelitul DSCOVR, la 1,5 milioane de km de Pământ; ajunge la noi în 30–60 de minute. Vântul rapid cu Bz negativ (spre sud) provoacă furtuni. Actualizat la fiecare 5 minute.'
     },
-    flaresTitle: { bg: '☀️ Слънчеви изригвания днес', ...PAGE.flaresTitle },
+    flaresTitle: { bg: 'Слънчеви изригвания днес', ...PAGE.flaresTitle },
     // {n} flares of class {c}; {max} the strongest class, {time} its peak, {r} the radio effect
     flaresDay: { bg: 'Последните 24 часа: {list}. Най-силното е {max} в {time}.', en: 'Last 24 hours: {list}. The strongest was {max} at {time}.', de: 'Letzte 24 Stunden: {list}. Die stärkste war {max} um {time}.', it: 'Ultime 24 ore: {list}. Il più forte è stato {max} alle {time}.', es: 'Últimas 24 horas: {list}. La más fuerte fue {max} a las {time}.', fr: 'Dernières 24 heures : {list}. La plus forte était {max} à {time}.', nl: 'Laatste 24 uur: {list}. De sterkste was {max} om {time}.', ro: 'Ultimele 24 de ore: {list}. Cea mai puternică a fost {max} la {time}.' },
     flaresCount: { bg: '{n} от клас {c}', en: '{n} of class {c}', de: '{n} der Klasse {c}', it: '{n} di classe {c}', es: '{n} de clase {c}', fr: '{n} de classe {c}', nl: '{n} van klasse {c}', ro: '{n} de clasă {c}' },
@@ -202,7 +202,7 @@
     r3: { bg: 'R3: прекъсване на късовълновите радиовръзки за около час', en: 'R3: shortwave radio blackout for about an hour', de: 'R3: Ausfall des Kurzwellenfunks für etwa eine Stunde', it: "R3: blackout delle radio a onde corte per circa un'ora", es: 'R3: apagón de la radio de onda corta durante una hora', fr: 'R3 : coupure de la radio en ondes courtes pendant environ une heure', nl: 'R3: uitval van de kortegolfradio gedurende ongeveer een uur', ro: 'R3: întreruperea radioului pe unde scurte timp de aproximativ o oră' },
     r4: { bg: 'R4–R5: прекъсване на късовълновите радиовръзки за часове', en: 'R4–R5: shortwave radio blackout for hours', de: 'R4–R5: Ausfall des Kurzwellenfunks für Stunden', it: 'R4–R5: blackout delle radio a onde corte per ore', es: 'R4–R5: apagón de la radio de onda corta durante horas', fr: 'R4–R5 : coupure de la radio en ondes courtes pendant des heures', nl: 'R4–R5: uitval van de kortegolfradio gedurende uren', ro: 'R4–R5: întreruperea radioului pe unde scurte timp de ore' },
     flaresNote: { bg: 'Данни: спътниците GOES на NOAA; обновява се на всеки 10 минути. Часовете са по часовата зона на устройството ви.', en: 'Data: NOAA GOES satellites; updated every 10 minutes. Times are in the time zone of your device.', de: 'Daten: GOES-Satelliten der NOAA; alle 10 Minuten aktualisiert. Uhrzeiten in der Zeitzone Ihres Geräts.', it: 'Dati: satelliti GOES della NOAA; aggiornati ogni 10 minuti. Gli orari sono nel fuso orario del tuo dispositivo.', es: 'Datos: satélites GOES de la NOAA; se actualizan cada 10 minutos. Las horas están en la zona horaria de tu dispositivo.', fr: 'Données : satellites GOES de la NOAA ; mises à jour toutes les 10 minutes. Heures dans le fuseau horaire de votre appareil.', nl: 'Gegevens: GOES-satellieten van de NOAA; elke 10 minuten bijgewerkt. Tijden in de tijdzone van uw apparaat.', ro: 'Date: sateliții GOES ai NOAA; actualizate la fiecare 10 minute. Orele sunt în fusul orar al dispozitivului tău.' },
-    outlookTitle: { bg: '📅 Прогноза за 27 дни (NOAA)', en: '📅 27-day outlook (NOAA)', de: '📅 27-Tage-Prognose (NOAA)', it: '📅 Previsione a 27 giorni (NOAA)', es: '📅 Pronóstico de 27 días (NOAA)', fr: '📅 Prévision à 27 jours (NOAA)', nl: '📅 27-daagse vooruitblik (NOAA)', ro: '📅 Prognoza pe 27 de zile (NOAA)' },
+    outlookTitle: { bg: 'Прогноза за 27 дни (NOAA)', en: '27-day outlook (NOAA)', de: '27-Tage-Prognose (NOAA)', it: 'Previsione a 27 giorni (NOAA)', es: 'Pronóstico de 27 días (NOAA)', fr: 'Prévision à 27 jours (NOAA)', nl: '27-daagse vooruitblik (NOAA)', ro: 'Prognoza pe 27 de zile (NOAA)' },
     outlookNote: {
       bg: 'Очакван най-висок Kp за всеки ден, по 27-дневното въртене на Слънцето. Ориентировъчно.',
       en: "Expected highest Kp for each day, based on the Sun's 27-day rotation. Indicative only.",
@@ -322,6 +322,25 @@
   const data = { now: null, nowFailed: false, forecast: null, wind: null, outlook: null, flares: null };
 
   // ---- Kp now ----
+  // The premium look (html.premium, all storm pages): an arc 0–9 in the colours of the NOAA levels with a
+  // marker at the Kp and the thin number in the middle, instead of the ring and the bar
+  const premium = document.documentElement.classList.contains('premium');
+  const LEVELS = [[0, 4, '#34c77b'], [4, 5, '#f5c84c'], [5, 6, '#f39a3d'], [6, 7, '#e5553f'], [7, 9, '#9b59d0']];
+  const levelColor = kp => (LEVELS.find(([from, to]) => kp >= from && kp < to) || LEVELS[LEVELS.length - 1])[2];
+  function gauge(kp) {
+    const cx = 130, cy = 130, r = 100;
+    const at = value => { const a = Math.PI * (1 - Math.min(9, Math.max(0, value)) / 9); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
+    const arcs = LEVELS.map(([from, to, color], i) => {
+      const [x1, y1] = at(from + (i ? 0.06 : 0));
+      const [x2, y2] = at(to - (i < LEVELS.length - 1 ? 0.06 : 0));
+      return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${color}" stroke-width="10" stroke-linecap="round"/>`;
+    }).join('');
+    const [mx, my] = at(kp);
+    return `<div class="storm-gauge"><svg viewBox="0 0 260 150" role="img" aria-label="Kp ${kp} / 9">${arcs}` +
+      `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="9" fill="#0b1226" stroke="#f4f6fb" stroke-width="3"/>` +
+      `<text x="24" y="148">0</text><text x="230" y="148">9</text></svg>` +
+      `<div class="storm-gauge-value">${kp}</div></div>`;
+  }
   function renderNow() {
     const box = $('stormNow');
     if (data.nowFailed) {
@@ -332,9 +351,10 @@
     const { kp, time } = data.now;
     box.innerHTML =
       `<h2>${t('kpNow')}</h2>` +
+      (premium ? gauge(kp) :
       `<div class="storm-now-value kp-${level(kp)}">${kp}</div>` +
-      `<div>${kpScale(kp)}${gBadge(kp)}</div>` +
-      `<div class="storm-now-status">${statusText(kp)}</div>` +
+      `<div>${kpScale(kp)}${gBadge(kp)}</div>`) +
+      `<div class="storm-now-status"${premium ? ` style="color:${levelColor(kp)}"` : ''}>${statusText(kp)}${premium ? gBadge(kp) : ''}</div>` +
       `<div class="storm-updated">${t('updated')}: ${time.toLocaleString(locale(), { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</div>`;
   }
 
@@ -372,10 +392,11 @@
     const barWidth = (width - pad.left - pad.right) / Math.max(1, shown.length);
     const y = kp => pad.top + (9 - kp) * (height - pad.top - pad.bottom) / 9;
     const colors = { calm: '#2ecc71', active: '#f1c40f', storm: '#e74c3c' };
+    const barColor = kp => (premium ? levelColor(kp) : colors[level(kp)]);
     const bars = shown.map((point, i) => {
       const x = pad.left + i * barWidth;
       const label = point.time.toLocaleString(locale(), { weekday: 'short', hour: '2-digit', minute: '2-digit' });
-      return `<rect x="${(x + 1).toFixed(1)}" y="${y(point.kp).toFixed(1)}" width="${(barWidth - 2).toFixed(1)}" height="${(height - pad.bottom - y(point.kp)).toFixed(1)}" fill="${colors[level(point.kp)]}" opacity="${point.kind === 'predicted' ? 0.75 : 1}"><title>${label}: Kp ${point.kp}</title></rect>`;
+      return `<rect x="${(x + 1).toFixed(1)}" y="${y(point.kp).toFixed(1)}" width="${(barWidth - 2).toFixed(1)}" height="${(height - pad.bottom - y(point.kp)).toFixed(1)}" fill="${barColor(point.kp)}" opacity="${point.kind === 'predicted' ? 0.75 : 1}"><title>${label}: Kp ${point.kp}</title></rect>`;
     }).join('');
     const separators = shown.map((point, i) => {
       if (i === 0 || point.time.getHours() >= 3) return '';
@@ -389,6 +410,7 @@
       return `<text x="${x.toFixed(1)}" y="${height - 8}" text-anchor="middle">${dayName(day, index)}</text>`;
     }).join('');
     const grid = [0, 5, 9].map(kp => `<line x1="${pad.left}" x2="${width - pad.right}" y1="${y(kp)}" y2="${y(kp)}" class="chart-grid"/><text x="${pad.left - 6}" y="${y(kp) + 4}" text-anchor="end">${kp}</text>`).join('');
+    const stormLine = premium ? `<line x1="${pad.left}" x2="${width - pad.right}" y1="${y(5)}" y2="${y(5)}" class="chart-storm-line"/>` : '';
 
     // the links of the static block (today, tomorrow, the month, the Kp index, the hourly forecast) stay under
     // the live chart: before Dec 2026 the chart replaced them and the page had no link to the month forecast
@@ -398,7 +420,7 @@
     box.innerHTML =
       `<h3>${t('forecastTitle')}</h3>` +
       `<div class="kp-days">${dayCards}</div>` +
-      `<div class="hourly-chart storm-chart"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${t('chartLabel')}">${grid}${separators}${bars}${dayLabels}</svg>` +
+      `<div class="hourly-chart storm-chart"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${t('chartLabel')}">${grid}${separators}${bars}${stormLine}${dayLabels}</svg>` +
       `<div class="chart-legend">${legendHtml()}</div></div>` + box.dataset.links;
     box.hidden = false;
   }
