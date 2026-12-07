@@ -31,6 +31,17 @@ const URLS = {
   air: () => '/vremeto/kachestvo-na-vazduha/'
 };
 
+// thin line icons (the premium look: no emoji, no pictures), in the colour of the text; the air tile gets a ring with the
+// index from js/today-panel.js instead of its icon once the number comes
+const svg = body => `<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+const ICONS = {
+  weather: svg('<circle cx="12" cy="11" r="4.5"/><path d="M12 2.5v2M4.5 11h-2M6.6 5.6 5.2 4.2M17.4 5.6l1.4-1.4"/><path d="M10 26h13a5 5 0 0 0 .6-10 7 7 0 0 0-13.3 1.6A4.2 4.2 0 0 0 10 26Z"/>'),
+  kp: svg('<path d="M4.5 22a11.5 11.5 0 0 1 23 0"/><path d="M16 22l5.5-6.5"/><circle cx="16" cy="22" r="1.6"/>'),
+  moon: svg('<path d="M21 4.5a11 11 0 1 0 6.5 15A9 9 0 0 1 21 4.5Z"/>'),
+  warnings: svg('<path d="M16 4 29 27H3Z"/><path d="M16 12.5v7"/><circle cx="16" cy="23.2" r="0.6" fill="currentColor"/>'),
+  air: svg('<path d="M4 12h15a3.5 3.5 0 1 0-3.5-3.5"/><path d="M4 17h21a3.5 3.5 0 1 1-3.5 3.5"/><path d="M4 22h10"/>')
+};
+
 // topic: the page's own topic ('storms' or 'moon'): its tile is left out and the air quality comes instead
 function panel({ lang, topic }) {
   const T = TEXT[lang];
@@ -42,12 +53,13 @@ function panel({ lang, topic }) {
   if (!tiles.length) return '';
   const html = tiles.map(name => `
       <a class="today-tile" href="${URLS[name](lang)}" data-tile="${name}">
+        <span class="tp-icon" aria-hidden="true">${ICONS[name]}</span>
         <span class="tp-label">${T[name][0]}</span>
         <span class="tp-value" data-value="${name}" hidden></span>
         <span class="tp-hint">${T[name][1]}</span>
       </a>`).join('');
   return `<!-- today-panel:start -->
-    <link rel="stylesheet" href="/css/today-panel.css?v=1">
+    <link rel="stylesheet" href="/css/today-panel.css?v=2">
     <section class="today-panel" id="todayPanel" aria-labelledby="todayPanelTitle" data-tiles="${tiles.length}">
       <h2 id="todayPanelTitle">${T.title}</h2>
       <div class="today-tiles">${html}
@@ -59,7 +71,7 @@ function panel({ lang, topic }) {
 // the scripts the numbers need (moon.js for the Moon, forecast-core.js for the median of the three models; the Moon
 // pages have moon.js already: withMoon false)
 const scripts = (version = {}, withMoon = true) => `<script src="/js/forecast-core.js?v=6" defer></script>
-${withMoon ? `<script src="/js/moon.js?v=${version.moon || 5}" defer></script>\n` : ''}<script src="/js/today-panel.js?v=1" defer></script>\n`;
+${withMoon ? `<script src="/js/moon.js?v=${version.moon || 5}" defer></script>\n` : ''}<script src="/js/today-panel.js?v=2" defer></script>\n`;
 
 const MARKS = /<!-- today-panel:start -->[\s\S]*?<!-- today-panel:end -->/;
 module.exports = { panel, scripts, MARKS, TEXT };

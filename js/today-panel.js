@@ -125,11 +125,21 @@
 
   // ---- the air at the place (Bulgarian pages): the European index of the EEA, the words of its scale ----
   if (box('air')) {
-    const AIR = [[20, 'добро'], [40, 'задоволително'], [60, 'умерено'], [80, 'лошо'], [100, 'много лошо'], [Infinity, 'изключително лошо']];
+    const AIR = [[20, 'добро', '#50f0e6'], [40, 'задоволително', '#50ccaa'], [60, 'умерено', '#f0e641'], [80, 'лошо', '#ff5050'], [100, 'много лошо', '#c2185b'], [Infinity, 'изключително лошо', '#9b59d0']];
     json(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${place.latitude.toFixed(4)}&longitude=${place.longitude.toFixed(4)}&current=european_aqi`).then(data => {
       const aqi = data.current && data.current.european_aqi;
       if (typeof aqi !== 'number') return done('air', '');
-      done('air', `${place.name}: ${AIR.find(step => aqi <= step[0])[1]} (${Math.round(aqi)})`);
+      const step = AIR.find(item => aqi <= item[0]);
+      done('air', `${place.name}: ${step[1]} (${Math.round(aqi)})`);
+      // the icon becomes a ring with the index, in the colour of the EEA scale (never the colours of the NIMH codes)
+      const icon = tile('air') && tile('air').querySelector('.tp-icon');
+      if (icon) {
+        const share = Math.min(1, aqi / 100), length = 2 * Math.PI * 13;
+        icon.classList.add('tp-ring');
+        icon.innerHTML = `<svg viewBox="0 0 32 32" width="32" height="32"><circle cx="16" cy="16" r="13" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2.5"/>` +
+          `<circle cx="16" cy="16" r="13" fill="none" stroke="${step[2]}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="${(share * length).toFixed(1)} ${length.toFixed(1)}" transform="rotate(-90 16 16)"/>` +
+          `<text x="16" y="20" text-anchor="middle">${Math.round(aqi)}</text></svg>`;
+      }
     }).catch(() => done('air', ''));
   }
 })();
