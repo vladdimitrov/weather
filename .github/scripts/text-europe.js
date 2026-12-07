@@ -6,8 +6,9 @@ const bgIn = require('./bg-in.js');
 const EUROPE = {
   bg: {
     and: ' и ',
-    cityH1: c => `Времето ${bgIn(c)}`,
-    cityTitle: (c, t) => (t ? `${t} – Времето ${bgIn(c)}, прогноза за 7 дни` : `Времето ${bgIn(c)} днес и утре – прогноза на български`),
+    // l = the local name in Latin letters, only where it differs from the Bulgarian one (LOCAL_IN_TITLE in build-europe.js)
+    cityH1: (c, l) => `Времето ${bgIn(c)}${l ? ` (${l})` : ''}`,
+    cityTitle: (c, t, l) => (t ? `${t} – Времето ${bgIn(c)}, прогноза за 7 дни` : `Времето ${bgIn(c)}${l ? ` (${l})` : ''} днес и утре – прогноза на български`),
     cityDescription: (c, k, t) => `Времето ${bgIn(c)}, ${k}, на български: днес, утре и следващите 7 дни – температура, дъжд, вятър и пориви по часове.${t ? ` ${t}.` : ''} Обновява се на всеки час.`,
     cityIntro: (c, k, t, local) => `Прогноза за времето ${bgIn(c)}, ${k}, за днес, утре и следващите 7 дни: температура, валежи, вятър и вероятност за валеж.${t ? ` Местно име: ${local} (${t}).` : ''} Данните са от Open-Meteo и се обновяват на всеки час.`,
     loading: 'Зареждане…', hourly: 'Прогноза по часове →', storms: 'Геомагнитни бури днес →',
