@@ -314,6 +314,53 @@ function describePage(html, words) {
     () => `<meta name="description" content="${esc(words)}${base}" data-description="${base}">`);
 }
 
+// CTR test of the descriptions (7 Dec 2026, owner; CLAUDE.md): "времето утре" gives ~40 % of the impressions at 0.1-0.2 % CTR,
+// because Google's weather box answers with the same numbers. On the Bulgarian pages of the TEST group the description
+// starts with what the box lacks: tomorrow, when rain or snow starts (only when the hourly data say so) and that the
+// forecast is made from three models. The CONTROL group, the ski resorts, the sea and Pernik keep the usual description.
+// The groups: the 30 Bulgarian city pages (no resorts, no sea resorts, no Pernik) in the alphabetical order of the slug,
+// every second one, the first in the test group. Fixed lists: a new city is in neither until the test is decided.
+const TEST_GROUP = ['asenovgrad', 'burgas', 'dobrich', 'haskovo', 'kazanlak', 'lovech', 'pazardzhik', 'plovdiv', 'ruse', 'shumen',
+  'sliven', 'sofia', 'targovishte', 'veliko-tarnovo', 'vratsa'];
+// (control: blagoevgrad dimitrovgrad gabrovo kardzhali kyustendil montana pleven razgrad samokov silistra smolyan stara-zagora varna vidin yambol)
+const inTest = page => page.lang === 'bg' && TEST_GROUP.some(slug => page.url === `/vremeto/${slug}/`);
+
+// Tomorrow's hours (median of the three models, local time): one request for all the test pages
+async function hourlyData(list) {
+  const url = `${API}?latitude=${list.map(p => p.lat).join(',')}&longitude=${list.map(p => p.lon).join(',')}` +
+    `&hourly=precipitation,snowfall&forecast_days=2&timezone=auto&models=${Core.MODELS.join(',')}`;
+  const json = await OmCache.json(url, async () => (await fetchWithRetry(url)).json());
+  const answers = Array.isArray(json) ? json : [json];
+  if (answers.length !== list.length) throw new Error(`Open-Meteo: ${answers.length} hourly answers for ${list.length} places`);
+  return new Map(answers.map((answer, i) => [list[i].key, Core.collapse(answer).hourly]));
+}
+
+// "сняг след 15 ч." / "дъжд след 15 ч.": written only when tomorrow's words are rain or snow (code 51 or more), the day is dry
+// until then, the precipitation from then on is at least 1 mm and it starts between 03:00 and 22:00. An hour's value is
+// the precipitation of the hour before its time, so the first wet value at 16:00 means rain from 15:00.
+function startOfWet(hourly, daily) {
+  if (!hourly || !hourly.time || !daily || daily.weather_code[1] < 51) return '';
+  const day = daily.time[1];
+  const hours = hourly.time.map((t, i) => ({ hour: Number(t.slice(11, 13)), date: t.slice(0, 10), rain: hourly.precipitation[i], snow: hourly.snowfall ? hourly.snowfall[i] : 0 }))
+    .filter(h => h.date === day);
+  if (hours.length !== 24 || hours.some(h => typeof h.rain !== 'number')) return '';
+  const first = hours.findIndex(h => h.rain >= 0.2);
+  if (first < 1) return '';
+  const start = first - 1; // the wet hour ends at `first`
+  const total = hours.slice(first).reduce((sum, h) => sum + h.rain, 0);
+  if (start < 3 || start > 22 || total < 1) return '';
+  return `${hours[first].snow > 0 ? 'сняг' : 'дъжд'} след ${start} ч.`;
+}
+function testWords(data, hourly) {
+  const d = data.daily;
+  const words = condition(d.weather_code[1]).text.bg;
+  // with the start of the rain or snow it replaces the word of the day ("дъжд", "сняг"): not "дъжд, сняг след 14 ч."
+  const wet = startOfWet(hourly, d);
+  const what = wet || words.charAt(0).toLocaleLowerCase('bg-BG') + words.slice(1);
+  return `Утре: ${whole(d.temperature_2m_min[1])} / ${whole(d.temperature_2m_max[1])}, ${what}${wet ? '' : '.'} ` +
+    'Прогноза по 3 модела – колко е сигурна, по часове и 16 дни. ';
+}
+
 // The title of some Bulgarian pages also carries the numbers of the day (Nov 2026: search results show the title first):
 //   ski resorts:  "Времето в Банско – до 13 см нов сняг за 7 дни, днес 2°/12°" (no snow: the title of the generator)
 //   seaside places in Bulgaria and Greece, November to April: "Времето в Аспровалта, Гърция – днес, утре и 7 дни"
@@ -420,6 +467,11 @@ function fillAbroad(html, name, here, home) {
   const data = await forecasts(places);
   const today = new Date().toISOString().slice(0, 10);
 
+  // the hours of tomorrow for the description test (TEST_GROUP); without them the description just has no "after X h" part
+  let hourly = new Map();
+  const testPages = [...new Map(pages.filter(inTest).map(page => [page.key, page])).values()];
+  if (testPages.length) hourly = await hourlyData(testPages).catch(error => (console.log(`Hourly data for the description test: ${error.message}`), new Map()));
+
   // the snow of the ski resorts: one request per resort, shared by its pages in all languages
   const snow = new Map();
   for (const page of pages) {
@@ -444,7 +496,7 @@ function fillAbroad(html, name, here, home) {
     const top = page.snow && page.snow.filter(v => v.depth !== null).sort((a, b) => b.depth - a.depth)[0];
     if (page.snow) html = fillSnow(html, page.snow, page.lang);
     const snowNow = top && { depth: top.depth, fresh: Math.max(...page.snow.map(v => v.fresh)) };
-    html = describePage(html, forecastWords(page, data.get(page.key), snowNow));
+    html = describePage(html, inTest(page) ? testWords(data.get(page.key), hourly.get(page.key)) : forecastWords(page, data.get(page.key), snowNow));
     html = titlePage(html, dayTitle(page, data.get(page.key), snowNow, today));
     fs.writeFileSync(page.file, html);
   });
