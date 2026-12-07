@@ -19,6 +19,14 @@ const path = require('path');
 const vm = require('vm');
 const I18N = require('./i18n.js');
 const APP_TEXT = require('./text-main.js');
+const TodayPanel = require('./text-panel.js');
+const Channels = require('./channels.js');
+// The block with the channels (channels.js) of a Bulgarian page, written again from the addresses in channels.js
+function refreshChannels(file, cls) {
+  const html = read(file);
+  const next = html.replace(Channels.MARKS, () => `    ${Channels.block(cls)}`);
+  if (next !== html) fs.writeFileSync(path.join(ROOT, file), next);
+}
 
 const ROOT = process.cwd();
 const SITE = 'https://weatherpulse.eu';
@@ -133,6 +141,7 @@ Object.entries(LOCAL_WORDS).forEach(([lang, words]) => Object.entries(words).for
 
 // ---- Home ----
 function home() {
+  refreshChannels('index.html', 'home-cities');
   const template = holidaysLinkBack(read('index.html'));
   const texts = evaluate(
     ['homepageTranslations', 'elements', 'titles'].map(name => declaration(template, name, 'index.html')).join('\n'),
@@ -193,8 +202,14 @@ const KP_BLOCK = /<div class="kp-forecast" id="stormForecast">(<!-- kp-forecast:
 const KP_EMPTY = '<div class="kp-forecast" id="stormForecast" hidden></div>';
 
 function storms() {
+  // The panel "Днес в WeatherPulse" (text-panel.js) of the Bulgarian page is written here too, and each translation
+  // gets its own (a placeholder keeps the links of the template from being rewritten by common())
+  const bgFile = 'magnitni-buri/index.html';
+  refreshChannels(bgFile, 'kp-forecast');
+  const bgPage = read(bgFile).replace(TodayPanel.MARKS, () => TodayPanel.panel({ lang: 'bg', topic: 'storms' }));
+  if (bgPage !== read(bgFile)) fs.writeFileSync(path.join(ROOT, bgFile), bgPage);
   // (the Bulgarian title and description with the Kp of the day sit between volatile marks: build-storms.js)
-  const template = holidaysLinkBack(read('magnitni-buri/index.html')).replace(KP_BLOCK, KP_EMPTY)
+  const template = holidaysLinkBack(read(bgFile)).replace(TodayPanel.MARKS, '<!--TODAY-PANEL-->').replace(Channels.MARKS, '').replace(KP_BLOCK, KP_EMPTY)
     .replace(/<!-- volatile -->(<title>[^<]*<\/title>|<meta (?:name="description"|property="og:(?:title|description)") content="[^"]*">)<!-- \/volatile -->/g, '$1');
   const script = read('js/storm-page.js');
   const { PAGE, T } = evaluate(`${declaration(script, 'PAGE', 'js/storm-page.js')}\n${declaration(script, 'T', 'js/storm-page.js')}`, ['PAGE', 'T']);
@@ -210,6 +225,7 @@ function storms() {
       title, ogTitle, description: text(PAGE, 'description', lang), source: '/magnitni-buri/index.html'
     });
     html = html.replace(/(<(\w+)\b[^>]*\bdata-i18n="(\w+)"[^>]*>)[\s\S]*?(<\/\2>)/g, (m, open, tag, key, close) => open + esc(text(PAGE, key, lang)) + close);
+    html = once(html, '<!--TODAY-PANEL-->', () => TodayPanel.panel({ lang, topic: 'storms' }), 'today panel');
     // texts the script writes when it runs
     html = setText(html, 'id', 'stormAlertsButton', text(T, 'alertsOn', lang), 'alerts button');
     html = setText(html, 'id', 'copyWidgetCode', text(T, 'copy', lang), 'copy button');

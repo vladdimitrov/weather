@@ -75,7 +75,7 @@
   <link rel="stylesheet" href="/css/theme.css?v=69">
   <link rel="stylesheet" href="/css/mobile.css?v=5">
   <link rel="stylesheet" href="/css/luna.css?v=6">
-  <link rel="stylesheet" href="/css/premium.css?v=3">
+  <link rel="stylesheet" href="/css/premium.css?v=4">
 </head>
 <body style="font-family: 'Exo 2', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
@@ -100,6 +100,27 @@
     <p class="storm-intro" id="lunaIntro">In november 2027 is de volle maan op 14 november om 05:25, en de nieuwe maan is op 28 november om 05:24. Alle tijden zijn Bulgaarse tijd. De tabel hieronder toont de maanfase en het verlichte deel voor elke dag.</p>
     <p class="storm-intro" id="lunaIntroGeneric" hidden></p>
     <p id="lunaPlace" class="storm-updated" style="margin:6px auto 14px;max-width:900px;padding:0 16px;text-align:center"></p>
+
+    <!-- today-panel:start -->
+    <link rel="stylesheet" href="/css/today-panel.css?v=2">
+    <section class="today-panel" id="todayPanel" aria-labelledby="todayPanelTitle" data-tiles="2">
+      <h2 id="todayPanelTitle">Vandaag op WeatherPulse</h2>
+      <div class="today-tiles">
+      <a class="today-tile" href="/nl/weersverwachting/" data-tile="weather">
+        <span class="tp-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4.5"/><path d="M12 2.5v2M4.5 11h-2M6.6 5.6 5.2 4.2M17.4 5.6l1.4-1.4"/><path d="M10 26h13a5 5 0 0 0 .6-10 7 7 0 0 0-13.3 1.6A4.2 4.2 0 0 0 10 26Z"/></svg></span>
+        <span class="tp-label">Weer nu</span>
+        <span class="tp-value" data-value="weather" hidden></span>
+        <span class="tp-hint">Verwachting per uur →</span>
+      </a>
+      <a class="today-tile" href="/nl/magnetische-stormen/" data-tile="kp">
+        <span class="tp-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 22a11.5 11.5 0 0 1 23 0"/><path d="M16 22l5.5-6.5"/><circle cx="16" cy="22" r="1.6"/></svg></span>
+        <span class="tp-label">Kp-index nu</span>
+        <span class="tp-value" data-value="kp" hidden></span>
+        <span class="tp-hint">Magnetische stormen →</span>
+      </a>
+      </div>
+    </section>
+    <!-- today-panel:end -->
 
     <section class="info-card">
       <h2>Maanfasen in november 2027</h2>
@@ -207,7 +228,7 @@
     </p>
   </footer>
 
-<script src="/js/mobile-nav.js?v=27" defer></script>
+<script src="/js/mobile-nav.js?v=28" defer></script>
 <script src="/js/language-selector.js?v=10" defer></script>
 <script src="/js/background-selector.js?v=6" defer></script>
 <script src="/js/moon.js?v=5" defer></script>
@@ -216,5 +237,7 @@
 <script src="/js/luna-today.js?v=6" defer></script>
 <script src="/js/luna-local.js?v=2" defer></script>
 <script src="/js/moon-grid.js?v=4" defer></script>
+<script src="/js/forecast-core.js?v=6" defer></script>
+<script src="/js/today-panel.js?v=2" defer></script>
 </body>
 </html>

@@ -107,7 +107,7 @@
       #stormOutlook[hidden] { min-height: 192px; }
     }
   </style>
-  <link rel="stylesheet" href="/css/premium.css?v=3">
+  <link rel="stylesheet" href="/css/premium.css?v=4">
 </head>
 <body style="font-family: 'Exo 2', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
@@ -135,35 +135,57 @@
       <p class="storm-loading" data-i18n="loading">Wird geladen…</p>
     </div>
 
-    <p class="city-actions"><a class="btn" href="/de/nebeto/#severno-siyanie" data-nav="auroraLink">🌌 Polarlichter &amp; Himmel →</a></p>
+    <!-- today-panel:start -->
+    <link rel="stylesheet" href="/css/today-panel.css?v=2">
+    <section class="today-panel" id="todayPanel" aria-labelledby="todayPanelTitle" data-tiles="2">
+      <h2 id="todayPanelTitle">Heute bei WeatherPulse</h2>
+      <div class="today-tiles">
+      <a class="today-tile" href="/de/weather/" data-tile="weather">
+        <span class="tp-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4.5"/><path d="M12 2.5v2M4.5 11h-2M6.6 5.6 5.2 4.2M17.4 5.6l1.4-1.4"/><path d="M10 26h13a5 5 0 0 0 .6-10 7 7 0 0 0-13.3 1.6A4.2 4.2 0 0 0 10 26Z"/></svg></span>
+        <span class="tp-label">Wetter jetzt</span>
+        <span class="tp-value" data-value="weather" hidden></span>
+        <span class="tp-hint">Stundenvorhersage →</span>
+      </a>
+      <a class="today-tile" href="/luna/" data-tile="moon">
+        <span class="tp-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4.5a11 11 0 1 0 6.5 15A9 9 0 0 1 21 4.5Z"/></svg></span>
+        <span class="tp-label">Mond heute</span>
+        <span class="tp-value" data-value="moon" hidden></span>
+        <span class="tp-hint">Mondkalender →</span>
+      </a>
+      </div>
+    </section>
+    <!-- today-panel:end -->
+
+    <p class="city-actions"><a class="btn" href="/de/nebeto/#severno-siyanie" data-nav="auroraLink">Polarlichter &amp; Himmel →</a></p>
 
     <div class="kp-forecast" id="stormForecast"><!-- kp-forecast:start -->
       <h3>3-Tage-Vorhersage</h3>
       <div style="overflow-x:auto"><table class="kp-table">
         <thead><tr><th>Tag</th><th>Höchster Kp</th><th>Stufe</th><th>Spitze (Sofia-Zeit)</th></tr></thead>
         <tbody>
-            <tr><td>Sonntag, 6. Dezember</td><td style="white-space:nowrap"><b style="color:#f1c40f">3.7</b><span aria-hidden="true" style="display:inline-block;width:56px;height:6px;margin-left:8px;border-radius:3px;background:rgba(255,255,255,0.15);vertical-align:middle"><span style="display:block;height:100%;width:41%;border-radius:3px;background:#f1c40f"></span></span></td><td><span style="color:#f1c40f">●</span> Ruhig</td><td>05:00–08:00</td></tr>
-            <tr><td>Montag, 7. Dezember</td><td style="white-space:nowrap"><b style="color:#2ecc71">2.7</b><span aria-hidden="true" style="display:inline-block;width:56px;height:6px;margin-left:8px;border-radius:3px;background:rgba(255,255,255,0.15);vertical-align:middle"><span style="display:block;height:100%;width:30%;border-radius:3px;background:#2ecc71"></span></span></td><td><span style="color:#2ecc71">●</span> Ruhig</td><td>02:00–05:00</td></tr>
-            <tr><td>Dienstag, 8. Dezember</td><td style="white-space:nowrap"><b style="color:#2ecc71">2.0</b><span aria-hidden="true" style="display:inline-block;width:56px;height:6px;margin-left:8px;border-radius:3px;background:rgba(255,255,255,0.15);vertical-align:middle"><span style="display:block;height:100%;width:22%;border-radius:3px;background:#2ecc71"></span></span></td><td><span style="color:#2ecc71">●</span> Ruhig</td><td>02:00–05:00</td></tr>
+            <tr><td>Montag, 7. Dezember</td><td style="white-space:nowrap"><b style="color:#2ecc71">3.0</b><span aria-hidden="true" style="display:inline-block;width:56px;height:6px;margin-left:8px;border-radius:3px;background:rgba(255,255,255,0.15);vertical-align:middle"><span style="display:block;height:100%;width:33%;border-radius:3px;background:#2ecc71"></span></span></td><td><span style="color:#2ecc71">●</span> Ruhig</td><td>05:00–08:00</td></tr>
+            <tr><td>Dienstag, 8. Dezember</td><td style="white-space:nowrap"><b style="color:#2ecc71">2.7</b><span aria-hidden="true" style="display:inline-block;width:56px;height:6px;margin-left:8px;border-radius:3px;background:rgba(255,255,255,0.15);vertical-align:middle"><span style="display:block;height:100%;width:30%;border-radius:3px;background:#2ecc71"></span></span></td><td><span style="color:#2ecc71">●</span> Ruhig</td><td>05:00–08:00</td></tr>
+            <tr><td>Mittwoch, 9. Dezember</td><td style="white-space:nowrap"><b style="color:#f1c40f">3.7</b><span aria-hidden="true" style="display:inline-block;width:56px;height:6px;margin-left:8px;border-radius:3px;background:rgba(255,255,255,0.15);vertical-align:middle"><span style="display:block;height:100%;width:41%;border-radius:3px;background:#f1c40f"></span></span></td><td><span style="color:#f1c40f">●</span> Ruhig</td><td>20:00–23:00</td></tr>
         </tbody>
       </table></div>
-      <p class="storm-updated">NOAA-Vorhersage vom 6. Dezember 2026</p>
+      <p class="storm-updated">NOAA-Vorhersage vom 7. Dezember 2026</p>
     <!-- kp-forecast:end --></div>
     <div class="space-weather" id="stormWind" hidden></div>
     <div class="space-weather" id="stormOutlook" hidden></div>
 
     <section class="kp-forecast storm-flares">
-      <h2 data-i18n="flaresTitle">☀️ Sonneneruptionen heute</h2>
+      <h2 data-i18n="flaresTitle">Sonneneruptionen heute</h2>
       <p data-i18n="flaresIntro">Eine Sonneneruption ist ein plötzlicher Röntgenblitz der Sonne, gemessen von den GOES-Satelliten der NOAA. Eruptionen werden in die Klassen A, B, C, M und X eingeteilt, jede zehnmal stärker als die vorige. M- und X-Eruptionen stören den Kurzwellenfunk auf der Tagseite der Erde für Minuten bis Stunden (NOAA-R-Skala). Eine Eruption allein verursacht keinen Magnetsturm: Schleudert sie eine Plasmawolke (CME) zur Erde, kommt der Sturm 1–3 Tage später und steht in der NOAA-Vorhersage oben.</p>
       <div id="stormFlares"><p class="storm-loading" data-i18n="loading">Wird geladen…</p></div>
     </section>
 
     <div class="kp-forecast storm-alerts">
-      <h3 data-i18n="alertsTitle">🔔 Benachrichtigung bei Magnetsturm</h3>
+      <h3 data-i18n="alertsTitle">Benachrichtigung bei Magnetsturm</h3>
       <p data-i18n="alertsText">Erhalten Sie eine Benachrichtigung auf dem Handy, wenn in den nächsten 24 Stunden ein Sturm (Kp 5 oder mehr) erwartet wird.</p>
       <button type="button" class="btn" id="stormAlertsButton">Benachrichtigungen einschalten</button>
       <p class="storm-alerts-status" id="stormAlertsStatus"></p>
     </div>
+
 
     <section class="storm-faq">
       <h2 data-i18n="q1">Was ist ein Magnetsturm?</h2>
@@ -223,10 +245,13 @@
     </p>
   </footer>
 
-<script src="/js/mobile-nav.js?v=27"></script>
+<script src="/js/mobile-nav.js?v=28"></script>
 <script src="/js/language-selector.js?v=10"></script>
 <script src="/js/background-selector.js?v=6"></script>
 <script src="/js/share.js?v=10" defer></script>
-<script src="/js/storm-page.js?v=8"></script>
+<script src="/js/storm-page.js?v=11"></script>
+<script src="/js/forecast-core.js?v=6" defer></script>
+<script src="/js/moon.js?v=5" defer></script>
+<script src="/js/today-panel.js?v=2" defer></script>
 </body>
 </html>

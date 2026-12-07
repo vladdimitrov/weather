@@ -1,0 +1,44 @@
+/* "Днес в WeatherPulse" (js/today-panel.js, .github/scripts/text-panel.js): four tiles on the storm and Moon pages.
+   Quiet glass cards as in css/premium.css (these pages are html.premium); loaded by the panel itself. No heavy animation:
+   only the pulse line of the tile that waits for its number (the brand), which stops by itself. */
+.today-panel { max-width: 900px; margin: 18px auto 22px; padding: 0 16px; }
+.today-panel h2 {
+  margin: 0 0 10px; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--pm-muted, #9aa6c4); text-align: left;
+}
+.today-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.today-panel[data-tiles="3"] .today-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.today-panel[data-tiles="2"] .today-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.today-panel[data-tiles="1"] .today-tiles { grid-template-columns: minmax(0, 1fr); }
+.today-tile {
+  display: flex; flex-direction: column; gap: 4px; min-height: 92px; padding: 12px 14px; box-sizing: border-box;
+  background: var(--pm-card, rgba(255, 255, 255, 0.045)); border: 1px solid var(--pm-line, rgba(255, 255, 255, 0.08));
+  border-radius: var(--pm-radius, 16px); color: var(--pm-ink, #f4f6fb); text-decoration: none; text-align: left;
+}
+.today-tile:hover, .today-tile:focus-visible { background: var(--pm-card-hover, rgba(255, 255, 255, 0.075)); border-color: rgba(255, 213, 79, 0.35); }
+.today-tile { position: relative; }
+.tp-label { font-size: 0.9rem; font-weight: 500; padding-right: 38px; }
+/* the thin line icon of the tile (text-panel.js), top right; the air tile: a ring with the index (today-panel.js) */
+.tp-icon { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; color: var(--pm-soft, #d5dbea); opacity: 0.75; pointer-events: none; }
+.tp-icon svg { display: block; width: 100%; height: 100%; }
+.tp-icon.tp-ring { opacity: 1; }
+.tp-ring text { fill: var(--pm-ink, #f4f6fb); font: 500 11px var(--pm-font, Inter, sans-serif); }
+.tp-value { padding-right: 30px; font-size: 0.85rem; line-height: 1.3; color: var(--pm-soft, #d5dbea); overflow-wrap: anywhere; }
+.tp-hint { margin-top: auto; font-size: 0.78rem; color: var(--pm-muted, #9aa6c4); }
+/* only the official codes of NIMH get the colours of the codes (warnings tile) */
+.tp-value[data-code="yellow"] { color: #ffd54f; }
+.tp-value[data-code="orange"] { color: #ff9800; }
+.tp-value[data-code="red"] { color: #ff6b66; }
+/* waiting for the number: the pulse line */
+@keyframes tpPulseRun { from { background-position: 110% 0; } to { background-position: -40% 0; } }
+.tp-value.is-loading {
+  height: 22px; max-width: 120px;
+  background: linear-gradient(90deg, rgba(255, 213, 79, 0.35) 0 34%, #ffd54f 45%, #fffbe8 50%, rgba(255, 213, 79, 0.35) 56% 100%) 0 0 / 200% 100%;
+  -webkit-mask: var(--wp-pulse-line) center / 100% 100% no-repeat; mask: var(--wp-pulse-line) center / 100% 100% no-repeat;
+  animation: tpPulseRun 1.6s linear 8;
+}
+@media (max-width: 720px) {
+  .today-tiles, .today-panel[data-tiles="3"] .today-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .today-tile { min-height: 84px; }
+}
+@media (prefers-reduced-motion: reduce) { .tp-value.is-loading { animation: none; } }

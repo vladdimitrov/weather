@@ -24,7 +24,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Weather Pulse","item":"https://weatherpulse.eu/"},{"@type":"ListItem","position":2,"name":"Магнитни бури","item":"https://weatherpulse.eu/magnitni-buri/"},{"@type":"ListItem","position":3,"name":"Магнитни бури ноември 2026","item":"https://weatherpulse.eu/magnitni-buri/noemvri-2026/"}]}
   </script>
-  <!-- volatile --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Магнитни бури през ноември 2026","url":"https://weatherpulse.eu/magnitni-buri/noemvri-2026/","inLanguage":"bg","dateModified":"2026-12-06"}</script><!-- /volatile -->
+  <!-- volatile --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Магнитни бури през ноември 2026","url":"https://weatherpulse.eu/magnitni-buri/noemvri-2026/","inLanguage":"bg","dateModified":"2026-12-07"}</script><!-- /volatile -->
   <script>
     (function() {
       // The page has its own language. Bulgarian (default) pages send a visitor who chose
@@ -45,7 +45,7 @@
   <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="/css/theme.css?v=69">
   <link rel="stylesheet" href="/css/mobile.css?v=5">
-  <link rel="stylesheet" href="/css/premium.css?v=3">
+  <link rel="stylesheet" href="/css/premium.css?v=4">
 </head>
 <body style="font-family: 'Exo 2', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
@@ -70,7 +70,39 @@
     <section class="info-card">
       <p><strong>Това е архив за ноември 2026.</strong> Какво е сега: <a href="/magnitni-buri/dekemvri-2026/">магнитни бури през декември 2026</a> · <a href="/magnitni-buri/dnes/">магнитни бури днес</a> · <a href="/magnitni-buri/">Kp индекс в момента</a>.</p>
     </section>
-    <p class="storm-intro">Магнитни бури през ноември 2026 г. по дни: магнитна буря (Kp 5 и повече) на 7, 8, 19 и 28 ноември, Kp до 5.3. За изминалите дни – измереният Kp индекс, за предстоящите – прогнозата на NOAA (обновено на 6 декември 2026 г.).</p>
+    <p class="storm-intro">Магнитни бури през ноември 2026 г. по дни: магнитна буря (Kp 5 и повече) на 7, 8, 19 и 28 ноември, Kp до 5.3. За изминалите дни – измереният Kp индекс, за предстоящите – прогнозата на NOAA (обновено на 7 декември 2026 г.).</p>
+    <!-- today-panel:start -->
+    <link rel="stylesheet" href="/css/today-panel.css?v=2">
+    <section class="today-panel" id="todayPanel" aria-labelledby="todayPanelTitle" data-tiles="4">
+      <h2 id="todayPanelTitle">Днес в WeatherPulse</h2>
+      <div class="today-tiles">
+      <a class="today-tile" href="/weather/" data-tile="weather">
+        <span class="tp-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4.5"/><path d="M12 2.5v2M4.5 11h-2M6.6 5.6 5.2 4.2M17.4 5.6l1.4-1.4"/><path d="M10 26h13a5 5 0 0 0 .6-10 7 7 0 0 0-13.3 1.6A4.2 4.2 0 0 0 10 26Z"/></svg></span>
+        <span class="tp-label">Времето сега</span>
+        <span class="tp-value" data-value="weather" hidden></span>
+        <span class="tp-hint">Прогноза по часове →</span>
+      </a>
+      <a class="today-tile" href="/luna/" data-tile="moon">
+        <span class="tp-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4.5a11 11 0 1 0 6.5 15A9 9 0 0 1 21 4.5Z"/></svg></span>
+        <span class="tp-label">Луната днес</span>
+        <span class="tp-value" data-value="moon" hidden></span>
+        <span class="tp-hint">Лунен календар →</span>
+      </a>
+      <a class="today-tile" href="/vremeto/preduprezhdeniya/" data-tile="warnings">
+        <span class="tp-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4 29 27H3Z"/><path d="M16 12.5v7"/><circle cx="16" cy="23.2" r="0.6" fill="currentColor"/></svg></span>
+        <span class="tp-label">Предупреждения</span>
+        <span class="tp-value" data-value="warnings" hidden></span>
+        <span class="tp-hint">Кодове на НИМХ →</span>
+      </a>
+      <a class="today-tile" href="/vremeto/kachestvo-na-vazduha/" data-tile="air">
+        <span class="tp-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15a3.5 3.5 0 1 0-3.5-3.5"/><path d="M4 17h21a3.5 3.5 0 1 1-3.5 3.5"/><path d="M4 22h10"/></svg></span>
+        <span class="tp-label">Качество на въздуха</span>
+        <span class="tp-value" data-value="air" hidden></span>
+        <span class="tp-hint">По градове →</span>
+      </a>
+      </div>
+    </section>
+    <!-- today-panel:end -->
 
     <section class="info-card">
       <h2>Kp индекс по дни – ноември 2026</h2>
@@ -107,7 +139,7 @@
         </tbody>
       </table>
       </div>
-      <p class="storm-updated">Измерено: най-високият 3-часов Kp за деня (оценка на NOAA). Прогноза: 3-дневната и 27-дневната прогноза на NOAA SWPC от 6 декември 2026 г. г. Прогнозата за повече от 3 дни напред се основава на въртенето на Слънцето (27 дни) и е ориентировъчна.</p>
+      <p class="storm-updated">Измерено: най-високият 3-часов Kp за деня (оценка на NOAA). Прогноза: 3-дневната и 27-дневната прогноза на NOAA SWPC от 7 декември 2026 г. г. Прогнозата за повече от 3 дни напред се основава на въртенето на Слънцето (27 дни) и е ориентировъчна.</p>
     </section>
     <p class="city-actions"><a class="btn" href="/magnitni-buri/dekemvri-2026/">декември 2026 →</a></p>
 
@@ -149,8 +181,11 @@
     </p>
   </footer>
 
-<script src="/js/mobile-nav.js?v=27" defer></script>
+<script src="/js/mobile-nav.js?v=28" defer></script>
 <script src="/js/language-selector.js?v=10" defer></script>
 <script src="/js/background-selector.js?v=6" defer></script>
+<script src="/js/forecast-core.js?v=6" defer></script>
+<script src="/js/moon.js?v=5" defer></script>
+<script src="/js/today-panel.js?v=2" defer></script>
 </body>
 </html>

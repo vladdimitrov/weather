@@ -1,0 +1,77 @@
+// "Днес в WeatherPulse": a row of four tiles (the weather now, Kp now, the Moon today, the official warnings) on the pages that
+// bring many visitors who stay a short time: /magnitni-buri/ and its month pages, /luna/ and its month pages and
+// /luna/pylnolunie/ (Dec 2026, owner). The page of a topic has no tile for its own topic; the air quality takes its place.
+// The HTML is static (links and words, useful without a script); /js/today-panel.js writes the numbers into it from the
+// sources the site already uses (Open-Meteo, NOAA, data/warnings-bg.json, js/moon.js). No number, no tile value.
+// The warnings and the air are Bulgarian pages only, so the translations have fewer tiles.
+// Used by build-main.js (the translated storm pages, and the same block of the Bulgarian one), build-storm-pages.js
+// and build-luna.js:  panel({ lang, topic: 'storms' | 'moon' })
+const I18N = require('./i18n.js');
+
+const TEXT = {
+  bg: { title: 'Днес в WeatherPulse', weather: ['Времето сега', 'Прогноза по часове →'], kp: ['Kp индекс сега', 'Магнитни бури →'], moon: ['Луната днес', 'Лунен календар →'], warnings: ['Предупреждения', 'Кодове на НИМХ →'], air: ['Качество на въздуха', 'По градове →'] },
+  en: { title: 'Today on WeatherPulse', weather: ['Weather now', 'Hourly forecast →'], kp: ['Kp index now', 'Magnetic storms →'], moon: ['The Moon today', 'Moon calendar →'] },
+  de: { title: 'Heute bei WeatherPulse', weather: ['Wetter jetzt', 'Stundenvorhersage →'], kp: ['Kp-Index jetzt', 'Magnetstürme →'], moon: ['Mond heute', 'Mondkalender →'] },
+  it: { title: 'Oggi su WeatherPulse', weather: ['Meteo ora', 'Previsioni orarie →'], kp: ['Indice Kp ora', 'Tempeste magnetiche →'], moon: ['La Luna oggi', 'Calendario lunare →'] },
+  es: { title: 'Hoy en WeatherPulse', weather: ['El tiempo ahora', 'Pronóstico por horas →'], kp: ['Índice Kp ahora', 'Tormentas magnéticas →'], moon: ['La Luna hoy', 'Calendario lunar →'] },
+  fr: { title: 'Aujourd’hui sur WeatherPulse', weather: ['Météo maintenant', 'Prévisions heure par heure →'], kp: ['Indice Kp actuel', 'Tempêtes magnétiques →'], moon: ['La Lune aujourd’hui', 'Calendrier lunaire →'] },
+  nl: { title: 'Vandaag op WeatherPulse', weather: ['Weer nu', 'Verwachting per uur →'], kp: ['Kp-index nu', 'Magnetische stormen →'], moon: ['De maan vandaag', 'Maankalender →'] },
+  ro: { title: 'Azi pe WeatherPulse', weather: ['Vremea acum', 'Prognoză pe ore →'], kp: ['Indicele Kp acum', 'Furtuni magnetice →'], moon: ['Luna azi', 'Calendar lunar →'] }
+};
+
+// the link of the translated page (Romanian has no forecast or Moon pages: the English ones)
+const link = (lang, url) => I18N.localUrl(lang === 'ro' ? 'en' : lang, url);
+const URLS = {
+  weather: lang => link(lang, '/weather/'),
+  kp: lang => I18N.localUrl(lang, '/magnitni-buri/'),
+  // the Moon calendar is indexed in Bulgarian only: an indexed page does not link to its noindex translations (CLAUDE.md),
+  // so the address is the Bulgarian one and js/today-panel.js points it to the language of the page
+  moon: () => '/luna/',
+  warnings: () => '/vremeto/preduprezhdeniya/',
+  air: () => '/vremeto/kachestvo-na-vazduha/'
+};
+
+// thin line icons (the premium look: no emoji, no pictures), in the colour of the text; the air tile gets a ring with the
+// index from js/today-panel.js instead of its icon once the number comes
+const svg = body => `<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+const ICONS = {
+  weather: svg('<circle cx="12" cy="11" r="4.5"/><path d="M12 2.5v2M4.5 11h-2M6.6 5.6 5.2 4.2M17.4 5.6l1.4-1.4"/><path d="M10 26h13a5 5 0 0 0 .6-10 7 7 0 0 0-13.3 1.6A4.2 4.2 0 0 0 10 26Z"/>'),
+  kp: svg('<path d="M4.5 22a11.5 11.5 0 0 1 23 0"/><path d="M16 22l5.5-6.5"/><circle cx="16" cy="22" r="1.6"/>'),
+  moon: svg('<path d="M21 4.5a11 11 0 1 0 6.5 15A9 9 0 0 1 21 4.5Z"/>'),
+  warnings: svg('<path d="M16 4 29 27H3Z"/><path d="M16 12.5v7"/><circle cx="16" cy="23.2" r="0.6" fill="currentColor"/>'),
+  air: svg('<path d="M4 12h15a3.5 3.5 0 1 0-3.5-3.5"/><path d="M4 17h21a3.5 3.5 0 1 1-3.5 3.5"/><path d="M4 22h10"/>')
+};
+
+// topic: the page's own topic ('storms' or 'moon'): its tile is left out and the air quality comes instead
+function panel({ lang, topic }) {
+  const T = TEXT[lang];
+  if (!T) throw new Error(`text-panel.js: no texts for ${lang}`);
+  // T has the warnings and the air in Bulgarian only
+  const own = { storms: 'kp', moon: 'moon' }[topic];
+  if (!own) throw new Error(`text-panel.js: unknown topic ${topic}`);
+  const tiles = ['weather', 'kp', 'moon', 'warnings', 'air'].filter(name => T[name] && name !== own);
+  if (!tiles.length) return '';
+  const html = tiles.map(name => `
+      <a class="today-tile" href="${URLS[name](lang)}" data-tile="${name}">
+        <span class="tp-icon" aria-hidden="true">${ICONS[name]}</span>
+        <span class="tp-label">${T[name][0]}</span>
+        <span class="tp-value" data-value="${name}" hidden></span>
+        <span class="tp-hint">${T[name][1]}</span>
+      </a>`).join('');
+  return `<!-- today-panel:start -->
+    <link rel="stylesheet" href="/css/today-panel.css?v=2">
+    <section class="today-panel" id="todayPanel" aria-labelledby="todayPanelTitle" data-tiles="${tiles.length}">
+      <h2 id="todayPanelTitle">${T.title}</h2>
+      <div class="today-tiles">${html}
+      </div>
+    </section>
+    <!-- today-panel:end -->`;
+}
+
+// the scripts the numbers need (moon.js for the Moon, forecast-core.js for the median of the three models; the Moon
+// pages have moon.js already: withMoon false)
+const scripts = (version = {}, withMoon = true) => `<script src="/js/forecast-core.js?v=6" defer></script>
+${withMoon ? `<script src="/js/moon.js?v=${version.moon || 5}" defer></script>\n` : ''}<script src="/js/today-panel.js?v=2" defer></script>\n`;
+
+const MARKS = /<!-- today-panel:start -->[\s\S]*?<!-- today-panel:end -->/;
+module.exports = { panel, scripts, MARKS, TEXT };
