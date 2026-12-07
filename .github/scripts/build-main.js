@@ -225,6 +225,8 @@ function storms() {
       title, ogTitle, description: text(PAGE, 'description', lang), source: '/magnitni-buri/index.html'
     });
     html = html.replace(/(<(\w+)\b[^>]*\bdata-i18n="(\w+)"[^>]*>)[\s\S]*?(<\/\2>)/g, (m, open, tag, key, close) => open + esc(text(PAGE, key, lang)) + close);
+    // links to Bulgarian-only pages (the research on health)
+    html = html.replace(/[ \t]*<!-- bg-only:start[\s\S]*?<!-- bg-only:end -->\n/g, '');
     html = once(html, '<!--TODAY-PANEL-->', () => TodayPanel.panel({ lang, topic: 'storms' }), 'today panel');
     // texts the script writes when it runs
     html = setText(html, 'id', 'stormAlertsButton', text(T, 'alertsOn', lang), 'alerts button');
