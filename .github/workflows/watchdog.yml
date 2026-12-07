@@ -1,0 +1,87 @@
+name: Watchdog
+
+# Every 3 hours: is the site still being updated? (7 Dec 2026: a mistake in the commit list stopped the
+# daily forecast for ~19 hours and nobody noticed, the e-mails of the failed runs looked like the usual ones.)
+# For each workflow below: the last successful run must be younger than its limit, and the last two finished
+# runs must not both have failed. The live site must answer and /vremeto/sofia/ must carry the forecast of
+# today or yesterday. A problem opens ONE GitHub issue "Сайтът не се обновява" (label watchdog, an e-mail to
+# the owner) with what is wrong; later problems are added as comments; when everything is fine again the
+# issue is closed with a comment. Nothing is changed in the repository.
+
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+  issues: write
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Check the workflows and the live site
+        run: |
+          set -u
+          now=$(date -u +%s)
+          problems=""
+          add() { problems="${problems}- $1"$'\n'; }
+
+          # file | name for people | hours since the last successful run
+          # (the forecast runs at 04:47 and 18:31 Sofia time, GitHub often starts schedules late)
+          while IFS='|' read -r file label hours; do
+            [ -z "$file" ] && continue
+            runs=$(gh api "repos/$REPO/actions/workflows/$file/runs?per_page=20" 2>/dev/null) || { add "**$label**: GitHub не отговаря за \`$file\`."; continue; }
+            last_ok=$(echo "$runs" | jq -r '[.workflow_runs[] | select(.conclusion=="success")][0].created_at // empty')
+            if [ -z "$last_ok" ]; then
+              add "**$label**: няма успешно изпълнение сред последните 20."
+            else
+              age=$(( (now - $(date -u -d "$last_ok" +%s)) / 3600 ))
+              [ "$age" -gt "$hours" ] && add "**$label**: последното успешно изпълнение е отпреди $age ч. (граница $hours ч.)."
+            fi
+            failed=$(echo "$runs" | jq -r '[.workflow_runs[] | select(.status=="completed")][0:2] | map(.conclusion) | if length==2 and all(.=="failure") then "yes" else "no" end')
+            if [ "$failed" = "yes" ]; then
+              url=$(echo "$runs" | jq -r '[.workflow_runs[] | select(.status=="completed")][0].html_url')
+              add "**$label**: последните две изпълнения са неуспешни – [последното]($url)."
+            fi
+          done <<'LIST'
+          forecast-daily.yml|Прогнозата в градските страници|14
+          warnings.yml|Предупрежденията на НИМХ|14
+          social.yml|Публикациите във Facebook/Instagram|26
+          LIST
+
+          # the live site: answers, and the forecast written into /vremeto/sofia/ is of today or yesterday
+          today=$(TZ=Europe/Sofia date +%F); yesterday=$(TZ=Europe/Sofia date -d yesterday +%F)
+          page=$(curl -fsSL --max-time 30 "https://weatherpulse.eu/vremeto/sofia/?watchdog=$now") || page=""
+          if [ -z "$page" ]; then
+            add "**Сайтът** weatherpulse.eu не отговаря."
+          elif ! echo "$page" | grep -q -e "$today" -e "$yesterday"; then
+            add "**Сайтът**: в /vremeto/sofia/ няма прогноза с дата $today или $yesterday (публикуването в GitHub Pages може да е спряло)."
+          fi
+
+          open=$(gh issue list -R "$REPO" --label watchdog --state open --json number --jq '.[0].number // empty')
+          if [ -n "$problems" ]; then
+            echo "Problems:"; echo "$problems"
+            body="Проверка от $(TZ=Europe/Sofia date '+%d.%m.%Y %H:%M') ч.:"$'\n\n'"$problems"$'\n'"Ръчно пускане: Actions → съответната задача → Run workflow. Тази бележка се затваря сама, когато всичко е наред."
+            if [ -n "$open" ]; then
+              gh issue comment "$open" -R "$REPO" --body "$body"
+            else
+              gh label create watchdog -R "$REPO" --color B60205 --description "Автоматична проверка: сайтът не се обновява" 2>/dev/null || true
+              gh issue create -R "$REPO" --label watchdog --title "Сайтът не се обновява" --body "$body"
+            fi
+            exit 1
+          fi
+          echo "Everything is fine."
+          if [ -n "$open" ]; then
+            gh issue close "$open" -R "$REPO" --comment "Всичко отново е наред ($(TZ=Europe/Sofia date '+%d.%m.%Y %H:%M') ч.)."
+          fi
