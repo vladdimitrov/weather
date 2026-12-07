@@ -68,6 +68,34 @@
     <p class="breadcrumbs"><a href="/magnitni-buri/">Магнитни бури</a> › януари 2027</p>
     <h1>Магнитни бури през януари 2027</h1>
     <p class="storm-intro">Магнитни бури през януари 2027 г.: прогнозата на NOAA за този месец още не стига дотук. Тя се обновява всяка седмица и дните с буря (Kp 5 и повече) се отбелязват тук автоматично; Kp индексът за днес и утре е на <a href="/magnitni-buri/dnes/">страницата за днес</a>.</p>
+    <!-- today-panel:start -->
+    <link rel="stylesheet" href="/css/today-panel.css?v=1">
+    <section class="today-panel" id="todayPanel" aria-labelledby="todayPanelTitle" data-tiles="4">
+      <h2 id="todayPanelTitle">Днес в WeatherPulse</h2>
+      <div class="today-tiles">
+      <a class="today-tile" href="/weather/" data-tile="weather">
+        <span class="tp-label">Времето сега</span>
+        <span class="tp-value" data-value="weather" hidden></span>
+        <span class="tp-hint">Прогноза по часове →</span>
+      </a>
+      <a class="today-tile" href="/luna/" data-tile="moon">
+        <span class="tp-label">Луната днес</span>
+        <span class="tp-value" data-value="moon" hidden></span>
+        <span class="tp-hint">Лунен календар →</span>
+      </a>
+      <a class="today-tile" href="/vremeto/preduprezhdeniya/" data-tile="warnings">
+        <span class="tp-label">Предупреждения</span>
+        <span class="tp-value" data-value="warnings" hidden></span>
+        <span class="tp-hint">Кодове на НИМХ →</span>
+      </a>
+      <a class="today-tile" href="/vremeto/kachestvo-na-vazduha/" data-tile="air">
+        <span class="tp-label">Качество на въздуха</span>
+        <span class="tp-value" data-value="air" hidden></span>
+        <span class="tp-hint">По градове →</span>
+      </a>
+      </div>
+    </section>
+    <!-- today-panel:end -->
 
     <p class="city-actions"><a class="btn" href="/magnitni-buri/dekemvri-2026/">← декември 2026</a> </p>
 
@@ -112,5 +140,8 @@
 <script src="/js/mobile-nav.js?v=27" defer></script>
 <script src="/js/language-selector.js?v=10" defer></script>
 <script src="/js/background-selector.js?v=6" defer></script>
+<script src="/js/forecast-core.js?v=6" defer></script>
+<script src="/js/moon.js?v=5" defer></script>
+<script src="/js/today-panel.js?v=1" defer></script>
 </body>
 </html>

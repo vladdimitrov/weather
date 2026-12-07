@@ -33,6 +33,9 @@ const SCRIPTS = `<script src="/js/moon.js?v=${VERSION.moon}" defer></script>
 <script src="/js/place-context.js?v=${VERSION.placeContext}" defer></script>
 <script src="/js/luna-today.js?v=${VERSION.lunaToday}" defer></script>
 <script src="/js/luna-local.js?v=${VERSION.lunaLocal}" defer></script>\n`;
+const TodayPanel = require('./text-panel.js');
+const PANEL = lang => TodayPanel.panel({ lang, topic: 'moon' });
+const PANEL_SCRIPTS = TodayPanel.scripts({}, false);
 const L = (lang, url) => I18N.localUrl(lang, url);
 
 // --- Sofia time -------------------------------------------------------------
@@ -437,7 +440,7 @@ function monthPage(lang, year, month, years) {
     indexed: INDEXED,
     ...(past ? { indexed: [] } : {}),
     scripts: SCRIPTS + `<script src="/js/moon-grid.js?v=4" defer></script>
-`,
+` + PANEL_SCRIPTS,
     title: esc(T.monthTitle(name, year, Boolean(full), firstFull, firstNew)),
     description: esc(T.monthDescription({ name, year, full, fresh, fullDates: full || dates(2), freshDates: fresh || dates(0) }).replace(/(г|ч|h)\.\./g, '$1.')),
     jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], [`${T.cal} ${year}`, `/luna/${year}/`], [`${name} ${year}`, url]]),
@@ -446,6 +449,8 @@ function monthPage(lang, year, month, years) {
     <p class="storm-intro" id="lunaIntro">${T.monthIntro({ name, year, full, fresh, blue: blue.length > 0 })}</p>
     <p class="storm-intro" id="lunaIntroGeneric" hidden></p>
     <p id="lunaPlace" class="storm-updated" style="margin:6px auto 14px;max-width:900px;padding:0 16px;text-align:center"></p>
+
+    ${PANEL(lang)}
 
     <section class="info-card">
       <h2>${T.phasesH(name, year)}</h2>
@@ -569,6 +574,8 @@ function hubPage(lang, years, now) {
 
     ${todayBlock(lang, now)}
 
+    ${PANEL(lang)}
+
     <p class="city-actions"><a class="btn" href="${L(lang, current)}">${T.thisMonth}</a>${years.map(year => ` <a class="btn" href="${L(lang, `/luna/${year}/`)}">${T.cal} ${year}</a>`).join('')} <a class="btn" href="${lang === 'bg' ? FULL_URL : L(lang, `/luna/${listYear}/pylnolunie/`)}">${P.otherKind.new} ${listYear}</a> <a class="btn" href="${L(lang, `/luna/${listYear}/novolunie/`)}">${P.otherKind.full} ${listYear}</a> <button type="button" class="btn" id="moonShare" data-copied="${P.share.copied}">${P.share.btn}</button></p>
 ${years.map(year => `
     <section class="info-card">
@@ -596,7 +603,7 @@ ${moreLinks(lang, [
     `<a href="${L(lang, '/nebeto/')}" class="recent-place">${T.sky}</a>`,
     `<a href="${L(lang, '/praznici/')}" class="recent-place">${T.holidays}</a>`
   ])}`,
-    scripts: SCRIPTS
+    scripts: SCRIPTS + PANEL_SCRIPTS
   });
 }
 
@@ -750,7 +757,7 @@ ${rows}
     multi: true,
     langs: ['bg'],
     indexed: INDEXED,
-    scripts: SCRIPTS,
+    scripts: SCRIPTS + PANEL_SCRIPTS,
     image: ogImage(lang),
     // Nov 2026: the searches are "пълнолуние <month> <year>" ("пълнолуние ноември 2026": position 4, 1 077 impressions a day)
     title: esc(`Пълнолуние ${I18N.monthName(lang, nf.s.month)} ${nf.s.year} – ${nextDate}, ${hhmm(next.time)} ч. | кога е следващото`),
@@ -759,6 +766,7 @@ ${rows}
     body: `    <p class="breadcrumbs"><a href="/luna/">${T.cal}</a> › Пълнолуние</p>
     <h1>Пълнолуние – дати и часове през ${y1} и ${y2} г.</h1>
     <p class="storm-intro">Всички пълнолуния през ${y1} и ${y2} г. с точния момент на фазата по българско време, часа на изгрев на Луната в София и разстоянието до Земята. Отбелязани са суперлуните и синята луна.</p>
+    ${PANEL('bg')}
     ${nextBlock}
 ${years.map(yearSection).join('\n')}
     <p class="storm-updated">${P.listNote} Изгревът на Луната е за София в деня на пълнолунието; в другите градове се различава с минути.</p>

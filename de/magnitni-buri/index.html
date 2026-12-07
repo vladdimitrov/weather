@@ -135,6 +135,25 @@
       <p class="storm-loading" data-i18n="loading">Wird geladen…</p>
     </div>
 
+    <!-- today-panel:start -->
+    <link rel="stylesheet" href="/css/today-panel.css?v=1">
+    <section class="today-panel" id="todayPanel" aria-labelledby="todayPanelTitle" data-tiles="2">
+      <h2 id="todayPanelTitle">Heute bei WeatherPulse</h2>
+      <div class="today-tiles">
+      <a class="today-tile" href="/de/weather/" data-tile="weather">
+        <span class="tp-label">Wetter jetzt</span>
+        <span class="tp-value" data-value="weather" hidden></span>
+        <span class="tp-hint">Stundenvorhersage →</span>
+      </a>
+      <a class="today-tile" href="/luna/" data-tile="moon">
+        <span class="tp-label">Mond heute</span>
+        <span class="tp-value" data-value="moon" hidden></span>
+        <span class="tp-hint">Mondkalender →</span>
+      </a>
+      </div>
+    </section>
+    <!-- today-panel:end -->
+
     <p class="city-actions"><a class="btn" href="/de/nebeto/#severno-siyanie" data-nav="auroraLink">🌌 Polarlichter &amp; Himmel →</a></p>
 
     <div class="kp-forecast" id="stormForecast"><!-- kp-forecast:start -->
@@ -228,5 +247,8 @@
 <script src="/js/background-selector.js?v=6"></script>
 <script src="/js/share.js?v=10" defer></script>
 <script src="/js/storm-page.js?v=8"></script>
+<script src="/js/forecast-core.js?v=6" defer></script>
+<script src="/js/moon.js?v=5" defer></script>
+<script src="/js/today-panel.js?v=1" defer></script>
 </body>
 </html>

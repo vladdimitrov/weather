@@ -101,6 +101,25 @@
     <p class="storm-intro" id="lunaIntroGeneric" hidden></p>
     <p id="lunaPlace" class="storm-updated" style="margin:6px auto 14px;max-width:900px;padding:0 16px;text-align:center"></p>
 
+    <!-- today-panel:start -->
+    <link rel="stylesheet" href="/css/today-panel.css?v=1">
+    <section class="today-panel" id="todayPanel" aria-labelledby="todayPanelTitle" data-tiles="2">
+      <h2 id="todayPanelTitle">Hoy en WeatherPulse</h2>
+      <div class="today-tiles">
+      <a class="today-tile" href="/es/weather/" data-tile="weather">
+        <span class="tp-label">El tiempo ahora</span>
+        <span class="tp-value" data-value="weather" hidden></span>
+        <span class="tp-hint">Pronóstico por horas →</span>
+      </a>
+      <a class="today-tile" href="/es/magnitni-buri/" data-tile="kp">
+        <span class="tp-label">Índice Kp ahora</span>
+        <span class="tp-value" data-value="kp" hidden></span>
+        <span class="tp-hint">Tormentas magnéticas →</span>
+      </a>
+      </div>
+    </section>
+    <!-- today-panel:end -->
+
     <section class="info-card">
       <h2>Fases de la Luna en noviembre de 2026</h2>
       <div class="table-scroll">
@@ -216,5 +235,7 @@
 <script src="/js/luna-today.js?v=6" defer></script>
 <script src="/js/luna-local.js?v=2" defer></script>
 <script src="/js/moon-grid.js?v=4" defer></script>
+<script src="/js/forecast-core.js?v=6" defer></script>
+<script src="/js/today-panel.js?v=1" defer></script>
 </body>
 </html>

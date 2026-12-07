@@ -1,0 +1,135 @@
+// "Днес в WeatherPulse" (#todayPanel, .github/scripts/text-panel.js): the numbers of the tiles, written when the page opens.
+//   weather   the temperature now at the place the visitor chose (localStorage "lastLocation", Sofia otherwise): Open-Meteo,
+//             the median of the three models as everywhere (js/forecast-core.js)
+//   kp        the Kp now (NOAA, the 1-minute estimate, the levels of the storm page)
+//   moon      the phase today (js/moon.js, no network)
+//   warnings  the official codes of NIMH (data/warnings-bg.json), Bulgarian only; the colour is the colour of the code
+//   air       the European index now at the place (Open-Meteo, CAMS), Bulgarian only
+// A tile whose data do not come stays a plain link: no empty or made-up number. While it waits it shows the pulse line.
+// A click on a tile is sent to Google Analytics as "today_panel_click" (parameter tile) – only when the visitor has accepted
+// the cookies (cookie-consent.js defines gtag only then).
+(function () {
+  const panel = document.getElementById('todayPanel');
+  if (!panel) return;
+  const lang = document.documentElement.lang || 'bg';
+  const pick = table => table[lang] || table.en;
+  const locale = { bg: 'bg-BG', en: 'en-GB', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', ro: 'ro-RO', nl: 'nl-NL' }[lang] || 'en-GB';
+  const comma = value => String(value).replace('.', lang === 'en' ? '.' : ',');
+  const deg = value => `${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(Math.round(value))}°`;
+
+  // ---- the tiles ----
+  const tile = name => panel.querySelector(`[data-tile="${name}"]`);
+  const box = name => panel.querySelector(`[data-value="${name}"]`);
+  const wait = name => { const node = box(name); if (node) { node.hidden = false; node.classList.add('is-loading'); node.textContent = ''; } };
+  const done = (name, text, code) => {
+    const node = box(name);
+    if (!node) return;
+    node.classList.remove('is-loading');
+    if (!text) { node.hidden = true; node.textContent = ''; return; }   // no data: only the link stays
+    node.hidden = false;
+    node.textContent = text;
+    if (code) node.dataset.code = code;
+  };
+  // a request that does not answer in 10 seconds is no answer
+  const json = (url, load) => Promise.race([load ? load(url) : fetch(url).then(r => (r.ok ? r.json() : Promise.reject())),
+    new Promise((resolve, reject) => setTimeout(reject, 10000))]);
+  const names = [...panel.querySelectorAll('[data-value]')].map(node => node.dataset.value);
+  names.forEach(wait);
+
+  // ---- clicks ----
+  panel.addEventListener('click', event => {
+    const link = event.target.closest('[data-tile]');
+    if (link && typeof window.gtag === 'function') window.gtag('event', 'today_panel_click', { tile: link.dataset.tile, page_path: location.pathname, transport_type: 'beacon' });
+  });
+
+  // ---- the place of the visitor ----
+  const SOFIA = { bg: 'София', en: 'Sofia', de: 'Sofia', it: 'Sofia', es: 'Sofía', fr: 'Sofia', ro: 'Sofia', nl: 'Sofia' };
+  let place = { name: pick(SOFIA), latitude: 42.6977, longitude: 23.3219, countryCode: 'BG', saved: false };
+  try {
+    const saved = JSON.parse(localStorage.getItem('lastLocation'));
+    if (saved && saved.latitude && saved.longitude && saved.city) {
+      place = { name: saved.city, latitude: parseFloat(saved.latitude), longitude: parseFloat(saved.longitude), countryCode: saved.countryCode || '', saved: true };
+    }
+  } catch (e) { /* storage blocked or invalid data: Sofia */ }
+  // Sofia saved while the site was in another language is shown in the language of the page
+  if (Math.abs(place.latitude - 42.6977) < 0.05 && Math.abs(place.longitude - 23.3219) < 0.05) place.name = pick(SOFIA);
+
+  // ---- the Moon calendar: in the language of the page (the static link is the Bulgarian, indexed address) ----
+  const moonLink = tile('moon');
+  const LUNA = { en: '/en/luna/', de: '/de/luna/', it: '/it/luna/', es: '/es/luna/', fr: '/fr/lune/', nl: '/nl/maan/', ro: '/en/luna/' };
+  if (moonLink && lang !== 'bg' && LUNA[lang]) moonLink.setAttribute('href', LUNA[lang]);
+  if (typeof Moon !== 'undefined' && box('moon')) {
+    const state = Moon.state(new Date());
+    const list = Moon.NAMES[lang] || Moon.NAMES.en;
+    done('moon', `${list[state.index]} · ${Math.round(state.fraction * 100)}%`);
+  } else done('moon', '');
+
+  // ---- the weather now ----
+  const CONDITIONS = [
+    [[0], { en: 'Clear', bg: 'Ясно', de: 'Klar', it: 'Sereno', es: 'Despejado', fr: 'Dégagé', ro: 'Senin', nl: 'Helder' }],
+    [[1, 2], { en: 'Partly cloudy', bg: 'Променлива облачност', de: 'Teilweise bewölkt', it: 'Parzialmente nuvoloso', es: 'Parcialmente nublado', fr: 'Partiellement nuageux', ro: 'Parțial noros', nl: 'Half bewolkt' }],
+    [[3], { en: 'Cloudy', bg: 'Облачно', de: 'Bewölkt', it: 'Nuvoloso', es: 'Nublado', fr: 'Nuageux', ro: 'Noros', nl: 'Bewolkt' }],
+    [[45, 48], { en: 'Fog', bg: 'Мъгла', de: 'Nebel', it: 'Nebbia', es: 'Niebla', fr: 'Brouillard', ro: 'Ceață', nl: 'Mist' }],
+    [[51, 53, 55, 56, 57], { en: 'Drizzle', bg: 'Ръмеж', de: 'Nieselregen', it: 'Pioviggine', es: 'Llovizna', fr: 'Bruine', ro: 'Burniță', nl: 'Motregen' }],
+    [[61, 63, 65, 66, 67, 80, 81, 82], { en: 'Rain', bg: 'Дъжд', de: 'Regen', it: 'Pioggia', es: 'Lluvia', fr: 'Pluie', ro: 'Ploaie', nl: 'Regen' }],
+    [[71, 73, 75, 77, 85, 86], { en: 'Snow', bg: 'Сняг', de: 'Schnee', it: 'Neve', es: 'Nieve', fr: 'Neige', ro: 'Ninsoare', nl: 'Sneeuw' }],
+    [[95, 96, 99], { en: 'Thunderstorm', bg: 'Гръмотевична буря', de: 'Gewitter', it: 'Temporale', es: 'Tormenta', fr: 'Orage', ro: 'Furtună', nl: 'Onweer' }]
+  ];
+  if (box('weather')) {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude.toFixed(4)}&longitude=${place.longitude.toFixed(4)}&current=temperature_2m,weather_code&daily=weather_code&forecast_days=1&timezone=auto`;   // (daily: ForecastCore wants a model in it)
+    json(url, window.ForecastCore ? window.ForecastCore.load : null).then(data => {
+      const now = data.current;
+      if (!now || typeof now.temperature_2m !== 'number') return done('weather', '');
+      const group = CONDITIONS.find(item => item[0].includes(now.weather_code));
+      done('weather', `${place.name}: ${deg(now.temperature_2m)}${group ? ` · ${pick(group[1]).toLowerCase()}` : ''}`);
+      // the forecast of the same place
+      const link = tile('weather');
+      if (place.saved && link) {
+        const params = new URLSearchParams({ city: place.name, lat: place.latitude.toFixed(4), lon: place.longitude.toFixed(4) });
+        if (place.countryCode) params.set('cc', place.countryCode);
+        link.setAttribute('href', `${link.getAttribute('href')}?${params}`);
+      }
+    }).catch(() => done('weather', ''));
+  }
+
+  // ---- Kp now (NOAA): below 4 calm, 4 active, from 5 a storm – the levels of the storm page ----
+  const KP_LEVEL = {
+    calm: { en: 'calm', bg: 'спокойно', de: 'ruhig', it: 'calmo', es: 'calma', fr: 'calme', ro: 'calm', nl: 'rustig' },
+    active: { en: 'active', bg: 'активно', de: 'aktiv', it: 'attivo', es: 'activo', fr: 'actif', ro: 'activ', nl: 'actief' },
+    storm: { en: 'storm', bg: 'буря', de: 'Sturm', it: 'tempesta', es: 'tormenta', fr: 'tempête', ro: 'furtună', nl: 'storm' }
+  };
+  if (box('kp')) {
+    json('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json').then(list => {
+      const last = list[list.length - 1];
+      const kp = last ? parseFloat(last.estimated_kp ?? last.kp_index) : NaN;
+      if (isNaN(kp)) return done('kp', '');
+      const at = last.time_tag ? new Date(last.time_tag.replace(/Z?$/, 'Z')) : null;
+      const time = at && !isNaN(at) ? ` · ${at.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}` : '';
+      done('kp', `Kp ${comma(kp.toFixed(1))} · ${pick(kp >= 5 ? KP_LEVEL.storm : kp >= 4 ? KP_LEVEL.active : KP_LEVEL.calm)}${time}`);
+    }).catch(() => done('kp', ''));
+  }
+
+  // ---- the official warnings of NIMH (Bulgarian pages): only the official codes get the colours of the codes ----
+  if (box('warnings')) {
+    json('/data/warnings-bg.json').then(data => {
+      // old data (no good run for 24 hours, as on the city pages): say so, never "no code"
+      if (data.checked && Date.now() - Date.parse(data.checked) > 24 * 3600e3) return done('warnings', '');
+      const now = Date.now();
+      const lists = Object.values(data.provinces || {}).map(list => list.filter(item => Date.parse(item.expires) > now)).filter(list => list.length);
+      if (!lists.length) return done('warnings', 'няма код на НИМХ');
+      const rank = { yellow: 1, orange: 2, red: 3 };
+      const top = Math.max(...lists.flat().map(item => rank[item.level] || 1));
+      done('warnings', `${['', 'жълт', 'оранжев', 'червен'][top]} код в ${lists.length} ${lists.length === 1 ? 'област' : 'области'}`, ['', 'yellow', 'orange', 'red'][top]);
+    }).catch(() => done('warnings', ''));
+  }
+
+  // ---- the air at the place (Bulgarian pages): the European index of the EEA, the words of its scale ----
+  if (box('air')) {
+    const AIR = [[20, 'добро'], [40, 'задоволително'], [60, 'умерено'], [80, 'лошо'], [100, 'много лошо'], [Infinity, 'изключително лошо']];
+    json(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${place.latitude.toFixed(4)}&longitude=${place.longitude.toFixed(4)}&current=european_aqi`).then(data => {
+      const aqi = data.current && data.current.european_aqi;
+      if (typeof aqi !== 'number') return done('air', '');
+      done('air', `${place.name}: ${AIR.find(step => aqi <= step[0])[1]} (${Math.round(aqi)})`);
+    }).catch(() => done('air', ''));
+  }
+})();
