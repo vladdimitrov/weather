@@ -83,6 +83,12 @@ const ABROAD = ['DE', 'NL', 'FR', 'AT', 'BE', 'ES', 'IT', 'GB', 'IE'];
 // The cities with the most impressions in Search Console (Nov 2026), in that order
 const POPULAR = [['germany', 'munich'], ['austria', 'vienna'], ['germany', 'frankfurt'], ['netherlands', 'the-hague'],
   ['netherlands', 'rotterdam'], ['france', 'bordeaux'], ['france', 'nice']];
+// Cities whose Bulgarian title and H1 also give the local name in Latin letters ("Времето в Хага (Den Haag) днес и
+// утре – прогноза на български"): Bulgarians abroad search "времето den haag", "времето münchen" (Dec 2026, owner).
+// Only where the local name (field 3 of europe-data.js) differs from the Bulgarian name: not "Берлин (Berlin)", not
+// Greek or Turkish names. Bulgarian pages only; the description is unchanged.
+const LOCAL_IN_TITLE = ['vienna', 'brussels', 'antwerp', 'bruges', 'prague', 'copenhagen', 'munich', 'cologne', 'rome', 'naples',
+  'florence', 'venice', 'the-hague', 'warsaw', 'lisbon', 'bucharest', 'belgrade', 'seville', 'gothenburg', 'geneva', 'lucerne', 'zurich'];
 const ABROAD_URL = '/europe/balgari-v-chuzhbina/';
 const HOME_CITIES = [['sofia', 'София'], ['plovdiv', 'Пловдив'], ['varna', 'Варна'], ['burgas', 'Бургас']];
 
@@ -129,6 +135,9 @@ function cityPage(lang, country, city) {
   const params = new URLSearchParams({ city: name, lat: lat.toFixed(4), lon: lon.toFixed(4), cc: country.code });
   // "Meteo Napoli" first in the title only on the page in Italian; the other pages mention the local name in the text
   const search = localSearch(country, slug);
+  // the local name (Bulgarian page only) for the title and the H1
+  const inTitle = lang === 'bg' && LOCAL_IN_TITLE.includes(slug) ? local : '';
+  if (LOCAL_IN_TITLE.includes(slug) && !/^[\p{Script=Latin}\s'.-]+$/u.test(local)) throw new Error(`LOCAL_IN_TITLE: ${slug} has no Latin local name`);
   const term = search.word && search.lang === lang ? `${search.word} ${local}` : '';
   const localTerm = search.word && local !== name ? `${search.word} ${local}` : '';
   const selfIndexed = PLACES.europeIndexed(country.code, slug).includes(lang);
@@ -147,12 +156,12 @@ function cityPage(lang, country, city) {
     url,
     indexed: PLACES.europeIndexed(country.code, slug),
     // in Bulgarian the country goes into the title of a seaside place: people search "времето керамоти гърция"
-    title: esc(dublinEs ? 'El tiempo en Dublín hoy – clima y previsión a 7 días' : sea && !term ? TXT[lang].seaTitle(TXT[lang].where(name) + (lang === 'bg' ? `, ${k},` : '')) : T.cityTitle(name, term)),
+    title: esc(dublinEs ? 'El tiempo en Dublín hoy – clima y previsión a 7 días' : sea && !term ? TXT[lang].seaTitle(TXT[lang].where(name) + (lang === 'bg' ? `, ${k},` : '')) : T.cityTitle(name, term, inTitle)),
     description: esc(dublinEs ? 'El tiempo y el clima en Dublín, Irlanda hoy: previsión para mañana y los próximos 7 días con temperatura, lluvia y viento. Actualizado cada hora (datos: Open-Meteo).' : sea && !term ? TXT[lang].seaDescription(TXT[lang].where(name) + (lang === 'bg' ? `, ${k},` : '')) : T.cityDescription(name, k, term)),
-    jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.europeH1, '/europe/'], [k, `/europe/${country.slug}/`], [T.cityH1(name), url]]) +
-      placeJson({ title: T.cityH1(name), name, country: country.code, lat, lon, url: E(lang, url), lang }),
+    jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.europeH1, '/europe/'], [k, `/europe/${country.slug}/`], [T.cityH1(name, inTitle), url]]) +
+      placeJson({ title: T.cityH1(name, inTitle), name, country: country.code, lat, lon, url: E(lang, url), lang }),
     body: `    <p class="breadcrumbs"><a href="${E(lang, '/europe/')}">${T.europeH1}</a> › <a href="${E(lang, `/europe/${country.slug}/`)}">${esc(k)}</a> › ${esc(name)}</p>
-    <h1>${esc(T.cityH1(name))}</h1>
+    <h1>${esc(T.cityH1(name, inTitle))}</h1>
     <p class="storm-intro">${esc(T.cityIntro(name, k, localTerm, local))}</p>
 
     <div class="city-forecast" id="cityForecast" data-name="${esc(name)}" data-lat="${lat}" data-lon="${lon}" data-query="${params}"${warnGr}>
