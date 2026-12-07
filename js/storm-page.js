@@ -327,18 +327,26 @@
   const premium = document.documentElement.classList.contains('premium');
   const LEVELS = [[0, 4, '#34c77b'], [4, 5, '#f5c84c'], [5, 6, '#f39a3d'], [6, 7, '#e5553f'], [7, 9, '#9b59d0']];
   const levelColor = kp => (LEVELS.find(([from, to]) => kp >= from && kp < to) || LEVELS[LEVELS.length - 1])[2];
+  // 9 segments, one per Kp unit, each in the colour of its NOAA level; the segments above the Kp are dim.
+  // Behind the arc a soft aurora glow (a CSS gradient, no picture) in the colour of the level, stronger in a storm.
   function gauge(kp) {
-    const cx = 130, cy = 130, r = 100;
-    const at = value => { const a = Math.PI * (1 - Math.min(9, Math.max(0, value)) / 9); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
-    const arcs = LEVELS.map(([from, to, color], i) => {
-      const [x1, y1] = at(from + (i ? 0.06 : 0));
-      const [x2, y2] = at(to - (i < LEVELS.length - 1 ? 0.06 : 0));
-      return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${color}" stroke-width="10" stroke-linecap="round"/>`;
-    }).join('');
+    const cx = 130, cy = 130, r = 100, gap = 0.07;
+    const at = (value, radius = r) => { const a = Math.PI * (1 - Math.min(9, Math.max(0, value)) / 9); return [cx + radius * Math.cos(a), cy - radius * Math.sin(a)]; };
+    const five = at(5, r + 20);
+    let arcs = '';
+    for (let i = 0; i < 9; i++) {
+      const [x1, y1] = at(i + gap);
+      const [x2, y2] = at(i + 1 - gap);
+      const lit = kp > i || (i === 0);
+      arcs += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${levelColor(i + 0.5)}" stroke-width="14" stroke-linecap="butt" opacity="${lit ? 1 : 0.28}"/>`;
+    }
     const [mx, my] = at(kp);
-    return `<div class="storm-gauge"><svg viewBox="0 0 260 150" role="img" aria-label="Kp ${kp} / 9">${arcs}` +
+    const color = levelColor(kp);
+    const glow = kp >= 5 ? 0.42 : kp >= 4 ? 0.3 : 0.22;
+    const rgba = hex => `rgba(${parseInt(hex.slice(1, 3), 16)}, ${parseInt(hex.slice(3, 5), 16)}, ${parseInt(hex.slice(5, 7), 16)}, ${glow})`;
+    return `<div class="storm-gauge" style="background:radial-gradient(closest-side at 50% 62%, ${rgba(color)}, transparent)"><svg viewBox="0 0 260 150" role="img" aria-label="Kp ${kp} / 9">${arcs}` +
       `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="9" fill="#0b1226" stroke="#f4f6fb" stroke-width="3"/>` +
-      `<text x="24" y="148">0</text><text x="230" y="148">9</text></svg>` +
+      `<text x="24" y="148">0</text><text x="${five[0].toFixed(1)}" y="${(five[1] + 4).toFixed(1)}" text-anchor="middle">5</text><text x="230" y="148">9</text></svg>` +
       `<div class="storm-gauge-value">${kp}</div></div>`;
   }
   function renderNow() {
