@@ -32,6 +32,8 @@ const LEVELS = [
 const level = kp => LEVELS.find(([min]) => Math.round(kp) >= min) || LEVELS[LEVELS.length - 1];
 // The languages of the pages of today and tomorrow (both indexed, with hreflang)
 const DAY_LANGS = ['bg', 'en', 'ro'];
+// The languages of the month pages (English since 7 Dec 2026, owner)
+const MONTH_LANGS = ['bg', 'en'];
 const LEVEL_EN = { 9: 'Extreme geomagnetic storm', 8: 'Severe geomagnetic storm', 7: 'Strong geomagnetic storm', 6: 'Moderate geomagnetic storm', 5: 'Minor geomagnetic storm', 4: 'Active', 0: 'Quiet' };
 // the name of the level in a language (the Bulgarian one is the second item of LEVELS)
 const LEVEL_RO = { 9: 'Furtună geomagnetică extremă', 8: 'Furtună geomagnetică foarte puternică', 7: 'Furtună geomagnetică puternică', 6: 'Furtună geomagnetică moderată', 5: 'Furtună geomagnetică slabă', 4: 'Activitate crescută', 0: 'Calm' };
@@ -41,6 +43,9 @@ const date = (iso, options) => new Date(iso + 'T12:00:00Z').toLocaleDateString('
 const longDate = iso => date(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 const monthUrl = iso => `/magnitni-buri/${MONTH_SLUG[Number(iso.slice(5, 7)) - 1]}-${iso.slice(0, 4)}/`;
 const monthTitle = iso => `${I18N.monthName('bg', Number(iso.slice(5, 7)) - 1)} ${iso.slice(0, 4)}`;
+// "December 2026" (the English month pages, 7 Dec 2026: the Bulgarian month page brings over a third of the
+// storm clicks and the English storm page has the best CTR of the site)
+const monthTitleEn = iso => new Date(iso.slice(0, 7) + '-15T12:00:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', month: 'long', year: 'numeric' });
 
 const KP_WIDGET_EN = `
     <section class="info-card">
@@ -92,7 +97,8 @@ const monthsOf = data => [...new Set([addDays(data.issued.slice(0, 7) + '-01', -
 function links(current, data, lang = 'bg') {
   if (lang !== 'bg') {
     const list = (lang === 'en'
-      ? [['/magnitni-buri/', 'Kp index now'], ['/magnitni-buri/dnes/', 'Magnetic storms today'], ['/magnitni-buri/utre/', 'Magnetic storms tomorrow'], ['/nebeto/', 'Northern lights and the sky']]
+      ? [['/magnitni-buri/', 'Kp index now'], ['/magnitni-buri/dnes/', 'Magnetic storms today'], ['/magnitni-buri/utre/', 'Magnetic storms tomorrow'],
+        ...monthsOf(data).map(month => [monthUrl(month + '-01'), `Magnetic storms in ${monthTitleEn(month + '-01')}`]), ['/nebeto/', 'Northern lights and the sky']]
       : [['/magnitni-buri/', 'Indicele Kp acum'], ['/magnitni-buri/dnes/', 'Furtuni magnetice azi'], ['/magnitni-buri/utre/', 'Furtuni magnetice mâine']])
       .filter(([url]) => L(lang, url) !== current);
     return `
@@ -407,7 +413,9 @@ function monthPage(data, month) {
   const issuedText = date(data.issued, { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s*г\.$/, '');
   const intro = nothing ? `Магнитни бури през ${name} г.: прогнозата на NOAA за този месец още не стига дотук. Тя се обновява всяка седмица и дните с буря (Kp 5 и повече) се отбелязват тук автоматично; Kp индексът за днес и утре е на <a href="/magnitni-buri/dnes/">страницата за днес</a>.` : `Магнитни бури през ${name} г. по дни: ${sure.length ? `магнитна буря (Kp 5 и повече) на ${stormDays}, Kp до ${kpText(maxKp)}.` : 'засега няма измерена буря и няма буря в 3-дневната прогноза.'}${maybe.length ? ` Възможна буря по 27-дневната прогноза на NOAA: ${dayList(maybe)}.` : ''} За изминалите дни – измереният Kp индекс, за предстоящите – прогнозата на NOAA (обновено на ${issuedText} г.).`;
   return page({
-    ...ONLY_BG,
+    lang: 'bg',
+    multi: true,
+    langs: MONTH_LANGS,
     url,
     // the storm days in the title and first in the description (Nov 2026: "магнитни бури ноември 2026" had 614
     // impressions at position 8 and a CTR of 2 %); they change only when the data does, not every day
@@ -442,6 +450,80 @@ ${days.map(d => `          <tr${Math.round(d.kp) >= 5 ? ' class="weekend"' : ''}
     <p class="city-actions">${monthsOf(data).includes(prev.slice(0, 7)) ? `<a class="btn" href="${monthUrl(prev)}">← ${monthTitle(prev)}</a> ` : ''}${monthsOf(data).includes(next) ? `<a class="btn" href="${monthUrl(next + '-01')}">${monthTitle(next + '-01')} →</a>` : ''}</p>
 ${KP_WIDGET}
 ${links(url, data)}`,
+    scripts: TodayPanel.scripts(VERSION)
+  });
+}
+
+
+// The days of a month: measured, then the 3-day forecast, then the 27-day outlook (days with `ap`)
+function monthDays(data, month) {
+  const days = Object.entries(data.history).filter(([d]) => d.startsWith(month)).map(([day, kp]) => ({ day, kp, observed: true }));
+  const known = new Set(days.map(d => d.day));
+  data.days.filter(d => d.day.startsWith(month) && !known.has(d.day)).forEach(d => { days.push({ day: d.day, kp: d.kp }); known.add(d.day); });
+  (data.outlook || []).filter(d => d.day.startsWith(month) && !known.has(d.day)).forEach(d => days.push({ day: d.day, kp: d.kp, ap: d.ap }));
+  return days.sort((a, b) => a.day.localeCompare(b.day));
+}
+
+// ---- A month, in English (same data and rules as the Bulgarian page) ----
+function monthPageEn(data, month) {
+  const url = monthUrl(month + '-01');
+  const here = L('en', url);
+  const hub = L('en', '/magnitni-buri/');
+  const name = monthTitleEn(month + '-01');
+  const en = (iso, options) => dateIn('en', iso, options);
+  const days = monthDays(data, month);
+  const storms = days.filter(d => Math.round(d.kp) >= 5);
+  const sure = storms.filter(d => !('ap' in d)), maybe = storms.filter(d => 'ap' in d);
+  const maxKp = sure.reduce((max, d) => Math.max(max, d.kp), 0);
+  // "12, 13 and 20 December"
+  const dayList = list => {
+    const numbers = list.map(d => Number(d.day.slice(8)));
+    return list.length ? (numbers.length > 1 ? `${numbers.slice(0, -1).join(', ')} and ${numbers[numbers.length - 1]}` : `${numbers[0]}`) + ' ' + en(list[0].day, { month: 'long' }) : '';
+  };
+  const stormDays = dayList(sure);
+  const maybeText = maybe.length ? ` Possible storm in the 27-day outlook: ${dayList(maybe)}.` : '';
+  const nothing = !days.length;
+  const thisMonth = data.issued.slice(0, 7);
+  const prev = addDays(month + '-01', -1), next = addDays(month + '-28', 5).slice(0, 7);
+  const issuedText = en(data.issued, { day: 'numeric', month: 'long', year: 'numeric' });
+  const intro = nothing
+    ? `Magnetic storms in ${name}: NOAA's forecast does not reach this month yet. It is updated every week and the storm days (Kp 5 and more) appear here automatically; the Kp index for today and tomorrow is on the <a href="${L('en', '/magnitni-buri/dnes/')}">page for today</a>.`
+    : `Magnetic storms in ${name} by day: ${sure.length ? `geomagnetic storm (Kp 5 or more) on ${stormDays}, Kp up to ${kpText(maxKp)}.` : 'no storm measured so far and none in the 3-day forecast.'}${maybeText} Past days show the measured Kp index, the coming days NOAA's forecast (updated ${issuedText}).`;
+  return page({
+    lang: 'en',
+    multi: true,
+    langs: MONTH_LANGS,
+    url,
+    title: nothing ? `Magnetic storms ${name} – forecast by day` : sure.length && sure.length <= 4 ? `Magnetic storms ${name} – storm on ${stormDays}`
+      : sure.length ? `Magnetic storms ${name} – ${sure.length} storm days (Kp up to ${kpText(maxKp)})`
+      : `Magnetic storms ${name} – Kp calendar by day`,
+    description: nothing ? `Magnetic storms in ${name}: the Kp index for every day and the storm days in NOAA's 27-day forecast. Updated every week.`
+      : `${sure.length ? `Geomagnetic storm days in ${name}: ${stormDays} (Kp up to ${kpText(maxKp)}).` : `No geomagnetic storm days in ${name} so far.`}${maybeText} The Kp index for every day from NOAA data and forecasts.`,
+    jsonLd: breadcrumbs([['Weather Pulse', L('en', '/')], ['Magnetic storms', hub], [`Magnetic storms ${name}`, here]]) +
+      `  <!-- volatile --><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: `Magnetic storms in ${name}`, url: `https://weatherpulse.eu${here}`, inLanguage: 'en', dateModified: data.issued.slice(0, 10) })}</script><!-- /volatile -->\n`,
+    body: `    <p class="breadcrumbs"><a href="${hub}">Magnetic storms</a> › ${name}</p>
+    <h1>Magnetic storms in ${name}</h1>${month < thisMonth ? `
+    <section class="info-card">
+      <p><strong>This is the archive for ${name}.</strong> Now: <a href="${L('en', monthUrl(thisMonth + '-01'))}">magnetic storms in ${monthTitleEn(thisMonth + '-01')}</a> · <a href="${L('en', '/magnitni-buri/dnes/')}">magnetic storms today</a> · <a href="${hub}">Kp index now</a>.</p>
+    </section>` : ''}
+    <p class="storm-intro">${intro}</p>
+    ${TodayPanel.panel({ lang: 'en', topic: 'storms' })}
+${nothing ? '' : `
+    <section class="info-card">
+      <h2>Kp index by day – ${name}</h2>
+      <div class="table-scroll">
+      <table class="kp-table">
+        <thead><tr><th>Date</th><th>Day</th><th>Kp</th><th>Level</th><th></th></tr></thead>
+        <tbody>
+${days.map(d => `          <tr${Math.round(d.kp) >= 5 ? ' class="weekend"' : ''}><td>${en(d.day, { day: 'numeric', month: 'long' })}</td><td>${en(d.day, { weekday: 'long' })}</td><td style="white-space:nowrap">${kpCell(d.kp, kpText(d.kp))}</td><td><span style="color:${levelColor(d.kp)}">●</span> ${levelName(d.kp, 'en')}</td><td>${d.observed ? 'measured' : 'forecast'}</td></tr>`).join('\n')}
+        </tbody>
+      </table>
+      </div>
+      <p class="storm-updated">Measured: the highest 3-hour Kp of the day (NOAA estimate). Forecast: NOAA SWPC's 3-day and 27-day forecasts of ${issuedText}. Beyond 3 days the forecast is based on the 27-day rotation of the Sun and is only indicative. A storm starts at Kp 5 (G1 on the NOAA scale).</p>
+    </section>`}
+    <p class="city-actions">${monthsOf(data).includes(prev.slice(0, 7)) ? `<a class="btn" href="${L('en', monthUrl(prev))}">← ${monthTitleEn(prev)}</a> ` : ''}${monthsOf(data).includes(next) ? `<a class="btn" href="${L('en', monthUrl(next + '-01'))}">${monthTitleEn(next + '-01')} →</a>` : ''}</p>
+${KP_WIDGET_EN}
+${links(here, data, 'en')}`,
     scripts: TodayPanel.scripts(VERSION)
   });
 }
@@ -639,12 +721,13 @@ function build() {
   // the month of today, and the next one when the forecast reaches it
   const months = monthsOf(data);
   months.forEach(month => write(monthUrl(month + '-01').slice(1, -1), monthPage(data, month)));
+  months.forEach(month => write(L('en', monthUrl(month + '-01')).slice(1, -1), monthPageEn(data, month)));
   write('magnitni-buri/kp-indeks', kpPage(data));
   write('magnitni-buri/zdrave', healthPage(data));
   return { months, data };
 }
 
-module.exports = { build, monthUrl, monthTitle };
+module.exports = { build, monthUrl, monthTitle, monthTitleEn };
 if (require.main === module) {
   const { months } = build();
   console.log(`Wrote /magnitni-buri/dnes/, /utre/, /vchera/, /tazi-sedmitsa/, /kp-indeks/, /zdrave/ and ${months.length} month page(s).`);
