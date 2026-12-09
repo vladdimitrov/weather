@@ -415,6 +415,18 @@ html.premium .storm-card.is-current { border-color: rgba(255, 213, 79, 0.45) !im
 html.premium .storm-kp { font-weight: 300 !important; letter-spacing: -0.03em; }
 html.premium .storm-intro,
 html.premium .info-card p { color: var(--pm-soft); }
+/* the first sentence of the storm hub in a quiet card (owner, 9 Dec 2026, after a mock-up) */
+html.premium p.storm-intro[data-i18n="intro"] {
+  background: var(--pm-card);
+  border: 1px solid var(--pm-line);
+  border-radius: var(--pm-radius);
+  padding: 14px 16px;
+  margin: 12px auto 16px;
+  max-width: 720px;
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
 html.premium .breadcrumbs a { color: var(--pm-muted) !important; text-decoration: none !important; }
 html.premium .breadcrumbs a:hover { color: var(--pm-gold) !important; }
 
