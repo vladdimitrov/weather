@@ -85,7 +85,7 @@
     if (place) nodes.push(span('now-place', pick(T.now).replace('{place}', place)));
     // The "now" values come from the forecast model, not from a measurement: a shower the models
     // missed is only on the radar (Windy, /maps/?layer=radar). The weather icon itself is the link
-    // to it (owner's choice, 30 Nov 2026: one block less to read), with a small 📡 mark
+    // to it (owner's choice, 30 Nov 2026: one block less to read); no 📡 mark on it since 9 Dec 2026 (owner)
     const MAPS = { bg: '/maps/', en: '/en/maps/', de: '/de/maps/', it: '/it/maps/', es: '/es/maps/', fr: '/fr/cartes/', nl: '/nl/weerkaarten/' };
     const radar = document.createElement('a');
     radar.className = 'now-radar-icon';
@@ -93,7 +93,6 @@
     radar.title = pick(T.radar);
     radar.setAttribute('aria-label', `${pick(condition.text)}. ${pick(T.radar)}`);
     radar.appendChild(window.WeatherIcons ? WeatherIcons.node('now-icon', condition.key, pick(condition.text)) : span('now-icon', ''));
-    radar.appendChild(span('now-radar-mark', '📡'));
     nodes.push(
       radar,
       span('now-temp', `${Math.round(current.temperature_2m)}°`),
