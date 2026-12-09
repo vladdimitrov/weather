@@ -15,7 +15,7 @@
   const pick = table => table[lang] || table.en;
   const locale = { bg: 'bg-BG', en: 'en-GB', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', ro: 'ro-RO', nl: 'nl-NL' }[lang] || 'en-GB';
   const comma = value => String(value).replace('.', lang === 'en' ? '.' : ',');
-  const deg = value => `${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(Math.round(value))}°`;
+  const deg = value => { const n = Math.round(value) || 0; return `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}°`; }; // rounded first: 0.3 is "0°", not "+0°"
 
   // ---- the tiles ----
   const tile = name => panel.querySelector(`[data-tile="${name}"]`);

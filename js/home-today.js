@@ -7,7 +7,7 @@
 (function () {
   const lang = document.documentElement.lang || 'bg';
   const set = (name, text) => { if (text) document.querySelectorAll(`[data-today="${name}"]`).forEach(node => { node.textContent = text; }); };
-  const deg = value => `${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(Math.round(value))}°`;
+  const deg = value => { const n = Math.round(value) || 0; return `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}°`; }; // rounded first: 0.3 is "0°", not "+0°"
 
   if (typeof Moon !== 'undefined') {
     const state = Moon.state(new Date());
