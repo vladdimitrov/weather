@@ -583,7 +583,8 @@ ${years.map(year => `
       <h2>${T.hubYearH(year)}</h2>
       <div class="city-links">
         ${monthLinks(lang, year, -1)}
-      </div>
+      </div>${T.hubYearPhases ? `
+      <p><a href="${L(lang, `/luna/${year}/`)}">${T.hubYearPhases(year)}</a></p>` : ''}
     </section>`).join('\n')}
 ${`
     <section class="info-card moon-subscribe">
