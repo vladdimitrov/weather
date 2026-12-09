@@ -58,6 +58,27 @@ function moonCondition(T, date) {
   return `${lit}% (${verdict})`;
 }
 
+// ---------- the first sentence of the Bulgarian page: the next events with their dates ----------
+// 9 Dec 2026 (owner): Google's AI answer for "пълнолуние" quoted the first sentence of /luna/pylnolunie/; this
+// one answers "кога е следващата суперлуна" etc. "Към <date>" keeps a copy Google stores for days true.
+// Changes when an event passes, so it sits between the volatile marks.
+function skyAnswer(now) {
+  const sofiaDay = date => { const p = parts(date); return Date.UTC(p.year, p.month - 1, p.day); };
+  const today = sofiaDay(now);
+  const upcoming = list => list.filter(e => sofiaDay(e.max || e.full) >= today).sort((a, b) => new Date(a.max || a.full) - new Date(b.max || b.full))[0];
+  const sm = upcoming(EVENTS.supermoons);
+  const meteor = upcoming(EVENTS.meteors);
+  const eclipse = upcoming(EVENTS.eclipses);
+  const kmFormat = new Intl.NumberFormat('bg');
+  const sentences = [
+    sm && `Следващата суперлуна е на ${dateText('bg', sm.full)} в ${clock(sm.full)} ч.${sm.distanceKm ? ` (${kmFormat.format(sm.distanceKm)} км от Земята)` : ''}.`,
+    meteor && `Следващият метеорен поток е ${meteor.name.bg} с максимум на ${dateText('bg', meteor.max)}${meteor.dateOnly ? '.' : ` около ${clock(meteor.max)} ч.`}`,
+    eclipse && `Следващото затъмнение, което се вижда ${eclipse.visible.bg}, е ${eclipse.name.bg.charAt(0).toLowerCase()}${eclipse.name.bg.slice(1)} на ${dateText('bg', eclipse.max)}`
+  ].filter(Boolean);
+  if (!sentences.length) return '';
+  return `<!-- volatile --><p class="storm-intro" id="skyAnswer">Към ${dateText('bg', now)}: ${sentences.join(' ')} Часовете са по българско време.</p><!-- /volatile -->`;
+}
+
 // ---------- will the meteor shower be visible? (Bulgarian page) ----------
 const CLOUD_CITIES = ['sofia', 'plovdiv', 'varna', 'burgas', 'ruse'].map(slug => {
   const place = PLACES.find(p => p.url === `/vremeto/${slug}/`);
@@ -181,7 +202,7 @@ function nebetoPage(lang, shower = '') {
     description: T.description,
     jsonLd: structured,
     body: `    <h1>${T.h1}<span id="skyH1Place"> – ${new Intl.DisplayNames([I18N.LOCALE[lang]], { type: 'region' }).of('BG')}</span></h1>
-    <p class="storm-intro">${T.intro}</p>
+    ${lang === 'bg' ? skyAnswer(new Date()) + '\n    ' : ''}<p class="storm-intro">${T.intro}</p>
     <p id="skyPlace" class="storm-updated" style="margin:6px auto 14px;max-width:900px;padding:0 16px;text-align:center"></p>
     <p class="city-actions"><a class="btn" href="${L(lang, '/luna/')}">${T.calBtn}</a> <a class="btn" href="/magnitni-buri/">${T.stormsBtn}</a></p>
 ${lang === 'bg' && shower ? shower + '\n' : ''}
