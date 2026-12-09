@@ -82,7 +82,8 @@
       }
       kpElement.appendChild(scale);
       // the levels of the storm page (NOAA): below 4 calm, 4 active, from 5 a storm (G1)
-      const status = kp >= 5 ? kpStatus.storm : kp >= 4 ? kpStatus.active : kpStatus.calm;
+      // the level of the rounded Kp, as on the storm pages (3.7 is "active")
+      const status = Math.round(kp) >= 5 ? kpStatus.storm : Math.round(kp) >= 4 ? kpStatus.active : kpStatus.calm;
       const time = kpTime && !isNaN(kpTime) ? ` · ${kpTime.toLocaleTimeString(locales[language], { hour: '2-digit', minute: '2-digit' })}` : '';
       kpElement.appendChild(document.createTextNode(pickText(status) + time));
       card.appendChild(kpElement);

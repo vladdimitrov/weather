@@ -17,7 +17,8 @@
 
   const KP = { bg: 'Kp сега', en: 'Kp now', de: 'Kp aktuell', it: 'Kp ora', es: 'Kp ahora', fr: 'Kp actuel', ro: 'Kp acum', nl: 'Kp nu' };
   // the levels of the storm page (NOAA): below 4 calm, 4 active, from 5 a storm (G1)
-  const level = kp => (kp >= 5 ? { bg: 'буря', en: 'storm', de: 'Sturm', it: 'tempesta', es: 'tormenta', fr: 'tempête', ro: 'furtună', nl: 'storm' }
+  // the level of the rounded Kp, as on the storm pages (3.7 is "active")
+  const level = kp => (kp = Math.round(kp), kp >= 5 ? { bg: 'буря', en: 'storm', de: 'Sturm', it: 'tempesta', es: 'tormenta', fr: 'tempête', ro: 'furtună', nl: 'storm' }
     : kp >= 4 ? { bg: 'активно', en: 'active', de: 'aktiv', it: 'attivo', es: 'activo', fr: 'actif', ro: 'activ', nl: 'actief' }
     : { bg: 'спокойно', en: 'calm', de: 'ruhig', it: 'calmo', es: 'calma', fr: 'calme', ro: 'calm', nl: 'rustig' })[lang] || '';
   // The same NOAA file as the weather card above and the storm page: the estimated Kp of the last minutes
@@ -35,7 +36,7 @@
       const at = last.time_tag ? new Date(last.time_tag.replace(/Z?$/, 'Z')) : null;
       const time = at && !isNaN(at) ? ` · ${at.toLocaleTimeString(lang === 'bg' ? 'bg-BG' : undefined, { hour: '2-digit', minute: '2-digit' })}` : '';
       set('kp', `${KP[lang] || KP.en} ${kp.toFixed(1).replace('.', lang === 'en' ? '.' : ',')} · ${level(kp)}${time}`);
-      document.querySelectorAll('.tc-value[data-today="kp"]').forEach(node => { node.dataset.level = kp >= 5 ? 2 : 0; });
+      document.querySelectorAll('.tc-value[data-today="kp"]').forEach(node => { node.dataset.level = Math.round(kp) >= 5 ? 2 : 0; });
     })
     .catch(() => { /* leave empty */ });
 

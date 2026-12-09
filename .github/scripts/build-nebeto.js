@@ -149,7 +149,8 @@ function nebetoPage(lang, shower = '') {
   const events = [
     ...EVENTS.meteors.map(m => ({ name: T.ldMeteor(m.name[lang]), date: m.max, description: T.ldMeteorText(m.name[lang], dateText(lang, m.max), zhrText(T, m.zhr), m.source), url: m.url })),
     ...EVENTS.eclipses.map(e => ({ name: e.name[lang], date: e.max, description: T.ldEclipseText(e.name[lang], dateText(lang, e.max), e.visible[lang]), url: e.url }))
-  ].map(e => ({
+  // only events still ahead (an outside audit, 9 Dec 2026: the Leonids of 17 Nov were still marked up)
+  ].filter(e => Date.parse(e.date) > Date.now()).map(e => ({
     '@type': 'Event',
     name: e.name,
     startDate: e.date.replace('Z', '+00:00'),

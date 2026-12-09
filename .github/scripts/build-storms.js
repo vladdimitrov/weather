@@ -54,7 +54,8 @@ const word = (group, key, lang) => {
   return text;
 };
 // as statusText() in js/storm-page.js
-const levelKey = kp => (kp >= 9 ? 'extreme' : kp >= 8 ? 'severe' : kp >= 7 ? 'strong' : kp >= 6 ? 'moderate' : kp >= 5 ? 'minor' : kp >= 4 ? 'active' : 'calm');
+// Kp comes in thirds (4.67 = "5-"): the level of the rounded value, as NOAA and build-storm-pages.js
+const levelKey = kp => (kp = Math.round(kp), kp >= 9 ? 'extreme' : kp >= 8 ? 'severe' : kp >= 7 ? 'strong' : kp >= 6 ? 'moderate' : kp >= 5 ? 'minor' : kp >= 4 ? 'active' : 'calm');
 
 const dayOf = date => new Intl.DateTimeFormat('en-CA', { timeZone: ZONE, year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
 const hourOf = date => new Intl.DateTimeFormat('en-GB', { timeZone: ZONE, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(date);
