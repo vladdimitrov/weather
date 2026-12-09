@@ -14,7 +14,7 @@
 //   - the numbers of today and tomorrow in the description of a city page (data-description)
 //   - the numbers of the day in the title of a ski resort or a seaside place (data-title)
 //   - the year in the footer
-// Exception: a page whose main content is the forecast (it has #cityForecast) gets a new <lastmod> at
+// Exception: a page whose main content is the forecast (#cityForecast, or the storm forecast of the day) gets a new <lastmod> at
 // least every FORECAST_DAYS days even when nothing else changed, because its forecast is then really for
 // other days. Google had kept the copy of 20 Nov of /vremeto/bansko/10-dni/ until December, when its
 // 10 days were over, and the resort pages fell from position ~10 to ~25 (Search Console, 29 Nov - 5 Dec 2026).
@@ -69,7 +69,8 @@ function indexable(file) {
   const canonical = (head.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
   if (canonical !== SITE + url) return null;
   if (/<meta http-equiv="refresh"/i.test(head) || /<meta name="robots" content="[^"]*noindex/i.test(head)) return null;
-  return { url, forecast: /id="cityForecast"/.test(html), hash: crypto.createHash('sha1').update(content(html)).digest('hex').slice(0, 16) };
+  // the storm pages with the forecast of the day too (9 Dec 2026: Google showed /magnitni-buri/ of 30 Nov)
+  return { url, forecast: /id="cityForecast"|id="stormForecast"|class="storm-cards"/.test(html), hash: crypto.createHash('sha1').update(content(html)).digest('hex').slice(0, 16) };
 }
 
 // Priority of a new page; pages already in the sitemap keep theirs
