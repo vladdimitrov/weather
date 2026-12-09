@@ -283,15 +283,19 @@
     return `<span class="chart-legend-head">${head}</span>${chips}`;
   }
 
+  // Kp comes in thirds (4.67 = "5-"): the level of the rounded value, as NOAA counts G1 from 5- (same on every page)
   function level(kp) {
+    kp = Math.round(kp);
     return kp >= 7 ? 'storm' : kp >= 5 ? 'active' : 'calm';
   }
 
   function gScale(kp) {
-    return kp >= 5 ? 'G' + Math.min(5, Math.floor(kp) - 4) : '';
+    kp = Math.round(kp);
+    return kp >= 5 ? 'G' + Math.min(5, kp - 4) : '';
   }
 
   function statusText(kp) {
+    kp = Math.round(kp);
     if (kp >= 9) return t('extreme');
     if (kp >= 8) return t('severe');
     if (kp >= 7) return t('strong');
@@ -341,8 +345,9 @@
       arcs += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${levelColor(i + 0.5)}" stroke-width="14" stroke-linecap="butt" opacity="${lit ? 1 : 0.28}"/>`;
     }
     const [mx, my] = at(kp);
-    const color = levelColor(kp);
-    const glow = kp >= 5 ? 0.42 : kp >= 4 ? 0.3 : 0.22;
+    const rounded = Math.round(kp);
+    const color = levelColor(rounded);
+    const glow = rounded >= 5 ? 0.42 : rounded >= 4 ? 0.3 : 0.22;
     const rgba = hex => `rgba(${parseInt(hex.slice(1, 3), 16)}, ${parseInt(hex.slice(3, 5), 16)}, ${parseInt(hex.slice(5, 7), 16)}, ${glow})`;
     return `<div class="storm-gauge" style="background:radial-gradient(closest-side at 50% 62%, ${rgba(color)}, transparent)"><svg viewBox="0 0 260 150" role="img" aria-label="Kp ${kp} / 9">${arcs}` +
       `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="9" fill="#0b1226" stroke="#f4f6fb" stroke-width="3"/>` +
@@ -635,7 +640,11 @@
     const button = $('copyWidgetCode');
     const language = lang();
     const query = language === 'bg' ? '' : `?lang=${language}`;
-    if (code) code.value = `<iframe src="https://weatherpulse.eu/widget/kp.html${query}" width="320" height="190" style="border:0" title="${t('widgetName')}" loading="lazy"></iframe>`;
+    // the iframe and under it a plain link with the brand as its text: a link inside an iframe is not a link of the page
+    // that embeds it (same code as build-main.js writes into the HTML)
+    const hub = { bg: '/magnitni-buri/', fr: '/fr/tempetes-magnetiques/', nl: '/nl/magnetische-stormen/', ro: '/ro/furtuni-magnetice/' }[language] || `/${language}/magnitni-buri/`;
+    const data = { bg: 'Данни', en: 'Data', de: 'Daten', it: 'Dati', es: 'Datos', fr: 'Données', nl: 'Gegevens', ro: 'Date' }[language] || 'Data';
+    if (code) code.value = `<div style="max-width:320px"><iframe src="https://weatherpulse.eu/widget/kp.html${query}" width="320" height="190" style="border:0;max-width:100%" title="${t('widgetName')}" loading="lazy"></iframe><p style="margin:4px 0 0;font:12px/1.4 sans-serif">${data}: <a href="https://weatherpulse.eu${hub}">WeatherPulse</a></p></div>`;
     if (preview) {
       const src = `/widget/kp.html${query}`;
       if (preview.getAttribute('src') !== src) preview.setAttribute('src', src);

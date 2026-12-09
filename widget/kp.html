@@ -74,7 +74,7 @@
       document.documentElement.lang = language;
       document.getElementById('title').textContent = t.title;
 
-      const level = kp => kp >= 5 ? 'storm' : kp >= 4 ? 'active' : 'calm';
+      const level = kp => Math.round(kp) >= 5 ? 'storm' : Math.round(kp) >= 4 ? 'active' : 'calm';
       const scale = kp => '<span class="scale">' + Array.from({ length: 10 }, (_, i) => `<span class="${i <= Math.round(kp) ? (i >= 7 ? 'storm' : i >= 5 ? 'active' : 'calm') : ''}"></span>`).join('') + '</span>';
 
       Promise.all([
@@ -99,7 +99,7 @@
         document.getElementById('days').innerHTML = days.map((day, i) => {
           const name = i === 0 ? t.today : i === 1 ? t.tomorrow : day.time.toLocaleDateString(t.locale, { weekday: 'long' });
           const kp = Math.round(day.kp * 10) / 10;
-          return `<div class="${kp >= 5 ? 'storm-day' : ''}"><span class="name">${name}</span>Kp ${kp}</div>`;
+          return `<div class="${Math.round(kp) >= 5 ? 'storm-day' : ''}"><span class="name">${name}</span>Kp ${kp}</div>`;
         }).join('');
       }).catch(() => {
         document.getElementById('now').textContent = t.error;

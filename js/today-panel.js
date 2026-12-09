@@ -105,7 +105,7 @@
       if (isNaN(kp)) return done('kp', '');
       const at = last.time_tag ? new Date(last.time_tag.replace(/Z?$/, 'Z')) : null;
       const time = at && !isNaN(at) ? ` · ${at.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}` : '';
-      done('kp', `Kp ${comma(kp.toFixed(1))} · ${pick(kp >= 5 ? KP_LEVEL.storm : kp >= 4 ? KP_LEVEL.active : KP_LEVEL.calm)}${time}`);
+      done('kp', `Kp ${comma(kp.toFixed(1))} · ${pick(Math.round(kp) >= 5 ? KP_LEVEL.storm : Math.round(kp) >= 4 ? KP_LEVEL.active : KP_LEVEL.calm)}${time}`);
     }).catch(() => done('kp', ''));
   }
 
