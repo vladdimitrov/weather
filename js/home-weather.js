@@ -180,6 +180,13 @@
     document.addEventListener('change', event => { if (event.target && event.target.id === 'language') label(); });
   }
 
+  // NOAA's Kp of the last minutes, asked once per page: js/home-today.js reads the same promise
+  function kpNow() {
+    window.kpNowList = window.kpNowList || fetch('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json')
+      .then(r => (r.ok ? r.json() : null)).catch(() => null);
+    return window.kpNowList;
+  }
+
   async function load() {
     const place = CitySearch.startPlace();
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}` +
@@ -190,16 +197,16 @@
       // the same forecast as the other pages: the median of three models (/js/forecast-core.js)
       const [data, kpResponse] = await Promise.all([
         window.ForecastCore ? ForecastCore.load(url) : fetch(url).then(response => response.json()),
-        fetch('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json').catch(() => null)
+        kpNow()
       ]);
       if (!data || !data.current) throw new Error('no current weather in the answer');
       weather = data.current;
       daily = data.daily || null;
       hourly = data.hourly || null;
       // A broken answer of NOAA leaves the card without Kp, not without the weather
-      if (kpResponse && kpResponse.ok) {
+      if (Array.isArray(kpResponse)) {
         try {
-          const kpData = await kpResponse.json();
+          const kpData = kpResponse;
           const last = kpData[kpData.length - 1];
           if (last) {
             kp = Math.round(parseFloat(last.estimated_kp ?? last.kp_index) * 10) / 10;
