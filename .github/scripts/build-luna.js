@@ -551,6 +551,29 @@ ${rows}
   });
 }
 
+// Bulgarian /luna/: the first sentence answers "фазата на Луната днес" with the date written out, so a copy
+// Google keeps for days is still true (9 Dec 2026, owner: Google's AI answer for "пълнолуние" quoted the
+// first sentence of /luna/pylnolunie/). Changes every day, so it sits between the volatile marks.
+function hubAnswer(now) {
+  const s = sofia(now);
+  const today = s.year * 10000 + (s.month + 1) * 100 + s.day;
+  const dayOf = date => { const d = sofia(date); return d.year * 10000 + (d.month + 1) * 100 + d.day; };
+  const events = Moon.phaseEvents(new Date(now.getTime() - 2 * 86400000), new Date(now.getTime() + 45 * 86400000));
+  const phase = dayPhase(s.year, s.month, s.day, events);
+  const name = Moon.NAMES.bg[phase.index].toLowerCase();
+  const lit = Math.round(phase.state.fraction * 100);
+  const date = `${weekdayOf('bg', s.year, s.month, s.day)}, ${fullDate('bg', noon(s.year, s.month, s.day), true)}`;
+  const first = phase.exact
+    ? `Днес, ${date}, е ${name} (в ${hhmm(phase.exact.time)} ч.), осветени са ${lit} % от диска на Луната.`
+    : `Днес, ${date}, фазата на Луната е ${name}, осветени са ${lit} % от диска ѝ.`;
+  const full = events.find(event => event.type === 2 && dayOf(event.time) > today);
+  const nw = events.find(event => event.type === 0 && dayOf(event.time) > today);
+  const nextFull = full ? `Следващото пълнолуние е на ${fullDate('bg', full.time, true)} в ${hhmm(full.time)} ч.${isSuperMoon(full) ? ' (суперлуна)' : ''}` : '';
+  const nextNew = nw ? `следващото новолуние – на ${fullDate('bg', nw.time, true)} в ${hhmm(nw.time)} ч.` : '';
+  const second = [nextFull, nextNew].filter(Boolean).join(', а ');
+  return `<!-- volatile --><p class="storm-intro" id="lunaAnswer">${first}${second ? ` ${second.charAt(0).toUpperCase()}${second.slice(1)}${/\.$/.test(second) ? '' : '.'}` : ''} Часовете са по българско време.</p><!-- /volatile -->`;
+}
+
 function hubPage(lang, years, now) {
   const T = LUNA[lang];
   const P = PROMO[lang];
@@ -570,7 +593,7 @@ function hubPage(lang, years, now) {
     image: ogImage(lang),
     jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/']]) + faq.json,
     body: `    <h1>${T.hubH1}</h1>
-    <p class="storm-intro">${T.hubIntro}</p>
+    ${lang === 'bg' ? hubAnswer(now) + '\n    ' : ''}<p class="storm-intro">${T.hubIntro}</p>
     <p id="lunaPlace" class="storm-updated" style="margin:6px auto 14px;max-width:900px;padding:0 16px;text-align:center"></p>
 
     ${todayBlock(lang, now)}
