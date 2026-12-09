@@ -1,8 +1,8 @@
 // Home page, "all sections" tiles: a live line under some of them, computed in the browser.
 //   [data-today="moon"]     phase and illumination of the Moon (js/moon.js, no network)
 //   [data-today="kp"]       the Kp index now (NOAA, 1-minute estimate)
-//   [data-today="tomorrow"] tomorrow's high and low in Sofia (Open-Meteo), Bulgarian page only
-//   [data-today="uv"]       today's highest UV index in Sofia (Open-Meteo), Bulgarian page only
+//   [data-today="tomorrow"] tomorrow's high and low at the chosen place in Bulgaria, else Sofia (Open-Meteo), Bulgarian page only
+//   [data-today="uv"]       today's highest UV index there (Open-Meteo), Bulgarian page only
 // A failed request leaves the line empty; the tile is a plain link either way.
 (function () {
   const lang = document.documentElement.lang || 'bg';
@@ -22,9 +22,12 @@
     : { bg: 'спокойно', en: 'calm', de: 'ruhig', it: 'calmo', es: 'calma', fr: 'calme', ro: 'calm', nl: 'rustig' })[lang] || '';
   // The same NOAA file as the weather card above and the storm page: the estimated Kp of the last minutes
   // (the forecast file marks hours ahead as "estimated" too, so its last value is not "now")
-  fetch('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json')
-    .then(r => (r.ok ? r.json() : Promise.reject()))
+  // asked once per page: js/home-weather.js (loaded before) starts the request for the weather card
+  window.kpNowList = window.kpNowList || fetch('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json')
+    .then(r => (r.ok ? r.json() : null)).catch(() => null);
+  window.kpNowList
     .then(list => {
+      if (!Array.isArray(list)) return;
       const last = list[list.length - 1];
       const kp = last ? parseFloat(last.estimated_kp ?? last.kp_index) : NaN;
       if (isNaN(kp)) return;
@@ -37,12 +40,16 @@
     .catch(() => { /* leave empty */ });
 
   if (lang === 'bg') {
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=42.6977&longitude=23.3219&daily=temperature_2m_max,temperature_2m_min,uv_index_max&timezone=Europe%2FSofia&forecast_days=2')
+    // the place the visitor chose (the weather card above), when it is in Bulgaria: the tiles lead to Bulgarian pages
+    const chosen = window.CitySearch && CitySearch.startPlace ? CitySearch.startPlace() : null;
+    const place = chosen && (chosen.countryCode || '').toUpperCase() === 'BG' && chosen.name && isFinite(chosen.latitude) && isFinite(chosen.longitude)
+      ? chosen : { name: 'София', latitude: 42.6977, longitude: 23.3219 };
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude.toFixed(4)}&longitude=${place.longitude.toFixed(4)}&daily=temperature_2m_max,temperature_2m_min,uv_index_max&timezone=Europe%2FSofia&forecast_days=2`)
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         const d = data.daily;
-        set('tomorrow', `София ${deg(d.temperature_2m_min[1])} / ${deg(d.temperature_2m_max[1])}`);
-        set('uv', `София днес: ${String(Math.round(d.uv_index_max[0] * 10) / 10).replace('.', ',')}`);
+        set('tomorrow', `${place.name} ${deg(d.temperature_2m_min[1])} / ${deg(d.temperature_2m_max[1])}`);
+        set('uv', `${place.name} днес: ${String(Math.round(d.uv_index_max[0] * 10) / 10).replace('.', ',')}`);
       })
       .catch(() => { /* leave empty */ });
   }
