@@ -120,6 +120,9 @@
     <p class="storm-intro">Weather forecast for Zurich, Switzerland, for today, tomorrow and the next 7 days: temperature, rain, wind and chance of precipitation. Local name: Zürich (Wetter Zürich). Data from Open-Meteo, updated every hour.</p>
 
     <div class="city-forecast" id="cityForecast" data-name="Zurich" data-lat="47.3769" data-lon="8.5417" data-query="city=Zurich&lat=47.3769&lon=8.5417&cc=CH">
+      <div class="city-alerts" id="cityAlerts" role="status">
+        <p class="city-alert city-alert-ours" style="background:#eceff1;font-weight:500;border-left:4px solid #90a4ae">From the forecast (not an official warning): Strong wind gusts tomorrow: up to 61 km/h</p>
+      </div>
       <div class="kp-forecast city-now" id="cityNow">
         <h2>Wednesday 9 December</h2>
         <span class="storm-now-value" style="font-size: 1.5rem; white-space: nowrap;">−1° / 5°</span>
@@ -128,7 +131,7 @@
       </div>
       <div class="kp-forecast" id="cityDays">
         <h3>7-day forecast</h3>
-        <p class="city-summary">Over the next 7 days the warmest day is Thursday 10 December (up to 7°) and the coldest Sunday 13 December (down to −1°). Rain or snow is expected on 6 of the days. Daytime temperatures are close to normal for December (average high 6°). The models agree up to Friday 11 December; after that the forecast is less certain (up to 9° apart in temperature and one model gives rain, another a dry day).</p>
+        <p class="city-summary">Over the next 7 days the warmest day is Tuesday 15 December (up to 11°) and the coldest Wednesday 9 December (down to −1°). Rain or snow is expected on 6 of the days. Daytime temperatures are close to normal for December (average high 6°). The models agree up to Monday 14 December; after that the forecast is less certain (up to 6° apart in temperature and one model gives rain, another a dry day).</p>
         <div class="city-days">
           <a class="kp-day city-day" href="/weather/?city=Zurich&lat=47.3769&lon=8.5417&cc=CH&date=2026-12-09" title="Hourly forecast →">
             <span class="kp-day-name">Wed 9</span>
@@ -136,8 +139,8 @@
             <span class="city-day-date">09.12</span>
             <span class="city-day-temp">−1° / 5°</span>
             <span class="kp-day-status">Snow</span>
-            <span class="city-day-rain" title="chance of rain">100% · 6.0 mm</span>
-            <span class="city-day-wind">Wind 16 km/h · gusts 49</span>
+            <span class="city-day-rain" title="chance of rain">100% · 3.5 mm</span>
+            <span class="city-day-wind">Wind 16 km/h · gusts 48</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Zurich&lat=47.3769&lon=8.5417&cc=CH&date=2026-12-10" title="Hourly forecast →">
             <span class="kp-day-name">Thu 10</span>
@@ -145,61 +148,55 @@
             <span class="city-day-date">10.12</span>
             <span class="city-day-temp">5° / 7°</span>
             <span class="kp-day-status">Rain</span>
-            <span class="city-day-rain" title="chance of rain">100% · 18.7 mm</span>
-            <span class="city-day-wind">Wind 27 km/h · gusts 59</span>
+            <span class="city-day-rain" title="chance of rain">100% · 21.4 mm</span>
+            <span class="city-day-wind city-day-gusts">Wind 26 km/h · gusts 61</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Zurich&lat=47.3769&lon=8.5417&cc=CH&date=2026-12-11" title="Hourly forecast →">
             <span class="kp-day-name">Fri 11</span>
             <span class="city-day-icon" aria-hidden="true">🌧️</span>
             <span class="city-day-date">11.12</span>
-            <span class="city-day-temp">3° / 6°</span>
+            <span class="city-day-temp">2° / 7°</span>
             <span class="kp-day-status">Rain</span>
-            <span class="city-day-rain" title="chance of rain">100% · 7.0 mm</span>
-            <span class="city-day-wind">Wind 23 km/h · gusts 57</span>
+            <span class="city-day-rain" title="chance of rain">100% · 8.6 mm</span>
+            <span class="city-day-wind">Wind 21 km/h · gusts 57</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Zurich&lat=47.3769&lon=8.5417&cc=CH&date=2026-12-12" title="Hourly forecast →">
             <span class="kp-day-name">Sat 12</span>
             <span class="city-day-icon" aria-hidden="true">☁️</span>
             <span class="city-day-date">12.12</span>
-            <span class="city-day-temp">−1° / 4°</span>
+            <span class="city-day-temp">0° / 4°</span>
             <span class="kp-day-status">Cloudy</span>
-            <span class="city-day-rain" title="chance of rain">25%</span>
-            <span class="city-day-wind">Wind 7 km/h · gusts 20</span>
-            <span class="city-day-conf" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;color:#ffd54f">● less certain</span>
-            <span class="city-day-range" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;opacity:0.85">models: -2…2° / 4…5°</span>
+            <span class="city-day-rain" title="chance of rain">11%</span>
+            <span class="city-day-wind">Wind 6 km/h · gusts 18</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Zurich&lat=47.3769&lon=8.5417&cc=CH&date=2026-12-13" title="Hourly forecast →">
             <span class="kp-day-name">Sun 13</span>
-            <span class="city-day-icon" aria-hidden="true">❄️</span>
+            <span class="city-day-icon" aria-hidden="true">🌧️</span>
             <span class="city-day-date">13.12</span>
-            <span class="city-day-temp">−1° / 5°</span>
-            <span class="kp-day-status">Snow</span>
-            <span class="city-day-rain" title="chance of rain">73% · 3.0 mm</span>
-            <span class="city-day-wind">Wind 17 km/h · gusts 53</span>
-            <span class="city-day-conf" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;color:#ffd54f">● less certain</span>
-            <span class="city-day-range" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;opacity:0.85">models: -2…2° / 3…8°</span>
+            <span class="city-day-temp">−1° / 7°</span>
+            <span class="kp-day-status">Rain</span>
+            <span class="city-day-rain" title="chance of rain">80% · 4.8 mm</span>
+            <span class="city-day-wind">Wind 17 km/h · gusts 55</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Zurich&lat=47.3769&lon=8.5417&cc=CH&date=2026-12-14" title="Hourly forecast →">
             <span class="kp-day-name">Mon 14</span>
-            <span class="city-day-icon" aria-hidden="true">🌦️</span>
+            <span class="city-day-icon" aria-hidden="true">🌧️</span>
             <span class="city-day-date">14.12</span>
-            <span class="city-day-temp">3° / 5°</span>
-            <span class="kp-day-status">Drizzle</span>
-            <span class="city-day-rain" title="chance of rain">75% · 5.1 mm</span>
-            <span class="city-day-wind">Wind 18 km/h · gusts 43</span>
-            <span class="city-day-conf" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;color:#ffd54f">● less certain</span>
-            <span class="city-day-range" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;opacity:0.85">models: 3…7° / 4…9°</span>
+            <span class="city-day-temp">5° / 7°</span>
+            <span class="kp-day-status">Rain</span>
+            <span class="city-day-rain" title="chance of rain">72% · 20.4 mm</span>
+            <span class="city-day-wind">Wind 22 km/h · gusts 50</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Zurich&lat=47.3769&lon=8.5417&cc=CH&date=2026-12-15" title="Hourly forecast →">
             <span class="kp-day-name">Tue 15</span>
             <span class="city-day-icon" aria-hidden="true">🌧️</span>
             <span class="city-day-date">15.12</span>
-            <span class="city-day-temp">3° / 6°</span>
+            <span class="city-day-temp">6° / 11°</span>
             <span class="kp-day-status">Rain</span>
-            <span class="city-day-rain" title="chance of rain">56% · 2.0 mm</span>
-            <span class="city-day-wind">Wind 4 km/h · gusts 48</span>
+            <span class="city-day-rain" title="chance of rain">52% · 5.2 mm</span>
+            <span class="city-day-wind">Wind 15 km/h · gusts 48</span>
             <span class="city-day-conf" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;color:#ff8a65">● uncertain</span>
-            <span class="city-day-range" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;opacity:0.85">models: 2…9° / 5…13°, 0–16 mm</span>
+            <span class="city-day-range" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;opacity:0.85">models: 3…9° / 8…13°, 0–16 mm</span>
           </a>
         </div>
         <p class="forecast-note">Median of ECMWF, ICON and GFS models · elevation 409 m</p>
