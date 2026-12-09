@@ -209,7 +209,7 @@ function storms() {
   const bgPage = read(bgFile).replace(TodayPanel.MARKS, () => TodayPanel.panel({ lang: 'bg', topic: 'storms' }));
   if (bgPage !== read(bgFile)) fs.writeFileSync(path.join(ROOT, bgFile), bgPage);
   // (the Bulgarian title and description with the Kp of the day sit between volatile marks: build-storms.js)
-  const template = holidaysLinkBack(read(bgFile)).replace(TodayPanel.MARKS, '<!--TODAY-PANEL-->').replace(Channels.MARKS, '').replace(KP_BLOCK, KP_EMPTY)
+  const template = holidaysLinkBack(read(bgFile)).replace(/[ \t]*<!-- storm-date:start -->[\s\S]*?<!-- storm-date:end -->\n/, '').replace(TodayPanel.MARKS, '<!--TODAY-PANEL-->').replace(Channels.MARKS, '').replace(KP_BLOCK, KP_EMPTY)
     .replace(/<!-- volatile -->(<title>[^<]*<\/title>|<meta (?:name="description"|property="og:(?:title|description)") content="[^"]*">)<!-- \/volatile -->/g, '$1');
   const script = read('js/storm-page.js');
   const { PAGE, T } = evaluate(`${declaration(script, 'PAGE', 'js/storm-page.js')}\n${declaration(script, 'T', 'js/storm-page.js')}`, ['PAGE', 'T']);

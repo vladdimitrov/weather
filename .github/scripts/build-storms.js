@@ -136,15 +136,16 @@ ${rows}
 // (the page was at position 9–14 for the general queries, the month page at 3–4).
 // Between <!-- volatile --> marks (the lastmod does not move every day); build-main.js takes the marks
 // out when it makes the translations from this page.
-const STATIC_DESCRIPTION = 'Магнитни бури в реално време: Kp индекс сега, слънчев вятър, слънчеви изригвания днес и прогноза на NOAA за 3 дни. Обновява се автоматично. Известие при буря.';
 function hubHead(html, days) {
   const kp = kp => (Math.round(kp * 10) / 10).toFixed(1);
   const lower = text => text.charAt(0).toLocaleLowerCase('bg-BG') + text.slice(1);
   const date = new Date(days[0].day + 'T12:00:00Z').toLocaleDateString('bg-BG', { timeZone: 'UTC', day: 'numeric', month: 'long' });
-  const title = `Магнитни бури в момента и днес – Kp индекс сега до ${kp(days[0].kp)}`;
-  const storm = days[0].kp >= 5;
-  const description = `${storm ? 'Да, днес има магнитна буря.' : 'Има ли магнитни бури в момента?'} Днес (${date}): Kp до ${kp(days[0].kp)}, ${lower(word(T, levelKey(days[0].kp), 'bg'))}. ` +
-    (days[1] ? `Утре: Kp до ${kp(days[1].kp)}, ${lower(word(T, levelKey(days[1].kp), 'bg'))}. ` : '') + STATIC_DESCRIPTION;
+  // No number of the day in the title and the description (9 Dec 2026, owner): Google crawls this page about every
+  // 1-2 weeks and showed "днес Kp до 2.0" of 30 Nov on 9 Dec. The numbers stay in the page, the day pages
+  // (/dnes/, /utre/: their date in the title says which day) and the month pages.
+  const title = 'Магнитни бури в момента и днес – Kp индекс в реално време';
+  const storm = Math.round(days[0].kp) >= 5;
+  const description = 'Има ли магнитни бури в момента? Kp индекс на живо, прогноза на NOAA за днес, утре и 3 дни, слънчев вятър и слънчеви изригвания. Известие при буря.';
   const set = (pattern, tag, what) => {
     const marked = new RegExp(`(?:<!-- volatile -->)?${pattern.source}(?:<!-- /volatile -->)?`);
     if (!marked.test(html)) throw new Error(`magnitni-buri/index.html: ${what} not found`);
@@ -156,11 +157,17 @@ function hubHead(html, days) {
   set(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(description)}">`, 'og:description');
   // the first sentence of the page (Google often takes it as the snippet): the answer of the day
   const level = lower(word(T, levelKey(days[0].kp), 'bg'));
-  const intro = `${storm ? `Да – днес (${date}) NOAA очаква ${level} (Kp до ${kp(days[0].kp)}).` : `Магнитни бури в момента: днес (${date}) NOAA очаква Kp до ${kp(days[0].kp)} – ${level}, без буря.`} ` +
-    'Буря има при Kp 5 и повече. Kp индексът сега (обновява се всяка минута) и прогнозата за 3 дни са по-долу.';
+  // the numbers of the day in data-nosnippet: Google keeps its copy for days, the visitor sees them fresh
+  const intro = `<span data-nosnippet>${esc(storm ? `Да – днес (${date}) NOAA очаква ${level} (Kp до ${kp(days[0].kp)}).` : `Магнитни бури в момента: днес (${date}) NOAA очаква Kp до ${kp(days[0].kp)} – ${level}, без буря.`)}</span> ` +
+    esc('Буря има при Kp 5 и повече. Kp индексът сега (обновява се всяка минута) и прогнозата за 3 дни са по-долу.');
   const introTag = /(<p class="storm-intro" data-i18n="intro">)(?:<!-- volatile -->)?[\s\S]*?(?:<!-- \/volatile -->)?(<\/p>)/;
   if (!introTag.test(html)) throw new Error('magnitni-buri/index.html: the intro was not found');
-  html = html.replace(introTag, (m, open, close) => `${open}<!-- volatile -->${esc(intro)}<!-- /volatile -->${close}`);
+  html = html.replace(introTag, (m, open, close) => `${open}<!-- volatile -->${intro}<!-- /volatile -->${close}`);
+  // the date of the data, as on the month pages (between volatile marks: the sitemap does not count it)
+  const page = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: 'https://weatherpulse.eu/magnitni-buri/', inLanguage: 'bg', dateModified: days[0].day };
+  const dated = `<!-- storm-date:start --><!-- volatile --><script type="application/ld+json">${JSON.stringify(page)}</script><!-- /volatile --><!-- storm-date:end -->`;
+  const datedTag = /<!-- storm-date:start -->[\s\S]*?<!-- storm-date:end -->/;
+  html = datedTag.test(html) ? html.replace(datedTag, () => dated) : html.replace('</head>', () => `  ${dated}\n</head>`);
   return html;
 }
 
