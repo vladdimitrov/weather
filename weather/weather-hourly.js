@@ -233,7 +233,7 @@ function updateHourlyForecast(selectedDate) {
         const weatherCode = allWeatherCodes[i]; // Use allWeatherCodes here
         // sunshine_duration is per data point: 15 minutes in the 15/30 minute tables, an hour otherwise
         const sky = allIsDays[i] === 0 || !WeatherIcons.skyFromSun ? null : WeatherIcons.skyFromSun(allSunshines[i], stepMinutes <= 30 ? 900 : 3600);
-        const weatherIcon = getWeatherIcon(cloudcover, precipitation, temperature, sky, snowPossible);
+        const weatherIcon = getWeatherIcon(cloudcover, precipitation, temperature, sky, snowPossible, allIsDays[i] === 0);
         // Create precipitation probability bar for print view
         const precipProbBar = createPrecipProbabilityBar(precipitationProbability);
         
@@ -241,7 +241,7 @@ function updateHourlyForecast(selectedDate) {
           <tr>
             <td>${timePart}</td>
             <td>${weatherIcon}${window.ForecastExtras ? ForecastExtras.hourWarnings({ weatherCode, windspeed, gust, precipitation, temperature }) : ''}</td>
-            <td>${temperature}</td>
+            <td class="hour-temp">${temperature}</td>
             <td>${cloudcover}</td>
             <td>${precipitation}</td>
             <td>${precipitationProbability}%${precipProbBar}</td>
@@ -251,6 +251,7 @@ function updateHourlyForecast(selectedDate) {
       });
      const filteredRows = rows.filter(row => row !== null);
      tbody.innerHTML = filteredRows.join("");
+     drawHourLine(tbody);
 
      // Temperature chart for the same hours (see forecast-extras.js)
      if (window.ForecastExtras) {
@@ -299,7 +300,9 @@ function isThunderstorm(weatherCode) {
 }
 
 // sky: 'sun' or 'cloudSun' when the sunshine of the period says so (WeatherIcons.skyFromSun), else null
-function getWeatherIcon(cloudcover, precipitation, temperature, sky, snowPossible) {
+// night: is_day is 0, so a clear or partly cloudy sky gets the Moon, not the Sun (premium line icons only,
+// the old medallions have no Moon)
+function getWeatherIcon(cloudcover, precipitation, temperature, sky, snowPossible, night) {
   let icons = [];
   
   // Snow icon if there's precipitation and temperature is at or below 0°C
@@ -316,11 +319,52 @@ function getWeatherIcon(cloudcover, precipitation, temperature, sky, snowPossibl
 
   // The sky: the same rule as the text under the day cards (WeatherIcons.skyKey)
   const skyKey = WeatherIcons.skyKey(cloudcover, precipitation, sky);
-  if (skyKey === 'sun') icons.push(WeatherIcons.medal('sun', _t('iconSun')));
+  const moon = night && document.documentElement.classList.contains('premium');
+  if (moon && skyKey === 'sun') icons.push(WeatherIcons.medal('night', _t('iconClearNight')));
+  else if (moon && skyKey === 'cloudSun') icons.push(WeatherIcons.medal('cloudNight', _t('iconCloudNight')));
+  else if (skyKey === 'sun') icons.push(WeatherIcons.medal('sun', _t('iconSun')));
   else if (skyKey === 'cloudSun') icons.push(WeatherIcons.medal('cloudSun', _t('iconSunCloud')));
   else if (skyKey === 'cloud') icons.push(WeatherIcons.medal('cloud', _t('iconCloud')));
 
   return icons.join(' ');
+}
+
+// The temperature of the hour cards as one line through them (owner, 9 Dec 2026, after a mock-up): each
+// number sits higher or lower in its card by its temperature (--t, 0 = the warmest of the day), and a thin
+// line joins the dots under the numbers. Screen only (hourly-mobile.css); the printed table is unchanged.
+function drawHourLine(tbody) {
+  const cells = [...tbody.querySelectorAll('td.hour-temp')];
+  const old = tbody.querySelector('.hour-line');
+  if (old) old.remove();
+  const temps = cells.map(cell => parseFloat(cell.textContent));
+  if (cells.length < 2 || temps.some(t => !isFinite(t))) return;
+  const max = Math.max(...temps), min = Math.min(...temps), span = Math.max(max - min, 4);
+  cells.forEach((cell, i) => cell.style.setProperty('--t', ((max - temps[i]) / span).toFixed(3)));
+  if (!window.matchMedia || !matchMedia('screen').matches || getComputedStyle(tbody).display !== 'flex') return;
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'hour-line');
+  svg.setAttribute('aria-hidden', 'true');
+  tbody.appendChild(svg);
+  const place = () => {
+    const box = tbody.getBoundingClientRect();
+    const points = cells.map(cell => {
+      const r = cell.getBoundingClientRect();
+      const bottom = parseFloat(getComputedStyle(cell).paddingBottom) || 0;
+      return [r.left + r.width / 2 - box.left + tbody.scrollLeft, r.bottom - bottom + 7 - box.top];
+    });
+    svg.setAttribute('width', tbody.scrollWidth);
+    svg.setAttribute('height', tbody.scrollHeight);
+    svg.innerHTML = `<polyline points="${points.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}"/>` +
+      points.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5"/>`).join('');
+  };
+  place();
+  if (window.ResizeObserver) {
+    if (tbody._hourLine) tbody._hourLine.disconnect();
+    tbody._hourLine = new ResizeObserver(place);
+    tbody._hourLine.observe(tbody);
+  }
 }
 
 // Function to create a visual representation of precipitation probability

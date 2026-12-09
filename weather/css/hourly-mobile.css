@@ -132,3 +132,33 @@
     padding: 1px 5px;
   }
 }
+
+/* The temperature as one line through the hour cards (drawHourLine in weather-hourly.js): the number
+   sits lower the colder the hour (--t from 0 to 1, 34px of travel), the dot under it and the line are
+   an SVG laid over the strip; it scrolls with the cards. */
+@media screen {
+  #hourlyTable tbody { position: relative; }
+  #hourlyTable tbody td.hour-temp {
+    padding-top: calc(var(--t, 0) * 34px) !important;
+    padding-bottom: calc((1 - var(--t, 0)) * 34px + 16px) !important;
+  }
+  #hourlyTable tbody .hour-line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    overflow: visible;
+  }
+  #hourlyTable tbody .hour-line polyline {
+    fill: none;
+    stroke: rgba(170, 200, 255, 0.75);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  #hourlyTable tbody .hour-line circle {
+    fill: #aac8ff;
+    stroke: rgba(10, 18, 40, 0.9);
+    stroke-width: 2;
+  }
+}
