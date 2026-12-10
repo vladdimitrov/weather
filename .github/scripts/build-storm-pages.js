@@ -433,7 +433,7 @@ function monthPage(data, month) {
       <p><strong>Това е архив за ${name}.</strong> Какво е сега: <a href="${monthUrl(thisMonth + '-01')}">магнитни бури през ${monthTitle(thisMonth + '-01')}</a> · <a href="/magnitni-buri/dnes/">магнитни бури днес</a> · <a href="/magnitni-buri/">Kp индекс в момента</a>.</p>
     </section>` : ''}
     <p class="storm-intro">${intro}</p>
-    ${TodayPanel.panel({ lang: 'bg', topic: 'storms' })}
+    ${TodayPanel.panel({ lang: 'bg', topic: 'storm-month' })}
 ${nothing ? '' : `
     <section class="info-card">
       <h2>Kp индекс по дни – ${name}</h2>
@@ -507,7 +507,7 @@ function monthPageEn(data, month) {
       <p><strong>This is the archive for ${name}.</strong> Now: <a href="${L('en', monthUrl(thisMonth + '-01'))}">magnetic storms in ${monthTitleEn(thisMonth + '-01')}</a> · <a href="${L('en', '/magnitni-buri/dnes/')}">magnetic storms today</a> · <a href="${hub}">Kp index now</a>.</p>
     </section>` : ''}
     <p class="storm-intro">${intro}</p>
-    ${TodayPanel.panel({ lang: 'en', topic: 'storms' })}
+    ${TodayPanel.panel({ lang: 'en', topic: 'storm-month' })}
 ${nothing ? '' : `
     <section class="info-card">
       <h2>Kp index by day – ${name}</h2>
