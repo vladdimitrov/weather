@@ -226,3 +226,55 @@ html.home2 .hx-sea::before { content: ""; position: absolute; inset: 0; z-index:
 html.home2 .hx-sea::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(3, 12, 34, 0.15), rgba(3, 12, 34, 0.7)); }
 html.home2 .hx-sea > span:not(.hx-go):not(.hx-ic) { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
 @media (min-width: 900px) { html.home2 .hx-sm { min-height: 92px; } html.home2 .hx-sea::before { background-position: 30% 62%; } }
+
+/* ---------- final polish (10 Dec 2026) ---------- */
+html.home2 #main-content { margin-top: calc(var(--header-height) + 16px) !important; }
+html.home2 .hero-tagline .gold { color: var(--h2-gold); }
+/* the card: the temperature with its unit, the condition on its own line, a horizontal row of details */
+html.home2 .now-card .now-temp { position: relative; padding-right: 0.55em; }
+html.home2 .now-card .now-unit { position: absolute; top: 0.18em; right: 0; font-size: 0.34em; font-weight: 300; letter-spacing: 0; color: var(--h2-soft); line-height: 1; }
+html.home2 .now-card .now-desc { display: flex; flex-direction: column; gap: 4px; border-left: 1px solid var(--h2-edge); padding-left: 14px; }
+html.home2 .now-card .nd-cond { font-size: 1.3rem; font-weight: 700; color: #fff; line-height: 1.15; }
+html.home2 .now-card .nd-feels { font-size: 0.98rem; color: var(--h2-soft); }
+html.home2 .now-card { grid-template-columns: 82px auto minmax(0, 1fr) !important; grid-template-areas: "place place place" "icon temp desc" "stats stats stats" "kp kp kp" "more more more" !important; }
+html.home2 .now-card .now-stats { flex-direction: row !important; flex-wrap: wrap; justify-content: space-between; gap: 10px 14px; border-top: 1px solid var(--h2-edge) !important; border-left: 0 !important; padding: 14px 0 0 !important; margin-top: 8px !important; }
+html.home2 .now-stats .ns { font-size: 1rem; gap: 7px; }
+html.home2 .now-stats .ns svg { width: 28px; height: 28px; }
+html.home2 .now-stats .ns-wind svg, html.home2 .now-stats .ns-pressure svg { color: #8cc0ff; }
+html.home2 .now-stats .ns-humidity svg { color: #46b2ff; }
+html.home2 .now-stats .ns-sunrise svg, html.home2 .now-stats .ns-sunset svg { color: #FFC83D; }
+@media (min-width: 900px) {
+  html.home2 .now-card { grid-template-columns: 110px auto minmax(0, 1fr) !important; grid-template-areas: "place place place" "icon temp desc" "stats stats stats" "kp kp more" !important; }
+  html.home2 .now-card .now-kp { justify-content: flex-start; }
+}
+@media (max-width: 420px) { html.home2 .now-stats .ns { font-size: 0.88rem; gap: 5px; } html.home2 .now-stats .ns svg { width: 24px; height: 24px; } html.home2 .now-card .now-stats { gap: 10px 6px; } }
+/* hours: larger */
+html.home2 .now-hour { flex-basis: 64px; gap: 8px; }
+html.home2 .now-hour .nh-time { font-size: 0.9rem; }
+html.home2 .now-hour .nh-temp { font-size: 1.4rem; }
+html.home2 .now-hour .wx-medal { width: 42px !important; height: 42px !important; }
+html.home2 .now-day .wx-medal { width: 56px !important; height: 56px !important; }
+html.home2 .hx-today .now-day .nd-name { font-size: 1.05rem !important; }
+html.home2 .hx-today .now-day .nd-temp { font-size: 1.12rem !important; }
+/* small tiles: bigger icons, gold glow */
+html.home2 .hx-sm { border-color: rgba(234, 199, 107, 0.55); box-shadow: 0 0 0 1px rgba(234, 199, 107, 0.25), 0 0 18px rgba(234, 199, 107, 0.18); font-size: 0.98rem; }
+html.home2 .hx-ic { width: 40px; height: 40px; flex: none; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.18)); }
+html.home2 .hx-sea { border-color: rgba(234, 199, 107, 0.7); }
+@media (min-width: 900px) { html.home2 .hx-sm { font-size: 1.1rem; gap: 14px; justify-content: flex-start; padding-left: 22px; } html.home2 .hx-ic { width: 46px; height: 46px; } }
+@media (max-width: 420px) { html.home2 .hx-sm { font-size: 0.88rem; } }
+/* a little more type everywhere */
+html.home2 .hx-big .hx-s { font-size: 0.82rem; }
+html.home2 .hx-chips .tc-value { font-size: 1rem; }
+html.home2 .hx-warn .tc-label { font-size: 1.05rem; }
+html.home2 .hx-warn .tc-value { font-size: 0.95rem; }
+html.home2 .hx-today-head h2 { font-size: 1.4rem !important; }
+html.home2 .hx-moonbox { width: 104px; height: 104px; }
+@media (max-width: 600px) { html.home2 .hx-moonbox { width: 70px; height: 70px; } }
+html.home2 .hx-moonbox::before { display: none; }
+html.home2 .hx-moonbox svg { filter: none; }
+html.home2 .now-card { justify-items: stretch !important; }
+html.home2 .now-card .now-temp { justify-self: start; width: max-content; }
+html.home2 .now-card .now-stats, html.home2 .now-card .now-kp { justify-self: stretch; width: 100%; }
+@media (max-width: 420px) { html.home2 .now-card { padding-inline: 14px !important; } html.home2 .now-stats .ns { font-size: 0.8rem; gap: 3px; } html.home2 .now-stats .ns svg { width: 20px; height: 20px; } html.home2 .now-card .now-stats { flex-wrap: nowrap; gap: 4px; } }
+html.home2 .now-card .now-temp { padding-right: 0.38em; }
+html.home2 .now-card .now-unit { right: -0.02em; font-size: 0.32em; }

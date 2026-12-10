@@ -815,7 +815,7 @@
   <link rel="stylesheet" href="/css/theme.css?v=70">
   <link rel="stylesheet" href="/css/mobile.css?v=5">
   <link rel="stylesheet" href="/css/premium.css?v=5">
-  <link rel="stylesheet" href="/css/home2.css?v=4">
+  <link rel="stylesheet" href="/css/home2.css?v=8">
 </head>
 <body style="font-family: 'Exo 2', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
@@ -1348,7 +1348,7 @@
 <script src="/js/city-search.js?v=15"></script>
 <script src="/js/weather-icons.js?v=15"></script>
 <script src="/js/forecast-core.js?v=6"></script>
-<script src="/js/home-weather.js?v=16"></script>
+<script src="/js/home-weather.js?v=17"></script>
 <script>
   // "Share" (js/share.js, loaded by mobile-nav.js, puts it beside the main title) goes to the top bar, before the menu button
   (function () {
@@ -1437,11 +1437,24 @@
   </script>
 
   <script>
-    // the live Moon in the tile of the Moon calendar (the same drawing as /luna/)
+    // a lit Moon as the picture of the Moon calendar tile (the phase is written under the title from the real state)
     (function () {
       var box = document.querySelector('.hx-moonbox');
       if (!box || typeof Moon === 'undefined' || typeof MoonView === 'undefined') return;
-      try { box.innerHTML = MoonView.svg(Moon.state(new Date()).angle, 96); } catch (e) { /* the tile stays without the picture */ }
+      try { box.innerHTML = MoonView.svg(168, 96); } catch (e) { /* the tile stays without the picture */ }
+    })();
+  </script>
+  <script>
+    // "портал" in gold in the headline (Bulgarian only; the translations keep the plain sentence)
+    (function () {
+      var el = document.getElementById('hero-tagline');
+      if (!el || document.documentElement.lang !== 'bg') return;
+      function gild() {
+        if (el.querySelector('.gold') || el.textContent.indexOf('портал') < 0) return;
+        el.innerHTML = el.textContent.replace('портал', '<span class="gold">портал</span>');
+      }
+      gild();
+      new MutationObserver(gild).observe(el, { childList: true, characterData: true, subtree: true });
     })();
   </script>
 </body>

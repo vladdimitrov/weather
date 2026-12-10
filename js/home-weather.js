@@ -67,6 +67,13 @@
       element('now-temp', `${Math.round(weather.temperature_2m)}°`),
       element('now-desc', `${pickText(condition.text)} · ${pickText(feelsText)} ${Math.round(weather.apparent_temperature)}°`)
     );
+    // the unit beside the degree sign, and the condition on its own line above the "feels like" line
+    const tempNode = card.querySelector('.now-temp');
+    if (tempNode) tempNode.appendChild(element('now-unit', 'C'));
+    const descNode = card.querySelector('.now-desc');
+    if (descNode) {
+      descNode.replaceChildren(element('nd-cond', pickText(condition.text)), element('nd-feels', `${pickText(feelsText)} ${Math.round(weather.apparent_temperature)}°`));
+    }
     const stats = statsRow();
     if (stats) card.appendChild(stats);
 
@@ -100,15 +107,15 @@
   // wind, humidity, pressure, sunrise and sunset under the temperature (thin line icons)
   const STAT_ICONS = {
     wind: '<path d="M3 8h10a2.5 2.5 0 1 0-2.5-2.5M3 12h14a2.5 2.5 0 1 1-2.5 2.5M3 16h7"/>',
-    humidity: '<path d="M12 3c3 4.2 5.5 7 5.5 10.2A5.5 5.5 0 0 1 6.5 13.2C6.5 10 9 7.200 12 3z"/>',
+    humidity: '<path d="M12 3c3 4.2 5.5 7 5.5 10.2A5.5 5.5 0 0 1 6.5 13.2C6.5 10 9 7.200 12 3z" fill="currentColor" fill-opacity=".28"/>',
     pressure: '<path d="M4.500 17a8.500 8.500 0 1 1 15 0M12 13l3.500-4"/><circle cx="12" cy="13" r="1"/>',
-    sunrise: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 6v3M5.500 9.500l1.500 1.500M18.500 9.500L17 11"/>',
-    sunset: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 11V8M9.500 9.500L12 12l2.500-2.500"/>'
+    sunrise: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 6v3M5.500 9.500l1.500 1.500M18.500 9.500L17 11"/><path d="M7 18a5 5 0 0 1 10 0z" fill="currentColor" fill-opacity=".35" stroke="none"/>',
+    sunset: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 11V8M9.500 9.500L12 12l2.500-2.500"/><path d="M7 18a5 5 0 0 1 10 0z" fill="currentColor" fill-opacity=".35" stroke="none"/>'
   };
   function stat(kind, text) {
     const node = document.createElement('span');
     node.className = 'ns ns-' + kind;
-    node.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${STAT_ICONS[kind]}</svg>`;
+    node.innerHTML = `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${STAT_ICONS[kind]}</svg>`;
     node.appendChild(document.createTextNode(text));
     return node;
   }
