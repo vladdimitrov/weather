@@ -108,8 +108,8 @@ jobs:
             echo "::warning::Changed but not in the commit list (left out): $(git diff --name-only | head -20 | tr '\n' ' ')"
             git checkout -- .
           fi
-          git pull --rebase origin main
-          git push origin HEAD:main
+          # another workflow may push between the pull and the push: try again (9 Dec 2026)
+          for try in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && break; [ "$try" = 4 ] && exit 1; sleep $((try * 5)); done
           echo "pushed=true" >> "$GITHUB_OUTPUT"
       # A push made by Actions may not start the Pages build by itself: ask for it
       - name: Publish
