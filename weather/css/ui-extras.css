@@ -45,6 +45,22 @@
 .weather-form.collapsed > .form-summary { display: flex; }
 .weather-form.collapsed > :not(.form-summary) { display: none !important; }
 
+/* The open search (a click on the line): only the field, the suggestions, the recent places
+   and "use my location"; the days, coordinates and the load button stay hidden */
+.weather-form.searching > .days,
+.weather-form.searching > .place-actions,
+.weather-form.searching > .latitude,
+.weather-form.searching > .longitude,
+.weather-form.searching #loadData,
+.weather-form.searching .city > label,
+.weather-form.searching .city-clear,
+.weather-form.searching .city::before { display: none !important; }
+.weather-form.searching > .city { grid-column: 1 / -1; margin: 0 5px; width: auto; max-width: none; }
+.weather-form.searching #city { width: 100%; box-sizing: border-box; margin: 0 !important; }
+.weather-form.searching > .recent-places { grid-column: 1 / -1; }
+.weather-form.searching #city { border-radius: 999px; min-height: 52px; font-size: 1.1rem; }
+.weather-form.searching .buttons-container { grid-column: 1 / -1; }
+
 /* "Now" block: same look as the card on the home page */
 .now-block { margin: 12px auto; max-width: 720px; cursor: default; }
 .now-block:hover { border-color: var(--panel-border); }

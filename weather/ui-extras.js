@@ -134,11 +134,36 @@
     }
     if (!bar.dataset.ready) {
       bar.dataset.ready = '1';
+      // a click opens only the search field (with the suggestions, the recent places and
+      // "use my location"), not the whole old form; picking a place loads it and folds again
       bar.addEventListener('click', () => {
-        f.classList.remove('collapsed');
         const city = el('city');
-        // typing replaces the old place, as in a search box
-        if (city) { city.focus(); city.select(); }
+        f.dataset.before = city ? city.value : '';
+        if (city) { city.value = ''; city.placeholder = pick(T.search); }
+        f.classList.remove('collapsed');
+        f.classList.add('searching');
+        if (city) city.focus();
+      });
+      const city = el('city');
+      if (city) {
+        // Enter with a typed name and no list open: load it, as the old button did
+        city.addEventListener('keydown', event => {
+          if (!f.classList.contains('searching')) return;
+          const list = el('citySuggestions');
+          const listOpen = list && list.style.display === 'block' && list.children.length;
+          if (event.key === 'Enter' && !listOpen && city.value.trim()) {
+            event.preventDefault();
+            ['latitude', 'longitude'].forEach(id => { if (el(id)) el(id).value = ''; });
+            const load = el('loadData');
+            if (load) load.click();
+          } else if (event.key === 'Escape' && !listOpen) {
+            cancelSearch();
+          }
+        });
+      }
+      // a tap outside the open search, with nothing chosen, folds it back
+      document.addEventListener('pointerdown', event => {
+        if (f.classList.contains('searching') && !f.contains(event.target)) cancelSearch();
       });
     }
     // looks like a search box (owner, 10 Dec 2026: people did not find "Смени локацията"):
@@ -153,10 +178,22 @@
     bar.replaceChildren(icon, span('fs-text', pick(T.search)));
   }
 
+  function cancelSearch() {
+    const f = form();
+    if (!f || !f.classList.contains('searching')) return;
+    const city = el('city');
+    if (city && !city.value.trim()) city.value = f.dataset.before || '';
+    const list = el('citySuggestions');
+    if (list) list.style.display = 'none';
+    f.classList.remove('searching');
+    f.classList.add('collapsed');
+  }
+
   function collapseForm() {
     const f = form();
     if (!f) return;
     renderSummary();
+    f.classList.remove('searching');
     f.classList.add('collapsed');
   }
 
