@@ -171,4 +171,4 @@ def mountains(W=640, H=560):
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    hero(); aurora(); mountains()
+    aurora()  # the hero and the ski and sea tiles are the owner's pictures (hero-peak, tile-ski, tile-sea)
