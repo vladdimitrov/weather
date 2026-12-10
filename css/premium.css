@@ -283,8 +283,15 @@ html.premium .weather-form .form-summary {
   border: 1px solid var(--pm-line) !important;
   box-shadow: none !important;
 }
-html.premium .weather-form .form-summary .fs-text { color: var(--pm-ink) !important; font-weight: 500 !important; font-size: 1.05rem !important; }
-html.premium .weather-form .form-summary .fs-change { color: var(--pm-gold) !important; font-weight: 500 !important; font-size: 0.95rem !important; }
+/* the search line: a light box on the night sky, so it reads as a search field (owner, 10 Dec 2026) */
+html.premium .weather-form .form-summary {
+  background: #eef1f7 !important;
+  border-color: #eef1f7 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25) !important;
+}
+html.premium .weather-form .form-summary:hover, html.premium .weather-form .form-summary:focus-visible { border-color: var(--pm-gold) !important; background: #fff !important; }
+html.premium .weather-form .form-summary .fs-icon { color: #5b6478; }
+html.premium .weather-form .form-summary .fs-text { color: #4a5266 !important; opacity: 1; font-weight: 400 !important; font-size: 1.05rem !important; }
 html.premium .weather-form.collapsed { background: transparent !important; border: 0 !important; padding: 0 !important; }
 html.premium #selected-city { color: var(--pm-muted) !important; font-weight: 500 !important; font-size: 0.95rem !important; }
 

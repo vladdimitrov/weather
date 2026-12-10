@@ -29,7 +29,18 @@
   cursor: pointer;
 }
 .weather-form .form-summary:hover { border-color: var(--primary-color); }
-.weather-form .form-summary .fs-change { color: var(--primary-color); white-space: nowrap; }
+/* the folded form looks like a search box: a magnifier and the hint (10 Dec 2026) */
+.weather-form .form-summary { justify-content: flex-start; border-radius: 999px; box-sizing: border-box; width: auto; max-width: 100%; }
+.weather-form .form-summary .fs-icon {
+  flex: none; width: 1.3em; height: 1.3em;
+  fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round;
+}
+.weather-form .form-summary .fs-text { opacity: 0.8; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.weather-form .form-summary:hover .fs-text, .weather-form .form-summary:focus-visible .fs-text { opacity: 1; }
+#city {
+  padding-left: 2.4em !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23aab4c8' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") no-repeat 0.8em center / 1.1em, rgba(255, 255, 255, 0.06) !important;
+}
 .weather-form.collapsed { padding: 10px; }
 .weather-form.collapsed > .form-summary { display: flex; }
 .weather-form.collapsed > :not(.form-summary) { display: none !important; }

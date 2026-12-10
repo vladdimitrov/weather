@@ -24,7 +24,7 @@
     feels: { en: 'feels like', bg: 'усеща се като', de: 'gefühlt', it: 'percepita', es: 'sensación', fr: 'ressenti', nl: 'voelt als' },
     wind: { en: 'Wind', bg: 'Вятър', de: 'Wind', it: 'Vento', es: 'Viento', fr: 'Vent', nl: 'Wind' },
     humidity: { en: 'Humidity', bg: 'Влажност', de: 'Luftfeuchte', it: 'Umidità', es: 'Humedad', fr: 'Humidité', nl: 'Luchtvochtigheid' },
-    change: { en: 'Change', bg: 'Смени локацията', de: 'Ändern', it: 'Modifica', es: 'Cambiar', fr: 'Modifier', nl: 'Wijzigen' },
+    search: { en: 'Search a city, village or resort', bg: 'Търси град, село или курорт', de: 'Ort oder Skigebiet suchen', it: 'Cerca città, paese o località', es: 'Busca ciudad, pueblo o estación', fr: 'Chercher une ville, un village, une station', nl: 'Zoek een stad, dorp of resort' },
     more: { en: 'More details', bg: 'Повече подробности', de: 'Mehr Details', it: 'Più dettagli', es: 'Más detalles', fr: 'Plus de détails', nl: 'Meer details' },
     share: { en: 'Share', bg: 'Сподели', de: 'Teilen', it: 'Condividi', es: 'Compartir', fr: 'Partager', nl: 'Delen' },
     copied: { en: 'Link copied', bg: 'Линкът е копиран', de: 'Link kopiert', it: 'Link copiato', es: 'Enlace copiado', fr: 'Lien copié', nl: 'Link gekopieerd' },
@@ -137,13 +137,20 @@
       bar.addEventListener('click', () => {
         f.classList.remove('collapsed');
         const city = el('city');
-        if (city) city.focus();
+        // typing replaces the old place, as in a search box
+        if (city) { city.focus(); city.select(); }
       });
     }
-    const days = parseInt((el('days') || {}).value, 10);
-    const parts = [placeName()];
-    if (days) parts.push(`${days} ${pick(dayWord(days))}`);
-    bar.replaceChildren(span('fs-text', parts.filter(Boolean).join(' · ')), span('fs-change', `✎ ${pick(T.change)}`));
+    // looks like a search box (owner, 10 Dec 2026: people did not find "Смени локацията"):
+    // a magnifier and the hint in the place of the text; the place itself is in the "now" block
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('class', 'fs-icon');
+    icon.setAttribute('viewBox', '0 0 24 24');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/>';
+    const place = placeName();
+    bar.setAttribute('aria-label', place ? `${pick(T.search)} (${place})` : pick(T.search));
+    bar.replaceChildren(icon, span('fs-text', pick(T.search)));
   }
 
   function collapseForm() {
