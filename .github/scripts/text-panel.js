@@ -5,7 +5,10 @@
 // sources the site already uses (Open-Meteo, NOAA, data/warnings-bg.json, js/moon.js). No number, no tile value.
 // The warnings and the air are Bulgarian pages only, so the translations have fewer tiles.
 // Used by build-main.js (the translated storm pages, and the same block of the Bulgarian one), build-storm-pages.js
-// and build-luna.js:  panel({ lang, topic: 'storms' | 'moon' })
+// and build-luna.js:  panel({ lang, topic: 'storms' | 'moon' | 'storm-month' })
+// 'storm-month' (the storm month pages, owner 10 Dec 2026): those pages show days and the 3-day forecast, not the Kp of
+// this minute, and 7 of 10 visitors come there for a storm; so the Kp now comes first and links to the live
+// /magnitni-buri/, and the air quality is left out (four tiles).
 const I18N = require('./i18n.js');
 
 const TEXT = {
@@ -47,9 +50,13 @@ function panel({ lang, topic }) {
   const T = TEXT[lang];
   if (!T) throw new Error(`text-panel.js: no texts for ${lang}`);
   // T has the warnings and the air in Bulgarian only
-  const own = { storms: 'kp', moon: 'moon' }[topic];
-  if (!own) throw new Error(`text-panel.js: unknown topic ${topic}`);
-  const tiles = ['weather', 'kp', 'moon', 'warnings', 'air'].filter(name => T[name] && name !== own);
+  const ORDER = {
+    storms: ['weather', 'moon', 'warnings', 'air'],
+    moon: ['weather', 'kp', 'warnings', 'air'],
+    'storm-month': ['kp', 'weather', 'moon', 'warnings']
+  }[topic];
+  if (!ORDER) throw new Error(`text-panel.js: unknown topic ${topic}`);
+  const tiles = ORDER.filter(name => T[name]);
   if (!tiles.length) return '';
   const html = tiles.map(name => `
       <a class="today-tile" href="${URLS[name](lang)}" data-tile="${name}">

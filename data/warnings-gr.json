@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-10T05:23Z",
+ "checked": "2026-12-10T08:14Z",
  "regions": {
   "dodekanisa": [
    {
@@ -17,35 +17,7 @@
     ]
    }
   ],
-  "east-makedonia": [
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
-     "el": "Κίτρινη Προειδοποίηση",
-     "en": "Yellow Warning"
-    },
-    "onset": "2026-12-10T00:00:00+00:00",
-    "expires": "2026-12-10T06:00:00+00:00",
-    "types": [
-     "low-temperature"
-    ]
-   }
-  ],
   "east-peloponnisos": [
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
-     "el": "Κίτρινη Προειδοποίηση",
-     "en": "Yellow Warning"
-    },
-    "onset": "2026-12-10T00:00:00+00:00",
-    "expires": "2026-12-10T06:00:00+00:00",
-    "types": [
-     "low-temperature"
-    ]
-   },
    {
     "level": "yellow",
     "type": "thunderstorm",
@@ -58,36 +30,6 @@
     "types": [
      "thunderstorm",
      "rain"
-    ]
-   }
-  ],
-  "east-sterea": [
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
-     "el": "Κίτρινη Προειδοποίηση",
-     "en": "Yellow Warning"
-    },
-    "onset": "2026-12-10T00:00:00+00:00",
-    "expires": "2026-12-10T06:00:00+00:00",
-    "types": [
-     "low-temperature"
-    ]
-   }
-  ],
-  "epirus": [
-   {
-    "level": "yellow",
-    "type": "low-temperature",
-    "event": {
-     "el": "Κίτρινη Προειδοποίηση",
-     "en": "Yellow Warning"
-    },
-    "onset": "2026-12-10T00:00:00+00:00",
-    "expires": "2026-12-10T06:00:00+00:00",
-    "types": [
-     "low-temperature"
     ]
    }
   ],
@@ -172,21 +114,6 @@
     "expires": "2026-12-11T00:00:00+00:00",
     "types": [
      "rain"
-    ]
-   }
-  ],
-  "west-makedonia": [
-   {
-    "level": "orange",
-    "type": "low-temperature",
-    "event": {
-     "el": "Προειδοποίηση για Χαμηλές θερμοκρασίες",
-     "en": "Severe low-temperature warning"
-    },
-    "onset": "2026-12-10T00:00:00+00:00",
-    "expires": "2026-12-10T06:00:00+00:00",
-    "types": [
-     "low-temperature"
     ]
    }
   ],

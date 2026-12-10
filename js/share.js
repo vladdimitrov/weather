@@ -224,6 +224,14 @@
   }
   // the button sits beside the main heading of the page (wraps under it on a narrow screen)
   const mainHeading = document.querySelector('main h1, h1');
+  // On a phone, a page with the panel "Днес в WeatherPulse" gets the button under the panel, so the panel
+  // rises into the first screen above the cookie banner (owner, 10 Dec 2026: 7 of 10 visitors come to the
+  // storm month page, read the Kp in 20 s and leave; the panel is meant to keep them)
+  const panel = document.getElementById('todayPanel');
+  if (panel && boxes.length === 1 && window.matchMedia && matchMedia('(max-width: 600px)').matches) {
+    panel.insertAdjacentElement('afterend', boxes[0]);
+    boxes[0].classList.add('share-after-panel');
+  } else
   if (mainHeading && boxes[0] && !mainHeading.contains(boxes[0]) && !mainHeading.parentElement.classList.contains('heading-row')) {
     const row = document.createElement('div');
     row.className = 'heading-row';
