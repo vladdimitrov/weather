@@ -26,6 +26,9 @@
     humidity: { en: 'Humidity', bg: 'Влажност', de: 'Luftfeuchte', it: 'Umidità', es: 'Humedad', fr: 'Humidité', nl: 'Luchtvochtigheid' },
     search: { en: 'Search a city, village or resort', bg: 'Търси град, село или курорт', de: 'Ort oder Skigebiet suchen', it: 'Cerca città, paese o località', es: 'Busca ciudad, pueblo o estación', fr: 'Chercher une ville, un village, une station', nl: 'Zoek een stad, dorp of resort' },
     more: { en: 'More details', bg: 'Повече подробности', de: 'Mehr Details', it: 'Più dettagli', es: 'Más detalles', fr: 'Plus de détails', nl: 'Meer details' },
+    pressure: { en: 'Pressure', bg: 'Налягане', de: 'Luftdruck', it: 'Pressione', es: 'Presión', fr: 'Pression', nl: 'Luchtdruk' },
+    sunrise: { en: 'Sunrise', bg: 'Изгрев', de: 'Sonnenaufgang', it: 'Alba', es: 'Amanecer', fr: 'Lever du soleil', nl: 'Zonsopkomst' },
+    sunset: { en: 'Sunset', bg: 'Залез', de: 'Sonnenuntergang', it: 'Tramonto', es: 'Atardecer', fr: 'Coucher du soleil', nl: 'Zonsondergang' },
     share: { en: 'Share', bg: 'Сподели', de: 'Teilen', it: 'Condividi', es: 'Compartir', fr: 'Partager', nl: 'Delen' },
     copied: { en: 'Link copied', bg: 'Линкът е копиран', de: 'Link kopiert', it: 'Link copiato', es: 'Enlace copiado', fr: 'Lien copié', nl: 'Link gekopieerd' },
     radar: { en: 'Rain now on the radar', bg: 'Валежи сега на радара', de: 'Niederschlag jetzt auf dem Radar', it: 'Pioggia ora sul radar', es: 'Lluvia ahora en el radar', fr: 'Pluie en direct sur le radar', nl: 'Neerslag nu op de radar' },
@@ -39,6 +42,37 @@
     it: 'Previsioni del tempo per giorno e ora', es: 'Pronóstico del tiempo por días y horas',
     fr: 'Prévisions météo par jour et par heure', nl: 'Weerbericht per dag en per uur'
   };
+
+  // Thin line icons for the small labels (10 Dec 2026, owner: no emoji next to the line weather icons);
+  // stroke in the colour of the text
+  const UI_ICONS = {
+    wind: 'M3 8h10a3 3 0 1 0-3-3M3 12.5h15a3 3 0 1 1-3 3M3 17h8',
+    drop: 'M12 3.5c3 4 6 7.2 6 10.5a6 6 0 0 1-12 0c0-3.3 3-6.5 6-10.5z',
+    pressure: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 12l4-4M12 6v1.5M6 12h1.5M16.5 12H18',
+    sunrise: 'M3 19h18M7 19a5 5 0 0 1 10 0M12 4v7M9 7l3-3 3 3',
+    sunset: 'M3 19h18M7 19a5 5 0 0 1 10 0M12 4v7M9 8l3 3 3-3',
+    link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+    chart: 'M5 20V11M10.5 20V5M16 20v-6M3 20h18',
+    print: 'M7 9V3h10v6M7 17H4v-8h16v8h-3M7 13h10v8H7z'
+  };
+  function icon(name) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'ui-icon');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', UI_ICONS[name] || '');
+    svg.appendChild(path);
+    return svg;
+  }
+  // an icon and a text in one span
+  function labelled(className, name, text, title) {
+    const node = document.createElement('span');
+    node.className = className;
+    if (title) node.title = title;
+    node.append(icon(name), document.createTextNode(text));
+    return node;
+  }
 
   const el = id => document.getElementById(id);
   const span = (className, text) => {
@@ -80,7 +114,19 @@
     const condition = conditionOf(current.weather_code) || conditions[2];
     const place = placeName();
     const gust = typeof current.wind_gusts_10m === 'number' ? `, ${window.ForecastExtras ? ForecastExtras.gustLabel() : 'gusts'} ${Math.round(current.wind_gusts_10m)} km/h` : '';
-    const meta = `💨 ${pick(T.wind)} ${Math.round(current.wind_speed_10m)} km/h${gust} · 💧 ${pick(T.humidity)} ${Math.round(current.relative_humidity_2m)}%`;
+    const meta = document.createElement('span');
+    meta.className = 'now-meta';
+    meta.append(
+      labelled('nm', 'wind', `${pick(T.wind)} ${Math.round(current.wind_speed_10m)} km/h${gust}`),
+      labelled('nm', 'drop', `${pick(T.humidity)} ${Math.round(current.relative_humidity_2m)}%`)
+    );
+    // pressure, sunrise and sunset (10 Dec 2026, owner): only the values that came, never a made-up one
+    const sun = document.createElement('span');
+    sun.className = 'now-meta now-sun';
+    if (typeof current.pressure_msl === 'number') sun.append(labelled('nm', 'pressure', `${Math.round(current.pressure_msl)} hPa`, pick(T.pressure)));
+    const clock = value => (typeof value === 'string' && /T\d\d:\d\d/.test(value) ? value.slice(11, 16) : '');
+    if (clock(current.sunrise)) sun.append(labelled('nm', 'sunrise', clock(current.sunrise), pick(T.sunrise)));
+    if (clock(current.sunset)) sun.append(labelled('nm', 'sunset', clock(current.sunset), pick(T.sunset)));
     const nodes = [];
     if (place) nodes.push(span('now-place', pick(T.now).replace('{place}', place)));
     // The "now" values come from the forecast model, not from a measurement: a shower the models
@@ -97,19 +143,27 @@
       radar,
       span('now-temp', `${Math.round(current.temperature_2m)}°`),
       span('now-desc', `${pick(condition.text)} · ${pick(T.feels)} ${Math.round(current.apparent_temperature)}°`),
-      span('now-meta', meta)
+      meta
     );
+    if (sun.children.length) nodes.push(sun);
     block.replaceChildren(...nodes);
     block.hidden = false;
   }
 
   async function loadNow(lat, lon) {
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
-      '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,relative_humidity_2m&timezone=auto';
+      '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,relative_humidity_2m,pressure_msl' +
+      '&daily=sunrise,sunset&forecast_days=1&timezone=auto';
     try {
       const response = await fetch(url);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      current = (await response.json()).current || null;
+      const data = await response.json();
+      current = data.current || null;
+      // today's sunrise and sunset of the place (local time of the place, timezone=auto)
+      if (current && data.daily) {
+        current.sunrise = (data.daily.sunrise || [])[0];
+        current.sunset = (data.daily.sunset || [])[0];
+      }
     } catch (err) {
       // the block stays hidden; the day cards still work
       console.error('Error loading current weather:', err);
@@ -259,7 +313,7 @@
       button.setAttribute('aria-pressed', String(n === now));
     });
     const share = row.querySelector('.qd-share');
-    if (share && !share.dataset.busy) share.textContent = `🔗 ${pick(T.share)}`;
+    if (share && !share.dataset.busy) share.replaceChildren(icon('link'), document.createTextNode(pick(T.share)));
   }
 
   function ensureQuick() {
@@ -369,6 +423,7 @@
 
   window.UiExtras = {
     skeleton,
+    icon,
     rangeBar,
     // visible condition text for a day card, from the WMO weather code; for clear/cloudy codes (0-3) from
     // the sky key of the icon (WeatherIcons.skyKey), so the text and the icon always agree

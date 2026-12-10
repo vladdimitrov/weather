@@ -212,7 +212,9 @@ window.ForecastPrecision = (function () {
 
     const details = element('details', 'model-compare');
     details.id = 'modelCompare';
-    details.appendChild(element('summary', '', `📊 ${pickText(T.modelsTitle)}`));
+    const summary = element('summary', '', pickText(T.modelsTitle));
+    if (window.UiExtras && UiExtras.icon) summary.prepend(UiExtras.icon('chart'));
+    details.appendChild(summary);
 
     const dayFormat = new Intl.DateTimeFormat(locales[document.documentElement.lang] || 'en-GB', { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'UTC' });
     const compare = document.createElement('table');
