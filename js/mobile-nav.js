@@ -250,6 +250,17 @@
       const dismissed = Number(localStorage.getItem('installDismissedAt') || 0);
       if (Date.now() - dismissed < 30 * 24 * 3600 * 1000) return;
     } catch (e) { /* storage blocked */ }
+    // Not on the first visit (owner, 10 Dec 2026): most visitors come once from Google for one number,
+    // and the floating button covered the panel "Днес в WeatherPulse" at the bottom of a phone screen.
+    // A visit is a browser session; the button shows from the second one.
+    try {
+      let visits = Number(localStorage.getItem('wpVisits') || 0);
+      if (!sessionStorage.getItem('wpVisit')) {
+        sessionStorage.setItem('wpVisit', '1');
+        localStorage.setItem('wpVisits', String(++visits));
+      }
+      if (visits < 2) return;
+    } catch (e) { return; }
 
     const iosSafari = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
     let deferred = null;
@@ -408,7 +419,7 @@
   const load = () => {
     if (window.__wpShareLoaded || document.querySelector('script[src*="/js/share.js"]')) return;
     const script = document.createElement('script');
-    script.src = '/js/share.js?v=10';
+    script.src = '/js/share.js?v=11';
     document.head.appendChild(script);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
