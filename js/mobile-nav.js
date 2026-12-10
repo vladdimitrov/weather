@@ -146,6 +146,11 @@
     document.querySelectorAll('[data-nav]').forEach(link => {
       const texts = navTexts[link.dataset.nav];
       if (texts) link.textContent = texts[lang] || texts.en;
+      // the premium /weather/: a thin line gauge instead of the 🧭 (10 Dec 2026, owner: no emoji there)
+      if (texts && link.classList.contains('storms-link') && document.documentElement.classList.contains('premium')) {
+        link.textContent = link.textContent.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, '');
+        link.insertAdjacentHTML('afterbegin', '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0M12 17l4-5M6.5 11.5l1 1M12 9v1.5M17.5 11.5l-1 1"/></svg>');
+      }
       // the Bulgarian holiday page is /praznici/ (the calendar of other countries moved to /praznici/darzhavi/)
       const page = lang === 'bg' && link.dataset.nav === 'holidays' ? 'praznici/' : localPages[link.dataset.nav];
       if (page !== undefined && (link.dataset.navLocal || !/^\/?(en|de|it|es|fr|nl|ro)\//.test(link.getAttribute('href') || ''))) {
