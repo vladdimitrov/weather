@@ -86,12 +86,12 @@
   <link rel="stylesheet" href="/css/theme.css?v=70">
   <link rel="stylesheet" href="/css/mobile.css?v=5">
   <link rel="stylesheet" href="/weather/css/hourly-mobile.css?v=9">
-  <link rel="stylesheet" href="/weather/css/ui-extras.css?v=8">
-  <link rel="stylesheet" href="/css/premium.css?v=5">
+  <link rel="stylesheet" href="/weather/css/ui-extras.css?v=9">
+  <link rel="stylesheet" href="/css/premium.css?v=6">
   <style>
     /* the place line under the form: bigger and easier to read */
     html body .form-container .form-summary { font-size: 1.5rem; padding: 16px 20px; min-height: 62px; }
-    html body .form-container .form-summary .fs-change { font-size: 1.3rem; }
+    html body .form-container .form-summary { gap: 14px; }
     html body .info-display { font-size: 1.4rem; gap: 8px 18px; }
     html body #selected-city { font-size: 1.5rem !important; }
     html body #local-time { color: var(--ink, #fff); font-size: 1.35rem; }
@@ -124,7 +124,7 @@
 
     <div class="form-container weather-form collapsed">
       <!-- the folded form: one line with the place; filled by ui-extras.js -->
-      <button type="button" class="form-summary"><span class="fs-text"></span><span class="fs-change"></span></button>
+      <button type="button" class="form-summary"><span class="fs-text"></span></button>
       <div class="form-group city">
         <label for="city">Град / Курорт:</label>
         <input type="text" id="city" placeholder="напр. София">
@@ -369,7 +369,7 @@
 <script src="/weather/forecast-precision.js?v=9" defer></script>
 <script src="/weather/map-autocomplete.js?v=6" defer></script>
 
-<script src="/weather/ui-extras.js?v=13" defer></script>
+<script src="/weather/ui-extras.js?v=14" defer></script>
 <script src="/weather/weather-fixed.js?v=28" defer></script>
 <script src="/weather/weather-hourly.js?v=17" defer></script>
 <script src="/weather/hourly-interval.js?v=1" defer></script>
