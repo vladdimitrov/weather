@@ -43,7 +43,9 @@
       } catch (e) { /* storage blocked */ }
     })();
   </script>
-  <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="/images/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/images/favicon.ico" sizes="any" type="image/x-icon">
   <link rel="stylesheet" href="/css/weather.css">
   <link rel="stylesheet" href="/css/modern-form.css">
   <style>
@@ -157,6 +159,21 @@
       max-width: 1000px;
     }
     
+
+    /* New brand preview (10 Dec 2026): night blue #061834, royal blue #0E4FA8, champagne #EAC76B */
+    .wp-brand { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0 auto 18px; text-decoration: none; color: #fff; }
+    .wp-brand-mark { width: 84px; height: 84px; filter: drop-shadow(0 6px 18px rgba(14, 79, 168, 0.45)); }
+    .wp-brand-word { font-family: 'Inter', 'Exo 2', 'Segoe UI', sans-serif; font-size: 2em; font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; color: #fff; }
+    .wp-brand-word b { font-weight: 600; color: #EAC76B; }
+    .wp-brand-tag { display: flex; align-items: center; gap: 10px; font-size: 0.72em; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.78); }
+    .wp-brand-tag::before, .wp-brand-tag::after { content: ""; width: 22px; height: 2px; background: #EAC76B; border-radius: 2px; }
+    /* top bar brand: mark + two-tone wordmark (the link text stays for screen readers) */
+    html.premium .nav-brand { font-size: 0 !important; display: inline-flex; align-items: center; gap: 8px; text-shadow: none !important; }
+    html.premium .nav-brand::before { content: ""; width: 36px; height: 30px; background: url(/images/brand/wp-mark.svg) center / contain no-repeat; }
+    html.premium .nav-brand::after { content: "WeatherPulse"; font: 600 18px/1 'Inter', 'Exo 2', sans-serif; background: linear-gradient(90deg, #fff 0 58%, #EAC76B 58% 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    html.premium .hero-title { color: #EAC76B; text-shadow: none; }
+    @media (max-width: 480px) { .wp-brand-mark { width: 68px; height: 68px; } .wp-brand-word { font-size: 1.7em; } }
+
     .hero-title {
       font-size: 2em;
       color: #FFD700;
@@ -806,8 +823,8 @@
    }
  </style>
   <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#162447">
-  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#061834">
+  <link rel="apple-touch-icon" href="/images/brand/favicon-180.png">
   <link rel="stylesheet" href="/css/theme.css?v=70">
   <link rel="stylesheet" href="/css/mobile.css?v=5">
   <link rel="stylesheet" href="/css/premium.css?v=5">
@@ -832,6 +849,11 @@
     
     <!-- Hero Section -->
     <div class="hero-section">
+      <a href="/" class="wp-brand" aria-label="WeatherPulse">
+        <img src="/images/brand/wp-mark.svg" alt="" class="wp-brand-mark" width="84" height="84">
+        <span class="wp-brand-word">Weather<b>Pulse</b></span>
+        <span class="wp-brand-tag">Метео · Небе · Земя</span>
+      </a>
       <h1 class="hero-title" id="hero-title" data-translation-key="heroTitle">Прогноза за времето, магнитни бури и лунен календар</h1>
       <p class="hero-tagline"><span id="hero-tagline" data-translation-key="heroTagline">Твоят портал към времето и небето</span><span class="hero-tagline-sub" id="hero-tagline-sub" data-translation-key="heroTaglineSub">Прогноза · Магнитни бури · Луна и звезди</span></p>
       <p class="hero-subtitle" id="hero-subtitle" data-translation-key="heroSubtitle">
@@ -993,7 +1015,7 @@
 
   <footer style="background: var(--card-bg); border-top: 1px solid var(--card-border); padding: 10px; box-shadow: var(--shadow-glow); position: fixed; bottom: 0; left: 0; width: 100%; margin-top: 0; height: var(--footer-height); z-index: 100; display: flex; align-items: center; justify-content: space-between;">
     <div class="logo" style="flex-shrink: 0;">
-        <a href="/"><img src="/images/logo-64.webp" alt="Лого" class="logo-img" width="30" height="30" style="height: 30px; width: auto;"></a>
+        <a href="/"><img src="/images/brand/wp-mark.svg" alt="WeatherPulse" class="logo-img" width="30" height="30" style="height: 30px; width: auto;"></a>
     </div>
       
     <p style="font-size: 0.8em; color: #999; margin: 0; text-align: center; flex-grow: 1;">
