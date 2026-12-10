@@ -205,3 +205,17 @@ html.home2 .nav-brand, html.home2 .nav-brand:hover { text-decoration: none !impo
 html.home2 .hx-moonbox::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(210, 220, 245, 0.28), rgba(120, 140, 190, 0.12) 60%, rgba(120, 140, 190, 0.06)); box-shadow: 0 0 30px rgba(170, 190, 240, 0.25); }
 html.home2 .hx-moonbox svg { position: relative; }
 @media (max-width: 600px) { html.home2 .hx-moonbox { width: 62px; height: 62px; top: 12px; left: 12px; } }
+/* phones: the order of the mock-up (weather, hours, tiles, then "Today in Bulgaria") */
+@media (max-width: 899px) {
+  html.home2 #main-content { display: flex; flex-direction: column; }
+  html.home2 .home-grid { display: contents; }
+  html.home2 .hero-section { order: 0; min-height: 300px; }
+  html.home2 .hg-main { order: 1; margin-bottom: 12px; }
+  html.home2 .hx-tiles { order: 2; }
+  html.home2 .hx-small { order: 3; }
+  html.home2 .hx-today { order: 4; margin-bottom: 12px !important; }
+  html.home2 .hx-chips { order: 5; }
+  html.home2 #main-content > * { order: 6; }
+  html.home2 #main-content > .hero-section { order: 0; } html.home2 #main-content > .hg-main { order: 1; } html.home2 #main-content > .hx-tiles { order: 2; }
+  html.home2 #main-content > .hx-small { order: 3; } html.home2 #main-content > .hx-today { order: 4; } html.home2 #main-content > .hx-chips { order: 5; }
+}
