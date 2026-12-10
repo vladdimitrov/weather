@@ -38,7 +38,9 @@
       try { localStorage.setItem('selectedLanguage', 'de'); } catch (e) { /* storage blocked */ }
     })();
   </script>
-  <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="/images/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/images/favicon.ico" sizes="any" type="image/x-icon">
   <link rel="stylesheet" href="/css/weather.css">
   <link rel="stylesheet" href="/css/modern-form.css">
   <style>
@@ -152,6 +154,21 @@
       max-width: 1000px;
     }
     
+
+    /* New brand preview (10 Dec 2026): night blue #061834, royal blue #0E4FA8, champagne #EAC76B */
+    .wp-brand { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0 auto 18px; text-decoration: none; color: #fff; }
+    .wp-brand-mark { width: 84px; height: 84px; filter: drop-shadow(0 6px 18px rgba(14, 79, 168, 0.45)); }
+    .wp-brand-word { font-family: 'Inter', 'Exo 2', 'Segoe UI', sans-serif; font-size: 2em; font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; color: #fff; }
+    .wp-brand-word b { font-weight: 600; color: #EAC76B; }
+    .wp-brand-tag { display: flex; align-items: center; gap: 10px; font-size: 0.72em; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.78); }
+    .wp-brand-tag::before, .wp-brand-tag::after { content: ""; width: 22px; height: 2px; background: #EAC76B; border-radius: 2px; }
+    /* top bar brand: mark + two-tone wordmark (the link text stays for screen readers) */
+    html.premium .nav-brand { font-size: 0 !important; display: inline-flex; align-items: center; gap: 8px; text-shadow: none !important; }
+    html.premium .nav-brand::before { content: ""; width: 36px; height: 30px; background: url(/images/brand/wp-mark.svg) center / contain no-repeat; }
+    html.premium .nav-brand::after { content: "WeatherPulse"; font: 600 18px/1 'Inter', 'Exo 2', sans-serif; background: linear-gradient(90deg, #fff 0 58%, #EAC76B 58% 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    html.premium .hero-title { color: #EAC76B; text-shadow: none; }
+    @media (max-width: 480px) { .wp-brand-mark { width: 68px; height: 68px; } .wp-brand-word { font-size: 1.7em; } }
+
     .hero-title {
       font-size: 2em;
       color: #FFD700;
@@ -801,8 +818,8 @@
    }
  </style>
   <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#162447">
-  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#061834">
+  <link rel="apple-touch-icon" href="/images/brand/favicon-180.png">
   <link rel="stylesheet" href="/css/theme.css?v=70">
   <link rel="stylesheet" href="/css/mobile.css?v=5">
   <link rel="stylesheet" href="/css/premium.css?v=5">
@@ -827,6 +844,11 @@
     
     <!-- Hero Section -->
     <div class="hero-section">
+      <a href="/de/" class="wp-brand" aria-label="WeatherPulse">
+        <img src="/images/brand/wp-mark.svg" alt="" class="wp-brand-mark" width="84" height="84">
+        <span class="wp-brand-word">Weather<b>Pulse</b></span>
+        <span class="wp-brand-tag" id="brand-tag" data-translation-key="brandTag">Wetter · Himmel · Erde</span>
+      </a>
       <h1 class="hero-title" id="hero-title" data-translation-key="heroTitle">Wettervorhersage, Magnetstürme und Mondkalender</h1>
       <p class="hero-tagline"><span id="hero-tagline" data-translation-key="heroTagline">Dein Portal zu Wetter und Himmel</span><span class="hero-tagline-sub" id="hero-tagline-sub" data-translation-key="heroTaglineSub">Vorhersage · Magnetstürme · Mond und Sterne</span></p>
       <p class="hero-subtitle" id="hero-subtitle" data-translation-key="heroSubtitle">Verfolgen Sie Wetter, Mondphasen, magnetische Stürme und Feiertage in Echtzeit für jeden Ort weltweit. Planen Sie Ihren Tag mit Genauigkeit und Zuversicht.</p>
@@ -915,7 +937,7 @@
 
   <footer style="background: var(--card-bg); border-top: 1px solid var(--card-border); padding: 10px; box-shadow: var(--shadow-glow); position: fixed; bottom: 0; left: 0; width: 100%; margin-top: 0; height: var(--footer-height); z-index: 100; display: flex; align-items: center; justify-content: space-between;">
     <div class="logo" style="flex-shrink: 0;">
-        <a href="/de/"><img src="/images/logo-64.webp" alt="Logo" class="logo-img" width="30" height="30" style="height: 30px; width: auto;"></a>
+        <a href="/de/"><img src="/images/brand/wp-mark.svg" alt="WeatherPulse" class="logo-img" width="30" height="30" style="height: 30px; width: auto;"></a>
     </div>
       
     <p style="font-size: 0.8em; color: #999; margin: 0; text-align: center; flex-grow: 1;">
@@ -950,6 +972,7 @@
       heroTitle: "Weather Forecast, Magnetic Storms and Moon Calendar",
       heroTagline: "Your gateway to the weather and the sky",
       heroTaglineSub: "Forecast · Magnetic storms · Moon and stars",
+      brandTag: "Weather · Sky · Earth",
       heroSubtitle: "Track weather, moon phases, magnetic storms, and holidays in real time for any location worldwide. Plan your day with accuracy and confidence.",
       featuresTitle: "Everything about the weather in one place",
       featuresDescription: "A 16-day and hourly forecast for any place in the world, magnetic storms with phone alerts, rain and wind maps, public holidays and the weather in Bulgarian cities. Free, no sign-up.",
@@ -977,6 +1000,7 @@
       heroTitle: "Прогноза за времето, магнитни бури и лунен календар",
       heroTagline: "Твоят портал към времето и небето",
       heroTaglineSub: "Прогноза · Магнитни бури · Луна и звезди",
+      brandTag: "Метео · Небе · Земя",
       heroSubtitle: "Прогноза за 16 дни от три модела с оценка колко можете да ѝ вярвате, плюс Луна, магнитни бури и празници за всяка точка по света.",
       featuresTitle: "Всичко за времето на едно място",
       featuresDescription:  	"Прогноза за 16 дни и по часове за всяко място по света, магнитни бури с известия на телефона, карти на валежите и вятъра, официални празници и времето в градовете на България. Безплатно и без регистрация.",
@@ -1008,6 +1032,7 @@
       heroTitle: 				"Wettervorhersage, Magnetstürme und Mondkalender",
       heroTagline: "Dein Portal zu Wetter und Himmel",
       heroTaglineSub: "Vorhersage · Magnetstürme · Mond und Sterne",
+      brandTag: "Wetter · Himmel · Erde",
       heroSubtitle: 			"Verfolgen Sie Wetter, Mondphasen, magnetische Stürme und Feiertage in Echtzeit für jeden Ort weltweit. Planen Sie Ihren Tag mit Genauigkeit und Zuversicht.",
       featuresTitle: 			"Alles rund ums Wetter an einem Ort",
       featuresDescription:  	"16-Tage- und Stundenvorhersage für jeden Ort der Welt, Magnetstürme mit Benachrichtigungen aufs Handy, Regen- und Windkarten, gesetzliche Feiertage und das Wetter in bulgarischen Städten. Kostenlos und ohne Anmeldung.",
@@ -1039,6 +1064,7 @@
       heroTitle: "Previsioni del Tempo, Tempeste Magnetiche e Calendario Lunare",
       heroTagline: "Il tuo portale sul meteo e sul cielo",
       heroTaglineSub: "Previsioni · Tempeste magnetiche · Luna e stelle",
+      brandTag: "Meteo · Cielo · Terra",
       heroSubtitle: "Monitora il tempo, le fasi lunari, le tempeste magnetiche e le festività in tempo reale per qualsiasi località nel mondo. Pianifica la tua giornata con precisione e fiducia.",
       featuresTitle: "Tutto sul meteo in un unico posto",
       featuresDescription: "Previsioni a 16 giorni e ora per ora per qualsiasi luogo del mondo, tempeste magnetiche con avvisi sul telefono, mappe di pioggia e vento, festività ufficiali e il meteo nelle città bulgare. Gratis e senza registrazione.",
@@ -1070,6 +1096,7 @@
       heroTitle: "Pronóstico del Tiempo, Tormentas Magnéticas y Calendario Lunar",
       heroTagline: "Tu portal al tiempo y al cielo",
       heroTaglineSub: "Pronóstico · Tormentas magnéticas · Luna y estrellas",
+      brandTag: "Tiempo · Cielo · Tierra",
       heroSubtitle: "Rastrea el clima, fases lunares, tormentas magnéticas y días festivos en tiempo real para cualquier ubicación mundial. Planifica tu día con precisión y confianza.",
       featuresTitle: "Todo sobre el tiempo en un solo lugar",
       featuresDescription: "Pronóstico de 16 días y por horas para cualquier lugar del mundo, tormentas magnéticas con avisos en el móvil, mapas de lluvia y viento, festivos oficiales y el tiempo en las ciudades de Bulgaria. Gratis y sin registro.",
@@ -1095,6 +1122,7 @@
       heroTitle: "Prévisions météo, tempêtes magnétiques et calendrier lunaire",
       heroTagline: "Votre portail vers la météo et le ciel",
       heroTaglineSub: "Prévisions · Tempêtes magnétiques · Lune et étoiles",
+      brandTag: "Météo · Ciel · Terre",
       heroSubtitle: "Suivez la météo, les phases de la Lune, les tempêtes magnétiques et les jours fériés en temps réel, pour n’importe quel lieu du monde. Organisez votre journée en toute confiance.",
       featuresTitle: "Tout sur la météo au même endroit",
       featuresDescription: "Des prévisions à 16 jours et heure par heure pour n’importe quel lieu du monde, les tempêtes magnétiques avec alertes sur votre téléphone, des cartes de pluie et de vent, les jours fériés et la météo des villes bulgares. Gratuit, sans inscription.",
@@ -1118,6 +1146,7 @@
       heroTitle: "Weerbericht, magnetische stormen en maankalender",
       heroTagline: "Jouw portaal naar het weer en de hemel",
       heroTaglineSub: "Verwachting · Magnetische stormen · Maan en sterren",
+      brandTag: "Weer · Hemel · Aarde",
       heroSubtitle: "Volg het weer, de maanfasen, magnetische stormen en feestdagen in realtime voor elke plaats ter wereld. Plan uw dag nauwkeurig en met vertrouwen.",
       featuresTitle: "Alles over het weer op één plek",
       featuresDescription: "Een verwachting voor 16 dagen en per uur voor elke plaats ter wereld, magnetische stormen met waarschuwingen op uw telefoon, regen- en windkaarten, feestdagen en het weer in Bulgaarse steden. Gratis, zonder registratie.",
@@ -1142,6 +1171,7 @@
       heroTitle: "Prognoză meteo, furtuni magnetice și calendar lunar",
       heroTagline: "Portalul tău către vreme și cer",
       heroTaglineSub: "Prognoză · Furtuni magnetice · Luna și stelele",
+      brandTag: "Vreme · Cer · Pământ",
       heroSubtitle: "Urmăriți în timp real vremea, fazele Lunii, furtunile magnetice și sărbătorile pentru orice loc din lume. Planificați-vă ziua cu precizie și încredere.",
       featuresTitle: "Tot ce trebuie să știți despre vreme, într-un singur loc",
       featuresDescription: "Prognoză pe 16 zile și pe ore pentru orice loc din lume, furtuni magnetice cu notificări pe telefon, hărți ale precipitațiilor și vântului, sărbători legale și vremea în orașele din Bulgaria. Gratuit, fără înregistrare.",
@@ -1164,6 +1194,7 @@
       'hero-subtitle': 'heroSubtitle',
       'hero-tagline': 'heroTagline',
       'hero-tagline-sub': 'heroTaglineSub',
+      'brand-tag': 'brandTag',
       'features-title': 'featuresTitle',
       'features-description': 'featuresDescription',
       'weather-orbit-label': 'weatherOrbitLabel',
