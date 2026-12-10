@@ -233,7 +233,7 @@ function updateHourlyForecast(selectedDate) {
         const weatherCode = allWeatherCodes[i]; // Use allWeatherCodes here
         // sunshine_duration is per data point: 15 minutes in the 15/30 minute tables, an hour otherwise
         const sky = allIsDays[i] === 0 || !WeatherIcons.skyFromSun ? null : WeatherIcons.skyFromSun(allSunshines[i], stepMinutes <= 30 ? 900 : 3600);
-        const weatherIcon = getWeatherIcon(cloudcover, precipitation, temperature, sky, snowPossible, allIsDays[i] === 0);
+        const weatherIcon = getWeatherIcon(cloudcover, precipitation, temperature, sky, snowPossible, allIsDays[i] === 0, weatherCode);
         // Create precipitation probability bar for print view
         const precipProbBar = createPrecipProbabilityBar(precipitationProbability);
         
@@ -302,11 +302,14 @@ function isThunderstorm(weatherCode) {
 // sky: 'sun' or 'cloudSun' when the sunshine of the period says so (WeatherIcons.skyFromSun), else null
 // night: is_day is 0, so a clear or partly cloudy sky gets the Moon, not the Sun (premium line icons only,
 // the old medallions have no Moon)
-function getWeatherIcon(cloudcover, precipitation, temperature, sky, snowPossible, night) {
+// weatherCode: the hour's weather symbol. Snow by the symbol too (71-77, 85, 86), not only at 0° or below:
+// at +1° in Simeonovo (owner, 10 Dec 2026) the badge said "Сняг" and the icon showed rain.
+const HOURLY_SNOW_CODES = [71, 73, 75, 77, 85, 86];
+function getWeatherIcon(cloudcover, precipitation, temperature, sky, snowPossible, night, weatherCode) {
   let icons = [];
   
   // Snow icon if there's precipitation and temperature is at or below 0°C
-  if (precipitation > 0 && temperature <= 0) {
+  if (precipitation > 0 && (temperature <= 0 || HOURLY_SNOW_CODES.includes(weatherCode))) {
     icons.push(WeatherIcons.medal('snow', _t('iconSnow')));
   }
   else if (snowPossible) {
