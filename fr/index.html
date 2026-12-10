@@ -810,7 +810,7 @@
   <link rel="stylesheet" href="/css/theme.css?v=70">
   <link rel="stylesheet" href="/css/mobile.css?v=5">
   <link rel="stylesheet" href="/css/premium.css?v=5">
-  <link rel="stylesheet" href="/css/home2.css?v=1">
+  <link rel="stylesheet" href="/css/home2.css?v=2">
 </head>
 <body style="font-family: 'Exo 2', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
@@ -835,12 +835,12 @@
       <h1 class="hero-title" id="hero-title" data-translation-key="heroTitle">Prévisions météo, tempêtes magnétiques et calendrier lunaire</h1>
       <p class="hero-tagline"><span id="hero-tagline" data-translation-key="heroTagline">Votre portail vers la météo et le ciel</span><span class="hero-tagline-sub" id="hero-tagline-sub" data-translation-key="heroTaglineSub">Prévisions · Tempêtes magnétiques · Lune et étoiles</span></p>
       <p class="hero-subtitle" id="hero-subtitle" data-translation-key="heroSubtitle">Suivez la météo, les phases de la Lune, les tempêtes magnétiques et les jours fériés en temps réel, pour n’importe quel lieu du monde. Organisez votre journée en toute confiance.</p>
+      <div class="home-search" id="homeSearch"></div>
     </div>
 
     <span id="brand-tag" data-translation-key="brandTag" hidden>Météo · Ciel · Terre</span>
     <div class="home-grid">
       <div class="hg-main">
-        <div class="home-search" id="homeSearch"></div>
         <a class="now-card" id="nowCard" href="/fr/previsions/" hidden></a>
         <div class="now-hours" id="nowHours" role="group" hidden></div>
       </div>
@@ -849,8 +849,9 @@
       </section>
     </div>
 
+
     <section class="hx-tiles" aria-label="Sections">
-      <a class="hx-big hx-moon" href="/fr/lune/"><span class="hx-t" data-nav="moon">Calendrier lunaire</span><span class="hx-s" data-today="moon"></span><span class="hx-go" aria-hidden="true">→</span></a>
+      <a class="hx-big hx-moon" href="/fr/lune/"><span class="hx-moonbox" aria-hidden="true"></span><span class="hx-t" data-nav="moon">Calendrier lunaire</span><span class="hx-s" data-today="moon"></span><span class="hx-go" aria-hidden="true">→</span></a>
       <a class="hx-big hx-storm" href="/fr/tempetes-magnetiques/"><span class="hx-t" data-nav="storms">Tempêtes magnétiques</span><span class="hx-s" data-today="kp"></span><span class="hx-go" aria-hidden="true">→</span></a>
       <a class="hx-big hx-ski" href="/fr/stations/"><span class="hx-t" data-nav="resorts">Stations</span><span class="hx-go" aria-hidden="true">→</span></a>
     </section>
@@ -1260,9 +1261,9 @@
 <script src="/language-switcher.js?v=16"></script>
 <script src="/js/background-selector.js?v=8"></script>
 <script src="/js/city-search.js?v=15"></script>
-<script src="/js/weather-icons.js?v=14"></script>
+<script src="/js/weather-icons.js?v=15"></script>
 <script src="/js/forecast-core.js?v=6"></script>
-<script src="/js/home-weather.js?v=15"></script>
+<script src="/js/home-weather.js?v=16"></script>
 <script>
   // "Share" (js/share.js, loaded by mobile-nav.js, puts it beside the main title) goes to the top bar, before the menu button
   (function () {
@@ -1284,7 +1285,8 @@
 <script src="/js/place-context.js?v=3"></script>
 <script src="/js/home-cities.js?v=7"></script>
 <script src="/js/moon.js?v=5"></script>
-<script src="/js/home-today.js?v=9"></script>
+<script src="/js/moon-view.js"></script>
+<script src="/js/home-today.js?v=10"></script>
 
 <script>
   // Listen for language changes from the language-switcher.js
@@ -1344,6 +1346,15 @@
         return true;
       }
       if (!dress()) new MutationObserver(function (_, observer) { if (dress()) observer.disconnect(); }).observe(document.documentElement, { childList: true, subtree: true });
+    })();
+  </script>
+
+  <script>
+    // the live Moon in the tile of the Moon calendar (the same drawing as /luna/)
+    (function () {
+      var box = document.querySelector('.hx-moonbox');
+      if (!box || typeof Moon === 'undefined' || typeof MoonView === 'undefined') return;
+      try { box.innerHTML = MoonView.svg(Moon.state(new Date()).angle, 96); } catch (e) { /* the tile stays without the picture */ }
     })();
   </script>
 </body>

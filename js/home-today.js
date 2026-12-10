@@ -60,7 +60,7 @@
   if (!strip) return;
   // level 0 calm, 1 attention, 2 bad: the colour of the value
   const chip = (name, text, level) => {
-    const node = strip.querySelector(`[data-chip="${name}"]`);
+    const node = document.querySelector(`[data-chip="${name}"]`);
     if (!node || !text) return;
     node.textContent = text;
     node.dataset.level = level;

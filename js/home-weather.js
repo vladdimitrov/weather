@@ -115,7 +115,10 @@
   function statsRow() {
     const items = [];
     const num = value => (typeof value === 'number' && isFinite(value) ? value : null);
-    const wind = num(weather.wind_speed_10m), humidity = num(weather.relative_humidity_2m), pressure = num(weather.pressure_msl);
+    // the numbers of the moment; when "current" has none, the ones of this hour
+    const at = hourly && hourly.time ? hourly.time.findIndex(t => (t || '').slice(0, 13) === (weather.time || '').slice(0, 13)) : -1;
+    const of = name => num(weather[name]) !== null ? num(weather[name]) : (at >= 0 && hourly[name] ? num(hourly[name][at]) : null);
+    const wind = of('wind_speed_10m'), humidity = of('relative_humidity_2m'), pressure = of('pressure_msl');
     const unit = { bg: 'м/с', en: 'm/s', de: 'm/s', it: 'm/s', es: 'm/s', fr: 'm/s', ro: 'm/s', nl: 'm/s' };
     if (wind !== null) items.push(stat('wind', `${Math.round(wind)} ${pickText(unit)}`));
     if (humidity !== null) items.push(stat('humidity', `${Math.round(humidity)}%`));
@@ -229,7 +232,7 @@
     const place = CitySearch.startPlace();
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}` +
       '&current=temperature_2m,apparent_temperature,weather_code,relative_humidity_2m,pressure_msl,wind_speed_10m&wind_speed_unit=ms' +
-      '&hourly=temperature_2m,weather_code,precipitation_probability,is_day' +
+      '&hourly=temperature_2m,weather_code,precipitation_probability,is_day,relative_humidity_2m,pressure_msl,wind_speed_10m' +
       '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&forecast_days=3&timezone=auto';
     try {
       // the same forecast as the other pages: the median of three models (/js/forecast-core.js)
