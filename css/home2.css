@@ -56,7 +56,7 @@ html.home2 .hero-section {
   max-width: none; margin: 6px 0 14px; padding: 28px 22px 26px; min-height: 340px; justify-content: flex-start; border-radius: 26px;
   border: 1px solid var(--h2-edge);
   background:
-    url(/images/home/hero-peak-m.webp) 80% 40% / cover no-repeat, #040c20;
+    url(/images/home/hero-earth-m.webp) 64% 60% / cover no-repeat, #040c20;
 }
 html.home2 .hero-section::before {   /* shade for the text on the left */
   content: ""; position: absolute; inset: 0; z-index: -1;
@@ -72,7 +72,7 @@ html.home2 .hero-subtitle { display: none !important; }
 
 /* ---------- layout ---------- */
 html.home2 .home-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
-@media (min-width: 900px) { html.home2 .home-grid { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; gap: 18px; } html.home2 .hero-section { padding: 46px 48px 36px; min-height: 380px; background-image: url(/images/home/hero-peak.webp); background-position: 60% 30%; } }
+@media (min-width: 900px) { html.home2 .home-grid { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; gap: 18px; } html.home2 .hero-section { padding: 46px 48px 36px; min-height: 380px; background-image: url(/images/home/hero-earth.webp); background-position: 50% 45%; } }
 html.home2 .hg-main { display: grid; gap: 12px; min-width: 0; }
 html.home2 .circular-nav { display: none !important; }
 
@@ -268,7 +268,7 @@ html.home2 .hx-chips .tc-value { font-size: 1rem; }
 html.home2 .hx-warn .tc-label { font-size: 1.05rem; }
 html.home2 .hx-warn .tc-value { font-size: 0.95rem; }
 html.home2 .hx-today-head h2 { font-size: 1.4rem !important; }
-html.home2 .hx-moonbox { width: 104px; height: 104px; }
+html.home2 .hx-moonbox { display: none !important; }
 @media (max-width: 600px) { html.home2 .hx-moonbox { width: 70px; height: 70px; } }
 html.home2 .hx-moonbox::before { display: none; }
 html.home2 .hx-moonbox svg { filter: none; }
@@ -278,3 +278,12 @@ html.home2 .now-card .now-stats, html.home2 .now-card .now-kp { justify-self: st
 @media (max-width: 420px) { html.home2 .now-card { padding-inline: 14px !important; } html.home2 .now-stats .ns { font-size: 0.8rem; gap: 3px; } html.home2 .now-stats .ns svg { width: 20px; height: 20px; } html.home2 .now-card .now-stats { flex-wrap: nowrap; gap: 4px; } }
 html.home2 .now-card .now-temp { padding-right: 0.38em; }
 html.home2 .now-card .now-unit { right: -0.02em; font-size: 0.32em; }
+
+/* the owner's pictures for the Moon tile and the ski tile at the bottom */
+html.home2 .hx-moon::before { background: url(/images/home/tile-moon.webp) 16% 22% / cover no-repeat, #060c22; }
+html.home2 .hx-skis { overflow: hidden; isolation: isolate; border-color: rgba(234, 199, 107, 0.7); }
+html.home2 .hx-skis::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url(/images/home/tile-peak.webp) 70% 50% / cover no-repeat; }
+html.home2 .hx-skis::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(3, 12, 34, 0.1), rgba(3, 12, 34, 0.65)); }
+html.home2 .hx-skis > span:not(.hx-go):not(.hx-ic) { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
+@media (min-width: 900px) { html.home2 .hx-skis::before { background-position: 70% 40%; } }
+@media (max-width: 600px) { html.home2 .hx-big { min-height: 176px; } html.home2 .hx-moon::before { background-position: 14% 8%; } }
