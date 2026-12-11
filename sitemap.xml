@@ -1599,7 +1599,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/en/vremeto/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.7</priority>
   </url>
 
@@ -1821,7 +1821,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/de/vremeto/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.7</priority>
   </url>
 
@@ -1893,7 +1893,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/it/vremeto/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.7</priority>
   </url>
 
@@ -1965,7 +1965,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/es/vremeto/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.7</priority>
   </url>
 
@@ -4143,7 +4143,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/fr/meteo/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.7</priority>
   </url>
 
@@ -4395,7 +4395,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/nl/weer/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.7</priority>
   </url>
 
@@ -4539,31 +4539,31 @@
 
   <url>
     <loc>https://weatherpulse.eu/ro/vremea/bansko/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/ro/vremea/borovets/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/ro/vremea/chepelare/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/ro/vremea/dobrinishte/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/ro/vremea/pamporovo/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.5</priority>
   </url>
 

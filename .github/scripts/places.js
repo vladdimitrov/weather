@@ -75,8 +75,8 @@ const distanceKm = (lat1, lon1, lat2, lon2) => {
 // The closest city pages to a place: the nearest in the same country and the nearest across
 // the border, each list nearest first
 // (onlyIndexed: a language, to keep only the pages indexed in it)
-function nearby(lat, lon, url, country, onlyIndexed) {
-  const sorted = PLACES.filter(place => place.url !== url && (!onlyIndexed || place.indexed.includes(onlyIndexed)))
+function nearby(lat, lon, url, country, onlyIndexed, keep) {
+  const sorted = PLACES.filter(place => place.url !== url && (!onlyIndexed || place.indexed.includes(onlyIndexed)) && (!keep || keep(place)))
     .map(place => ({ place, km: Math.round(distanceKm(lat, lon, place.lat, place.lon)) }))
     .sort((a, b) => a.km - b.km);
   return {
