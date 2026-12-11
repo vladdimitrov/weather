@@ -8,6 +8,8 @@ html.brand2 {
   --header-height: 64px;
 }
 @media (min-width: 769px) { html.brand2 { --header-height: 68px; } }
+/* champagne gold instead of the yellow on the pages with the new header (home, /weather/, storms, Moon, air) */
+html.brand2 { --pm-gold: #EAC76B; --gold: #EAC76B; }
 
 /* ---------- header ---------- */
 html.brand2 .nav-header { background: rgba(6, 15, 36, 0.9) !important; border-bottom: 1px solid var(--h2-edge) !important; }
@@ -23,7 +25,7 @@ html.brand2 .nav-menu-icon, html.brand2 .nav-menu-icon::before, html.brand2 .nav
   html.brand2:not(.nav-compact) .nav-header { display: flex !important; align-items: center; gap: 14px; padding: 0 22px !important; min-height: 68px; }
   html.brand2:not(.nav-compact) .nav-header .nav-links { display: flex !important; flex: 1; justify-content: center; gap: 4px !important; }
   html.brand2:not(.nav-compact) .nav-header .nav-link { padding: 8px 10px !important; border-radius: 999px !important; font-size: 0.9rem !important; color: var(--h2-ink) !important; white-space: nowrap; }
-  html.brand2:not(.nav-compact) .nav-header .nav-link[href="/kurorti/"] { border: 1px solid rgba(234, 199, 107, 0.85) !important; box-shadow: 0 0 14px rgba(234, 199, 107, 0.3) !important; color: var(--h2-gold) !important; }
+  html.brand2:not(.nav-compact) .nav-header .nav-link.nb-gold { border: 1px solid rgba(234, 199, 107, 0.85) !important; box-shadow: 0 0 14px rgba(234, 199, 107, 0.3) !important; color: var(--h2-gold) !important; }
   html.brand2:not(.nav-compact) .nav-header .nav-link:hover { background: rgba(255, 255, 255, 0.07) !important; }
 }
 
@@ -38,3 +40,11 @@ html.brand2 .nav-menu-icon, html.brand2 .nav-menu-icon::before, html.brand2 .nav
   html.brand2:not(.nav-compact) .nav-header .nav-links { flex-wrap: nowrap !important; }
 }
 html.brand2 .nav-brand, html.brand2 .nav-brand:hover { text-decoration: none !important; }
+
+/* the yellow written outside the variable: the cookie banner (cookie-consent.js) and two Moon details, in champagne */
+html.brand2 .cc-banner { border-color: rgba(234, 199, 107, 0.75); box-shadow: 0 0 20px rgba(234, 199, 107, 0.25); }
+html.brand2 .cc-btn { border-color: #EAC76B; }
+html.brand2 .cc-accept { background: #EAC76B; }
+html.brand2 .cc-reject { color: #EAC76B; }
+html.brand2 .moon-cycle-bar i { background: linear-gradient(90deg, rgba(234, 199, 107, 0.55), #EAC76B); }
+html.brand2 .moon-strip-day.is-today { border-color: rgba(234, 199, 107, 0.55) !important; background: rgba(234, 199, 107, 0.08); }
