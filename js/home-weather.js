@@ -29,6 +29,9 @@
     { en: 'Today', bg: 'Днес', de: 'Heute', it: 'Oggi', es: 'Hoy', fr: 'Aujourd’hui', ro: 'Azi', nl: 'Vandaag' },
     { en: 'Tomorrow', bg: 'Утре', de: 'Morgen', it: 'Domani', es: 'Mañana', fr: 'Demain', ro: 'Mâine', nl: 'Morgen' }
   ];
+  const todayRangeText = { en: 'Today', bg: 'Днес', de: 'Heute', it: 'Oggi', es: 'Hoy', fr: 'Aujourd’hui', ro: 'Azi', nl: 'Vandaag' };
+  const rainChanceText = { en: 'precipitation', bg: 'валежи', de: 'Niederschlag', it: 'precipitazioni', es: 'precipitación', fr: 'précipitations', ro: 'precipitații', nl: 'neerslag' };
+  const tomorrowText = { en: 'Weather tomorrow', bg: 'Времето утре', de: 'Wetter morgen', it: 'Meteo domani', es: 'El tiempo mañana', fr: 'Météo demain', ro: 'Vremea mâine', nl: 'Weer morgen' };
   const nowText = { en: 'Now', bg: 'Сега', de: 'Jetzt', it: 'Ora', es: 'Ahora', fr: 'Maint.', ro: 'Acum', nl: 'Nu' };
   const hoursText = { en: 'The next 12 hours', bg: 'Следващите 12 часа', de: 'Die nächsten 12 Stunden', it: 'Le prossime 12 ore', es: 'Las próximas 12 horas', fr: 'Les 12 prochaines heures', ro: 'Următoarele 12 ore', nl: 'De komende 12 uur' };
   const searchText = { en: 'Search for a city…', bg: 'Търси град…', de: 'Stadt suchen…', it: 'Cerca una città…', es: 'Buscar una ciudad…', fr: 'Rechercher une ville…', ro: 'Caută un oraș…', nl: 'Zoek een stad…' };
@@ -73,6 +76,9 @@
     const descNode = card.querySelector('.now-desc');
     if (descNode) {
       descNode.replaceChildren(element('nd-cond', pickText(condition.text)), element('nd-feels', `${pickText(feelsText)} ${Math.round(weather.apparent_temperature)}°`));
+      // today's highest and lowest and the chance of precipitation (only the values that came)
+      const today = dayFacts(0);
+      if (today) descNode.appendChild(element('nd-today', today));
     }
     const stats = statsRow();
     if (stats) card.appendChild(stats);
@@ -102,6 +108,40 @@
     card.hidden = false;
     renderHours(place);
     renderDays(place);
+    renderTomorrow(place);
+  }
+
+  // whole degrees with a true minus sign (as the city pages: −5°)
+  const deg = value => `${Math.round(value)}°`.replace('-', '−');
+
+  // "15° / 3° · валежи 20 %" for day i of the daily forecast; null without the numbers
+  function dayFacts(i) {
+    if (!daily || !daily.time || !daily.time[i]) return null;
+    const max = (daily.temperature_2m_max || [])[i], min = (daily.temperature_2m_min || [])[i];
+    if (typeof max !== 'number' || typeof min !== 'number') return null;
+    const rain = (daily.precipitation_probability_max || [])[i];
+    const chance = typeof rain === 'number' ? ` · ${pickText(rainChanceText)} ${Math.round(rain)}%` : '';
+    return `${pickText(todayRangeText)} ${deg(max)} / ${deg(min)}${chance}`;
+  }
+
+  // a clear link to tomorrow's hours at the same place (outside the card: no link inside a link)
+  function renderTomorrow(place) {
+    let link = document.getElementById('nowTomorrow');
+    const day = daily && daily.time ? daily.time[1] : null;
+    if (!day) { if (link) link.hidden = true; return; }
+    if (!link) {
+      link = document.createElement('a');
+      link.id = 'nowTomorrow';
+      link.className = 'now-tomorrow';
+      (hoursBox || card).insertAdjacentElement('afterend', link);
+    }
+    const params = placeQuery(place);
+    params.set('date', day);
+    link.href = `${forecastPage}?${params}`;
+    const max = (daily.temperature_2m_max || [])[1], min = (daily.temperature_2m_min || [])[1];
+    const numbers = typeof max === 'number' && typeof min === 'number' ? `: ${deg(max)} / ${deg(min)}` : '';
+    link.replaceChildren(document.createTextNode(`${pickText(tomorrowText)}${numbers}`), element('nt-go', '›'));
+    link.hidden = false;
   }
 
   // wind, humidity, pressure, sunrise and sunset under the temperature (thin line icons)
@@ -240,7 +280,7 @@
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}` +
       '&current=temperature_2m,apparent_temperature,weather_code,relative_humidity_2m,pressure_msl,wind_speed_10m&wind_speed_unit=ms' +
       '&hourly=temperature_2m,weather_code,precipitation_probability,is_day,relative_humidity_2m,pressure_msl,wind_speed_10m' +
-      '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&forecast_days=3&timezone=auto';
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&forecast_days=3&timezone=auto';
     try {
       // the same forecast as the other pages: the median of three models (/js/forecast-core.js)
       const [data, kpResponse] = await Promise.all([

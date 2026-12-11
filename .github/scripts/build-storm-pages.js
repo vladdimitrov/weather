@@ -712,6 +712,22 @@ ${links(url, data)}`
   });
 }
 
+// The home page block "Актуално" (index.html, Bulgarian only): the storm page of this month and of the next
+// one when it exists (the forecast reaches it), between the storm-months marks; nothing else is touched
+function homeLinks(data, months) {
+  const file = path.join(__dirname, '..', '..', 'index.html');
+  if (!fs.existsSync(file)) return;
+  const html = fs.readFileSync(file, 'utf8');
+  const marks = /(<!-- storm-months:start[^>]*-->)[\s\S]*?(<!-- storm-months:end -->)/;
+  if (!marks.test(html)) return;
+  const now = data.issued.slice(0, 7);
+  const next = addDays(now + '-28', 7).slice(0, 7);
+  const links = [now, next].filter(month => months.includes(month))
+    .map(month => `<a href="${monthUrl(month + '-01')}" class="recent-place">Магнитни бури ${monthTitle(month + '-01')}</a>`).join('');
+  const updated = html.replace(marks, `$1${links}$2`);
+  if (updated !== html) fs.writeFileSync(file, updated);
+}
+
 function build() {
   const data = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
   data.history = data.history || {};
@@ -724,6 +740,7 @@ function build() {
   months.forEach(month => write(L('en', monthUrl(month + '-01')).slice(1, -1), monthPageEn(data, month)));
   write('magnitni-buri/kp-indeks', kpPage(data));
   write('magnitni-buri/zdrave', healthPage(data));
+  homeLinks(data, months);
   return { months, data };
 }
 

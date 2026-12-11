@@ -287,3 +287,16 @@ html.home2 .hx-skis::after { content: ""; position: absolute; inset: 0; z-index:
 html.home2 .hx-skis > span:not(.hx-go):not(.hx-ic) { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
 @media (min-width: 900px) { html.home2 .hx-skis::before { background-position: 70% 40%; } }
 @media (max-width: 600px) { html.home2 .hx-big { min-height: 176px; } html.home2 .hx-moon::before { background-position: 14% 8%; } }
+
+/* storms first: the gold edge goes with the first big tile (11 Dec 2026) */
+html.home2 .hx-moon { border-color: var(--h2-edge); box-shadow: 0 8px 26px rgba(0, 10, 40, 0.4); }
+html.home2 .hx-storm { border-color: rgba(234, 199, 107, 0.7); box-shadow: var(--h2-glow); }
+/* resorts by season: ski first in winter, the sea first in summer */
+html.home2[data-season="winter"] .hx-skis { order: -1; }
+html.home2[data-season="summer"] .hx-sea { order: -1; }
+html.home2[data-season="summer"] .hx-ski::before { background: url(/images/home/tile-sea.webp) 30% 60% / cover no-repeat, #0b2a66; }
+/* today's highest/lowest and precipitation in the now card, and the link to tomorrow */
+html.home2 .now-card .nd-today { display: block; margin-top: 4px; font-size: 0.95rem; color: var(--h2-soft); }
+html.home2 .now-tomorrow { display: flex; align-items: center; justify-content: center; gap: 10px; height: 48px; margin: 10px 0 0; border-radius: 999px; color: #fff; font-weight: 500; text-decoration: none; border: 1px solid rgba(234, 199, 107, 0.55); background: rgba(234, 199, 107, 0.05); }
+html.home2 .now-tomorrow:hover, html.home2 .now-tomorrow:focus-visible { border-color: var(--h2-gold); }
+html.home2 .now-tomorrow .nt-go { color: var(--h2-gold); font-size: 1.4rem; line-height: 1; }

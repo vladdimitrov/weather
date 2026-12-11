@@ -773,7 +773,6 @@
    }
    .home-tile:hover, .home-tile:focus-visible { border-color: var(--gold); transform: translateY(-2px); }
    .home-tile .ht-title { font-weight: 600; font-size: 0.98rem; }
-   html[lang="bg"] .home-tile[data-dup] { display: none; } /* bg only: the strip and the circle already link here */
    .home-tile .ht-live { font-size: 0.82rem; color: var(--gold); min-height: 1.1em; }
    @media (max-width: 480px) { .home-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .home-tile { padding: 10px 11px; } }
 
@@ -810,7 +809,7 @@
   <link rel="stylesheet" href="/css/theme.css?v=70">
   <link rel="stylesheet" href="/css/mobile.css?v=5">
   <link rel="stylesheet" href="/css/premium.css?v=7">
-  <link rel="stylesheet" href="/css/home2.css?v=10">
+  <link rel="stylesheet" href="/css/home2.css?v=11">
 </head>
 <body style="font-family: 'Exo 2', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
@@ -850,13 +849,15 @@
     </div>
 
 
+    <!-- the season orders the resorts: ski first November-April, the sea first May-October -->
+    <script>document.documentElement.dataset.season = (m => (m >= 4 && m <= 9 ? 'summer' : 'winter'))(new Date().getMonth());</script>
     <section class="hx-tiles" aria-label="Sections">
-      <a class="hx-big hx-moon" href="/de/luna/"><span class="hx-moonbox" aria-hidden="true"></span><span class="hx-t" data-nav="moon">Mondkalender</span><span class="hx-s" data-today="moon"></span><span class="hx-go" aria-hidden="true">→</span></a>
       <a class="hx-big hx-storm" href="/de/magnitni-buri/"><span class="hx-t" data-nav="storms">Magnetstürme</span><span class="hx-s" data-today="kp"></span><span class="hx-go" aria-hidden="true">→</span></a>
+      <a class="hx-big hx-moon" href="/de/luna/"><span class="hx-moonbox" aria-hidden="true"></span><span class="hx-t" data-nav="moon">Mondkalender</span><span class="hx-s" data-today="moon"></span><span class="hx-go" aria-hidden="true">→</span></a>
       <a class="hx-big hx-ski" href="/de/kurorti/"><span class="hx-t" data-nav="resorts">Urlaubsorte</span><span class="hx-go" aria-hidden="true">→</span></a>
     </section>
     <section class="hx-small" aria-label="More">
-      <a class="hx-sm hx-holidays" href="/de/praznici/"><span class="hx-ic" aria-hidden="true"></span><span data-nav="holidays">Feiertagskalender</span><span class="hx-go" aria-hidden="true">→</span></a>
+      <a class="hx-sm hx-holidays" href="/de/holliday_calendar/"><span class="hx-ic" aria-hidden="true"></span><span data-nav="holidays">Feiertagskalender</span><span class="hx-go" aria-hidden="true">→</span></a>
     </section>
 
 
@@ -888,16 +889,12 @@
     </div>
 
 
-    <!-- All sections: links to the pages that are not in the circle -->
+    <!-- All sections: only the pages that are not already in the big and small tiles above -->
     <section class="home-sections" id="homeSections">
       <h2 data-nav="allSections">Alle Bereiche</h2>
       <div class="home-tiles">
-        <a class="home-tile" data-dup href="/de/magnitni-buri/"><span class="ht-title"><span data-nav="storms">Magnetstürme</span></span><span class="ht-live" data-today="kp"></span></a>
-        <a class="home-tile" href="/de/kurorti/"><span class="ht-title"><span data-nav="resorts">Urlaubsorte</span></span></a>
-        <a class="home-tile" data-dup href="/de/luna/"><span class="ht-title"><span data-nav="moon">Mondkalender</span></span><span class="ht-live" data-today="moon"></span></a>
         <a class="home-tile" href="/de/nebeto/"><span class="ht-title"><span data-nav="sky">Himmel</span></span></a>
-        <a class="home-tile" data-dup href="/de/holliday_calendar/"><span class="ht-title"><span data-nav="holidays">Feiertagskalender</span></span></a>
-        <a class="home-tile" data-dup href="/de/maps/"><span class="ht-title"><span data-nav="maps">Wetterkarten</span></span></a>
+        <a class="home-tile" href="/de/maps/"><span class="ht-title"><span data-nav="maps">Wetterkarten</span></span></a>
       </div>
     </section>
 
@@ -1263,7 +1260,7 @@
 <script src="/js/city-search.js?v=15"></script>
 <script src="/js/weather-icons.js?v=15"></script>
 <script src="/js/forecast-core.js?v=6"></script>
-<script src="/js/home-weather.js?v=17"></script>
+<script src="/js/home-weather.js?v=18"></script>
 <script>
   // "Share" (js/share.js, loaded by mobile-nav.js, puts it beside the main title) goes to the top bar, before the menu button
   (function () {
