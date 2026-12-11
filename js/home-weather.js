@@ -34,7 +34,6 @@
   const tomorrowText = { en: 'Weather tomorrow', bg: 'Времето утре', de: 'Wetter morgen', it: 'Meteo domani', es: 'El tiempo mañana', fr: 'Météo demain', ro: 'Vremea mâine', nl: 'Weer morgen' };
   const nowText = { en: 'Now', bg: 'Сега', de: 'Jetzt', it: 'Ora', es: 'Ahora', fr: 'Maint.', ro: 'Acum', nl: 'Nu' };
   const hoursText = { en: 'The next 12 hours', bg: 'Следващите 12 часа', de: 'Die nächsten 12 Stunden', it: 'Le prossime 12 ore', es: 'Las próximas 12 horas', fr: 'Les 12 prochaines heures', ro: 'Următoarele 12 ore', nl: 'De komende 12 uur' };
-  const searchText = { en: 'Search for a city…', bg: 'Търси град…', de: 'Stadt suchen…', it: 'Cerca una città…', es: 'Buscar una ciudad…', fr: 'Rechercher une ville…', ro: 'Caută un oraș…', nl: 'Zoek een stad…' };
   const locales = { en: 'en-GB', bg: 'bg-BG', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', ro: 'ro-RO', nl: 'nl-NL' };
   // on a translated home page (/en/, /de/ ...) the links open the forecast page in that language
   const pageLanguage = document.documentElement.dataset.pageLang;
@@ -242,30 +241,120 @@
     daysBox.hidden = false;
   }
 
-  // A city search right on the home page: picking a place opens its forecast
+  // A city search right on the home page: picking a place opens its forecast. The owner's design
+  // (11 Dec 2026): a dark field with a gold edge, a magnifier, a "my location" button, and on focus
+  // (empty field) the popular places and the recently searched ones; typing shows the suggestions
   const searchBox = document.getElementById('homeSearch');
   if (searchBox && CitySearch.attach) {
+    const T = {
+      search: { en: 'Search a city or resort…', bg: 'Търси град или курорт…', de: 'Stadt oder Skigebiet suchen…', it: 'Cerca città o località…', es: 'Busca ciudad o estación…', fr: 'Chercher une ville, une station…', ro: 'Caută un oraș sau o stațiune…', nl: 'Zoek een stad of resort…' },
+      popular: { en: 'Popular places', bg: 'Популярни места', de: 'Beliebte Orte', it: 'Luoghi popolari', es: 'Lugares populares', fr: 'Lieux populaires', ro: 'Locuri populare', nl: 'Populaire plaatsen' },
+      recent: { en: 'Recently searched', bg: 'Последно търсени', de: 'Zuletzt gesucht', it: 'Cercati di recente', es: 'Buscados recientemente', fr: 'Recherches récentes', ro: 'Căutate recent', nl: 'Recent gezocht' },
+      locate: { en: 'My location', bg: 'Моето местоположение', de: 'Mein Standort', it: 'La mia posizione', es: 'Mi ubicación', fr: 'Ma position', ro: 'Locația mea', nl: 'Mijn locatie' },
+      noLocate: { en: 'Location is not available', bg: 'Местоположението не е достъпно', de: 'Standort nicht verfügbar', it: 'Posizione non disponibile', es: 'Ubicación no disponible', fr: 'Position indisponible', ro: 'Locația nu este disponibilă', nl: 'Locatie niet beschikbaar' }
+    };
+    const POPULAR = [
+      { name: { bg: 'София', en: 'Sofia' }, latitude: 42.6977, longitude: 23.3219 },
+      { name: { bg: 'Пловдив', en: 'Plovdiv' }, latitude: 42.1354, longitude: 24.7453 },
+      { name: { bg: 'Варна', en: 'Varna' }, latitude: 43.2141, longitude: 27.9147 },
+      { name: { bg: 'Банско', en: 'Bansko' }, latitude: 41.8383, longitude: 23.4885 }
+    ];
+    const svg = (cls, body) => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+    const field = document.createElement('div');
+    field.className = 'hs-field';
+    field.innerHTML = svg('hs-icon', '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>');
     const input = document.createElement('input');
     input.type = 'search';
     input.id = 'homeCity';
     input.enterKeyHint = 'search';
+    const locate = document.createElement('button');
+    locate.type = 'button';
+    locate.className = 'hs-locate';
+    locate.innerHTML = svg('', '<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>');
+    field.append(input, locate);
     const list = document.createElement('div');
     list.id = 'homeCitySuggestions';
+    const panel = document.createElement('div');
+    panel.className = 'hs-panel';
+    panel.hidden = true;
     const label = () => {
-      input.placeholder = pickText(searchText);
-      input.setAttribute('aria-label', pickText(searchText));
-      list.setAttribute('aria-label', pickText(searchText));
+      input.placeholder = pickText(T.search);
+      input.setAttribute('aria-label', pickText(T.search));
+      list.setAttribute('aria-label', pickText(T.search));
+      locate.title = pickText(T.locate);
+      locate.setAttribute('aria-label', pickText(T.locate));
     };
     label();
-    searchBox.append(input, list);
-    CitySearch.attach(input, list, {
-      destinations: false,
-      onSelect: place => {
-        CitySearch.saveLastPlace(place);
-        location.href = `${forecastPage}?${placeQuery(place)}`;
+    searchBox.append(field, list, panel);
+    const open = place => {
+      CitySearch.saveLastPlace(place);
+      location.href = `${forecastPage}?${placeQuery(place)}`;
+    };
+    CitySearch.attach(input, list, { destinations: false, onSelect: open });
+
+    function recent() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('recentPlaces'));
+        return Array.isArray(saved) ? saved.filter(p => p && p.name && isFinite(p.latitude) && isFinite(p.longitude)).slice(0, 3) : [];
+      } catch (e) { return []; }
+    }
+    function renderPanel() {
+      const lang = document.documentElement.lang;
+      const nodes = [element('hs-title', pickText(T.popular))];
+      const chips = document.createElement('div');
+      chips.className = 'hs-chips';
+      POPULAR.forEach(p => {
+        const name = lang === 'bg' ? p.name.bg : p.name.en;
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'hs-chip';
+        chip.textContent = name;
+        chip.addEventListener('click', () => open({ name, country: lang === 'bg' ? 'България' : 'Bulgaria', countryCode: 'BG', latitude: p.latitude, longitude: p.longitude }));
+        chips.appendChild(chip);
+      });
+      nodes.push(chips);
+      const last = recent();
+      if (last.length) {
+        nodes.push(element('hs-title', pickText(T.recent)));
+        last.forEach(p => {
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'hs-recent';
+          row.innerHTML = svg('hs-ricon', '<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4.5V9H8M12 8v4.5l3 2"/>');
+          row.appendChild(element('hs-rname', p.country ? `${p.name}, ${p.country}` : p.name));
+          row.insertAdjacentHTML('beforeend', svg('hs-rgo', '<path d="M17 17L7 7M7 13V7h6"/>'));
+          row.addEventListener('click', () => open(p));
+          nodes.push(row);
+        });
       }
+      panel.replaceChildren(...nodes);
+    }
+    const showPanel = () => {
+      if (input.value.trim()) { panel.hidden = true; return; }
+      renderPanel();
+      panel.hidden = false;
+      searchBox.classList.add('hs-open');
+    };
+    const hidePanel = () => { panel.hidden = true; searchBox.classList.remove('hs-open'); };
+    input.addEventListener('focus', showPanel);
+    input.addEventListener('input', showPanel);
+    input.addEventListener('keydown', event => { if (event.key === 'Escape') hidePanel(); });
+    document.addEventListener('pointerdown', event => { if (!searchBox.contains(event.target)) hidePanel(); });
+    // my location: the forecast page names the place from the coordinates
+    locate.addEventListener('click', () => {
+      if (!navigator.geolocation) { locate.title = pickText(T.noLocate); return; }
+      locate.classList.add('busy');
+      navigator.geolocation.getCurrentPosition(position => {
+        const params = new URLSearchParams({ lat: position.coords.latitude.toFixed(4), lon: position.coords.longitude.toFixed(4) });
+        location.href = `${forecastPage}?${params}`;
+      }, () => {
+        locate.classList.remove('busy');
+        locate.classList.add('error');
+        locate.title = pickText(T.noLocate);
+        locate.setAttribute('aria-label', pickText(T.noLocate));
+      }, { timeout: 10000, maximumAge: 600000 });
     });
-    document.addEventListener('change', event => { if (event.target && event.target.id === 'language') label(); });
+    document.addEventListener('change', event => { if (event.target && event.target.id === 'language') { label(); if (!panel.hidden) renderPanel(); } });
   }
 
   // NOAA's Kp of the last minutes, asked once per page: js/home-today.js reads the same promise

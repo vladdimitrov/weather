@@ -300,3 +300,68 @@ html.home2 .now-card .nd-today { display: block; margin-top: 4px; font-size: 0.9
 html.home2 .now-tomorrow { display: flex; align-items: center; justify-content: center; gap: 10px; height: 48px; margin: 10px 0 0; border-radius: 999px; color: #fff; font-weight: 500; text-decoration: none; border: 1px solid rgba(234, 199, 107, 0.55); background: rgba(234, 199, 107, 0.05); }
 html.home2 .now-tomorrow:hover, html.home2 .now-tomorrow:focus-visible { border-color: var(--h2-gold); }
 html.home2 .now-tomorrow .nt-go { color: var(--h2-gold); font-size: 1.4rem; line-height: 1; }
+
+/* ---------- search (owner's design, 11 Dec 2026) ---------- */
+html.home2 .home-search { position: relative; z-index: 30; }
+html.home2 .hs-field { display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 8px 0 16px; border-radius: 16px; background: rgba(10, 24, 56, 0.82); border: 1px solid rgba(234, 199, 107, 0.65); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 6px 22px rgba(0, 8, 30, 0.45); }
+html.home2 .hs-field:focus-within { border-color: var(--h2-gold); box-shadow: 0 0 0 1px rgba(234, 199, 107, 0.4), 0 6px 22px rgba(0, 8, 30, 0.45); }
+html.home2 .hs-icon { width: 22px; height: 22px; flex: none; color: var(--h2-gold); }
+html.home2 .home-search .hs-field input { flex: 1; min-width: 0; height: 100%; min-height: 0; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; backdrop-filter: none; color: var(--h2-ink) !important; font-size: 16px !important; }
+html.home2 .home-search .hs-field input::placeholder { color: rgba(220, 230, 250, 0.7); }
+html.home2 .home-search .hs-field input::-webkit-search-cancel-button { filter: invert(1) opacity(0.6); }
+html.home2 .hs-locate { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 40px; padding: 0 0 0 8px; border: 0; border-left: 1px solid rgba(234, 199, 107, 0.35); background: transparent; color: var(--h2-gold); cursor: pointer; }
+html.home2 .hs-locate svg { width: 24px; height: 24px; }
+html.home2 .hs-locate.busy svg { animation: hs-spin 1.2s linear infinite; }
+html.home2 .hs-locate.error { color: var(--h2-muted); }
+@keyframes hs-spin { to { transform: rotate(360deg); } }
+html.home2 .hs-panel { position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 25; padding: 12px 14px 8px; border-radius: 16px; background: #071530; border: 1px solid var(--h2-edge); box-shadow: 0 14px 34px rgba(0, 6, 24, 0.6); text-align: left; }
+html.home2 .hs-panel[hidden] { display: none; }
+html.home2 .hs-title { display: block; margin: 2px 0 8px; font-size: 0.85rem; color: var(--h2-muted); }
+html.home2 .hs-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+html.home2 .hs-chip { padding: 8px 14px; border-radius: 10px; border: 1px solid transparent; background: rgba(60, 90, 160, 0.28); color: var(--h2-ink); font: inherit; font-size: 0.95rem; cursor: pointer; margin: 0; }
+html.home2 .hs-chip:hover, html.home2 .hs-chip:focus-visible { border-color: rgba(234, 199, 107, 0.6); }
+html.home2 .hs-recent { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 2px; border: 0; background: transparent; color: var(--h2-ink); font: inherit; font-size: 0.95rem; text-align: left; cursor: pointer; }
+html.home2 .hs-recent + .hs-recent { border-top: 1px solid var(--h2-edge); }
+html.home2 .hs-recent:hover .hs-rname { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+html.home2 .hs-ricon { width: 18px; height: 18px; flex: none; color: var(--h2-muted); }
+html.home2 .hs-rname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.home2 .hs-rgo { width: 16px; height: 16px; flex: none; color: var(--h2-muted); }
+/* the suggestions while typing: same dark box */
+html.home2 .home-search #homeCitySuggestions { top: calc(100% + 8px); }
+
+/* ---------- a lower banner on phones (11 Dec 2026): the forecast shows earlier ---------- */
+@media (max-width: 899px) {
+  html.home2 .hero-section { min-height: 230px !important; padding-top: 22px !important; padding-bottom: 18px !important; }
+  html.home2 .home-search { padding-top: 16px; }
+}
+
+/* ---------- quieter tiles (11 Dec 2026): gold only on the selected tile, one title style ---------- */
+html.home2 .hx-storm { box-shadow: 0 0 0 1px rgba(234, 199, 107, 0.7), 0 0 16px rgba(234, 199, 107, 0.22); }
+html.home2 .hx-storm:hover, html.home2 .hx-big:hover { box-shadow: 0 0 0 1px rgba(234, 199, 107, 0.8), 0 0 18px rgba(234, 199, 107, 0.25); }
+html.home2 .hx-sm, html.home2 .hx-sea { border-color: var(--h2-edge); box-shadow: 0 6px 20px rgba(0, 10, 40, 0.35); }
+html.home2 .hx-sm:hover, html.home2 .hx-sm:focus-visible { border-color: rgba(234, 199, 107, 0.6); }
+html.home2 .hx-big .hx-t, html.home2 .hx-sm > span:not(.hx-go):not(.hx-ic) { font-weight: 600; letter-spacing: 0; line-height: 1.2; }
+html.home2 .hx-big .hx-t { font-size: 1.15rem; }
+html.home2 .hx-sm { font-size: 1rem; }
+@media (min-width: 900px) { html.home2 .hx-big .hx-t { font-size: 1.3rem; } html.home2 .hx-sm { font-size: 1.1rem; } }
+@media (max-width: 420px) { html.home2 .hx-big .hx-t { font-size: 1.02rem; } html.home2 .hx-sm { font-size: 0.9rem; } }
+/* the search panel and the suggestions open over the page, so the banner no longer clips them */
+html.home2 .hero-section { overflow: visible; z-index: 5; }
+html.home2 .hero-section::before { border-radius: inherit; }
+@media (max-width: 899px) {
+  html.home2 .hs-chips { gap: 6px; flex-wrap: nowrap; overflow-x: auto; }
+  html.home2 .hs-chip { padding: 7px 12px; font-size: 0.92rem; flex: none; }
+  html.home2 .hero-tagline { font-size: clamp(1.75rem, 7vw, 2.4rem) !important; }
+  html.home2 .hero-title { margin-bottom: 6px !important; }
+}
+@media (max-width: 899px) {
+  html.home2 .hero-section { padding-top: 16px !important; padding-bottom: 14px !important; }
+  html.home2 .home-search { padding-top: 12px; }
+  html.home2 .hero-tagline-sub { font-size: 0.95rem !important; margin-top: 4px !important; }
+  html.home2 .hero-title { font-size: 0.72rem !important; }
+}
+@media (max-width: 899px) {
+  html.home2 .hero-section { min-height: 0 !important; }
+  html.home2 .hero-tagline-sub { font-size: 0.86rem !important; white-space: nowrap; }
+}
+@media (max-width: 899px) { html.home2 .hs-chips { flex-wrap: wrap; overflow: visible; } html.home2 .hs-chip { padding: 6px 11px; font-size: 0.9rem; } }
