@@ -1,0 +1,40 @@
+/* The new brand header (preview, 10-11 Dec 2026): the mark, "WeatherPulse" with the gold "Pulse", the tagline under it
+   (js/brand-header.js), short links on desktop, the gold menu button. Shared by the new home page (home2) and /weather/ (wx2). */
+html.brand2 {
+  --h2-gold: #EAC76B;
+  --h2-ink: #F4F7FC;
+  --h2-soft: rgba(226, 234, 248, 0.82);
+  --h2-edge: rgba(150, 185, 255, 0.22);
+  --header-height: 64px;
+}
+@media (min-width: 769px) { html.brand2 { --header-height: 68px; } }
+
+/* ---------- header ---------- */
+html.brand2 .nav-header { background: rgba(6, 15, 36, 0.9) !important; border-bottom: 1px solid var(--h2-edge) !important; }
+html.brand2 .nav-brand { font-size: 0 !important; display: inline-grid !important; grid-template-columns: auto auto; column-gap: 9px; align-items: center; text-shadow: none !important; line-height: 1 !important; max-width: none !important; overflow: visible !important; }
+/* the new mark (/images/brand/wp-mark.svg) is hidden until the owner decides the logo (11 Dec 2026): name and tagline only */
+html.brand2 .nav-brand { grid-template-columns: auto !important; }
+html.brand2 .nav-brand::after { content: "WeatherPulse"; grid-column: 1; grid-row: 1; align-self: end; font: 600 20px/1 'Inter', 'Exo 2', sans-serif; letter-spacing: -0.01em; background: linear-gradient(90deg, #fff 0 58%, var(--h2-gold) 58% 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html.brand2 .nav-brand .nb-tag { grid-column: 1; grid-row: 2; align-self: start; font: 500 8.500px/1 'Inter', sans-serif; letter-spacing: 0.24em; text-transform: uppercase; color: var(--h2-soft); margin-top: 4px; white-space: nowrap; }
+html.brand2 .nav-menu-toggle { border-color: rgba(234, 199, 107, 0.7) !important; background: rgba(14, 79, 168, 0.18) !important; border-radius: 12px !important; color: var(--h2-gold) !important; }
+html.brand2 .nav-menu-icon, html.brand2 .nav-menu-icon::before, html.brand2 .nav-menu-icon::after { background-color: var(--h2-gold) !important; }
+
+@media (min-width: 769px) {
+  html.brand2:not(.nav-compact) .nav-header { display: flex !important; align-items: center; gap: 14px; padding: 0 22px !important; min-height: 68px; }
+  html.brand2:not(.nav-compact) .nav-header .nav-links { display: flex !important; flex: 1; justify-content: center; gap: 4px !important; }
+  html.brand2:not(.nav-compact) .nav-header .nav-link { padding: 8px 10px !important; border-radius: 999px !important; font-size: 0.9rem !important; color: var(--h2-ink) !important; white-space: nowrap; }
+  html.brand2:not(.nav-compact) .nav-header .nav-link[href="/kurorti/"] { border: 1px solid rgba(234, 199, 107, 0.85) !important; box-shadow: 0 0 14px rgba(234, 199, 107, 0.3) !important; color: var(--h2-gold) !important; }
+  html.brand2:not(.nav-compact) .nav-header .nav-link:hover { background: rgba(255, 255, 255, 0.07) !important; }
+}
+
+@media (min-width: 769px) {
+  html.brand2:not(.nav-compact) .header-selectors { gap: 6px !important; }
+  html.brand2:not(.nav-compact) .header-selectors .form-group.background, html.brand2:not(.nav-compact) .header-selectors .form-group.units { display: none !important; }
+  html.brand2:not(.nav-compact) .nav-header .nav-links { order: 1; }
+  html.brand2:not(.nav-compact) .header-selectors { order: 3; }
+  html.brand2:not(.nav-compact) .nav-share { order: 4; }
+  html.brand2:not(.nav-compact) .header-selectors .form-group { width: 118px !important; min-width: 0 !important; flex: none !important; }
+  html.brand2:not(.nav-compact) .header-selectors select { width: 100% !important; padding-inline: 8px !important; font-size: 0.85rem !important; }
+  html.brand2:not(.nav-compact) .nav-header .nav-links { flex-wrap: nowrap !important; }
+}
+html.brand2 .nav-brand, html.brand2 .nav-brand:hover { text-decoration: none !important; }

@@ -81,6 +81,37 @@ window.WeatherIcons = (function () {
     wind: stroke('M7 18h20a5 5 0 1 0-5-5M7 26h28a5 5 0 1 1-5 5M7 34h13', '#b9c3da'),
     heat: stroke('M20.5 9a3.5 3.5 0 0 1 7 0v20.5a7 7 0 1 1-7 0z', '#ff8a6c') + stroke('M24 18v13', '#ff8a6c', 3)
   };
+
+  // Coloured, glossy icons for the new home page (html.home2): gradients shared through one hidden <defs>
+  const DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' +
+    '<radialGradient id="wxg-sun" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".55" stop-color="#FFC62E"/><stop offset="1" stop-color="#FF9419"/></radialGradient>' +
+    '<linearGradient id="wxg-cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#DCE8FA"/><stop offset="1" stop-color="#A9BEE2"/></linearGradient>' +
+    '<linearGradient id="wxg-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D6EE"/><stop offset=".6" stop-color="#8FA3C9"/><stop offset="1" stop-color="#6D82AB"/></linearGradient>' +
+    '<radialGradient id="wxg-moon" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFBE6"/><stop offset=".6" stop-color="#FFE394"/><stop offset="1" stop-color="#E8B84E"/></radialGradient>' +
+    '<linearGradient id="wxg-drop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BDAFF"/><stop offset="1" stop-color="#2D86EA"/></linearGradient>' +
+    '<linearGradient id="wxg-bolt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6A8"/><stop offset="1" stop-color="#FFB000"/></linearGradient>' +
+    '</defs></svg>';
+  const C_CLOUD = 'M14 37h20.5a7.500 7.500 0 0 0 .8-15 10 10 0 0 0-19.200 2.500A6.300 6.300 0 0 0 14 37z';
+  const C_LOW = 'M14 30h20.500a7 7 0 0 0 .8-14 9.500 9.500 0 0 0-18.400 2.200A5.900 5.900 0 0 0 14 30z';
+  const SUN_C = (cx, cy, r) => `<g stroke="#FFC62E" stroke-width="2.600" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a => { const t = a * Math.PI / 180, c = Math.cos(t), n = Math.sin(t); return `<path d="M${(cx + c * (r + 3)).toFixed(1)} ${(cy + n * (r + 3)).toFixed(1)}L${(cx + c * (r + 6)).toFixed(1)} ${(cy + n * (r + 6)).toFixed(1)}"/>`; }).join('')}</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#wxg-sun)"/>`;
+  const CLOUD_FILL = d => `<path d="${d}" fill="url(#wxg-cloud)" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>`;
+  const DARK_FILL = d => `<path d="${d}" fill="url(#wxg-dark)" stroke="#E6EEFB" stroke-opacity=".6" stroke-width="1"/>`;
+  const MOON_C = 'M26 5a15 15 0 1 0 15 21 12 12 0 0 1-15-21z';
+  const DROP = (x, y) => `<path d="M${x} ${y}c2.500 3.500 3.500 5 3.500 6.800a3.500 3.500 0 0 1-7 0C${x - 3.500} ${y + 5} ${x - 2.500} ${y + 3.500} ${x} ${y}z" fill="url(#wxg-drop)"/>`;
+  const COLOR = {
+    sun: SUN_C(24, 24, 9),
+    cloud: CLOUD_FILL(C_CLOUD),
+    cloudSun: `${SUN_C(17, 16, 7)}${CLOUD_FILL('M17 40h19a6.500 6.500 0 0 0 .7-13 9 9 0 0 0-17.400 2.200A5.700 5.700 0 0 0 17 40z')}`,
+    night: `<path d="${MOON_C}" fill="url(#wxg-moon)"/>`,
+    cloudNight: `<path d="M20 4a11 11 0 1 0 11 15.500 9 9 0 0 1-11-15.500z" fill="url(#wxg-moon)"/>${CLOUD_FILL('M17 40h19a6.500 6.500 0 0 0 .7-13 9 9 0 0 0-17.400 2.200A5.700 5.700 0 0 0 17 40z')}`,
+    rain: `${DARK_FILL(C_LOW)}${DROP(18, 33)}${DROP(26, 35)}${DROP(34, 33)}`,
+    drizzle: `${DARK_FILL(C_LOW)}${DROP(19, 35)}${DROP(30, 36)}`,
+    snow: `${DARK_FILL(C_LOW)}<g fill="#fff" stroke="#BFE3FF" stroke-width=".8"><circle cx="18" cy="36" r="2.400"/><circle cx="26" cy="40" r="2.400"/><circle cx="34" cy="36" r="2.400"/><circle cx="22" cy="43" r="1.800"/><circle cx="30" cy="44" r="1.800"/></g>`,
+    thunder: `${DARK_FILL(C_LOW)}<path d="M26 29l-6 9h5l-3 8 10-11h-6l4-6z" fill="url(#wxg-bolt)" stroke="#FFE27A" stroke-width=".8" stroke-linejoin="round"/>`,
+    fog: `${CLOUD_FILL('M14 28h20.500a6 6 0 0 0 .6-12 8 8 0 0 0-15.600 2A5 5 0 0 0 14 28z')}<g stroke="#C5D2EA" stroke-width="3" stroke-linecap="round"><path d="M9 33h30M13 39h22"/></g>`
+  };
+  const home2 = () => document.documentElement.classList.contains('home2');
+  let defsAdded = false;
   const premium = () => document.documentElement.classList.contains('premium');
 
   // A medallion: size is 'lg' (table) or 'sm' (inside a warning badge)
@@ -88,6 +119,10 @@ window.WeatherIcons = (function () {
     const bg = BACKGROUNDS[key] || (key.startsWith('moon') ? BACKGROUNDS.moon : BACKGROUNDS.cloud);
     const cls = size === 'sm' ? 'wx-medal wx-medal-sm' : size === 'md' ? 'wx-medal wx-medal-md' : size === 'xl' ? 'wx-medal wx-medal-xl' : 'wx-medal';
     const titleAttr = title ? ` role="img" title="${title}" aria-label="${title}"` : '';
+    if (home2() && COLOR[key]) {
+      if (!defsAdded && document.body) { defsAdded = true; document.body.insertAdjacentHTML('afterbegin', DEFS); }
+      return `<span class="${cls} wx-line wx-color"${titleAttr}><svg viewBox="0 0 48 48" aria-hidden="true">${COLOR[key]}</svg></span>`;
+    }
     if (premium() && LINES[key]) return `<span class="${cls} wx-line"${titleAttr}><svg viewBox="0 0 48 48" aria-hidden="true">${LINES[key]}</svg></span>`;
     return `<span class="${cls}" style="--bg:${bg}"${titleAttr}>${glyph(key)}</span>`;
   }

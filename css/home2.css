@@ -1,0 +1,367 @@
+/* New home page (preview, 10 Dec 2026): after the owner's mock-up "WeatherPulse" (night blue, glass cards, gold glow only on the
+   selected item). Palette: night #061834, royal blue #0E4FA8, champagne gold #EAC76B. Everything is scoped to html.home2. */
+html.home2 {
+  --h2-night: #061834;
+  --h2-royal: #0E4FA8;
+  --h2-gold: #EAC76B;
+  --h2-ink: #F4F7FC;
+  --h2-soft: rgba(226, 234, 248, 0.82);
+  --h2-muted: rgba(190, 205, 232, 0.66);
+  --h2-glass: linear-gradient(160deg, rgba(44, 90, 170, 0.5), rgba(9, 24, 58, 0.72));
+  --h2-edge: rgba(150, 185, 255, 0.22);
+  --h2-glow: 0 0 0 1.5px rgba(240, 205, 112, 0.95), 0 0 26px rgba(234, 199, 107, 0.5), 0 0 60px rgba(234, 199, 107, 0.18), inset 0 0 18px rgba(234, 199, 107, 0.14);
+}
+html.home2 body { background: #050d22 !important; }
+html.home2 #main-content { max-width: 1120px; margin-inline: auto !important; padding-inline: 14px; }
+
+/* the header: css/brand2.css (shared with /weather/) */
+
+/* ---------- hero ---------- */
+html.home2 .hero-section {
+  position: relative; overflow: hidden; isolation: isolate; text-align: left;
+  max-width: none; margin: 6px 0 14px; padding: 28px 22px 26px; min-height: 340px; justify-content: flex-start; border-radius: 26px;
+  border: 1px solid var(--h2-edge);
+  background:
+    url(/images/home/hero-earth-m.webp) 64% 60% / cover no-repeat, #040c20;
+}
+html.home2 .hero-section::before {   /* shade for the text on the left */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(3, 9, 24, 0.55) 0%, rgba(3, 9, 24, 0.2) 45%, rgba(3, 9, 24, 0) 70%), linear-gradient(0deg, rgba(3, 9, 24, 0.5), rgba(3, 9, 24, 0) 35%);
+}
+html.home2 .hero-section::after { content: none; }
+html.home2 .hero-tagline { margin: 0 !important; font-size: clamp(2.2rem, 8vw, 3.8rem) !important; line-height: 1.06 !important; font-weight: 800 !important; text-shadow: 0 2px 24px rgba(0, 10, 40, 0.6); letter-spacing: -0.02em; color: #fff !important; max-width: 11em; animation: none !important; }
+html.home2 .hero-tagline #hero-tagline { display: block; }
+html.home2 .hero-tagline-sub { display: block; margin-top: 10px !important; font-size: clamp(1.05rem, 3.2vw, 1.3rem) !important; font-weight: 500 !important; color: rgba(236, 242, 255, 0.92) !important; opacity: 1 !important; letter-spacing: 0 !important; }
+html.home2 .hero-title { order: -1 !important; width: 100%;  margin: 0 0 12px !important; margin-inline: 0 !important; max-width: none !important; text-align: left !important; font-size: 0.72rem !important; font-weight: 600 !important; letter-spacing: 0.16em; text-transform: uppercase; color: var(--h2-gold) !important; text-shadow: none !important; animation: none !important; }
+html.home2 .hero-section { display: flex !important; flex-direction: column; align-items: flex-start !important; }
+html.home2 .hero-subtitle { display: none !important; }
+
+/* ---------- layout ---------- */
+html.home2 .home-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
+@media (min-width: 900px) { html.home2 .home-grid { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; gap: 18px; } html.home2 .hero-section { padding: 46px 48px 36px; min-height: 380px; background-image: url(/images/home/hero-earth.webp); background-position: 50% 45%; } }
+html.home2 .hg-main { display: grid; gap: 12px; min-width: 0; }
+html.home2 .circular-nav { display: none !important; }
+
+/* ---------- search (in the hero) ---------- */
+html.home2 .home-search { margin: auto 0 0 !important; padding-top: 22px; width: 100%; max-width: 440px; }
+html.home2 .home-search input { height: 50px; border-radius: 16px !important; background: rgba(8, 20, 48, 0.55) !important; border: 1px solid rgba(160, 195, 255, 0.35) !important; color: var(--h2-ink) !important; padding-inline: 18px !important; font-size: 1rem !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+html.home2 .home-search input:focus { border-color: rgba(234, 199, 107, 0.9) !important; box-shadow: 0 0 18px rgba(234, 199, 107, 0.35); }
+
+/* ---------- now card ---------- */
+html.home2 .now-card {
+  display: grid !important; grid-template-columns: 78px auto minmax(0, 1fr); grid-template-areas: "place place place" "icon temp desc" "stats stats stats" "kp kp kp" "more more more";
+  align-items: center; column-gap: 12px; row-gap: 6px; text-align: left !important;
+  margin: 0 !important; padding: 18px 20px 14px !important; min-width: 0; max-width: none !important; width: auto !important; border-radius: 22px !important;
+  background: var(--h2-glass), radial-gradient(ellipse at 100% 0%, rgba(120, 170, 255, 0.18), transparent 60%) !important; border: 1px solid var(--h2-edge) !important;
+  box-shadow: 0 10px 40px rgba(0, 10, 40, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+html.home2 .now-card > * { order: 0 !important; margin: 0 !important; }
+html.home2 .now-card .now-place { grid-area: place; display: flex; align-items: center; justify-content: flex-start; text-align: left; gap: 8px; font-size: 1.1rem !important; font-weight: 600 !important; color: var(--h2-ink) !important; }
+html.home2 .now-card .now-place::before { content: ""; width: 18px; height: 20px; background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237fb2ff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.500' r='2.500'/%3E%3C/svg%3E"); }
+html.home2 .now-card .now-icon, html.home2 .now-card .wx-medal.now-icon { grid-area: icon; width: 78px !important; height: 78px !important; filter: drop-shadow(0 6px 14px rgba(0, 20, 70, 0.55)); }
+html.home2 .now-card .now-temp { grid-area: temp; font-size: clamp(3.8rem, 14vw, 6rem) !important; font-weight: 300 !important; line-height: 1 !important; color: #fff !important; letter-spacing: -0.04em; }
+html.home2 .now-card .now-desc { grid-area: desc; min-width: 0; font-size: 0.85rem !important; line-height: 1.35; color: var(--h2-soft) !important; padding-left: 12px; border-left: 1px solid var(--h2-edge); }
+html.home2 .now-card .now-stats { grid-area: stats; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; margin-top: 8px !important; padding-top: 12px; border-top: 1px solid var(--h2-edge); }
+html.home2 .now-stats .ns { display: inline-flex; align-items: center; gap: 7px; font-size: 1.02rem; font-weight: 500; color: var(--h2-ink); white-space: nowrap; }
+html.home2 .now-stats .ns svg { color: #78b0ff; flex: none; }
+html.home2 .now-stats .ns-sunrise svg, html.home2 .now-stats .ns-sunset svg { color: var(--h2-gold); }
+html.home2 .now-card .now-kp { grid-area: kp; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.82rem !important; color: var(--h2-muted) !important; }
+html.home2 .now-card .now-more { grid-area: more; justify-self: end; color: var(--h2-gold) !important; font-size: 0.9rem !important; font-weight: 500; }
+@media (min-width: 900px) {
+  html.home2 .now-card { grid-template-columns: 104px auto minmax(0, 1fr) auto; grid-template-areas: "place place place place" "icon temp desc stats" "kp kp kp more"; padding: 22px 26px 16px !important; }
+  html.home2 .now-card .now-stats { flex-direction: column; flex-wrap: nowrap; gap: 8px; border-top: 0; padding: 0 0 0 20px; margin: 0 !important; border-left: 1px solid var(--h2-edge); }
+  html.home2 .now-card .now-kp { justify-content: flex-start; }
+}
+
+/* ---------- hours ---------- */
+html.home2 .now-hours { display: flex !important; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 8px !important; margin: 0 !important; max-width: none !important; border-radius: 20px !important; background: var(--h2-glass) !important; border: 1px solid var(--h2-edge) !important; }
+html.home2 .now-hours[hidden] { display: none !important; }
+html.home2 .now-hours::-webkit-scrollbar { display: none; }
+html.home2 .now-hour { flex: 1 0 58px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px !important; border-radius: 14px; border: 1px solid transparent; color: var(--h2-ink) !important; text-decoration: none; }
+html.home2 .now-hour .nh-time { font-size: 0.82rem; color: var(--h2-soft); }
+html.home2 .now-hour .nh-temp { font-size: 1.2rem; font-weight: 600; }
+html.home2 .now-hour .wx-medal, html.home2 .now-day .wx-medal { width: 34px !important; height: 34px !important; filter: drop-shadow(0 3px 6px rgba(0, 20, 70, 0.5)); }
+html.home2 .now-day .wx-medal { width: 46px !important; height: 46px !important; }
+html.home2 .now-hour:first-child { box-shadow: var(--h2-glow); border-color: transparent; background: rgba(234, 199, 107, 0.06); }
+html.home2 .now-hour:first-child .nh-time { color: var(--h2-gold); font-weight: 600; }
+
+/* ---------- today in Bulgaria ---------- */
+html.home2 .hx-today { display: grid; gap: 12px; padding: 16px !important; border-radius: 22px; background: var(--h2-glass) !important; border: 1px solid var(--h2-edge) !important; box-shadow: 0 10px 40px rgba(0, 10, 40, 0.35); margin: 0 !important; max-width: none !important; }
+html.home2 .hx-today-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+html.home2 .hx-today-head h2 { margin: 0 !important; font-size: 1.25rem !important; font-weight: 600 !important; color: #fff !important; text-transform: none !important; letter-spacing: 0 !important; display: flex; align-items: center; gap: 10px; }
+html.home2 .hx-today-head h2::before { content: ""; width: 36px; height: 30px; background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30' fill='none' stroke='%23EAC76B' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M3 12l5-6 8 1 6-3 9 2 6 5-2 6 3 4-5 5-8-1-5 3-7-3-6 1-3-5 1-5z'/%3E%3C/svg%3E"); }
+html.home2 .hx-map { color: var(--h2-gold); font-size: 0.9rem; text-decoration: none; white-space: nowrap; }
+html.home2 .hx-warn { display: flex !important; flex-direction: column; gap: 2px; padding: 12px 40px 12px 14px !important; border-radius: 14px !important; position: relative; background: rgba(40, 160, 90, 0.12) !important; border: 1px solid rgba(70, 200, 120, 0.55) !important; box-shadow: none !important; text-decoration: none; }
+html.home2 .hx-warn::after { content: "›"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 1.6rem; color: var(--h2-soft); }
+html.home2 .hx-warn .tc-label { color: #fff !important; font-weight: 600 !important; font-size: 0.98rem; }
+html.home2 .hx-warn .tc-value { color: #5fe08f !important; font-size: 0.88rem; }
+html.home2 .hx-warn:has(.tc-value[data-level="1"]) { background: rgba(240, 190, 60, 0.12) !important; border-color: rgba(240, 190, 60, 0.6) !important; }
+html.home2 .hx-warn:has(.tc-value[data-level="1"]) .tc-value { color: #f3cb62 !important; }
+html.home2 .hx-warn:has(.tc-value[data-level="2"]) { background: rgba(230, 70, 60, 0.14) !important; border-color: rgba(240, 100, 90, 0.7) !important; }
+html.home2 .hx-warn:has(.tc-value[data-level="2"]) .tc-value { color: #ff8d84 !important; }
+html.home2 .hx-today .now-days { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 !important; background: transparent !important; border: 0 !important; margin: 0 !important; }
+html.home2 .hx-today .now-days[hidden] { display: none !important; }
+html.home2 .hx-today .now-day { display: flex !important; flex-direction: column !important; align-items: center; justify-content: center; gap: 6px; padding: 14px 6px !important; border: 1px solid var(--h2-edge) !important; border-radius: 16px !important; background: rgba(255, 255, 255, 0.035) !important; text-align: center; text-decoration: none; }
+html.home2 .hx-today .now-day:first-child { box-shadow: var(--h2-glow); border-color: transparent !important; background: rgba(234, 199, 107, 0.06) !important; }
+html.home2 .hx-today .now-day .nd-name { font-size: 0.95rem !important; font-weight: 500 !important; color: var(--h2-ink) !important; }
+html.home2 .hx-today .now-day .nd-temp { font-size: 1.05rem !important; font-weight: 600 !important; color: #fff !important; white-space: nowrap; }
+html.home2 .hx-today .today-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+html.home2 .hx-today .today-chips .today-chip { flex: 1 1 45%; display: flex; flex-direction: column; gap: 2px; padding: 9px 12px !important; border-radius: 12px !important; background: rgba(255, 255, 255, 0.035) !important; border: 1px solid var(--h2-edge) !important; text-decoration: none; min-width: 0; }
+html.home2 .hx-today .today-chips .tc-label { font-size: 0.74rem; color: var(--h2-muted) !important; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500 !important; }
+html.home2 .hx-today .today-chips .tc-value { font-size: 0.86rem; line-height: 1.25; color: var(--h2-ink) !important; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+html.home2 .hx-full { display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; border-radius: 999px; color: #fff; font-weight: 500; text-decoration: none; box-shadow: var(--h2-glow); background: rgba(234, 199, 107, 0.05); }
+html.home2 .hx-full span { color: var(--h2-gold); font-size: 1.4rem; line-height: 1; }
+
+/* ---------- tiles ---------- */
+html.home2 .hx-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 10px; }
+html.home2 .hx-big { position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; min-height: 150px; padding: 14px 14px 36px 14px; border-radius: 20px; border: 1px solid var(--h2-edge); text-decoration: none; color: #fff; box-shadow: 0 8px 26px rgba(0, 10, 40, 0.4); transition: transform .2s, box-shadow .2s; }
+html.home2 .hx-big:hover { transform: translateY(-2px); box-shadow: var(--h2-glow); }
+html.home2 .hx-big .hx-t { font-size: 1.25rem; font-weight: 700; line-height: 1.2; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6); }
+html.home2 .hx-big .hx-s { font-size: 0.74rem; color: var(--h2-soft); line-height: 1.3; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+html.home2 .hx-go { position: absolute; right: 14px; bottom: 12px; font-size: 1.3rem; line-height: 1; color: var(--h2-gold); }
+html.home2 .hx-big::before { content: ""; position: absolute; inset: 0; z-index: -1; }
+html.home2 .hx-big::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 38%, rgba(3, 10, 30, 0.85)); }
+html.home2 .hx-moon { border-color: rgba(234, 199, 107, 0.7); box-shadow: var(--h2-glow); }
+html.home2 .hx-moon::before {
+  background:
+    radial-gradient(circle at 70% 20%, rgba(150, 120, 230, 0.5), transparent 55%),
+    radial-gradient(circle at 15% 85%, rgba(60, 120, 230, 0.3), transparent 50%),
+    radial-gradient(circle at 30% 40%, #fff 0 0.7px, transparent 1.4px), radial-gradient(circle at 80% 60%, #fff 0 0.7px, transparent 1.4px),
+    radial-gradient(circle at 55% 25%, #fff 0 0.6px, transparent 1.3px), radial-gradient(circle at 90% 15%, #cfe0ff 0 0.8px, transparent 1.5px),
+    linear-gradient(160deg, #0d1a3e, #050c22);
+}
+html.home2 .hx-storm::before { background: url(/images/home/tile-aurora.webp) center / cover no-repeat, #06142e; }
+html.home2 .hx-ski::before { background: url(/images/home/tile-ski.webp) 72% 60% / cover no-repeat, #0b2a66; }
+html.home2 .hx-moonbox { position: absolute; top: 14px; left: 14px; width: 96px; height: 96px; filter: drop-shadow(0 0 22px rgba(225, 225, 240, 0.35)); }
+html.home2 .hx-moonbox svg { width: 100%; height: 100%; display: block; }
+html.home2 .hx-small { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 14px; }
+html.home2 .hx-sm { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; min-height: 92px; padding: 12px 34px 12px 14px; border-radius: 16px; background: var(--h2-glass); border: 1px solid var(--h2-edge); text-decoration: none; color: #fff; font-size: 0.9rem; font-weight: 500; line-height: 1.2; }
+html.home2 .hx-sm .hx-go { top: 12px; bottom: auto; font-size: 1.1rem; }
+html.home2 .hx-sm:hover { box-shadow: var(--h2-glow); }
+html.home2 .hx-ic { width: 30px; height: 30px; background-repeat: no-repeat; background-position: center; background-size: contain; }
+html.home2 .hx-holidays .hx-ic { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23EAC76B' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='7' width='24' height='21' rx='3'/%3E%3Cpath d='M4 13h24M10 4v6M22 4v6M11 19h3M18 19h3M11 24h3'/%3E%3C/svg%3E"); }
+html.home2 .hx-sea .hx-ic { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%237fb2ff' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M3 12c3-3 5 3 8 0s5 3 8 0 5 3 8 0M3 19c3-3 5 3 8 0s5 3 8 0 5 3 8 0M3 26c3-3 5 3 8 0s5 3 8 0 5 3 8 0'/%3E%3C/svg%3E"); }
+html.home2 .hx-skis .hx-ic { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23b48cff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 26L12 8l5 9 3-4 9 13z M12 8l-3 6 3-2 2 3'/%3E%3C/svg%3E"); }
+
+@media (min-width: 900px) {
+  html.home2 .hx-big { min-height: 190px; padding: 18px 18px 40px; }
+  html.home2 .hx-big .hx-t { font-size: 1.7rem; }
+  html.home2 .hx-big .hx-s { font-size: 0.85rem; }
+  html.home2 .hx-sm { flex-direction: row; align-items: center; min-height: 68px; font-size: 1rem; }
+}
+@media (max-width: 420px) {
+  html.home2 .hx-big { min-height: 140px; }
+  html.home2 .hx-big .hx-t { font-size: 1rem; }
+  html.home2 .hx-sm { font-size: 0.82rem; padding-right: 28px; }
+}
+
+/* the older sections below stay, quieter */
+html.home2 .home-sections h2, html.home2 .home-cities h2, html.home2 .features-title { color: var(--h2-soft) !important; }
+html.home2 .recent-place { border-color: var(--h2-edge) !important; }
+html.home2 .hero-section, html.home2 .now-card, html.home2 .hx-today { animation: none !important; }
+
+@media (min-width: 900px) { html.home2 .now-card .now-icon, html.home2 .now-card .wx-medal.now-icon { width: 104px !important; height: 104px !important; } html.home2 .now-card .now-desc { font-size: 0.95rem !important; } }
+
+html.home2 .hx-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0 0 12px; }
+@media (min-width: 900px) { html.home2 .hx-chips { grid-template-columns: repeat(4, 1fr); } }
+html.home2 .hx-chips .today-chip { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px !important; border-radius: 16px !important; background: var(--h2-glass) !important; border: 1px solid var(--h2-edge) !important; text-decoration: none; min-width: 0; }
+html.home2 .hx-chips .tc-label { font-size: 0.74rem; color: var(--h2-muted) !important; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600 !important; }
+html.home2 .hx-chips .tc-value { font-size: 0.92rem; line-height: 1.25; color: var(--h2-ink) !important; }
+
+html.home2 .hx-moonbox::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(210, 220, 245, 0.28), rgba(120, 140, 190, 0.12) 60%, rgba(120, 140, 190, 0.06)); box-shadow: 0 0 30px rgba(170, 190, 240, 0.25); }
+html.home2 .hx-moonbox svg { position: relative; }
+@media (max-width: 600px) { html.home2 .hx-moonbox { width: 62px; height: 62px; top: 12px; left: 12px; } }
+/* phones: the order of the mock-up (weather, hours, tiles, then "Today in Bulgaria") */
+@media (max-width: 899px) {
+  html.home2 #main-content { display: flex; flex-direction: column; }
+  html.home2 .home-grid { display: contents; }
+  html.home2 .hero-section { order: 0; min-height: 300px; }
+  html.home2 .hg-main { order: 1; margin-bottom: 12px; }
+  html.home2 .hx-tiles { order: 2; }
+  html.home2 .hx-small { order: 3; }
+  html.home2 .hx-today { order: 4; margin-bottom: 12px !important; }
+  html.home2 .hx-chips { order: 5; }
+  html.home2 #main-content > * { order: 6; }
+  html.home2 #main-content > .hero-section { order: 0; } html.home2 #main-content > .hg-main { order: 1; } html.home2 #main-content > .hx-tiles { order: 2; }
+  html.home2 #main-content > .hx-small { order: 3; } html.home2 #main-content > .hx-today { order: 4; } html.home2 #main-content > .hx-chips { order: 5; }
+}
+
+/* the sea picture behind the small tile "Морски курорти" */
+html.home2 .hx-sea { overflow: hidden; isolation: isolate; border-color: rgba(120, 190, 255, 0.4); }
+html.home2 .hx-sea::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url(/images/home/tile-sea.webp) 30% 60% / cover no-repeat; }
+html.home2 .hx-sea::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(3, 12, 34, 0.15), rgba(3, 12, 34, 0.7)); }
+html.home2 .hx-sea > span:not(.hx-go):not(.hx-ic) { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
+@media (min-width: 900px) { html.home2 .hx-sm { min-height: 92px; } html.home2 .hx-sea::before { background-position: 30% 62%; } }
+
+/* ---------- final polish (10 Dec 2026) ---------- */
+html.home2 #main-content { margin-top: calc(var(--header-height) + 16px) !important; }
+html.home2 .hero-tagline .gold { color: var(--h2-gold); }
+/* the card: the temperature with its unit, the condition on its own line, a horizontal row of details */
+html.home2 .now-card .now-temp { position: relative; padding-right: 0.55em; }
+html.home2 .now-card .now-unit { position: absolute; top: 0.18em; right: 0; font-size: 0.34em; font-weight: 300; letter-spacing: 0; color: var(--h2-soft); line-height: 1; }
+html.home2 .now-card .now-desc { display: flex; flex-direction: column; gap: 4px; border-left: 1px solid var(--h2-edge); padding-left: 14px; }
+html.home2 .now-card .nd-cond { font-size: 1.3rem; font-weight: 700; color: #fff; line-height: 1.15; }
+html.home2 .now-card .nd-feels { font-size: 0.98rem; color: var(--h2-soft); }
+html.home2 .now-card { grid-template-columns: 82px auto minmax(0, 1fr) !important; grid-template-areas: "place place place" "icon temp desc" "stats stats stats" "kp kp kp" "more more more" !important; }
+html.home2 .now-card .now-stats { flex-direction: row !important; flex-wrap: wrap; justify-content: space-between; gap: 10px 14px; border-top: 1px solid var(--h2-edge) !important; border-left: 0 !important; padding: 14px 0 0 !important; margin-top: 8px !important; }
+html.home2 .now-stats .ns { font-size: 1rem; gap: 7px; }
+html.home2 .now-stats .ns svg { width: 28px; height: 28px; }
+html.home2 .now-stats .ns-wind svg, html.home2 .now-stats .ns-pressure svg { color: #8cc0ff; }
+html.home2 .now-stats .ns-humidity svg { color: #46b2ff; }
+html.home2 .now-stats .ns-sunrise svg, html.home2 .now-stats .ns-sunset svg { color: #FFC83D; }
+@media (min-width: 900px) {
+  html.home2 .now-card { grid-template-columns: 110px auto minmax(0, 1fr) !important; grid-template-areas: "place place place" "icon temp desc" "stats stats stats" "kp kp more" !important; }
+  html.home2 .now-card .now-kp { justify-content: flex-start; }
+}
+@media (max-width: 420px) { html.home2 .now-stats .ns { font-size: 0.88rem; gap: 5px; } html.home2 .now-stats .ns svg { width: 24px; height: 24px; } html.home2 .now-card .now-stats { gap: 10px 6px; } }
+/* hours: larger */
+html.home2 .now-hour { flex-basis: 64px; gap: 8px; }
+html.home2 .now-hour .nh-time { font-size: 0.9rem; }
+html.home2 .now-hour .nh-temp { font-size: 1.4rem; }
+html.home2 .now-hour .wx-medal { width: 42px !important; height: 42px !important; }
+html.home2 .now-day .wx-medal { width: 56px !important; height: 56px !important; }
+html.home2 .hx-today .now-day .nd-name { font-size: 1.05rem !important; }
+html.home2 .hx-today .now-day .nd-temp { font-size: 1.12rem !important; }
+/* small tiles: bigger icons, gold glow */
+html.home2 .hx-sm { border-color: rgba(234, 199, 107, 0.55); box-shadow: 0 0 0 1px rgba(234, 199, 107, 0.25), 0 0 18px rgba(234, 199, 107, 0.18); font-size: 0.98rem; }
+html.home2 .hx-ic { width: 40px; height: 40px; flex: none; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.18)); }
+html.home2 .hx-sea { border-color: rgba(234, 199, 107, 0.7); }
+@media (min-width: 900px) { html.home2 .hx-sm { font-size: 1.1rem; gap: 14px; justify-content: flex-start; padding-left: 22px; } html.home2 .hx-ic { width: 46px; height: 46px; } }
+@media (max-width: 420px) { html.home2 .hx-sm { font-size: 0.88rem; } }
+/* a little more type everywhere */
+html.home2 .hx-big .hx-s { font-size: 0.82rem; }
+html.home2 .hx-chips .tc-value { font-size: 1rem; }
+html.home2 .hx-warn .tc-label { font-size: 1.05rem; }
+html.home2 .hx-warn .tc-value { font-size: 0.95rem; }
+html.home2 .hx-today-head h2 { font-size: 1.4rem !important; }
+html.home2 .hx-moonbox { display: none !important; }
+@media (max-width: 600px) { html.home2 .hx-moonbox { width: 70px; height: 70px; } }
+html.home2 .hx-moonbox::before { display: none; }
+html.home2 .hx-moonbox svg { filter: none; }
+html.home2 .now-card { justify-items: stretch !important; }
+html.home2 .now-card .now-temp { justify-self: start; width: max-content; }
+html.home2 .now-card .now-stats, html.home2 .now-card .now-kp { justify-self: stretch; width: 100%; }
+@media (max-width: 420px) { html.home2 .now-card { padding-inline: 14px !important; } html.home2 .now-stats .ns { font-size: 0.8rem; gap: 3px; } html.home2 .now-stats .ns svg { width: 20px; height: 20px; } html.home2 .now-card .now-stats { flex-wrap: nowrap; gap: 4px; } }
+html.home2 .now-card .now-temp { padding-right: 0.38em; }
+html.home2 .now-card .now-unit { right: -0.02em; font-size: 0.32em; }
+
+/* the owner's pictures for the Moon tile and the ski tile at the bottom */
+html.home2 .hx-moon::before { background: url(/images/home/tile-moon.webp) 16% 22% / cover no-repeat, #060c22; }
+html.home2 .hx-skis { overflow: hidden; isolation: isolate; border-color: rgba(234, 199, 107, 0.7); }
+html.home2 .hx-skis::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url(/images/home/tile-peak.webp) 70% 50% / cover no-repeat; }
+html.home2 .hx-skis::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(3, 12, 34, 0.1), rgba(3, 12, 34, 0.65)); }
+html.home2 .hx-skis > span:not(.hx-go):not(.hx-ic) { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
+@media (min-width: 900px) { html.home2 .hx-skis::before { background-position: 70% 40%; } }
+@media (max-width: 600px) { html.home2 .hx-big { min-height: 176px; } html.home2 .hx-moon::before { background-position: 14% 8%; } }
+
+/* storms first: the gold edge goes with the first big tile (11 Dec 2026) */
+html.home2 .hx-moon { border-color: var(--h2-edge); box-shadow: 0 8px 26px rgba(0, 10, 40, 0.4); }
+html.home2 .hx-storm { border-color: rgba(234, 199, 107, 0.7); box-shadow: var(--h2-glow); }
+/* resorts by season: ski first in winter, the sea first in summer */
+html.home2[data-season="winter"] .hx-skis { order: -1; }
+html.home2[data-season="summer"] .hx-sea { order: -1; }
+html.home2[data-season="summer"] .hx-ski::before { background: url(/images/home/tile-sea.webp) 30% 60% / cover no-repeat, #0b2a66; }
+/* today's highest/lowest and precipitation in the now card, and the link to tomorrow */
+html.home2 .now-card .nd-today { display: block; margin-top: 4px; font-size: 0.95rem; color: var(--h2-soft); }
+html.home2 .now-tomorrow { display: flex; align-items: center; justify-content: center; gap: 10px; height: 48px; margin: 10px 0 0; border-radius: 999px; color: #fff; font-weight: 500; text-decoration: none; border: 1px solid rgba(234, 199, 107, 0.55); background: rgba(234, 199, 107, 0.05); }
+html.home2 .now-tomorrow:hover, html.home2 .now-tomorrow:focus-visible { border-color: var(--h2-gold); }
+html.home2 .now-tomorrow .nt-go { color: var(--h2-gold); font-size: 1.4rem; line-height: 1; }
+
+/* ---------- search (owner's design, 11 Dec 2026) ---------- */
+html.home2 .home-search { position: relative; z-index: 30; }
+html.home2 .hs-field { display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 8px 0 16px; border-radius: 16px; background: rgba(10, 24, 56, 0.82); border: 1px solid rgba(234, 199, 107, 0.65); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 6px 22px rgba(0, 8, 30, 0.45); }
+html.home2 .hs-field:focus-within { border-color: var(--h2-gold); box-shadow: 0 0 0 1px rgba(234, 199, 107, 0.4), 0 6px 22px rgba(0, 8, 30, 0.45); }
+html.home2 .hs-icon { width: 22px; height: 22px; flex: none; color: var(--h2-gold); }
+html.home2 .home-search .hs-field input { flex: 1; min-width: 0; height: 100%; min-height: 0; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; backdrop-filter: none; color: var(--h2-ink) !important; font-size: 16px !important; }
+html.home2 .home-search .hs-field input::placeholder { color: rgba(220, 230, 250, 0.7); }
+html.home2 .home-search .hs-field input::-webkit-search-cancel-button { filter: invert(1) opacity(0.6); }
+html.home2 .hs-locate { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 40px; padding: 0 0 0 8px; border: 0; border-left: 1px solid rgba(234, 199, 107, 0.35); background: transparent; color: var(--h2-gold); cursor: pointer; }
+html.home2 .hs-locate svg { width: 24px; height: 24px; }
+html.home2 .hs-locate.busy svg { animation: hs-spin 1.2s linear infinite; }
+html.home2 .hs-locate.error { color: var(--h2-muted); }
+@keyframes hs-spin { to { transform: rotate(360deg); } }
+html.home2 .hs-panel { position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 25; padding: 12px 14px 8px; border-radius: 16px; background: #071530; border: 1px solid var(--h2-edge); box-shadow: 0 14px 34px rgba(0, 6, 24, 0.6); text-align: left; }
+html.home2 .hs-panel[hidden] { display: none; }
+html.home2 .hs-title { display: block; margin: 2px 0 8px; font-size: 0.85rem; color: var(--h2-muted); }
+html.home2 .hs-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+html.home2 .hs-chip { padding: 8px 14px; border-radius: 10px; border: 1px solid transparent; background: rgba(60, 90, 160, 0.28); color: var(--h2-ink); font: inherit; font-size: 0.95rem; cursor: pointer; margin: 0; }
+html.home2 .hs-chip:hover, html.home2 .hs-chip:focus-visible { border-color: rgba(234, 199, 107, 0.6); }
+html.home2 .hs-recent { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 2px; border: 0; background: transparent; color: var(--h2-ink); font: inherit; font-size: 0.95rem; text-align: left; cursor: pointer; }
+html.home2 .hs-recent + .hs-recent { border-top: 1px solid var(--h2-edge); }
+html.home2 .hs-recent:hover .hs-rname { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+html.home2 .hs-ricon { width: 18px; height: 18px; flex: none; color: var(--h2-muted); }
+html.home2 .hs-rname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.home2 .hs-rgo { width: 16px; height: 16px; flex: none; color: var(--h2-muted); }
+/* the suggestions while typing: same dark box */
+html.home2 .home-search #homeCitySuggestions { top: calc(100% + 8px); }
+
+/* ---------- a lower banner on phones (11 Dec 2026): the forecast shows earlier ---------- */
+@media (max-width: 899px) {
+  html.home2 .hero-section { min-height: 230px !important; padding-top: 22px !important; padding-bottom: 18px !important; }
+  html.home2 .home-search { padding-top: 16px; }
+}
+
+/* ---------- quieter tiles (11 Dec 2026): gold only on the selected tile, one title style ---------- */
+html.home2 .hx-storm { box-shadow: 0 0 0 1px rgba(234, 199, 107, 0.7), 0 0 16px rgba(234, 199, 107, 0.22); }
+html.home2 .hx-storm:hover, html.home2 .hx-big:hover { box-shadow: 0 0 0 1px rgba(234, 199, 107, 0.8), 0 0 18px rgba(234, 199, 107, 0.25); }
+html.home2 .hx-sm, html.home2 .hx-sea { border-color: var(--h2-edge); box-shadow: 0 6px 20px rgba(0, 10, 40, 0.35); }
+html.home2 .hx-sm:hover, html.home2 .hx-sm:focus-visible { border-color: rgba(234, 199, 107, 0.6); }
+html.home2 .hx-big .hx-t, html.home2 .hx-sm > span:not(.hx-go):not(.hx-ic) { font-weight: 600; letter-spacing: 0; line-height: 1.2; }
+html.home2 .hx-big .hx-t { font-size: 1.15rem; }
+html.home2 .hx-sm { font-size: 1rem; }
+@media (min-width: 900px) { html.home2 .hx-big .hx-t { font-size: 1.3rem; } html.home2 .hx-sm { font-size: 1.1rem; } }
+@media (max-width: 420px) { html.home2 .hx-big .hx-t { font-size: 1.02rem; } html.home2 .hx-sm { font-size: 0.9rem; } }
+/* the search panel and the suggestions open over the page, so the banner no longer clips them */
+html.home2 .hero-section { overflow: visible; z-index: 5; }
+html.home2 .hero-section::before { border-radius: inherit; }
+@media (max-width: 899px) {
+  html.home2 .hs-chips { gap: 6px; flex-wrap: nowrap; overflow-x: auto; }
+  html.home2 .hs-chip { padding: 7px 12px; font-size: 0.92rem; flex: none; }
+  html.home2 .hero-tagline { font-size: clamp(1.75rem, 7vw, 2.4rem) !important; }
+  html.home2 .hero-title { margin-bottom: 6px !important; }
+}
+@media (max-width: 899px) {
+  html.home2 .hero-section { padding-top: 16px !important; padding-bottom: 14px !important; }
+  html.home2 .home-search { padding-top: 12px; }
+  html.home2 .hero-tagline-sub { font-size: 0.95rem !important; margin-top: 4px !important; }
+  html.home2 .hero-title { font-size: 0.72rem !important; }
+}
+@media (max-width: 899px) {
+  html.home2 .hero-section { min-height: 214px !important; }
+  html.home2 .hero-tagline-sub { font-size: 0.86rem !important; white-space: nowrap; }
+}
+@media (max-width: 899px) { html.home2 .hs-chips { flex-wrap: wrap; overflow: visible; } html.home2 .hs-chip { padding: 6px 11px; font-size: 0.9rem; } }
+
+/* waiting for the data: the pulse line in the room of the "now" card and of the 3 days (theme.css binds it to the
+   card inside the hero, the old layout); champagne gold like the rest of the preview, stops after ~25 s */
+html.home2 #nowCard[hidden], html.home2 .hx-today #nowDays[hidden] { position: relative; }
+html.home2 #nowCard[hidden], html.home2 #nowHours[hidden] { visibility: visible !important; pointer-events: none; }
+html.home2 .hx-today #nowDays[hidden] { display: block !important; visibility: hidden; min-height: 94px; }
+html.home2 #nowCard[hidden]::before, html.home2 .hx-today #nowDays[hidden]::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: min(300px, 80%); height: 64px; transform: translate(-50%, -50%);
+  visibility: visible; pointer-events: none;
+  background: linear-gradient(90deg, rgba(234, 199, 107, 0.35) 0 34%, #eac76b 45%, #fff6dc 50%, rgba(234, 199, 107, 0.35) 56% 100%) 0 0 / 200% 100%;
+  -webkit-mask: var(--wp-pulse-line) center / 100% 100% no-repeat; mask: var(--wp-pulse-line) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 6px rgba(234, 199, 107, 0.5));
+  animation: wpPulseRun 1.6s linear 15, wpPulseEnd 0.6s ease 24s forwards;
+}
+@media (prefers-reduced-motion: reduce) { html.home2 #nowCard[hidden]::before, html.home2 .hx-today #nowDays[hidden]::before { animation: none; } }
+
+/* the holidays tile: the photo of the calendar (~22 KB) */
+html.home2 .hx-holidays { overflow: hidden; isolation: isolate; }
+html.home2 .hx-holidays::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url(/images/home/tile-holidays.webp) 72% 50% / cover no-repeat; }
+html.home2 .hx-holidays::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(3, 12, 34, 0.78), rgba(3, 12, 34, 0.2) 70%); }
+html.home2 .hx-holidays > span:not(.hx-go):not(.hx-ic) { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
+html.home2 .hx-holidays .hx-ic { display: none; }
+@media (max-width: 360px) { html.home2 .hero-tagline-sub { white-space: normal !important; } }
+@media (max-width: 360px) { html.home2 .hx-today-head { flex-wrap: wrap; gap: 4px 10px; } html.home2 .hx-today-head h2 { font-size: 1.1rem !important; } }
+/* the search field is written by js/home-weather.js: keep its room from the first paint, so the banner (the largest
+   picture, LCP) does not grow when the script runs (Lighthouse 11 Dec 2026: LCP 3.1 s from that growth) */
+html.home2 .home-search { min-height: 56px; }
+/* the tile pictures load only near the screen (html.tiles-in, set by the small script after the tiles): on a slow phone
+   they no longer share the network with the banner (Lighthouse 11 Dec 2026) */
+html.home2:not(.tiles-in) :is(.hx-big, .hx-sm)::before { background-image: none !important; }
+/* phones: the first frame can be painted before the tiles are read, with "Днес в България" and the chips (earlier in the
+   HTML) still above their place; they show once the page is read (the class is removed at the end of index.html), below the
+   first screen, so nothing jumps (Lighthouse 11 Dec 2026: CLS 0.13) */
+@media (max-width: 899px) { html.home2.wait-parse :is(.hx-today, .hx-chips) { display: none !important; } }

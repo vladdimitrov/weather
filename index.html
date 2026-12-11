@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bg" class="premium">
+<html lang="bg" class="premium home2 brand2">
 <head>
 <meta name="msvalidate.01" content="574A7359CD9ED93D1C74E1864FAC2BD6" />
   <script src="/cookie-consent.js" defer></script>
@@ -43,6 +43,8 @@
       } catch (e) { /* storage blocked */ }
     })();
   </script>
+  <!-- phones: "Днес в България" and the chips wait until the page is read (css/home2.css), so they do not jump when the tiles arrive -->
+  <script>document.documentElement.classList.add('wait-parse');</script>
   <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="/css/weather.css">
   <link rel="stylesheet" href="/css/modern-form.css">
@@ -157,6 +159,8 @@
       max-width: 1000px;
     }
     
+
+
     .hero-title {
       font-size: 2em;
       color: #FFD700;
@@ -774,7 +778,6 @@
    }
    .home-tile:hover, .home-tile:focus-visible { border-color: var(--gold); transform: translateY(-2px); }
    .home-tile .ht-title { font-weight: 600; font-size: 0.98rem; }
-   html[lang="bg"] .home-tile[data-dup] { display: none; } /* bg only: the strip and the circle already link here */
    .home-tile .ht-live { font-size: 0.82rem; color: var(--gold); min-height: 1.1em; }
    @media (max-width: 480px) { .home-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .home-tile { padding: 10px 11px; } }
 
@@ -806,11 +809,15 @@
    }
  </style>
   <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#162447">
+  <meta name="theme-color" content="#061834">
   <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="/css/theme.css?v=70">
   <link rel="stylesheet" href="/css/mobile.css?v=5">
   <link rel="stylesheet" href="/css/premium.css?v=7">
+  <link rel="preload" as="image" href="/images/home/hero-earth-m.webp" media="(max-width: 899px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/images/home/hero-earth.webp" media="(min-width: 900px)" fetchpriority="high">
+  <link rel="stylesheet" href="/css/brand2.css?v=2">
+  <link rel="stylesheet" href="/css/home2.css?v=18">
 </head>
 <body style="font-family: 'Exo 2', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
@@ -837,24 +844,61 @@
       <p class="hero-subtitle" id="hero-subtitle" data-translation-key="heroSubtitle">
         Прогноза за 16 дни от три модела с оценка колко можете да ѝ вярвате, плюс Луна, магнитни бури и празници за всяка точка по света.
       </p>
-      <a class="now-card" id="nowCard" href="/weather/" hidden></a>
-      <div class="now-hours" id="nowHours" role="group" hidden></div>
-      <div class="now-days" id="nowDays" hidden></div>
       <div class="home-search" id="homeSearch"></div>
     </div>
 
-    <!-- bg-only:start (build-main.js leaves this block out of the translations): what matters today, filled by js/home-today.js -->
-    <section class="today-strip" id="todayStrip" aria-labelledby="todayStripTitle">
-      <h2 id="todayStripTitle">Днес в България</h2>
-      <div class="today-chips">
-        <a class="today-chip" href="/magnitni-buri/"><span class="tc-label">Магнитни бури</span><span class="tc-value" data-today="kp">Kp индекс сега →</span></a>
+    <span id="brand-tag" data-translation-key="brandTag" hidden>Метео · Небе · Земя</span>
+    <div class="home-grid">
+      <div class="hg-main">
+        <a class="now-card" id="nowCard" href="/weather/" hidden></a>
+        <div class="now-hours" id="nowHours" role="group" hidden></div>
+      </div>
+      <section class="hx-today" id="todayStrip" aria-labelledby="todayStripTitle">
+        <!-- bg-only:start (build-main.js leaves this block out of the translations) -->
+        <div class="hx-today-head"><h2 id="todayStripTitle">Днес в България</h2><a class="hx-map" href="/maps/">Виж на карта →</a></div>
+        <a class="today-chip hx-warn" href="/vremeto/preduprezhdeniya/"><span class="tc-label">Метеорологични предупреждения</span><span class="tc-value" data-chip="warn">днес и утре →</span></a>
+        <!-- bg-only:end -->
+        <div class="now-days" id="nowDays" hidden></div>
+        <!-- bg-only:start (build-main.js leaves this block out of the translations) -->
+        <a class="hx-full" href="/weather/">Пълна прогноза за 16 дни <span aria-hidden="true">›</span></a>
+        <!-- bg-only:end -->
+      </section>
+    </div>
+
+    <!-- bg-only:start (build-main.js leaves this block out of the translations) -->
+    <section class="hx-chips" aria-label="Днес">
+         <a class="today-chip" href="/magnitni-buri/"><span class="tc-label">Магнитни бури</span><span class="tc-value" data-today="kp">Kp индекс сега →</span></a>
         <a class="today-chip" href="/vremeto/snyag-kurorti/"><span class="tc-label">Ски курорти</span><span class="tc-value" data-chip="ski">сняг по пистите →</span></a>
         <a class="today-chip" href="/vremeto/kachestvo-na-vazduha/"><span class="tc-label">Въздух</span><span class="tc-value" data-chip="air">по градове →</span></a>
-        <a class="today-chip" href="/vremeto/preduprezhdeniya/"><span class="tc-label">Предупреждения</span><span class="tc-value" data-chip="warn">днес и утре →</span></a>
         <a class="today-chip" href="/luna/"><span class="tc-label">Луна</span><span class="tc-value" data-chip="moon">фаза и пълнолуние →</span></a>
-      </div>
     </section>
     <!-- bg-only:end -->
+
+    <!-- the season orders the resorts: ski first November-April, the sea first May-October -->
+    <script>document.documentElement.dataset.season = (m => (m >= 4 && m <= 9 ? 'summer' : 'winter'))(new Date().getMonth());</script>
+    <section class="hx-tiles" aria-label="Sections">
+      <a class="hx-big hx-storm" href="/magnitni-buri/"><span class="hx-t" data-nav="storms">Магнитни бури</span><span class="hx-s" data-today="kp"></span><span class="hx-go" aria-hidden="true">→</span></a>
+      <a class="hx-big hx-moon" href="/luna/"><span class="hx-moonbox" aria-hidden="true"></span><span class="hx-t" data-nav="moon">Лунен календар</span><span class="hx-s" data-today="moon"></span><span class="hx-go" aria-hidden="true">→</span></a>
+      <a class="hx-big hx-ski" href="/kurorti/"><span class="hx-t" data-nav="resorts">Курорти</span><span class="hx-go" aria-hidden="true">→</span></a>
+    </section>
+    <script>
+      // the tile pictures load after the page, near the screen (css: html:not(.tiles-in)); without IntersectionObserver at once
+      (function () {
+        var box = document.currentScript.previousElementSibling, root = document.documentElement;
+        if (!('IntersectionObserver' in window) || !box) { root.classList.add('tiles-in'); return; }
+        var io = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { root.classList.add('tiles-in'); io.disconnect(); } }, { rootMargin: '0px 0px 400px 0px' });
+        // after the page has loaded, so they never compete with the banner picture (LCP)
+        if (document.readyState === 'complete') io.observe(box); else addEventListener('load', function () { io.observe(box); });
+      })();
+    </script>
+    <section class="hx-small" aria-label="More">
+      <a class="hx-sm hx-holidays" href="/praznici/"><span class="hx-ic" aria-hidden="true"></span><span data-nav="holidays">Календар на празниците</span><span class="hx-go" aria-hidden="true">→</span></a>
+      <!-- bg-only:start (build-main.js leaves this block out of the translations) -->
+      <a class="hx-sm hx-sea" href="/europe/greece/belomorie/"><span class="hx-ic" aria-hidden="true"></span><span>Морски курорти</span><span class="hx-go" aria-hidden="true">→</span></a>
+      <a class="hx-sm hx-skis" href="/vremeto/snyag-kurorti/"><span class="hx-ic" aria-hidden="true"></span><span>Сняг по курортите</span><span class="hx-go" aria-hidden="true">→</span></a>
+      <!-- bg-only:end -->
+    </section>
+
 
     <!-- Circular Navigation -->
     <div class="circular-nav">
@@ -884,22 +928,17 @@
     </div>
 
 
-    <!-- All sections: links to the pages that are not in the circle -->
+    <!-- All sections: only the pages that are not already in the big and small tiles above -->
     <section class="home-sections" id="homeSections">
       <h2 data-nav="allSections">Всички раздели</h2>
       <div class="home-tiles">
-        <a class="home-tile" data-dup href="/magnitni-buri/"><span class="ht-title"><span data-nav="storms">Магнитни бури</span></span><span class="ht-live" data-today="kp"></span></a>
-        <a class="home-tile" href="/europe/greece/belomorie/" data-bg-only><span class="ht-title">Гърция: Беломорие</span></a>
-        <a class="home-tile" href="/kurorti/"><span class="ht-title"><span data-nav="resorts">Курорти</span></span></a>
         <a class="home-tile" href="/vremeto/utre/" data-bg-only><span class="ht-title">Времето утре</span><span class="ht-live" data-today="tomorrow"></span></a>
-        <a class="home-tile" data-dup href="/luna/"><span class="ht-title"><span data-nav="moon">Лунен календар</span></span><span class="ht-live" data-today="moon"></span></a>
         <a class="home-tile" href="/vremeto/uv-indeks/" data-bg-only><span class="ht-title">UV индекс</span><span class="ht-live" data-today="uv"></span></a>
         <a class="home-tile" href="/vremeto/polen/" data-bg-only><span class="ht-title">Полени</span></a>
         <a class="home-tile" href="/vremeto/morska-voda/" data-bg-only><span class="ht-title">Морска вода</span></a>
         <a class="home-tile" href="/nebeto/"><span class="ht-title"><span data-nav="sky">Небето</span></span></a>
-        <a class="home-tile" data-dup href="/praznici/"><span class="ht-title"><span data-nav="holidays">Календар на празниците</span></span></a>
         <a class="home-tile" href="/praznici/2027/" data-bg-only><span class="ht-title">Почивни дни 2027</span></a>
-        <a class="home-tile" data-dup href="/maps/"><span class="ht-title"><span data-nav="maps">Карти за времето</span></span></a>
+        <a class="home-tile" href="/maps/"><span class="ht-title"><span data-nav="maps">Карти за времето</span></span></a>
         <a class="home-tile" href="/uidzhet/" data-bg-only><span class="ht-title">Уиджет за сайта ви</span></a>
       </div>
     </section>
@@ -931,7 +970,7 @@
         <a href="vremeto/pamporovo/" class="recent-place">Пампорово</a>
         <a href="/vremeto/" class="recent-place" data-nav="allCities">Всички градове →</a>
       </div>
-      <p class="city-actions"><a class="btn" href="/kurorti/" data-nav="resorts">Курорти</a> <a class="btn" href="/praznici/" data-nav="holidaysBg">Официални празници в България</a> <a class="btn" href="/europe/" data-nav="europe">Времето в Европа →</a> <a class="btn" href="/europe/balgari-v-chuzhbina/" data-bg-page>Българите в чужбина →</a> <a class="btn" href="/gradove/" data-nav="cityIndex">Всички градове</a></p>
+      <p class="city-actions"><a class="btn" href="/europe/" data-nav="europe">Времето в Европа →</a> <a class="btn" href="/europe/balgari-v-chuzhbina/" data-bg-page>Българите в чужбина →</a> <a class="btn" href="/gradove/" data-nav="cityIndex">Всички градове</a></p>
     </section>
     <!-- bg-only:start (build-main.js leaves this block out of the translations): links to the pages with the most searches -->
     <section class="home-cities home-now" id="homeNow">
@@ -939,6 +978,7 @@
       <div class="city-links">
         <a href="/magnitni-buri/dnes/" class="recent-place">Магнитни бури днес</a>
         <a href="/magnitni-buri/utre/" class="recent-place">Магнитни бури утре</a>
+        <!-- storm-months:start (build-storm-pages.js: this month and the next when its page exists) --><a href="/magnitni-buri/dekemvri-2026/" class="recent-place">Магнитни бури декември 2026</a><a href="/magnitni-buri/yanuari-2027/" class="recent-place">Магнитни бури януари 2027</a><!-- storm-months:end -->
         <a href="/luna/pylnolunie/" class="recent-place">Пълнолуние – кога е следващото</a>
         <a href="/nebeto/#meteorni-potoci" class="recent-place">Метеорни потоци – Геминиди</a>
         <a href="/vremeto/snyag-kurorti/" class="recent-place">Сняг по курортите</a>
@@ -1028,6 +1068,7 @@
       heroTitle: "Weather Forecast, Magnetic Storms and Moon Calendar",
       heroTagline: "Your gateway to the weather and the sky",
       heroTaglineSub: "Forecast · Magnetic storms · Moon and stars",
+      brandTag: "Weather · Sky · Earth",
       heroSubtitle: "Track weather, moon phases, magnetic storms, and holidays in real time for any location worldwide. Plan your day with accuracy and confidence.",
       featuresTitle: "Everything about the weather in one place",
       featuresDescription: "A 16-day and hourly forecast for any place in the world, magnetic storms with phone alerts, rain and wind maps, public holidays and the weather in Bulgarian cities. Free, no sign-up.",
@@ -1055,6 +1096,7 @@
       heroTitle: "Прогноза за времето, магнитни бури и лунен календар",
       heroTagline: "Твоят портал към времето и небето",
       heroTaglineSub: "Прогноза · Магнитни бури · Луна и звезди",
+      brandTag: "Метео · Небе · Земя",
       heroSubtitle: "Прогноза за 16 дни от три модела с оценка колко можете да ѝ вярвате, плюс Луна, магнитни бури и празници за всяка точка по света.",
       featuresTitle: "Всичко за времето на едно място",
       featuresDescription:  	"Прогноза за 16 дни и по часове за всяко място по света, магнитни бури с известия на телефона, карти на валежите и вятъра, официални празници и времето в градовете на България. Безплатно и без регистрация.",
@@ -1086,6 +1128,7 @@
       heroTitle: 				"Wettervorhersage, Magnetstürme und Mondkalender",
       heroTagline: "Dein Portal zu Wetter und Himmel",
       heroTaglineSub: "Vorhersage · Magnetstürme · Mond und Sterne",
+      brandTag: "Wetter · Himmel · Erde",
       heroSubtitle: 			"Verfolgen Sie Wetter, Mondphasen, magnetische Stürme und Feiertage in Echtzeit für jeden Ort weltweit. Planen Sie Ihren Tag mit Genauigkeit und Zuversicht.",
       featuresTitle: 			"Alles rund ums Wetter an einem Ort",
       featuresDescription:  	"16-Tage- und Stundenvorhersage für jeden Ort der Welt, Magnetstürme mit Benachrichtigungen aufs Handy, Regen- und Windkarten, gesetzliche Feiertage und das Wetter in bulgarischen Städten. Kostenlos und ohne Anmeldung.",
@@ -1117,6 +1160,7 @@
       heroTitle: "Previsioni del Tempo, Tempeste Magnetiche e Calendario Lunare",
       heroTagline: "Il tuo portale sul meteo e sul cielo",
       heroTaglineSub: "Previsioni · Tempeste magnetiche · Luna e stelle",
+      brandTag: "Meteo · Cielo · Terra",
       heroSubtitle: "Monitora il tempo, le fasi lunari, le tempeste magnetiche e le festività in tempo reale per qualsiasi località nel mondo. Pianifica la tua giornata con precisione e fiducia.",
       featuresTitle: "Tutto sul meteo in un unico posto",
       featuresDescription: "Previsioni a 16 giorni e ora per ora per qualsiasi luogo del mondo, tempeste magnetiche con avvisi sul telefono, mappe di pioggia e vento, festività ufficiali e il meteo nelle città bulgare. Gratis e senza registrazione.",
@@ -1148,6 +1192,7 @@
       heroTitle: "Pronóstico del Tiempo, Tormentas Magnéticas y Calendario Lunar",
       heroTagline: "Tu portal al tiempo y al cielo",
       heroTaglineSub: "Pronóstico · Tormentas magnéticas · Luna y estrellas",
+      brandTag: "Tiempo · Cielo · Tierra",
       heroSubtitle: "Rastrea el clima, fases lunares, tormentas magnéticas y días festivos en tiempo real para cualquier ubicación mundial. Planifica tu día con precisión y confianza.",
       featuresTitle: "Todo sobre el tiempo en un solo lugar",
       featuresDescription: "Pronóstico de 16 días y por horas para cualquier lugar del mundo, tormentas magnéticas con avisos en el móvil, mapas de lluvia y viento, festivos oficiales y el tiempo en las ciudades de Bulgaria. Gratis y sin registro.",
@@ -1173,6 +1218,7 @@
       heroTitle: "Prévisions météo, tempêtes magnétiques et calendrier lunaire",
       heroTagline: "Votre portail vers la météo et le ciel",
       heroTaglineSub: "Prévisions · Tempêtes magnétiques · Lune et étoiles",
+      brandTag: "Météo · Ciel · Terre",
       heroSubtitle: "Suivez la météo, les phases de la Lune, les tempêtes magnétiques et les jours fériés en temps réel, pour n’importe quel lieu du monde. Organisez votre journée en toute confiance.",
       featuresTitle: "Tout sur la météo au même endroit",
       featuresDescription: "Des prévisions à 16 jours et heure par heure pour n’importe quel lieu du monde, les tempêtes magnétiques avec alertes sur votre téléphone, des cartes de pluie et de vent, les jours fériés et la météo des villes bulgares. Gratuit, sans inscription.",
@@ -1196,6 +1242,7 @@
       heroTitle: "Weerbericht, magnetische stormen en maankalender",
       heroTagline: "Jouw portaal naar het weer en de hemel",
       heroTaglineSub: "Verwachting · Magnetische stormen · Maan en sterren",
+      brandTag: "Weer · Hemel · Aarde",
       heroSubtitle: "Volg het weer, de maanfasen, magnetische stormen en feestdagen in realtime voor elke plaats ter wereld. Plan uw dag nauwkeurig en met vertrouwen.",
       featuresTitle: "Alles over het weer op één plek",
       featuresDescription: "Een verwachting voor 16 dagen en per uur voor elke plaats ter wereld, magnetische stormen met waarschuwingen op uw telefoon, regen- en windkaarten, feestdagen en het weer in Bulgaarse steden. Gratis, zonder registratie.",
@@ -1220,6 +1267,7 @@
       heroTitle: "Prognoză meteo, furtuni magnetice și calendar lunar",
       heroTagline: "Portalul tău către vreme și cer",
       heroTaglineSub: "Prognoză · Furtuni magnetice · Luna și stelele",
+      brandTag: "Vreme · Cer · Pământ",
       heroSubtitle: "Urmăriți în timp real vremea, fazele Lunii, furtunile magnetice și sărbătorile pentru orice loc din lume. Planificați-vă ziua cu precizie și încredere.",
       featuresTitle: "Tot ce trebuie să știți despre vreme, într-un singur loc",
       featuresDescription: "Prognoză pe 16 zile și pe ore pentru orice loc din lume, furtuni magnetice cu notificări pe telefon, hărți ale precipitațiilor și vântului, sărbători legale și vremea în orașele din Bulgaria. Gratuit, fără înregistrare.",
@@ -1242,6 +1290,7 @@
       'hero-subtitle': 'heroSubtitle',
       'hero-tagline': 'heroTagline',
       'hero-tagline-sub': 'heroTaglineSub',
+      'brand-tag': 'brandTag',
       'features-title': 'featuresTitle',
       'features-description': 'featuresDescription',
       'weather-orbit-label': 'weatherOrbitLabel',
@@ -1307,9 +1356,9 @@
 <script src="/language-switcher.js?v=16"></script>
 <script src="/js/background-selector.js?v=8"></script>
 <script src="/js/city-search.js?v=15"></script>
-<script src="/js/weather-icons.js?v=14"></script>
+<script src="/js/weather-icons.js?v=15"></script>
 <script src="/js/forecast-core.js?v=6"></script>
-<script src="/js/home-weather.js?v=15"></script>
+<script src="/js/home-weather.js?v=19"></script>
 <script>
   // "Share" (js/share.js, loaded by mobile-nav.js, puts it beside the main title) goes to the top bar, before the menu button
   (function () {
@@ -1331,9 +1380,10 @@
 <script src="/js/place-context.js?v=3"></script>
 <script src="/js/home-cities.js?v=7"></script>
 <script src="/js/moon.js?v=5"></script>
+<script src="/js/moon-view.js"></script>
 <!-- bg-only:start (the pass rules for the strip) -->
 <!-- bg-only:end -->
-<script src="/js/home-today.js?v=9"></script>
+<script src="/js/home-today.js?v=10"></script>
 
 <script>
   // Listen for language changes from the language-switcher.js
@@ -1359,5 +1409,30 @@
   });
 </script>
 
+
+  <script src="/js/brand-header.js?v=1"></script>
+
+  <script>
+    // a lit Moon as the picture of the Moon calendar tile (the phase is written under the title from the real state)
+    (function () {
+      var box = document.querySelector('.hx-moonbox');
+      if (!box || typeof Moon === 'undefined' || typeof MoonView === 'undefined') return;
+      try { box.innerHTML = MoonView.svg(168, 96); } catch (e) { /* the tile stays without the picture */ }
+    })();
+  </script>
+  <script>
+    // "портал" in gold in the headline (Bulgarian only; the translations keep the plain sentence)
+    (function () {
+      var el = document.getElementById('hero-tagline');
+      if (!el || document.documentElement.lang !== 'bg') return;
+      function gild() {
+        if (el.querySelector('.gold') || el.textContent.indexOf('портал') < 0) return;
+        el.innerHTML = el.textContent.replace('портал', '<span class="gold">портал</span>');
+      }
+      gild();
+      new MutationObserver(gild).observe(el, { childList: true, characterData: true, subtree: true });
+    })();
+  </script>
+<script>document.documentElement.classList.remove('wait-parse');</script>
 </body>
 </html>

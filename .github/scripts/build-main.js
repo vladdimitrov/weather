@@ -44,7 +44,7 @@ const TEMPLATE_FILE = { '/holliday_calendar/': 'praznici/darzhavi/index.html' };
 const holidaysLinkBack = html => html
   .replace('href="/praznici/" class="nav-link" data-nav="holidays"', 'href="/holliday_calendar/" class="nav-link" data-nav="holidays"')
   .replace('href="/praznici/" class="orbit-button" id="holliday-calendar-btn"', 'href="/holliday_calendar/" class="orbit-button" id="holliday-calendar-btn"')
-  .replace('data-dup href="/praznici/"><span class="ht-title">', 'data-dup href="/holliday_calendar/"><span class="ht-title">');
+  .replace('class="hx-sm hx-holidays" href="/praznici/"', 'class="hx-sm hx-holidays" href="/holliday_calendar/"');
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/\r\n/g, '\n');
 const esc = I18N.esc;
 

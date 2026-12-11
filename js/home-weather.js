@@ -29,9 +29,11 @@
     { en: 'Today', bg: 'Днес', de: 'Heute', it: 'Oggi', es: 'Hoy', fr: 'Aujourd’hui', ro: 'Azi', nl: 'Vandaag' },
     { en: 'Tomorrow', bg: 'Утре', de: 'Morgen', it: 'Domani', es: 'Mañana', fr: 'Demain', ro: 'Mâine', nl: 'Morgen' }
   ];
+  const todayRangeText = { en: 'Today', bg: 'Днес', de: 'Heute', it: 'Oggi', es: 'Hoy', fr: 'Aujourd’hui', ro: 'Azi', nl: 'Vandaag' };
+  const rainChanceText = { en: 'precipitation', bg: 'валежи', de: 'Niederschlag', it: 'precipitazioni', es: 'precipitación', fr: 'précipitations', ro: 'precipitații', nl: 'neerslag' };
+  const tomorrowText = { en: 'Weather tomorrow', bg: 'Времето утре', de: 'Wetter morgen', it: 'Meteo domani', es: 'El tiempo mañana', fr: 'Météo demain', ro: 'Vremea mâine', nl: 'Weer morgen' };
   const nowText = { en: 'Now', bg: 'Сега', de: 'Jetzt', it: 'Ora', es: 'Ahora', fr: 'Maint.', ro: 'Acum', nl: 'Nu' };
   const hoursText = { en: 'The next 12 hours', bg: 'Следващите 12 часа', de: 'Die nächsten 12 Stunden', it: 'Le prossime 12 ore', es: 'Las próximas 12 horas', fr: 'Les 12 prochaines heures', ro: 'Următoarele 12 ore', nl: 'De komende 12 uur' };
-  const searchText = { en: 'Search for a city…', bg: 'Търси град…', de: 'Stadt suchen…', it: 'Cerca una città…', es: 'Buscar una ciudad…', fr: 'Rechercher une ville…', ro: 'Caută un oraș…', nl: 'Zoek een stad…' };
   const locales = { en: 'en-GB', bg: 'bg-BG', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', ro: 'ro-RO', nl: 'nl-NL' };
   // on a translated home page (/en/, /de/ ...) the links open the forecast page in that language
   const pageLanguage = document.documentElement.dataset.pageLang;
@@ -67,6 +69,18 @@
       element('now-temp', `${Math.round(weather.temperature_2m)}°`),
       element('now-desc', `${pickText(condition.text)} · ${pickText(feelsText)} ${Math.round(weather.apparent_temperature)}°`)
     );
+    // the unit beside the degree sign, and the condition on its own line above the "feels like" line
+    const tempNode = card.querySelector('.now-temp');
+    if (tempNode) tempNode.appendChild(element('now-unit', 'C'));
+    const descNode = card.querySelector('.now-desc');
+    if (descNode) {
+      descNode.replaceChildren(element('nd-cond', pickText(condition.text)), element('nd-feels', `${pickText(feelsText)} ${Math.round(weather.apparent_temperature)}°`));
+      // today's highest and lowest and the chance of precipitation (only the values that came)
+      const today = dayFacts(0);
+      if (today) descNode.appendChild(element('nd-today', today));
+    }
+    const stats = statsRow();
+    if (stats) card.appendChild(stats);
 
     if (kp !== null) {
       const language = locales[document.documentElement.lang] ? document.documentElement.lang : 'en';
@@ -93,6 +107,78 @@
     card.hidden = false;
     renderHours(place);
     renderDays(place);
+    renderTomorrow(place);
+  }
+
+  // whole degrees with a true minus sign (as the city pages: −5°)
+  const deg = value => `${Math.round(value)}°`.replace('-', '−');
+
+  // "15° / 3° · валежи 20 %" for day i of the daily forecast; null without the numbers
+  function dayFacts(i) {
+    if (!daily || !daily.time || !daily.time[i]) return null;
+    const max = (daily.temperature_2m_max || [])[i], min = (daily.temperature_2m_min || [])[i];
+    if (typeof max !== 'number' || typeof min !== 'number') return null;
+    const rain = (daily.precipitation_probability_max || [])[i];
+    const chance = typeof rain === 'number' ? ` · ${pickText(rainChanceText)} ${Math.round(rain)}%` : '';
+    return `${pickText(todayRangeText)} ${deg(max)} / ${deg(min)}${chance}`;
+  }
+
+  // a clear link to tomorrow's hours at the same place (outside the card: no link inside a link)
+  function renderTomorrow(place) {
+    let link = document.getElementById('nowTomorrow');
+    const day = daily && daily.time ? daily.time[1] : null;
+    if (!day) { if (link) link.hidden = true; return; }
+    if (!link) {
+      link = document.createElement('a');
+      link.id = 'nowTomorrow';
+      link.className = 'now-tomorrow';
+      (hoursBox || card).insertAdjacentElement('afterend', link);
+    }
+    const params = placeQuery(place);
+    params.set('date', day);
+    link.href = `${forecastPage}?${params}`;
+    const max = (daily.temperature_2m_max || [])[1], min = (daily.temperature_2m_min || [])[1];
+    const numbers = typeof max === 'number' && typeof min === 'number' ? `: ${deg(max)} / ${deg(min)}` : '';
+    link.replaceChildren(document.createTextNode(`${pickText(tomorrowText)}${numbers}`), element('nt-go', '›'));
+    link.hidden = false;
+  }
+
+  // wind, humidity, pressure, sunrise and sunset under the temperature (thin line icons)
+  const STAT_ICONS = {
+    wind: '<path d="M3 8h10a2.5 2.5 0 1 0-2.5-2.5M3 12h14a2.5 2.5 0 1 1-2.5 2.5M3 16h7"/>',
+    humidity: '<path d="M12 3c3 4.2 5.5 7 5.5 10.2A5.5 5.5 0 0 1 6.5 13.2C6.5 10 9 7.200 12 3z" fill="currentColor" fill-opacity=".28"/>',
+    pressure: '<path d="M4.500 17a8.500 8.500 0 1 1 15 0M12 13l3.500-4"/><circle cx="12" cy="13" r="1"/>',
+    sunrise: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 6v3M5.500 9.500l1.500 1.500M18.500 9.500L17 11"/><path d="M7 18a5 5 0 0 1 10 0z" fill="currentColor" fill-opacity=".35" stroke="none"/>',
+    sunset: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 11V8M9.500 9.500L12 12l2.500-2.500"/><path d="M7 18a5 5 0 0 1 10 0z" fill="currentColor" fill-opacity=".35" stroke="none"/>'
+  };
+  function stat(kind, text) {
+    const node = document.createElement('span');
+    node.className = 'ns ns-' + kind;
+    node.innerHTML = `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${STAT_ICONS[kind]}</svg>`;
+    node.appendChild(document.createTextNode(text));
+    return node;
+  }
+  function statsRow() {
+    const items = [];
+    const num = value => (typeof value === 'number' && isFinite(value) ? value : null);
+    // the numbers of the moment; when "current" has none, the ones of this hour
+    const at = hourly && hourly.time ? hourly.time.findIndex(t => (t || '').slice(0, 13) === (weather.time || '').slice(0, 13)) : -1;
+    const of = name => num(weather[name]) !== null ? num(weather[name]) : (at >= 0 && hourly[name] ? num(hourly[name][at]) : null);
+    const wind = of('wind_speed_10m'), humidity = of('relative_humidity_2m'), pressure = of('pressure_msl');
+    const unit = { bg: 'м/с', en: 'm/s', de: 'm/s', it: 'm/s', es: 'm/s', fr: 'm/s', ro: 'm/s', nl: 'm/s' };
+    if (wind !== null) items.push(stat('wind', `${Math.round(wind)} ${pickText(unit)}`));
+    if (humidity !== null) items.push(stat('humidity', `${Math.round(humidity)}%`));
+    if (pressure !== null) items.push(stat('pressure', `${Math.round(pressure)} hPa`));
+    const clock = text => (typeof text === 'string' && text.length >= 16 ? text.slice(11, 16) : null);
+    const rise = daily && daily.sunrise ? clock(daily.sunrise[0]) : null;
+    const set = daily && daily.sunset ? clock(daily.sunset[0]) : null;
+    if (rise) items.push(stat('sunrise', rise));
+    if (set) items.push(stat('sunset', set));
+    if (!items.length) return null;
+    const row = document.createElement('div');
+    row.className = 'now-stats';
+    row.append(...items);
+    return row;
   }
 
   // The next 12 hours as a row that scrolls sideways; each hour opens the forecast of its day.
@@ -155,30 +241,120 @@
     daysBox.hidden = false;
   }
 
-  // A city search right on the home page: picking a place opens its forecast
+  // A city search right on the home page: picking a place opens its forecast. The owner's design
+  // (11 Dec 2026): a dark field with a gold edge, a magnifier, a "my location" button, and on focus
+  // (empty field) the popular places and the recently searched ones; typing shows the suggestions
   const searchBox = document.getElementById('homeSearch');
   if (searchBox && CitySearch.attach) {
+    const T = {
+      search: { en: 'Search a city or resort…', bg: 'Търси град или курорт…', de: 'Stadt oder Skigebiet suchen…', it: 'Cerca città o località…', es: 'Busca ciudad o estación…', fr: 'Chercher une ville, une station…', ro: 'Caută un oraș sau o stațiune…', nl: 'Zoek een stad of resort…' },
+      popular: { en: 'Popular places', bg: 'Популярни места', de: 'Beliebte Orte', it: 'Luoghi popolari', es: 'Lugares populares', fr: 'Lieux populaires', ro: 'Locuri populare', nl: 'Populaire plaatsen' },
+      recent: { en: 'Recently searched', bg: 'Последно търсени', de: 'Zuletzt gesucht', it: 'Cercati di recente', es: 'Buscados recientemente', fr: 'Recherches récentes', ro: 'Căutate recent', nl: 'Recent gezocht' },
+      locate: { en: 'My location', bg: 'Моето местоположение', de: 'Mein Standort', it: 'La mia posizione', es: 'Mi ubicación', fr: 'Ma position', ro: 'Locația mea', nl: 'Mijn locatie' },
+      noLocate: { en: 'Location is not available', bg: 'Местоположението не е достъпно', de: 'Standort nicht verfügbar', it: 'Posizione non disponibile', es: 'Ubicación no disponible', fr: 'Position indisponible', ro: 'Locația nu este disponibilă', nl: 'Locatie niet beschikbaar' }
+    };
+    const POPULAR = [
+      { name: { bg: 'София', en: 'Sofia' }, latitude: 42.6977, longitude: 23.3219 },
+      { name: { bg: 'Пловдив', en: 'Plovdiv' }, latitude: 42.1354, longitude: 24.7453 },
+      { name: { bg: 'Варна', en: 'Varna' }, latitude: 43.2141, longitude: 27.9147 },
+      { name: { bg: 'Банско', en: 'Bansko' }, latitude: 41.8383, longitude: 23.4885 }
+    ];
+    const svg = (cls, body) => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+    const field = document.createElement('div');
+    field.className = 'hs-field';
+    field.innerHTML = svg('hs-icon', '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>');
     const input = document.createElement('input');
     input.type = 'search';
     input.id = 'homeCity';
     input.enterKeyHint = 'search';
+    const locate = document.createElement('button');
+    locate.type = 'button';
+    locate.className = 'hs-locate';
+    locate.innerHTML = svg('', '<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>');
+    field.append(input, locate);
     const list = document.createElement('div');
     list.id = 'homeCitySuggestions';
+    const panel = document.createElement('div');
+    panel.className = 'hs-panel';
+    panel.hidden = true;
     const label = () => {
-      input.placeholder = pickText(searchText);
-      input.setAttribute('aria-label', pickText(searchText));
-      list.setAttribute('aria-label', pickText(searchText));
+      input.placeholder = pickText(T.search);
+      input.setAttribute('aria-label', pickText(T.search));
+      list.setAttribute('aria-label', pickText(T.search));
+      locate.title = pickText(T.locate);
+      locate.setAttribute('aria-label', pickText(T.locate));
     };
     label();
-    searchBox.append(input, list);
-    CitySearch.attach(input, list, {
-      destinations: false,
-      onSelect: place => {
-        CitySearch.saveLastPlace(place);
-        location.href = `${forecastPage}?${placeQuery(place)}`;
+    searchBox.append(field, list, panel);
+    const open = place => {
+      CitySearch.saveLastPlace(place);
+      location.href = `${forecastPage}?${placeQuery(place)}`;
+    };
+    CitySearch.attach(input, list, { destinations: false, onSelect: open });
+
+    function recent() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('recentPlaces'));
+        return Array.isArray(saved) ? saved.filter(p => p && p.name && isFinite(p.latitude) && isFinite(p.longitude)).slice(0, 3) : [];
+      } catch (e) { return []; }
+    }
+    function renderPanel() {
+      const lang = document.documentElement.lang;
+      const nodes = [element('hs-title', pickText(T.popular))];
+      const chips = document.createElement('div');
+      chips.className = 'hs-chips';
+      POPULAR.forEach(p => {
+        const name = lang === 'bg' ? p.name.bg : p.name.en;
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'hs-chip';
+        chip.textContent = name;
+        chip.addEventListener('click', () => open({ name, country: lang === 'bg' ? 'България' : 'Bulgaria', countryCode: 'BG', latitude: p.latitude, longitude: p.longitude }));
+        chips.appendChild(chip);
+      });
+      nodes.push(chips);
+      const last = recent();
+      if (last.length) {
+        nodes.push(element('hs-title', pickText(T.recent)));
+        last.forEach(p => {
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'hs-recent';
+          row.innerHTML = svg('hs-ricon', '<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4.5V9H8M12 8v4.5l3 2"/>');
+          row.appendChild(element('hs-rname', p.country ? `${p.name}, ${p.country}` : p.name));
+          row.insertAdjacentHTML('beforeend', svg('hs-rgo', '<path d="M17 17L7 7M7 13V7h6"/>'));
+          row.addEventListener('click', () => open(p));
+          nodes.push(row);
+        });
       }
+      panel.replaceChildren(...nodes);
+    }
+    const showPanel = () => {
+      if (input.value.trim()) { panel.hidden = true; return; }
+      renderPanel();
+      panel.hidden = false;
+      searchBox.classList.add('hs-open');
+    };
+    const hidePanel = () => { panel.hidden = true; searchBox.classList.remove('hs-open'); };
+    input.addEventListener('focus', showPanel);
+    input.addEventListener('input', showPanel);
+    input.addEventListener('keydown', event => { if (event.key === 'Escape') hidePanel(); });
+    document.addEventListener('pointerdown', event => { if (!searchBox.contains(event.target)) hidePanel(); });
+    // my location: the forecast page names the place from the coordinates
+    locate.addEventListener('click', () => {
+      if (!navigator.geolocation) { locate.title = pickText(T.noLocate); return; }
+      locate.classList.add('busy');
+      navigator.geolocation.getCurrentPosition(position => {
+        const params = new URLSearchParams({ lat: position.coords.latitude.toFixed(4), lon: position.coords.longitude.toFixed(4) });
+        location.href = `${forecastPage}?${params}`;
+      }, () => {
+        locate.classList.remove('busy');
+        locate.classList.add('error');
+        locate.title = pickText(T.noLocate);
+        locate.setAttribute('aria-label', pickText(T.noLocate));
+      }, { timeout: 10000, maximumAge: 600000 });
     });
-    document.addEventListener('change', event => { if (event.target && event.target.id === 'language') label(); });
+    document.addEventListener('change', event => { if (event.target && event.target.id === 'language') { label(); if (!panel.hidden) renderPanel(); } });
   }
 
   // NOAA's Kp of the last minutes, asked once per page: js/home-today.js reads the same promise
@@ -191,9 +367,9 @@
   async function load() {
     const place = CitySearch.startPlace();
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}` +
-      '&current=temperature_2m,apparent_temperature,weather_code' +
-      '&hourly=temperature_2m,weather_code,precipitation_probability,is_day' +
-      '&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=3&timezone=auto';
+      '&current=temperature_2m,apparent_temperature,weather_code,relative_humidity_2m,pressure_msl,wind_speed_10m&wind_speed_unit=ms' +
+      '&hourly=temperature_2m,weather_code,precipitation_probability,is_day,relative_humidity_2m,pressure_msl,wind_speed_10m' +
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&forecast_days=3&timezone=auto';
     try {
       // the same forecast as the other pages: the median of three models (/js/forecast-core.js)
       const [data, kpResponse] = await Promise.all([
