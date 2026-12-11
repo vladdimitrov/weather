@@ -163,3 +163,20 @@
 /* link to the rain radar under the "now" values (ui-extras.js) */
 /* the weather icon of the "now" block is the link to the rain radar (ui-extras.js) */
 .now-block .now-radar-icon { position: relative; display: inline-flex; text-decoration: none; cursor: pointer; }
+
+/* thin line icons beside the small labels (10 Dec 2026): stroke in the colour of the text */
+.ui-icon {
+  width: 1.15em; height: 1.15em; flex: none; vertical-align: -0.2em; margin-right: 0.35em;
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.now-block .now-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
+.now-block .now-meta .nm { display: inline-flex; align-items: center; white-space: nowrap; }
+.now-block .now-meta .ui-icon { opacity: 0.85; }
+.now-block .now-sun { margin-top: 2px !important; }
+.qd-share { display: inline-flex; align-items: center; justify-content: center; }
+button[onclick="window.print()"]::before {
+  content: ""; display: inline-block; width: 1.1em; height: 1.1em; margin-right: 0.4em; vertical-align: -0.2em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 9V3h10v6M7 17H4v-8h16v8h-3M7 13h10v8H7z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 9V3h10v6M7 17H4v-8h16v8h-3M7 13h10v8H7z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
