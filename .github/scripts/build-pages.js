@@ -221,9 +221,10 @@ const nearPasses = city => PASSES.map(pass => ({ pass, km: PLACES.distanceKm(cit
 function nearbySection({ lat, lon, url, country }, lang) {
   const T = TXT[lang];
   // an indexed page links only to pages indexed in its language; a noindex page keeps the nearest ones for its visitors
-  let { home, abroad } = PLACES.nearby(lat, lon, url, country, lang !== 'ro' && PLACES.isIndexed(url, lang) ? lang : null);
+  // Romanian: only the places that have a Romanian page, the nearest of them
+  let { home, abroad } = PLACES.nearby(lat, lon, url, country, lang !== 'ro' && PLACES.isIndexed(url, lang) ? lang : null,
+    lang === 'ro' ? place => I18N.RO_URLS.includes(place.url) : null);
   if (lang === 'ro') {
-    home = home.filter(({ place }) => I18N.RO_URLS.includes(place.url));
     if (!home.length) return '';
     return `
     <section class="info-card city-near">
@@ -436,9 +437,21 @@ ${scripts}</body>
 // The forecast build-forecast.js wrote into a city page stays when the page is written again
 // (the generators write a "Loading…" line), as long as the place is the same
 const FORECAST_BLOCK = /(<div class="city-forecast" id="cityForecast"[^>]*>\n)([\s\S]*?)(\n    <\/div>\n)/;
+// The snow table of the ski resorts: build-forecast.js fills its rows with the numbers of the day between
+// <!-- volatile --> marks; keep them while the table has the same places
+const SNOW_TBODY = /(<table class="kp-table region-table" data-mode="snow">[\s\S]*?)((?:<!-- volatile -->)?<tbody>[\s\S]*?<\/tbody>(?:<!-- \/volatile -->)?)/;
+const snowPlaces = tbody => [...tbody.matchAll(/<tr data-lat="[^"]+" data-lon="[^"]+" data-elevation="[^"]+"><td>[\s\S]*?<\/td>/g)].map(m => m[0]).join('|');
+function keepSnowTable(old, html) {
+  const before = old.match(SNOW_TBODY);
+  const after = html.match(SNOW_TBODY);
+  if (!before || !after || snowPlaces(before[2]) !== snowPlaces(after[2])) return html;
+  return html.replace(SNOW_TBODY, (m, head) => head + before[2]);
+}
+
 function keepForecast(file, html) {
   if (!fs.existsSync(file)) return html;
   const old = fs.readFileSync(file, 'utf8');
+  html = keepSnowTable(old, html);
   const before = old.match(FORECAST_BLOCK);
   const after = html.match(FORECAST_BLOCK);
   const language = text => (text.match(/<html lang="(\w+)"/) || [])[1];
@@ -519,6 +532,8 @@ function placeJson({ title, name, country, lat, lon, url, lang }) {
   return `  <script type="application/ld+json">\n${JSON.stringify(data, null, 2).replace(/^/gm, '  ').replace(/<\//g, '<\\/')}\n  </script>\n`;
 }
 
+// Pernik keeps the links of its page as they were (its 10-day page has a 28 % CTR: CLAUDE.md)
+const KEEP_OLD_LINKS = ['pernik'];
 function cityPage(city, lang) {
   const T = TXT[lang];
   const name = cityName(city, lang);
@@ -554,7 +569,7 @@ function cityPage(city, lang) {
     <div class="city-forecast" id="cityForecast" data-name="${name}" data-lat="${city.lat}" data-lon="${city.lon}" data-query="${params}" data-warn="${provinceOf(city.slug)}">
       <div class="kp-forecast city-now" id="cityNow"><p class="storm-loading">${T.loading}</p></div>
       <div class="kp-forecast" id="cityDays" hidden></div>
-    </div>${lang === 'bg' ? `
+    </div>${lang === 'bg' && !KEEP_OLD_LINKS.includes(city.slug) ? `
     <p class="city-actions city-more">
       <a class="btn" href="/vremeto/${city.slug}/10-dni/">Времето ${where} за 10 дни →</a>
       <a class="btn" href="/vremeto/${city.slug}/14-dni/">Времето ${where} за 14 дни →</a>
@@ -566,8 +581,9 @@ ${snowSection(city, lang)}${BG_SEA[city.slug] ? seaSection([[cityName(city, lang
     </section>
 ` : ''}
     <p class="city-actions">
-      <a class="btn" href="/weather/?${params}">${T.hourly}</a>${lang === 'bg' ? `
-${PLACES.weekendUrl(city.slug) ? `
+      <a class="btn" href="/weather/?${params}">${T.hourly}</a>${lang === 'bg' ? `${KEEP_OLD_LINKS.includes(city.slug) ? `
+      <a class="btn" href="/vremeto/${city.slug}/10-dni/">${BG_ONLY.tenDaysLink}</a>
+      <a class="btn" href="/vremeto/${city.slug}/14-dni/">${BG_ONLY.fourteenDaysLink}</a>` : ''}${PLACES.weekendUrl(city.slug) ? `
       <a class="btn" href="${PLACES.weekendUrl(city.slug)}">${BG_ONLY.weekendLink}</a>` : ''}${(REGION_OF[city.slug] || []).map(region => `
       <a class="btn" href="/vremeto/${region}/">${BG_ONLY.regionLinks[region]} →</a>`).join('')}${nearPasses(city).map(pass => `
       <a class="btn" href="/prohodi/${pass.slug}/">${I18N.esc(pass.title[0].toUpperCase() + pass.title.slice(1))} →</a>`).join('')}` : ''}
