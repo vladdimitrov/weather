@@ -38,6 +38,8 @@
       try { localStorage.setItem('selectedLanguage', 'en'); } catch (e) { /* storage blocked */ }
     })();
   </script>
+  <!-- phones: "Днес в България" and the chips wait until the page is read (css/home2.css), so they do not jump when the tiles arrive -->
+  <script>document.documentElement.classList.add('wait-parse');</script>
   <link rel="icon" href="/images/brand/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/images/brand/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="/images/favicon.ico" sizes="any" type="image/x-icon">
@@ -809,8 +811,10 @@
   <link rel="stylesheet" href="/css/theme.css?v=70">
   <link rel="stylesheet" href="/css/mobile.css?v=5">
   <link rel="stylesheet" href="/css/premium.css?v=7">
+  <link rel="preload" as="image" href="/images/home/hero-earth-m.webp" media="(max-width: 899px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/images/home/hero-earth.webp" media="(min-width: 900px)" fetchpriority="high">
   <link rel="stylesheet" href="/css/brand2.css?v=1">
-  <link rel="stylesheet" href="/css/home2.css?v=15">
+  <link rel="stylesheet" href="/css/home2.css?v=18">
 </head>
 <body style="font-family: 'Exo 2', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
@@ -857,6 +861,16 @@
       <a class="hx-big hx-moon" href="/en/luna/"><span class="hx-moonbox" aria-hidden="true"></span><span class="hx-t" data-nav="moon">Moon Calendar</span><span class="hx-s" data-today="moon"></span><span class="hx-go" aria-hidden="true">→</span></a>
       <a class="hx-big hx-ski" href="/en/kurorti/"><span class="hx-t" data-nav="resorts">Resorts</span><span class="hx-go" aria-hidden="true">→</span></a>
     </section>
+    <script>
+      // the tile pictures load after the page, near the screen (css: html:not(.tiles-in)); without IntersectionObserver at once
+      (function () {
+        var box = document.currentScript.previousElementSibling, root = document.documentElement;
+        if (!('IntersectionObserver' in window) || !box) { root.classList.add('tiles-in'); return; }
+        var io = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { root.classList.add('tiles-in'); io.disconnect(); } }, { rootMargin: '0px 0px 400px 0px' });
+        // after the page has loaded, so they never compete with the banner picture (LCP)
+        if (document.readyState === 'complete') io.observe(box); else addEventListener('load', function () { io.observe(box); });
+      })();
+    </script>
     <section class="hx-small" aria-label="More">
       <a class="hx-sm hx-holidays" href="/en/holliday_calendar/"><span class="hx-ic" aria-hidden="true"></span><span data-nav="holidays">Holiday Calendar</span><span class="hx-go" aria-hidden="true">→</span></a>
     </section>
@@ -1334,5 +1348,6 @@
       new MutationObserver(gild).observe(el, { childList: true, characterData: true, subtree: true });
     })();
   </script>
+<script>document.documentElement.classList.remove('wait-parse');</script>
 </body>
 </html>

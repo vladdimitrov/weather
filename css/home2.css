@@ -327,7 +327,7 @@ html.home2 .hero-section::before { border-radius: inherit; }
   html.home2 .hero-title { font-size: 0.72rem !important; }
 }
 @media (max-width: 899px) {
-  html.home2 .hero-section { min-height: 0 !important; }
+  html.home2 .hero-section { min-height: 214px !important; }
   html.home2 .hero-tagline-sub { font-size: 0.86rem !important; white-space: nowrap; }
 }
 @media (max-width: 899px) { html.home2 .hs-chips { flex-wrap: wrap; overflow: visible; } html.home2 .hs-chip { padding: 6px 11px; font-size: 0.9rem; } }
@@ -355,3 +355,13 @@ html.home2 .hx-holidays > span:not(.hx-go):not(.hx-ic) { text-shadow: 0 1px 8px 
 html.home2 .hx-holidays .hx-ic { display: none; }
 @media (max-width: 360px) { html.home2 .hero-tagline-sub { white-space: normal !important; } }
 @media (max-width: 360px) { html.home2 .hx-today-head { flex-wrap: wrap; gap: 4px 10px; } html.home2 .hx-today-head h2 { font-size: 1.1rem !important; } }
+/* the search field is written by js/home-weather.js: keep its room from the first paint, so the banner (the largest
+   picture, LCP) does not grow when the script runs (Lighthouse 11 Dec 2026: LCP 3.1 s from that growth) */
+html.home2 .home-search { min-height: 56px; }
+/* the tile pictures load only near the screen (html.tiles-in, set by the small script after the tiles): on a slow phone
+   they no longer share the network with the banner (Lighthouse 11 Dec 2026) */
+html.home2:not(.tiles-in) :is(.hx-big, .hx-sm)::before { background-image: none !important; }
+/* phones: the first frame can be painted before the tiles are read, with "Днес в България" and the chips (earlier in the
+   HTML) still above their place; they show once the page is read (the class is removed at the end of index.html), below the
+   first screen, so nothing jumps (Lighthouse 11 Dec 2026: CLS 0.13) */
+@media (max-width: 899px) { html.home2.wait-parse :is(.hx-today, .hx-chips) { display: none !important; } }

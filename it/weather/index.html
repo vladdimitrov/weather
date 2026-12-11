@@ -85,8 +85,10 @@
   <link rel="stylesheet" href="/weather/css/hourly-mobile.css?v=9">
   <link rel="stylesheet" href="/weather/css/ui-extras.css?v=11">
   <link rel="stylesheet" href="/css/premium.css?v=7">
+  <link rel="preload" as="image" href="/images/home/hero-earth-m.webp" media="(max-width: 899px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/images/home/hero-earth.webp" media="(min-width: 900px)" fetchpriority="high">
   <link rel="stylesheet" href="/css/brand2.css?v=1">
-  <link rel="stylesheet" href="/css/weather2.css?v=1">
+  <link rel="stylesheet" href="/css/weather2.css?v=2">
   <style>
     /* the place line under the form: bigger and easier to read */
     html body .form-container .form-summary { font-size: 1.5rem; padding: 16px 20px; min-height: 62px; }
@@ -210,6 +212,16 @@
       <a class="wx-tile wx-moon" href="/it/luna/"><span class="wx-t" data-nav="moon">Calendario lunare</span><span class="wx-go" aria-hidden="true">→</span></a>
       <a class="wx-tile wx-ski" href="/it/kurorti/"><span class="wx-t" data-nav="resorts">Località</span><span class="wx-go" aria-hidden="true">→</span></a>
     </section>
+    <script>
+      // the tile pictures load after the page, near the screen (css: html:not(.tiles-in)); without IntersectionObserver at once
+      (function () {
+        var box = document.currentScript.previousElementSibling, root = document.documentElement;
+        if (!('IntersectionObserver' in window) || !box) { root.classList.add('tiles-in'); return; }
+        var io = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { root.classList.add('tiles-in'); io.disconnect(); } }, { rootMargin: '0px 0px 400px 0px' });
+        // after the page has loaded, so they never compete with the banner picture (LCP)
+        if (document.readyState === 'complete') io.observe(box); else addEventListener('load', function () { io.observe(box); });
+      })();
+    </script>
 
     <!-- the cities of the list in .github/scripts/build-pages.js; translated by build-main.js -->
     <section class="home-cities weather-cities">
