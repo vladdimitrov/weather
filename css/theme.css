@@ -958,6 +958,9 @@ h1,
 .storm-updated a { color: var(--gold); }
 
 .city-now .now-icon { font-size: 2.2rem; }
+/* "Сега" above the weather now: bigger, easier to read (owner, 11 Dec 2026) */
+.city-now h2 { font-size: 1.3rem; }
+@media (min-width: 900px) { .city-now h2 { font-size: 1.5rem; } }
 
 .city-days {
   display: grid;
