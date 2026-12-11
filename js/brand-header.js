@@ -18,6 +18,14 @@
       var box = header.querySelector('.nav-links');
       ['/', '/weather/', '/luna/', '/magnitni-buri/', '/kurorti/', '/maps/', '/praznici/'].forEach(function (h) { var a = box && box.querySelector('a[href="' + h + '"]'); if (a) box.appendChild(a); });
     }
+    // the gold frame: the section of this page (storms, Moon...); on the home page the resorts, as in the mock-up
+    var links = [].slice.call(header.querySelectorAll('.nav-links .nav-link')), path = location.pathname;
+    var current = links.filter(function (a) { var h = a.pathname || ''; return h.length > 4 && path.indexOf(h) === 0; })
+      .sort(function (a, b) { return b.pathname.length - a.pathname.length; })[0];
+    // (a section's own hub has no link to itself: then nothing is framed; the resorts only on the home page)
+    var home = /^\/([a-z]{2}\/)?$/.test(path);
+    var gold = current || (home && links.filter(function (a) { return a.dataset.nav === 'resorts' || /\/(kurorti|stations|statiuni)\/$/.test(a.getAttribute('href') || ''); })[0]);
+    if (gold) gold.classList.add('nb-gold');
     return true;
   }
   if (!dress()) new MutationObserver(function (_, observer) { if (dress()) observer.disconnect(); }).observe(document.documentElement, { childList: true, subtree: true });
