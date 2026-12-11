@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bg" class="premium home2">
+<html lang="bg" class="premium home2 brand2">
 <head>
 <meta name="msvalidate.01" content="574A7359CD9ED93D1C74E1864FAC2BD6" />
   <script src="/cookie-consent.js" defer></script>
@@ -814,7 +814,8 @@
   <link rel="stylesheet" href="/css/theme.css?v=70">
   <link rel="stylesheet" href="/css/mobile.css?v=5">
   <link rel="stylesheet" href="/css/premium.css?v=7">
-  <link rel="stylesheet" href="/css/home2.css?v=13">
+  <link rel="stylesheet" href="/css/brand2.css?v=1">
+  <link rel="stylesheet" href="/css/home2.css?v=15">
 </head>
 <body style="font-family: 'Exo 2', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
@@ -1397,41 +1398,7 @@
 </script>
 
 
-  <script>
-    // new brand header (preview): the tagline under the name and a search button that opens the search box of the page
-    (function () {
-      function dress() {
-        var header = document.querySelector('.nav-header');
-        var brand = header && header.querySelector('.nav-brand');
-        if (!brand || brand.querySelector('.nb-tag')) return !!brand;
-        var tag = document.createElement('span');
-        tag.className = 'nb-tag';
-        tag.textContent = (document.getElementById('brand-tag') || {}).textContent || 'Метео · Небе · Земя';
-        brand.appendChild(tag);
-        var search = document.createElement('button');
-        search.type = 'button';
-        search.className = 'nav-search';
-        search.setAttribute('aria-label', 'Search');
-        search.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>';
-        search.addEventListener('click', function () {
-          var input = document.getElementById('homeCity');
-          if (input) { input.scrollIntoView({ block: 'center', behavior: 'smooth' }); input.focus({ preventScroll: true }); }
-        });
-        if (document.documentElement.lang === 'bg') {
-          var short = { '/weather/': 'Времето', '/luna/': 'Луна', '/magnitni-buri/': 'Магнитни бури', '/kurorti/': 'Курорти', '/maps/': 'Карти', '/praznici/': 'Празници' };
-          header.querySelectorAll('.nav-links .nav-link').forEach(function (a) { var t = short[a.getAttribute('href')]; if (t) a.textContent = t; });
-          var order = ['/weather/', '/luna/', '/magnitni-buri/', '/kurorti/', '/maps/', '/praznici/'], box = header.querySelector('.nav-links');
-          order.forEach(function (h) { var a = box.querySelector('a[href="' + h + '"]'); if (a) box.appendChild(a); });
-        }
-        var toggle = header.querySelector('.nav-menu-toggle');
-        var links = header.querySelector('.nav-links');
-        if (toggle && toggle.parentNode === header) header.insertBefore(search, toggle);
-        else if (links) header.insertBefore(search, links.nextSibling);
-        return true;
-      }
-      if (!dress()) new MutationObserver(function (_, observer) { if (dress()) observer.disconnect(); }).observe(document.documentElement, { childList: true, subtree: true });
-    })();
-  </script>
+  <script src="/js/brand-header.js?v=1"></script>
 
   <script>
     // a lit Moon as the picture of the Moon calendar tile (the phase is written under the title from the real state)

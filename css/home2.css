@@ -12,43 +12,9 @@ html.home2 {
   --h2-glow: 0 0 0 1.5px rgba(240, 205, 112, 0.95), 0 0 26px rgba(234, 199, 107, 0.5), 0 0 60px rgba(234, 199, 107, 0.18), inset 0 0 18px rgba(234, 199, 107, 0.14);
 }
 html.home2 body { background: #050d22 !important; }
-html.home2 { --header-height: 64px; }
-@media (min-width: 769px) { html.home2 { --header-height: 68px; } }
 html.home2 #main-content { max-width: 1120px; margin-inline: auto !important; padding-inline: 14px; }
 
-/* ---------- header ---------- */
-html.home2 .nav-header { background: rgba(6, 15, 36, 0.9) !important; border-bottom: 1px solid var(--h2-edge) !important; }
-html.home2 .nav-brand { font-size: 0 !important; display: inline-grid !important; grid-template-columns: auto auto; column-gap: 9px; align-items: center; text-shadow: none !important; line-height: 1 !important; max-width: none !important; overflow: visible !important; }
-html.home2 .nav-brand::before { content: ""; grid-column: 1; grid-row: 1 / 3; width: 46px; height: 40px; background: url(/images/brand/wp-mark.svg) center / contain no-repeat; }
-html.home2 .nav-brand::after { content: "WeatherPulse"; grid-column: 2; grid-row: 1; align-self: end; font: 600 20px/1 'Inter', 'Exo 2', sans-serif; letter-spacing: -0.01em; background: linear-gradient(90deg, #fff 0 58%, var(--h2-gold) 58% 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-html.home2 .nav-brand .nb-tag { grid-column: 2; grid-row: 2; align-self: start; font: 500 8.500px/1 'Inter', sans-serif; letter-spacing: 0.24em; text-transform: uppercase; color: var(--h2-soft); margin-top: 4px; white-space: nowrap; }
-html.home2 .nav-menu-toggle { border-color: rgba(234, 199, 107, 0.7) !important; background: rgba(14, 79, 168, 0.18) !important; border-radius: 12px !important; color: var(--h2-gold) !important; }
-html.home2 .nav-menu-icon, html.home2 .nav-menu-icon::before, html.home2 .nav-menu-icon::after { background-color: var(--h2-gold) !important; }
-html.home2 .nav-search { display: none; }
-html.home2 .nav-search { width: 44px; height: 44px; margin-left: auto; margin-right: 8px; border-radius: 12px; border: 1px solid var(--h2-edge); background: rgba(255, 255, 255, 0.05); color: var(--h2-ink); align-items: center; justify-content: center; cursor: pointer; }
-@media (max-width: 768px) { html.home2 .nav-search { display: inline-flex; } html.home2 .nav-header .nav-brand { flex: 0 1 auto; } }
-html.nav-compact.home2 .nav-search { display: inline-flex; }
-
-@media (min-width: 769px) {
-  html.home2:not(.nav-compact) .nav-header { display: flex !important; align-items: center; gap: 14px; padding: 0 22px !important; min-height: 68px; }
-  html.home2:not(.nav-compact) .nav-header .nav-links { display: flex !important; flex: 1; justify-content: center; gap: 4px !important; }
-  html.home2:not(.nav-compact) .nav-header .nav-link { padding: 8px 10px !important; border-radius: 999px !important; font-size: 0.9rem !important; color: var(--h2-ink) !important; white-space: nowrap; }
-  html.home2:not(.nav-compact) .nav-header .nav-link[href="/kurorti/"] { border: 1px solid rgba(234, 199, 107, 0.85) !important; box-shadow: 0 0 14px rgba(234, 199, 107, 0.3) !important; color: var(--h2-gold) !important; }
-  html.home2:not(.nav-compact) .nav-header .nav-link:hover { background: rgba(255, 255, 255, 0.07) !important; }
-  html.home2:not(.nav-compact) .nav-search { display: inline-flex; margin: 0; }
-}
-
-@media (min-width: 769px) {
-  html.home2:not(.nav-compact) .header-selectors { gap: 6px !important; }
-  html.home2:not(.nav-compact) .header-selectors .form-group.background, html.home2:not(.nav-compact) .header-selectors .form-group.units { display: none !important; }
-  html.home2:not(.nav-compact) .nav-header .nav-links { order: 1; }
-  html.home2:not(.nav-compact) .nav-search { order: 2; }
-  html.home2:not(.nav-compact) .header-selectors { order: 3; }
-  html.home2:not(.nav-compact) .nav-share { order: 4; }
-  html.home2:not(.nav-compact) .header-selectors .form-group { width: 118px !important; min-width: 0 !important; flex: none !important; }
-  html.home2:not(.nav-compact) .header-selectors select { width: 100% !important; padding-inline: 8px !important; font-size: 0.85rem !important; }
-  html.home2:not(.nav-compact) .nav-header .nav-links { flex-wrap: nowrap !important; }
-}
+/* the header: css/brand2.css (shared with /weather/) */
 
 /* ---------- hero ---------- */
 html.home2 .hero-section {
@@ -201,7 +167,7 @@ html.home2 .hx-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap
 html.home2 .hx-chips .today-chip { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px !important; border-radius: 16px !important; background: var(--h2-glass) !important; border: 1px solid var(--h2-edge) !important; text-decoration: none; min-width: 0; }
 html.home2 .hx-chips .tc-label { font-size: 0.74rem; color: var(--h2-muted) !important; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600 !important; }
 html.home2 .hx-chips .tc-value { font-size: 0.92rem; line-height: 1.25; color: var(--h2-ink) !important; }
-html.home2 .nav-brand, html.home2 .nav-brand:hover { text-decoration: none !important; }
+
 html.home2 .hx-moonbox::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(210, 220, 245, 0.28), rgba(120, 140, 190, 0.12) 60%, rgba(120, 140, 190, 0.06)); box-shadow: 0 0 30px rgba(170, 190, 240, 0.25); }
 html.home2 .hx-moonbox svg { position: relative; }
 @media (max-width: 600px) { html.home2 .hx-moonbox { width: 62px; height: 62px; top: 12px; left: 12px; } }
@@ -387,3 +353,5 @@ html.home2 .hx-holidays::before { content: ""; position: absolute; inset: 0; z-i
 html.home2 .hx-holidays::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(3, 12, 34, 0.78), rgba(3, 12, 34, 0.2) 70%); }
 html.home2 .hx-holidays > span:not(.hx-go):not(.hx-ic) { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
 html.home2 .hx-holidays .hx-ic { display: none; }
+@media (max-width: 360px) { html.home2 .hero-tagline-sub { white-space: normal !important; } }
+@media (max-width: 360px) { html.home2 .hx-today-head { flex-wrap: wrap; gap: 4px 10px; } html.home2 .hx-today-head h2 { font-size: 1.1rem !important; } }

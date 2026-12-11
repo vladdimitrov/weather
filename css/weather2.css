@@ -1,0 +1,96 @@
+/* /weather/ in the look of the new home page (preview, 11 Dec 2026, owner): night blue, glass cards with a thin edge,
+   champagne gold only on the selected item, the dark search field with the gold edge. Scoped to html.wx2; the header is
+   css/brand2.css. Loaded after premium.css, so its rules win at the same strength. */
+html.wx2 {
+  --h2-glass: linear-gradient(160deg, rgba(44, 90, 170, 0.42), rgba(9, 24, 58, 0.72));
+  --h2-muted: rgba(190, 205, 232, 0.66);
+  --h2-glow: 0 0 0 1.5px rgba(240, 205, 112, 0.95), 0 0 22px rgba(234, 199, 107, 0.35), inset 0 0 14px rgba(234, 199, 107, 0.1);
+}
+html.wx2, html.wx2 body { background: #050d22 !important; }
+html.wx2 body { background-image: radial-gradient(ellipse 90% 520px at 50% 0%, rgba(30, 70, 150, 0.45), transparent 70%) !important; background-attachment: scroll !important; }
+html.wx2 #main-content { max-width: 1120px; margin-inline: auto !important; }
+
+/* title */
+html.wx2 #main-content > h1 { color: #fff !important; font-weight: 600 !important; letter-spacing: -0.01em; text-shadow: none !important; }
+html.wx2 .storms-link { color: var(--h2-soft) !important; }
+html.wx2 .storms-link:hover { color: var(--h2-gold) !important; }
+
+/* the search line: the dark field with the gold edge of the home page */
+html.wx2 .weather-form .form-summary {
+  min-height: 54px; border-radius: 16px !important;
+  background: rgba(10, 24, 56, 0.82) !important; border: 1px solid rgba(234, 199, 107, 0.65) !important;
+  box-shadow: 0 8px 26px rgba(0, 10, 40, 0.4) !important;
+}
+html.wx2 .weather-form .form-summary:hover, html.wx2 .weather-form .form-summary:focus-visible { background: rgba(14, 32, 72, 0.9) !important; border-color: var(--h2-gold) !important; box-shadow: 0 0 18px rgba(234, 199, 107, 0.3) !important; }
+html.wx2 .weather-form .form-summary .fs-icon { color: var(--h2-gold); }
+html.wx2 .weather-form .form-summary .fs-text { color: var(--h2-muted) !important; }
+html.wx2 .weather-form.searching #city {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EAC76B' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") no-repeat 0.9em center / 1.2em, rgba(10, 24, 56, 0.92) !important;
+  color: var(--h2-ink) !important; border: 1px solid var(--h2-gold) !important; border-radius: 16px !important;
+  box-shadow: 0 0 18px rgba(234, 199, 107, 0.3) !important;
+}
+html.wx2 .weather-form.searching #city::placeholder { color: var(--h2-muted) !important; }
+html.wx2 #citySuggestions { background: #071530 !important; border: 1px solid var(--h2-edge) !important; border-radius: 14px !important; }
+
+/* the local time line: no box of its own */
+html.wx2 .info-display #local-time { background: none !important; border: 0 !important; box-shadow: none !important; color: var(--h2-muted) !important; font-size: 0.95rem !important; }
+
+/* glass cards with a thin edge */
+html.wx2 #nowBlock,
+html.wx2 #dayCards .day-card,
+html.wx2 #dayCards .day-skel,
+html.wx2 #hourlyTableBlock .table-container,
+html.wx2 .model-compare {
+  background: var(--h2-glass) !important; border: 1px solid var(--h2-edge) !important;
+  box-shadow: 0 8px 26px rgba(0, 10, 40, 0.35) !important;
+}
+html.wx2 #nowBlock { border-radius: 22px !important; background: var(--h2-glass), radial-gradient(ellipse at 100% 0%, rgba(120, 170, 255, 0.18), transparent 60%) !important; }
+html.wx2 #nowBlock .now-place { color: var(--h2-ink) !important; font-weight: 600 !important; }
+html.wx2 #nowBlock .now-temp { color: #fff !important; }
+html.wx2 #nowBlock .now-desc { color: var(--h2-ink) !important; }
+html.wx2 #nowBlock .now-meta { color: var(--h2-soft) !important; }
+html.wx2 #dayCards .day-card { border-radius: 18px !important; }
+html.wx2 #dayCards .day-card:hover { border-color: rgba(234, 199, 107, 0.6) !important; background: var(--h2-glass) !important; }
+html.wx2 #dayCards .day-card:first-child { box-shadow: var(--h2-glow) !important; border-color: transparent !important; }
+html.wx2 #dayCards .dc-range i { background: linear-gradient(90deg, #6fb7ff, var(--h2-gold)) !important; }
+html.wx2 #dayCards .day-card [class*="hourly"] { border-color: rgba(234, 199, 107, 0.55) !important; color: var(--h2-gold) !important; }
+
+/* 3 / 7 / 14 days: gold on the selected one, like "Сега" and "Днес" on the home page */
+html.wx2 .quick-days { background: var(--h2-glass) !important; border: 1px solid var(--h2-edge); border-radius: 16px !important; padding: 5px !important; }
+html.wx2 .quick-days button { color: var(--h2-soft) !important; }
+html.wx2 .quick-days button:hover { color: #fff !important; }
+html.wx2 .quick-days button[aria-pressed="true"] { background: rgba(234, 199, 107, 0.1) !important; color: var(--h2-gold) !important; box-shadow: var(--h2-glow) !important; }
+html.wx2 .quick-days .qd-share { color: var(--h2-gold) !important; }
+
+/* pills and buttons: the thin edge, gold on hover */
+html.wx2 .recent-place, html.wx2 .city-links a, html.wx2 .btn { background: rgba(20, 45, 100, 0.35) !important; border-color: var(--h2-edge) !important; }
+html.wx2 .recent-place:hover, html.wx2 .city-links a:hover, html.wx2 .btn:hover { border-color: rgba(234, 199, 107, 0.6) !important; color: #fff !important; }
+
+/* the page puts the focus on the header when it loads (keyboard users start there): no gold outline under it */
+html.wx2 .nav-header:focus { outline: none !important; }
+
+/* the pictures of the home page: the Earth behind the title and the search, the three entry tiles under the forecast */
+html.wx2 #main-content { position: relative; isolation: isolate; }
+html.wx2 #main-content::before {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -8px; height: 174px; border-radius: 26px;
+  border: 1px solid var(--h2-edge); pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 13, 34, 0.5), rgba(5, 13, 34, 0.35) 55%, rgba(5, 13, 34, 0.6)), url(/images/home/hero-earth-m.webp) 70% 40% / cover no-repeat, #061834;
+}
+@media (min-width: 900px) { html.wx2 #main-content::before { height: 190px; background-image: radial-gradient(ellipse 46% 60% at 50% 38%, rgba(5, 13, 34, 0.62), transparent 75%), linear-gradient(180deg, rgba(5, 13, 34, 0.3), rgba(5, 13, 34, 0.5)), url(/images/home/hero-earth.webp); background-position: 0 0, 0 0, 50% 45%; } }
+html.wx2 .wx-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 980px; margin: 10px auto 10px; }
+html.wx2 .wx-tile { position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: flex-end; min-height: 150px; padding: 14px 14px 38px; border-radius: 20px; border: 1px solid var(--h2-edge); color: #fff; text-decoration: none; box-shadow: 0 8px 26px rgba(0, 10, 40, 0.4); transition: transform .2s, box-shadow .2s; }
+html.wx2 .wx-tile:hover { transform: translateY(-2px); box-shadow: var(--h2-glow); }
+html.wx2 .wx-tile::before { content: ""; position: absolute; inset: 0; z-index: -2; background: center / cover no-repeat #06142e; }
+html.wx2 .wx-tile::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 38%, rgba(3, 10, 30, 0.85)); }
+html.wx2 .wx-storm::before { background-image: url(/images/home/tile-aurora.webp); }
+html.wx2 .wx-moon::before { background-image: url(/images/home/tile-moon.webp); background-position: 16% 22%; }
+html.wx2 .wx-ski::before { background-image: url(/images/home/tile-ski.webp); background-position: 72% 60%; }
+html.wx2 .wx-t { font-size: 1.25rem; font-weight: 600; line-height: 1.2; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6); }
+html.wx2 .wx-go { position: absolute; right: 14px; bottom: 10px; color: var(--h2-gold); font-size: 1.3rem; }
+@media (max-width: 600px) { html.wx2 .wx-tile { min-height: 140px; padding: 12px 10px 34px; } html.wx2 .wx-t { font-size: 1rem; } html.wx2 .wx-moon::before { background-position: 14% 8%; } }
+/* inside the picture: the search keeps a gutter from its edge, the links stay readable over the bright sunrise */
+html.wx2 #main-content > h1, html.wx2 .title-link { position: relative; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75) !important; }
+html.wx2 .storms-link { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85); }
+html.wx2 .weather-form.collapsed, html.wx2 .weather-form.searching { margin-inline: 12px !important; }
+@media (min-width: 900px) { html.wx2 .weather-form.collapsed, html.wx2 .weather-form.searching { margin-inline: auto !important; } }
+html.wx2 .info-display { background: none !important; border: 0 !important; box-shadow: none !important; }
