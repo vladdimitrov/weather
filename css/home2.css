@@ -365,3 +365,25 @@ html.home2 .hero-section::before { border-radius: inherit; }
   html.home2 .hero-tagline-sub { font-size: 0.86rem !important; white-space: nowrap; }
 }
 @media (max-width: 899px) { html.home2 .hs-chips { flex-wrap: wrap; overflow: visible; } html.home2 .hs-chip { padding: 6px 11px; font-size: 0.9rem; } }
+
+/* waiting for the data: the pulse line in the room of the "now" card and of the 3 days (theme.css binds it to the
+   card inside the hero, the old layout); champagne gold like the rest of the preview, stops after ~25 s */
+html.home2 #nowCard[hidden], html.home2 .hx-today #nowDays[hidden] { position: relative; }
+html.home2 #nowCard[hidden], html.home2 #nowHours[hidden] { visibility: visible !important; pointer-events: none; }
+html.home2 .hx-today #nowDays[hidden] { display: block !important; visibility: hidden; min-height: 94px; }
+html.home2 #nowCard[hidden]::before, html.home2 .hx-today #nowDays[hidden]::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: min(300px, 80%); height: 64px; transform: translate(-50%, -50%);
+  visibility: visible; pointer-events: none;
+  background: linear-gradient(90deg, rgba(234, 199, 107, 0.35) 0 34%, #eac76b 45%, #fff6dc 50%, rgba(234, 199, 107, 0.35) 56% 100%) 0 0 / 200% 100%;
+  -webkit-mask: var(--wp-pulse-line) center / 100% 100% no-repeat; mask: var(--wp-pulse-line) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 6px rgba(234, 199, 107, 0.5));
+  animation: wpPulseRun 1.6s linear 15, wpPulseEnd 0.6s ease 24s forwards;
+}
+@media (prefers-reduced-motion: reduce) { html.home2 #nowCard[hidden]::before, html.home2 .hx-today #nowDays[hidden]::before { animation: none; } }
+
+/* the holidays tile: the photo of the calendar (~22 KB) */
+html.home2 .hx-holidays { overflow: hidden; isolation: isolate; }
+html.home2 .hx-holidays::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url(/images/home/tile-holidays.webp) 72% 50% / cover no-repeat; }
+html.home2 .hx-holidays::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(3, 12, 34, 0.78), rgba(3, 12, 34, 0.2) 70%); }
+html.home2 .hx-holidays > span:not(.hx-go):not(.hx-ic) { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
+html.home2 .hx-holidays .hx-ic { display: none; }
