@@ -96,3 +96,7 @@ html.wx2 .weather-form.collapsed, html.wx2 .weather-form.searching { margin-inli
 html.wx2 .info-display { background: none !important; border: 0 !important; box-shadow: none !important; }
 /* the tile pictures load only near the screen (html.tiles-in, set by the small script after the tiles) */
 html.wx2:not(.tiles-in) .wx-tile::before { background-image: none !important; }
+
+/* "Сега в София": bigger, easier to read (owner, 11 Dec 2026) */
+html.wx2 #nowBlock .now-place { font-size: 1.3rem !important; letter-spacing: 0; }
+@media (min-width: 900px) { html.wx2 #nowBlock .now-place { font-size: 1.6rem !important; } }

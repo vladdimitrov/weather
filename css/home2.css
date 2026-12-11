@@ -365,3 +365,7 @@ html.home2:not(.tiles-in) :is(.hx-big, .hx-sm)::before { background-image: none 
    HTML) still above their place; they show once the page is read (the class is removed at the end of index.html), below the
    first screen, so nothing jumps (Lighthouse 11 Dec 2026: CLS 0.13) */
 @media (max-width: 899px) { html.home2.wait-parse :is(.hx-today, .hx-chips) { display: none !important; } }
+/* the place of the "now" card: bigger, easier to read (owner, 11 Dec 2026) */
+html.home2 .now-card .now-place { font-size: 1.3rem !important; }
+html.home2 .now-card .now-place::before { width: 22px; height: 24px; }
+@media (min-width: 900px) { html.home2 .now-card .now-place { font-size: 1.55rem !important; } }
