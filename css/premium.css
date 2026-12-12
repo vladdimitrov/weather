@@ -592,3 +592,20 @@ html.premium .moon-next-card strong { grid-area: name; font-weight: 500; }
 html.premium .moon-next-card span:nth-of-type(1) { grid-area: date; color: var(--pm-muted) !important; font-size: 0.85rem; }
 html.premium .moon-next-card span:nth-of-type(2) { grid-area: time; color: var(--pm-muted) !important; font-size: 0.85rem; }
 html.premium .moon-next-card em { grid-area: when; margin: 0 !important; color: var(--pm-soft) !important; font-weight: 400 !important; font-size: 0.85rem; text-align: right; }
+
+/* pages that took the premium look on 12 Dec 2026 (ski resorts, 10-/14-day pages, /nebeto/, /praznici/):
+   the introduction outside a card keeps a margin from the screen edge */
+html.premium .container > p.storm-intro:not([data-i18n="intro"]) {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+  line-height: 1.55;
+}
+/* wide tables scroll sideways on phones instead of squeezing their columns into tall rows */
+@media (max-width: 640px) {
+  html.premium .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  html.premium .table-scroll > table.sky-table { min-width: 640px; }
+  html.premium table.holiday-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}

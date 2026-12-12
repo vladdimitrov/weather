@@ -81,6 +81,7 @@ function resortsPage(lang) {
     url: '/kurorti/',
     lang,
     multi: true,
+    premium: true,
     title: T.title,
     description: T.description,
     jsonLd: breadcrumbs(lang, [['Weather Pulse', '/'], [T.h1, '/kurorti/']]),
@@ -169,6 +170,8 @@ function forecastPage(city, kind) {
   return page({
     ...ONLY_BG,
     url,
+    // premium look (12 Dec 2026, owner): the 10-/14-day pages (not Pernik's) and the weekend pages of the ski resorts
+    premium: kind === 'weekend' ? isSki : !KEEP_TEXT.includes(city.slug),
     title: T.title(city.name, isSki),
     description: T.description(city.name, isSki),
     jsonLd: breadcrumbs('bg', [['Weather Pulse', '/'], [TXT.bg.hubName, '/vremeto/'], [TXT.bg.cityName(TXT.bg.where(city.name)), `/vremeto/${city.slug}/`], [T.h1(city.name), url]]) +
@@ -348,6 +351,7 @@ ${ranking(0, 'low', -1)}
   return page({
     ...ONLY_BG,
     url,
+    premium: slug === 'snyag-kurorti',
     title: R.title,
     description: R.description,
     jsonLd: breadcrumbs('bg', [['Weather Pulse', '/'], [TXT.bg.hubName, '/vremeto/'], [R.h1, url]]),

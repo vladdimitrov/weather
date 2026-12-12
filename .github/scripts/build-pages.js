@@ -330,7 +330,8 @@ const NAV_EN = I18N.NAV.en;
 // head: extra lines for the <head>, after the site stylesheets (a stylesheet of one page family)
 // image: the share image of the page (1200x630), default /images/og-image.png
 // langs: the languages in which the page exists (default: all five; ['bg'] for Bulgarian-only pages)
-// premium: the premium look (html.premium, css/premium.css, Inter 200): home, /weather/, storms, Moon
+// premium: the premium look (html.premium, css/premium.css, Inter 200): home, /weather/, storms, Moon,
+// air quality, the ski resorts, the 10-/14-day pages, /nebeto/ and /praznici/ (CLAUDE.md)
 function page({ url, title, description, body, scripts = '', jsonLd = '', head = '', image = '/images/og-image.png', lang = 'bg', multi = false, base = 'bg', langs = I18N.langsFor(url), indexed = langs, premium = false }) {
   const fixed = multi || lang === 'en';
   const NAV = I18N.NAV[lang];
@@ -557,6 +558,8 @@ function cityPage(city, lang) {
     lang,
     multi: true,
     indexed: PLACES.bgIndexed(city.slug),
+    // the ski resorts have the premium look (12 Dec 2026, owner); the other city pages not yet
+    premium: !!SKI_POINTS[city.slug],
     // page() adds " | Weather Pulse" (when the title is short enough)
     title: SKI_POINTS[city.slug] ? T.skiTitle(where) : SEA_RESORT(city.slug) ? T.seaTitle(where) : T.title(where),
     description: SKI_POINTS[city.slug] ? ((T.skiDescriptionOf || {})[city.slug] || T.skiDescription(where)) : SEA_RESORT(city.slug) ? T.seaDescription(where) : T.description(where),
@@ -825,6 +828,7 @@ ${holidayRows(daysOff(data[i], year), year, lang)}
     url: '/praznici/',
     lang,
     multi: true,
+    premium: true,
     title: T.holidaysTitle(years[0], years[1], easterText(nextEaster)),
     description: T.holidaysDescription(years[0], years[1], easter.map(easterText).join(' ' + ({ en: 'and', de: 'und', it: 'e', es: 'y', fr: 'et', nl: 'en' })[lang] + ' ')),
     body: `    <h1>${T.holidaysH1(years[0], years[1])}</h1>
