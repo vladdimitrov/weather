@@ -14,6 +14,7 @@
 // after them (the workflow also runs when those pages change on main).
 const fs = require('fs');
 const OmCache = require('./om-cache.js');
+const NimhSnow = require('./nimh-snow.js');
 const path = require('path');
 const vm = require('vm');
 const I18N = require('./i18n.js');
@@ -299,9 +300,8 @@ function forecastWords(page, data, snow) {
     return `${label}${colon} ${whole(daily.temperature_2m_min[i])} / ${whole(daily.temperature_2m_max[i])}, ${lower(condition(daily.weather_code[i]).text[lang])}${chance}`;
   };
   const cm = UNIT[lang] || 'cm';
-  // no snow on the ground yet: only the new snow, if any
-  const snowText = !snow ? '' : snow.depth >= 1 ? `${SHORT[lang].snow} ${snow.depth} ${cm}, ${SHORT[lang].fresh}${colon} ${snow.fresh} ${cm}. `
-    : snow.fresh >= 1 ? `${SHORT[lang].only} ${snow.fresh} ${cm}. ` : '';
+  // the snow on the ground only as NIMH measured it (nimh-snow.js; the model depth was far from the real snow), then the new snow of the forecast
+  const snowText = (snow ? NimhSnow.words(snow.measured, lang) : '') + (snow && snow.fresh >= 1 ? `${SHORT[lang].only} ${snow.fresh} ${cm}. ` : '');
   return `${snowText}${day(text.today, 0)}. ${daily.time.length > 1 ? day(text.tomorrow, 1) + '. ' : ''}`;
 }
 const DESCRIPTION = /(<meta name="description" content=")([^"]*)(">)/;
@@ -385,7 +385,6 @@ function dayTitle(page, data, snow, today) {
   const ski = base.match(SKI_TITLE);
   if (ski) {
     if (snow && snow.fresh >= 1) return `Времето ${ski[1]} – до ${snow.fresh} см нов сняг за 7 дни, днес ${todayRange}`;
-    if (snow && snow.depth >= 1) return `Времето ${ski[1]} днес ${todayRange} – ${snow.depth} см сняг на пистите`;
     return '';
   }
   const sea = base.match(SEA_TITLE);
@@ -396,7 +395,7 @@ function dayTitle(page, data, snow, today) {
 
 // The snow table of the ski resorts (data-mode="snow", js/region-weather.js fills it when the page opens):
 // the same cells written into the page, so that the page says how much snow there is without a script
-const SNOW_TABLE = /(<table class="kp-table region-table" data-mode="snow">[\s\S]*?)(<tbody>[\s\S]*?<\/tbody>)/;
+const SNOW_TABLE = /(<table class="kp-table region-table" data-mode="snow">[\s\S]*?)(?:<!-- volatile -->)?(<tbody>[\s\S]*?<\/tbody>)(?:<tfoot>[\s\S]*?<\/tfoot>)?(?:<!-- \/volatile -->)?/;
 const SNOW_ROW = /<tr data-lat="([^"]+)" data-lon="([^"]+)" data-elevation="([^"]+)"><td>([\s\S]*?)<\/td>(?:<td>[\s\S]*?<\/td>)*<\/tr>/g;
 function snowRows(html) {
   const table = html.match(SNOW_TABLE);
@@ -423,14 +422,15 @@ async function snowData(rows) {
     };
   });
 }
-function fillSnow(html, values, lang) {
+// values: the model numbers of the rows (none: the rows stay as they are); measured: NIMH (nimh-snow.js), in <tfoot>
+function fillSnow(html, values, measured, lang) {
   const cm = UNIT[lang] || 'cm';
   let n = 0;
-  return html.replace(SNOW_TABLE, (m, start, body) => start + '<!-- volatile -->' + body.replace(SNOW_ROW, (row, lat, lon, elevation, name) => {
+  return html.replace(SNOW_TABLE, (m, start, body) => start + '<!-- volatile -->' + (!values ? body : body.replace(SNOW_ROW, (row, lat, lon, elevation, name) => {
     const v = values[n++];
     return `<tr data-lat="${lat}" data-lon="${lon}" data-elevation="${elevation}"><td>${name}</td>` +
       `<td>${v.depth === null ? '—' : `${v.depth} ${cm}`}</td><td>${v.fresh} ${cm}</td><td>${whole(v.min)} / ${whole(v.max)}</td></tr>`;
-  }) + '<!-- /volatile -->').replace(/<!-- volatile --><!-- volatile -->/g, '<!-- volatile -->').replace(/<!-- \/volatile --><!-- \/volatile -->/g, '<!-- /volatile -->');
+  })) + NimhSnow.tfoot(measured, lang) + '<!-- /volatile -->');
 }
 
 // "Today here and in Sofia" (Bulgarian pages of cities abroad, build-europe.js): today and tomorrow in the city and
@@ -473,6 +473,7 @@ function fillAbroad(html, name, here, home) {
   if (testPages.length) hourly = await hourlyData(testPages).catch(error => (console.log(`Hourly data for the description test: ${error.message}`), new Map()));
 
   // the snow of the ski resorts: one request per resort, shared by its pages in all languages
+  const nimh = pages.some(page => SNOW_TABLE.test(page.html)) ? await NimhSnow.load() : null;
   const snow = new Map();
   for (const page of pages) {
     const rows = snowRows(page.html);
@@ -492,10 +493,10 @@ function fillAbroad(html, name, here, home) {
     if (count !== 1) throw new Error(`${path.relative(ROOT, page.file)}: the forecast block was not found`);
     if (page.lead && page.days >= 10 && !page.weekend) html = html.replace(LEAD, () => `<!-- volatile --><p class="storm-intro city-lead" id="cityLead" style="font-weight:600">${esc(page.lead)}</p><!-- /volatile -->`);
     if (ABROAD_TABLE.test(html)) html = fillAbroad(html, page.name, data.get(page.key), data.get(sofia.key));
-    // the most snow of the places of the resort (the highest one) and the new snow there
-    const top = page.snow && page.snow.filter(v => v.depth !== null).sort((a, b) => b.depth - a.depth)[0];
-    if (page.snow) html = fillSnow(html, page.snow, page.lang);
-    const snowNow = top && { depth: top.depth, fresh: Math.max(...page.snow.map(v => v.fresh)) };
+    // the snow NIMH measured next to the resort (if any) and the most new snow of its places
+    const measured = SNOW_TABLE.test(html) ? NimhSnow.forResort(nimh, page.url.split('/').find(part => NimhSnow.RESORTS[part]), today) : null;
+    if (SNOW_TABLE.test(html)) html = fillSnow(html, page.snow, measured, page.lang);
+    const snowNow = (page.snow || measured) && { measured, fresh: page.snow ? Math.max(...page.snow.map(v => v.fresh)) : 0 };
     html = describePage(html, inTest(page) ? testWords(data.get(page.key), hourly.get(page.key)) : forecastWords(page, data.get(page.key), snowNow));
     html = titlePage(html, dayTitle(page, data.get(page.key), snowNow, today));
     fs.writeFileSync(page.file, html);

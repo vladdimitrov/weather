@@ -444,7 +444,7 @@ ${scripts}</body>
 const FORECAST_BLOCK = /(<div class="city-forecast" id="cityForecast"[^>]*>\n)([\s\S]*?)(\n    <\/div>\n)/;
 // The snow table of the ski resorts: build-forecast.js fills its rows with the numbers of the day between
 // <!-- volatile --> marks; keep them while the table has the same places
-const SNOW_TBODY = /(<table class="kp-table region-table" data-mode="snow">[\s\S]*?)((?:<!-- volatile -->)?<tbody>[\s\S]*?<\/tbody>(?:<!-- \/volatile -->)?)/;
+const SNOW_TBODY = /(<table class="kp-table region-table" data-mode="snow">[\s\S]*?)((?:<!-- volatile -->)?<tbody>[\s\S]*?<\/tbody>(?:<tfoot>[\s\S]*?<\/tfoot>)?(?:<!-- \/volatile -->)?)/;
 const snowPlaces = tbody => [...tbody.matchAll(/<tr data-lat="[^"]+" data-lon="[^"]+" data-elevation="[^"]+"><td>[\s\S]*?<\/td>/g)].map(m => m[0]).join('|');
 function keepSnowTable(old, html) {
   const before = old.match(SNOW_TBODY);
