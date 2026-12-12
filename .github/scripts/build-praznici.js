@@ -331,6 +331,7 @@ function yearPage(data, years) {
     ...(main ? { lang: 'bg', multi: true } : { lang: 'bg', multi: true, langs: ['bg'] }),
     url,
     premium: true,
+    hero: 'tile-holidays',
     title,
     description,
     head: STYLE,

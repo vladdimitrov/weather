@@ -79,6 +79,7 @@ function resortsPage(lang) {
   };
   return page({
     url: '/kurorti/',
+    hero: 'tile-ski',  // the picture of the home tile (12 Dec 2026, owner)
     lang,
     multi: true,
     premium: true,
@@ -353,6 +354,7 @@ ${ranking(0, 'low', -1)}
     ...ONLY_BG,
     url,
     premium: slug === 'snyag-kurorti',
+    hero: slug === 'snyag-kurorti' ? 'tile-peak' : '',
     title: R.title,
     description: R.description,
     jsonLd: breadcrumbs('bg', [['Weather Pulse', '/'], [TXT.bg.hubName, '/vremeto/'], [R.h1, url]]),
@@ -408,6 +410,7 @@ ${liveTable('sea', BG.tableHead.sea, R.places.map(place => row(link(place), plac
   return page({
     ...ONLY_BG,
     url,
+    hero: url === '/europe/greece/belomorie/' ? 'tile-sea' : '',  // the home tile "Морски курорти" leads here
     title: R.title,
     description: R.description,
     jsonLd: breadcrumbs('bg', [['Weather Pulse', '/'], ['Времето в Европа', '/europe/'], [countryName, `/europe/${countrySlug}/`], [R.h1, url]]),

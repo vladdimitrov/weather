@@ -36,3 +36,12 @@ html.hero[data-hero="bansko"][data-sky="clear"] { --hero-m: url(/images/hero/ban
 html.hero[data-hero="borovets"][data-sky="clear"] { --hero-m: url(/images/hero/borovets-m.webp); --hero: url(/images/hero/borovets.webp); }
 html.hero[data-hero="pamporovo"][data-sky="clear"] { --hero-m: url(/images/hero/pamporovo-m.webp); --hero: url(/images/hero/pamporovo.webp); }
 html.hero[data-hero="aleko"][data-sky="clear"] { --hero-m: url(/images/hero/aleko-m.webp); --hero: url(/images/hero/aleko.webp); }
+
+/* The pages the big tiles of the home page lead to (12 Dec 2026, owner): the tile's own picture, fixed
+   (data-sky="tile" is written into the page; js/hero-fit.js only fits the height) */
+html.hero[data-hero="tile-ski"] { --hero-m: url(/images/home/tile-ski.webp); --hero: url(/images/home/tile-ski.webp); }
+html.hero[data-hero="tile-peak"] { --hero-m: url(/images/home/tile-peak.webp); --hero: url(/images/home/tile-peak.webp); }
+html.hero[data-hero="tile-sea"] { --hero-m: url(/images/home/tile-sea.webp); --hero: url(/images/home/tile-sea.webp); }
+html.hero[data-hero="tile-holidays"] { --hero-m: url(/images/home/tile-holidays.webp); --hero: url(/images/home/tile-holidays.webp); }
+html.hero[data-sky="tile"] #main-content::before { transition: none; }
+html.hero[data-sky="tile"] #main-content > h1:first-child { padding-top: 18px; }
