@@ -227,7 +227,8 @@ ${meteorRows}
 
     <section class="info-card" id="superluni">
       ${head('moonSuper', T.superH)}
-      <p>${T.superText}</p>
+      <p>${T.superText}</p>${lang === 'bg' ? `
+      <p><a href="/luna/pylnolunie/">Кога да гледаме следващото пълнолуние и суперлуна – часове по градове →</a></p>` : ''}
       <div class="table-scroll">
       <table class="kp-table sky-table">
         <thead><tr>${T.superHead.map(h => `<th>${h}</th>`).join('')}</tr></thead>
