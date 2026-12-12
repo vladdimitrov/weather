@@ -717,6 +717,38 @@ ${faq.map(([q, a]) => `      <details class="moon-q"><summary>${esc(q)}</summary
 // --- Bulgarian: all full moons of the two years on one page, /luna/pylnolunie/ -------------
 // The address has no year: the title and the tables follow the years of the run (the yearly workflow on
 // 1 December moves them on), so the page keeps what it has gathered in search from year to year.
+// "Суперлуна на 24 декември 2026 – кога да я гледаме от България" (/luna/pylnolunie/#superluna): only while
+// the next full moon is a supermoon, the answer in its first lines (Dec 2026, owner: no impressions for
+// "суперлуна", the section on the existing page instead of a new one; the title of the page unchanged)
+function superMoonBlock(next, all, afterLast) {
+  if (!isSuperMoon(next)) return '';
+  const lang = 'bg';
+  const s = sofia(next.time);
+  const eve = addDays(s, -1);
+  const riseOf = d => { const sky = Moon.riseSet(noon(d.year, d.month, d.day), 42.6977, 23.3219); return sky.rise ? hhmm(sky.rise) : ''; };
+  const riseEve = riseOf(eve), riseDay = riseOf(s);
+  const km = MoonView.distance(next.time);
+  const round = n => Math.round(n / 100) * 100;
+  // compared with the farthest full moon of the two years (the "micromoon"): the size goes with 1/distance,
+  // the light with its square
+  const list = [...all, afterLast].filter(Boolean);
+  const far = Math.max(...all.map(event => MoonView.distance(event.time)));
+  const spanYears = [...new Set(all.map(event => sofia(event.time).year))].join(' и ');
+  const bigger = Math.round((far / km - 1) * 100), brighter = Math.round(((far / km) ** 2 - 1) * 100);
+  const later = list.find(event => event.time > next.time && isSuperMoon(event));
+  const when = `${dayMonth(lang, s.year, s.month, s.day)} ${s.year}`;
+  // the night that holds the moment: before dawn it is the night after the evening before
+  const night = s.hour;
+  const evening = night < 12 ? eve : s;
+  return `
+    <section class="info-card" id="superluna">
+      <h2>Суперлуна на ${when} г. – кога да я гледаме от България</h2>
+      <p><strong>Най-добре вечерта на ${dayMonth(lang, evening.year, evening.month, evening.day)}${riseEve && evening === eve ? `, когато Луната изгрее в ${riseEve} ч.` : ''}, и през цялата нощ.</strong> Точният момент на пълнолунието е ${fullDate(lang, next.time, true)} в ${hhmm(next.time)} ч. българско време${night < 12 && riseDay ? `; и вечерта на ${dayMonth(lang, s.year, s.month, s.day)} (изгрев в ${riseDay} ч.) Луната ще изглежда пълна` : ''}.</p>
+      <p>Луната ще е на около ${round(km).toLocaleString(I18N.LOCALE[lang])} км от Земята – по-близо от обикновено, затова изглежда около ${bigger} % по-голяма и ${brighter} % по-ярка от най-далечното пълнолуние през ${spanYears} г. С просто око разликата се забелязва трудно; най-впечатляваща е ниско над хоризонта, малко след изгрева. Часовете са за София, в другите градове се различават с минути.</p>
+      <p class="storm-updated">Суперлуна наричаме пълнолуние на по-малко от ${SUPERMOON_KM.toLocaleString(I18N.LOCALE[lang])} км от Земята (единна дефиниция няма).${later ? ` Следващата суперлуна е на ${fullDate(lang, later.time, true).replace(/\.$/, '')}.` : ''} <a href="/nebeto/#superluni">Всички суперлуни →</a></p>
+    </section>`;
+}
+
 function fullMoonsPage(years, now, afterLast, visibility) {
   const lang = 'bg';
   const T = LUNA[lang];
@@ -746,6 +778,7 @@ function fullMoonsPage(years, now, afterLast, visibility) {
       <p><a href="${monthUrl(nf.s.year, nf.s.month)}">Лунен календар за ${I18N.monthName(lang, nf.s.month)} ${nf.s.year} →</a></p>
       </div></div>
     </section>
+${superMoonBlock(next, all, afterLast)}
 ${visibility}
 ${moonriseTable(next)}
 <!-- /volatile -->`;
@@ -787,7 +820,8 @@ ${rows}
     image: ogImage(lang),
     // Nov 2026: the searches are "пълнолуние <month> <year>" ("пълнолуние ноември 2026": position 4, 1 077 impressions a day)
     title: esc(`Пълнолуние ${I18N.monthName(lang, nf.s.month)} ${nf.s.year} – ${nextDate}, ${hhmm(next.time)} ч. | кога е следващото`),
-    description: esc(`Следващото пълнолуние е ${weekdayOf(lang, nf.s.year, nf.s.month, nf.s.day)}, ${fullDate(lang, next.time, true)}, в ${hhmm(next.time)} ч. българско време${isSuperMoon(next) ? ' (суперлуна)' : ''}. Ще се вижда ли, изгрев на Луната по градове и всички ${all.length} пълнолуния през ${y1} и ${y2} г.`),
+    // a supermoon goes first in the description (Dec 2026: no impressions for "суперлуна"); the title stays
+    description: esc(`${isSuperMoon(next) ? 'Суперлуна: следващото' : 'Следващото'} пълнолуние е ${weekdayOf(lang, nf.s.year, nf.s.month, nf.s.day)}, ${fullDate(lang, next.time, true)}, в ${hhmm(next.time)} ч. българско време${isSuperMoon(next) ? ', най-добре се гледа вечерта преди това' : ''}. Ще се вижда ли, изгрев на Луната по градове и всички ${all.length} пълнолуния през ${y1} и ${y2} г.`),
     jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], ['Пълнолуние', FULL_URL]]),
     body: `    <p class="breadcrumbs"><a href="/luna/">${T.cal}</a> › Пълнолуние</p>
     <h1>Пълнолуние – дати и часове през ${y1} и ${y2} г.</h1>
