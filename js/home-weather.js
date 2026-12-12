@@ -108,6 +108,42 @@
     renderHours(place);
     renderDays(place);
     renderTomorrow(place);
+    heroSky(condition.key, place);
+  }
+
+  // The picture behind the first screen follows the weather of the place now (CLAUDE.md, new home page):
+  // never sunny peaks under "облачно". The winter pictures only November–March, else the Earth stays.
+  // The picture fades in over the Earth once it has loaded (the Earth stays the first paint and the LCP).
+  const SKY_RESORTS = [['bansko', 41.84, 23.49], ['pamporovo', 41.65, 24.69], ['aleko', 42.58, 23.29], ['pistes', 42.27, 23.6]];
+  function heroSky(key, place) {
+    const hero = document.querySelector('.hero-section');
+    if (!hero || !weather) return;
+    const month = Number((weather.time || '').slice(5, 7)) || (new Date().getMonth() + 1);
+    const winter = month >= 11 || month <= 3;
+    const hourOf = text => (text || '').slice(0, 13);
+    const at = hourly && hourly.is_day ? hourly.time.findIndex(t => hourOf(t) === hourOf(weather.time)) : -1;
+    const night = at >= 0 && hourly.is_day[at] === 0;
+    const near = SKY_RESORTS.find(([, lat, lon]) => Math.abs(lat - place.latitude) < 0.08 && Math.abs(lon - place.longitude) < 0.1);
+    let sky = '';
+    if (key === 'snow') sky = 'snow';
+    else if (key === 'rain' || key === 'drizzle' || key === 'thunder') sky = month >= 9 || month <= 5 ? 'rain' : '';
+    else if (!winter) sky = '';
+    else if (key === 'cloud' || key === 'fog') sky = 'cloud';
+    else if (night) sky = 'night';
+    else sky = near ? near[0] : 'sun';
+    let layer = hero.querySelector('.hero-sky');
+    if (!sky) { if (layer) layer.classList.remove('in'); return; }
+    if (layer && layer.dataset.sky === sky) return;
+    const file = `/images/home/sky-${sky}${window.matchMedia('(min-width: 900px)').matches ? '' : '-m'}.webp`;
+    const img = new Image();
+    img.onload = () => {
+      if (!layer) { layer = document.createElement('div'); layer.className = 'hero-sky'; layer.setAttribute('aria-hidden', 'true'); hero.prepend(layer); }
+      layer.dataset.sky = sky;
+      // a darker top and bottom keep the white and gold text readable on the light pictures (snow, rain)
+      layer.style.backgroundImage = `linear-gradient(180deg, rgba(3, 9, 24, 0.5), rgba(3, 9, 24, 0.12) 45%, rgba(3, 9, 24, 0.12) 65%, rgba(3, 9, 24, 0.45)), url(${file})`;
+      requestAnimationFrame(() => layer.classList.add('in'));
+    };
+    img.src = file;
   }
 
   // whole degrees with a true minus sign (as the city pages: −5°)
