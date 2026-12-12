@@ -198,6 +198,7 @@ function nebetoPage(lang, shower = '') {
     url,
     lang,
     multi: true,
+    premium: true,
     title: T.title,
     description: T.description,
     jsonLd: structured,

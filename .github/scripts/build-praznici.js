@@ -330,6 +330,7 @@ function yearPage(data, years) {
   return page({
     ...(main ? { lang: 'bg', multi: true } : { lang: 'bg', multi: true, langs: ['bg'] }),
     url,
+    premium: true,
     title,
     description,
     head: STYLE,
