@@ -375,3 +375,5 @@ html.home2 .now-card .now-place::before { width: 22px; height: 24px; }
 html.home2 .hero-section .hero-sky { position: absolute; inset: 0; z-index: -2; background: center 60% / cover no-repeat; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
 html.home2 .hero-section .hero-sky.in { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { html.home2 .hero-section .hero-sky { transition: none; } }
+/* links the Bulgarian home page already has in another block (Hick's law, 12 Dec 2026); build-main.js drops the mark in the translations */
+[data-intl-only] { display: none !important; }

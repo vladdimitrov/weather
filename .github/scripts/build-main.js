@@ -178,6 +178,8 @@ ${RO_RESORTS.map(slug => `        <a href="/vremeto/${slug}/" class="recent-plac
     html = html.replace(/[ \t]*<a [^>]*\bdata-bg-only\b[^>]*>[\s\S]*?<\/a>\n/g, '');
     // data-bg-page: a link to a Bulgarian-only page that stays visible for Bulgarians abroad (data-bg-only is hidden outside Bulgaria)
     html = html.replace(/ ?<a [^>]*\bdata-bg-page\b[^>]*>[\s\S]*?<\/a>/g, '');
+    // data-intl-only: links the Bulgarian page has elsewhere (hidden there by css/home2.css), shown in the translations
+    html = html.replace(/[ \t]*<!-- data-intl-only:[^\n]*-->\n/g, '').replace(/ data-intl-only\b/g, '');
     // and the ski resorts and Greece block (links to Bulgarian-only texts)
     html = html.replace(/[ \t]*<!-- bg-only:start[\s\S]*?<!-- bg-only:end -->\n/g, '');
     // Bulgarian cities: Latin names and the translated city pages

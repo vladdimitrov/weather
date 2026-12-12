@@ -13,13 +13,13 @@
   const SUFFIX = { bg: ' ч.', de: ' Uhr' };
   const AT = { bg: t => `в ${t} ч.`, en: t => `at ${t}`, de: t => `um ${t} Uhr`, it: t => `alle ${t}`, es: t => `a las ${t}`, fr: t => `à ${t}`, nl: t => `om ${t}` };
   const D = {
-    bg: { label: 'Показано за:', hint: 'Датите и часовете следват избраната държава.', tz: z => `Часовете са по местно време (${z}).`, note: z => `Осветеността е в 12:00 ч. местно време (${z}).` },
-    en: { label: 'Showing for:', hint: 'Dates and times follow the chosen country.', tz: z => `Times are local time (${z}).`, note: z => `Illumination is at 12:00 local time (${z}).` },
-    de: { label: 'Angezeigt für:', hint: 'Daten und Zeiten folgen dem gewählten Land.', tz: z => `Die Zeiten gelten in Ortszeit (${z}).`, note: z => `Die Beleuchtung gilt für 12:00 Uhr Ortszeit (${z}).` },
-    it: { label: 'Mostrato per:', hint: 'Date e orari seguono il paese scelto.', tz: z => `Gli orari sono in ora locale (${z}).`, note: z => `L'illuminazione è alle 12:00 ora locale (${z}).` },
-    es: { label: 'Mostrado para:', hint: 'Las fechas y horas siguen al país elegido.', tz: z => `Las horas están en hora local (${z}).`, note: z => `La iluminación corresponde a las 12:00, hora local (${z}).` },
-    fr: { label: 'Affiché pour :', hint: 'Les dates et les heures suivent le pays choisi.', tz: z => `Les heures sont à l’heure locale (${z}).`, note: z => `L’illumination est donnée à 12 h, heure locale (${z}).` },
-    nl: { label: 'Getoond voor:', hint: 'Data en tijden volgen het gekozen land.', tz: z => `De tijden zijn plaatselijke tijd (${z}).`, note: z => `De verlichting geldt voor 12:00 plaatselijke tijd (${z}).` }
+    bg: { label: 'Показано за:', hint: 'Датите и часовете следват избраната държава.', tz: z => `Часовете са по местно време (${z}).`, note: z => `Осветеността е в 12:00 ч. местно време (${z}).`, bulgaria: 'Часовете са за България', other: 'друга държава' },
+    en: { label: 'Showing for:', hint: 'Dates and times follow the chosen country.', tz: z => `Times are local time (${z}).`, note: z => `Illumination is at 12:00 local time (${z}).`, bulgaria: 'Times are for Bulgaria', other: 'another country' },
+    de: { label: 'Angezeigt für:', hint: 'Daten und Zeiten folgen dem gewählten Land.', tz: z => `Die Zeiten gelten in Ortszeit (${z}).`, note: z => `Die Beleuchtung gilt für 12:00 Uhr Ortszeit (${z}).`, bulgaria: 'Zeiten für Bulgarien', other: 'anderes Land' },
+    it: { label: 'Mostrato per:', hint: 'Date e orari seguono il paese scelto.', tz: z => `Gli orari sono in ora locale (${z}).`, note: z => `L'illuminazione è alle 12:00 ora locale (${z}).`, bulgaria: 'Orari per la Bulgaria', other: 'altro paese' },
+    es: { label: 'Mostrado para:', hint: 'Las fechas y horas siguen al país elegido.', tz: z => `Las horas están en hora local (${z}).`, note: z => `La iluminación corresponde a las 12:00, hora local (${z}).`, bulgaria: 'Horas para Bulgaria', other: 'otro país' },
+    fr: { label: 'Affiché pour :', hint: 'Les dates et les heures suivent le pays choisi.', tz: z => `Les heures sont à l’heure locale (${z}).`, note: z => `L’illumination est donnée à 12 h, heure locale (${z}).`, bulgaria: 'Heures pour la Bulgarie', other: 'autre pays' },
+    nl: { label: 'Getoond voor:', hint: 'Data en tijden volgen het gekozen land.', tz: z => `De tijden zijn plaatselijke tijd (${z}).`, note: z => `De verlichting geldt voor 12:00 plaatselijke tijd (${z}).`, bulgaria: 'Tijden voor Bulgarije', other: 'ander land' }
   };
 
   // --- time zone helpers ------------------------------------------------------
@@ -125,9 +125,16 @@
 
   // --- picker ---------------------------------------------------------------
   let places = {};
+  let open = false;  // the picker shown (a click on "друга държава"), else one short line for Bulgaria
   function buildBar(lang, place, zone) {
     const t = D[lang];
     const code = place.isDefault ? 'BG' : place.countryCode;
+    // Hick's law (12 Dec 2026, owner): almost every visitor is in Bulgaria, so no list of 46 countries on the first screen
+    if (code === 'BG' && !open) {
+      bar.innerHTML = `<span class="holiday-note">${t.bulgaria} (${zone}) · <button type="button" class="luna-other" style="background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer">${t.other}</button></span>`;
+      bar.querySelector('button').addEventListener('click', () => { open = true; buildBar(lang, place, zone); bar.querySelector('select').focus(); });
+      return;
+    }
     const codes = Object.keys(places);
     if (code && !codes.includes(code)) codes.push(code);
     const options = codes.map(c => ({ code: c, name: PlaceContext.countryName(c, lang) })).sort((a, b) => a.name.localeCompare(b.name, LOCALES[lang]));
