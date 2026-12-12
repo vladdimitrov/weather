@@ -15,7 +15,8 @@ const path = require('path');
 const I18N = require('./i18n.js');
 const { page: basePage, write, VERSION } = require('./build-pages.js');
 // the premium look on every page of this family (owner, 2 Dec 2026; css/premium.css)
-const page = options => basePage({ premium: true, ...options });
+// the picture of the home tile behind the title of the month pages (12 Dec 2026, owner, after a Lighthouse check)
+const page = options => basePage({ premium: true, hero: /\/magnitni-buri\/[a-z]+-\d{4}\/$/.test(options.url) ? 'tile-aurora' : '', ...options });
 
 const DATA_FILE = path.join(__dirname, 'storms-data.json');
 const TodayPanel = require('./text-panel.js');

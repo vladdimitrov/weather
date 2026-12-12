@@ -45,3 +45,5 @@ html.hero[data-hero="tile-sea"] { --hero-m: url(/images/home/tile-sea.webp); --h
 html.hero[data-hero="tile-holidays"] { --hero-m: url(/images/home/tile-holidays.webp); --hero: url(/images/home/tile-holidays.webp); }
 html.hero[data-sky="tile"] #main-content::before { transition: none; }
 html.hero[data-sky="tile"] #main-content > h1:first-child { padding-top: 18px; }
+html.hero[data-hero="tile-aurora"] { --hero-m: url(/images/home/tile-aurora.webp); --hero: url(/images/home/tile-aurora.webp); }
+html.hero[data-hero="tile-moon"] { --hero-m: url(/images/home/tile-moon.webp); --hero: url(/images/home/tile-moon.webp); }

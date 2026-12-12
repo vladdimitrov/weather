@@ -21,7 +21,8 @@ const { FULLMOON } = require('./text-fullmoon.js');
 const { sunTimes } = require('./sun.js');
 const { page: basePage, write, redirect, VERSION } = require('./build-pages.js');
 // the premium look on every page of this family (owner, 2 Dec 2026; css/premium.css)
-const page = options => basePage({ premium: true, ...options });
+// the picture of the home tile behind the title of the hub and the full moon page (12 Dec 2026, owner, after a Lighthouse check)
+const page = options => basePage({ premium: true, hero: ['/luna/', '/luna/pylnolunie/'].includes(options.url) ? 'tile-moon' : '', ...options });
 
 const ROOT = process.cwd();
 const ZONE = 'Europe/Sofia';
