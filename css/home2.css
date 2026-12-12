@@ -369,3 +369,9 @@ html.home2:not(.tiles-in) :is(.hx-big, .hx-sm)::before { background-image: none 
 html.home2 .now-card .now-place { font-size: 1.3rem !important; }
 html.home2 .now-card .now-place::before { width: 22px; height: 24px; }
 @media (min-width: 900px) { html.home2 .now-card .now-place { font-size: 1.55rem !important; } }
+
+/* The picture of the weather now behind the first screen (heroSky in js/home-weather.js): over the Earth,
+   under the shade of ::before, faded in once loaded */
+html.home2 .hero-section .hero-sky { position: absolute; inset: 0; z-index: -2; background: center 60% / cover no-repeat; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
+html.home2 .hero-section .hero-sky.in { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { html.home2 .hero-section .hero-sky { transition: none; } }
