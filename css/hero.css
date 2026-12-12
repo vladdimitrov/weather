@@ -1,0 +1,38 @@
+/* The picture behind the title of the ski resort pages (12 Dec 2026, owner), like the Earth of the home page.
+   The page says which resort it is (html[data-hero]); js/city-forecast.js says what the sky is now (html[data-sky],
+   from the "now" of the forecast): the resort's own photo only for a clear sky in daylight, otherwise a picture of
+   that weather, never sunny peaks under clouds. No data: no picture, only the dark panel. */
+html.hero #main-content { position: relative; isolation: isolate; }
+html.hero #main-content::before {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -8px; height: var(--hero-h, 176px);
+  border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.10); pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 13, 34, 0.55), rgba(5, 13, 34, 0.30) 50%, rgba(5, 13, 34, 0.70)),
+    var(--hero-m, none) 50% 62% / cover no-repeat, #061834;
+  opacity: 0; transition: opacity .5s ease;
+}
+html.hero[data-sky] #main-content::before { opacity: 1; }
+@media (min-width: 900px) {
+  html.hero #main-content::before {
+    background-image: radial-gradient(ellipse 50% 65% at 50% 40%, rgba(5, 13, 34, 0.55), transparent 78%),
+      linear-gradient(180deg, rgba(5, 13, 34, 0.35), rgba(5, 13, 34, 0.55)), var(--hero, none);
+    background-position: 0 0, 0 0, 50% 62%;
+    background-size: auto, auto, cover;
+    background-repeat: no-repeat;
+  }
+}
+html.hero #main-content > .breadcrumbs,
+html.hero #main-content > h1 { position: relative; text-shadow: 0 1px 10px rgba(0, 8, 30, 0.75); }
+html.hero #main-content > .breadcrumbs { padding-top: 10px; }
+html.hero[data-sky] #main-content > .storm-intro:not([hidden]) { margin-top: 26px; }
+
+/* the weather of now */
+html.hero[data-sky="clear"] { --hero-m: url(/images/hero/sunny-m.webp); --hero: url(/images/hero/sunny.webp); }
+html.hero[data-sky="cloudy"] { --hero-m: url(/images/hero/cloudy-m.webp); --hero: url(/images/hero/cloudy.webp); }
+html.hero[data-sky="snow"] { --hero-m: url(/images/hero/snow-m.webp); --hero: url(/images/hero/snow.webp); }
+html.hero[data-sky="night"] { --hero-m: url(/images/hero/night-m.webp); --hero: url(/images/hero/night.webp); }
+
+/* the resorts' own photos, for a clear sky in daylight */
+html.hero[data-hero="bansko"][data-sky="clear"] { --hero-m: url(/images/hero/bansko-m.webp); --hero: url(/images/hero/bansko.webp); }
+html.hero[data-hero="borovets"][data-sky="clear"] { --hero-m: url(/images/hero/borovets-m.webp); --hero: url(/images/hero/borovets.webp); }
+html.hero[data-hero="pamporovo"][data-sky="clear"] { --hero-m: url(/images/hero/pamporovo-m.webp); --hero: url(/images/hero/pamporovo.webp); }
+html.hero[data-hero="aleko"][data-sky="clear"] { --hero-m: url(/images/hero/aleko-m.webp); --hero: url(/images/hero/aleko.webp); }

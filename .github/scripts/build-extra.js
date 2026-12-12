@@ -15,7 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 const I18N = require('./i18n.js');
-const { page, write, VERSION, placeJson, daysOff, redirect } = require('./build-pages.js');
+const { page, write, VERSION, placeJson, daysOff, redirect, heroOf } = require('./build-pages.js');
 const CITIES = require('./bg-cities.js');
 const COUNTRIES = require('./europe-data.js');
 const PLACES = require('./places.js');
@@ -172,6 +172,7 @@ function forecastPage(city, kind) {
     url,
     // premium look (12 Dec 2026, owner): the 10-/14-day pages (not Pernik's) and the weekend pages of the ski resorts
     premium: kind === 'weekend' ? isSki : !KEEP_TEXT.includes(city.slug),
+    hero: isSki ? heroOf(city.slug) : '',
     title: T.title(city.name, isSki),
     description: T.description(city.name, isSki),
     jsonLd: breadcrumbs('bg', [['Weather Pulse', '/'], [TXT.bg.hubName, '/vremeto/'], [TXT.bg.cityName(TXT.bg.where(city.name)), `/vremeto/${city.slug}/`], [T.h1(city.name), url]]) +

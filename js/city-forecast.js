@@ -555,6 +555,28 @@
     } catch (error) { /* no warnings file: only ours */ }
   }
 
+  // The picture behind the title of the resort pages (css/hero.css) follows the sky of now: snow, clouds/fog/rain,
+  // a clear night, or a clear day (the resort's own photo). Only pages with html.hero.
+  function setSky(now) {
+    const root = document.documentElement;
+    if (!root.classList.contains('hero') || !now || typeof now.weather_code !== 'number') return;
+    const code = now.weather_code;
+    const clear = code <= 2;
+    root.dataset.sky = (code >= 71 && code <= 77) || code === 85 || code === 86 ? 'snow'
+      : !clear ? 'cloudy'
+      : now.is_day === 0 ? 'night' : 'clear';
+    // the picture covers the breadcrumbs, the title and "Сподели", and ends above the first text
+    const main = document.getElementById('main-content');
+    const fit = () => {
+      const stop = main && [...main.children].find(n => !n.hidden && n.matches('.storm-intro, #cityForecast'));
+      if (stop) root.style.setProperty('--hero-h', `${Math.max(80, stop.offsetTop - 12)}px`);
+    };
+    fit();
+    // "Сподели" and the summary line come and go after the page loads: fit again when the layout changes
+    if (window.ResizeObserver && main) new ResizeObserver(fit).observe(main);
+    else window.addEventListener('resize', fit, { passive: true });
+  }
+
   async function loadCity() {
     loadWarnings();
     const url = `${API}?latitude=${box.dataset.lat}&longitude=${box.dataset.lon}` +
@@ -564,6 +586,7 @@
       `&forecast_days=${Math.min(Math.max(+box.dataset.days || 7, 7), 16)}&timezone=auto`;
     try {
       forecast = await getJson(url, true);
+      setSky(forecast.current);
       renderCity();
       loadAir();
     } catch (error) {
