@@ -399,12 +399,12 @@ ${jsonLd}  <script>
 ${languageScript}
     })();
   </script>
-  <link rel="icon" href="/images/favicon.ico?v=3" type="image/x-icon">
+  <link rel="icon" href="/images/favicon.ico?v=4" type="image/x-icon">
   <link rel="stylesheet" href="/css/weather.css">
   <link rel="stylesheet" href="/css/modern-form.css">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#162447">
-  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png?v=3">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png?v=4">
   <link rel="stylesheet" href="/css/theme.css?v=${VERSION.theme}">
   <link rel="stylesheet" href="/css/mobile.css?v=11">
 ${head}${premium ? `  <link rel="stylesheet" href="/css/premium.css?v=${VERSION.premium}">\n  <link rel="stylesheet" href="/css/brand2.css?v=${VERSION.brand2}">\n` : ''}${hero ? `  <link rel="stylesheet" href="/css/hero.css?v=${VERSION.hero}">\n` : ''}</head>
