@@ -843,8 +843,12 @@ ${rows}
     scripts: SCRIPTS + PANEL_SCRIPTS,
     image: ogImage(lang),
     // Nov 2026: the searches are "пълнолуние <month> <year>" ("пълнолуние ноември 2026": position 4, 1 077 impressions a day)
-    title: esc(`Пълнолуние ${I18N.monthName(lang, nf.s.month)} ${nf.s.year} – ${nextDate}, ${hhmm(next.time)} ч. | кога е следващото`),
-    // a supermoon goes first in the description (Dec 2026: no impressions for "суперлуна"); the title stays
+    // 13 Dec 2026 (owner): while the next full moon is a supermoon the word goes into the title after
+    // "пълнолуние <month> <year>" (we did not show for "суперлуна" at all), the usual title otherwise
+    title: esc(isSuperMoon(next)
+      ? `Пълнолуние ${I18N.monthName(lang, nf.s.month)} ${nf.s.year} – суперлуна на ${nextDate}, ${hhmm(next.time)} ч.`
+      : `Пълнолуние ${I18N.monthName(lang, nf.s.month)} ${nf.s.year} – ${nextDate}, ${hhmm(next.time)} ч. | кога е следващото`),
+    // a supermoon goes first in the description too
     description: esc(`${isSuperMoon(next) ? 'Суперлуна: следващото' : 'Следващото'} пълнолуние е ${weekdayOf(lang, nf.s.year, nf.s.month, nf.s.day)}, ${fullDate(lang, next.time, true)}, в ${hhmm(next.time)} ч. българско време${isSuperMoon(next) ? ', най-добре се гледа вечерта преди това' : ''}. Ще се вижда ли, изгрев на Луната по градове и всички ${all.length} пълнолуния през ${y1} и ${y2} г.`),
     jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], ['Пълнолуние', FULL_URL]]),
     body: `    <p class="breadcrumbs"><a href="/luna/">${T.cal}</a> › Пълнолуние</p>
