@@ -2,7 +2,7 @@
   "id": "/",
   "name": "WeatherPulse",
   "short_name": "WeatherPulse",
-  "description": "Прогноза за времето, магнитни бури, карти и официални празници.",
+  "description": "Твоят портал към времето и небето: прогноза, магнитни бури, Луна и звезди.",
   "lang": "bg",
   "start_url": "/weather/",
   "scope": "/",
@@ -29,18 +29,18 @@
   ],
   "screenshots": [
     {
-      "src": "/images/screenshots/home-phone.png",
+      "src": "/images/screenshots/app-phone.webp",
       "sizes": "540x960",
-      "type": "image/png",
+      "type": "image/webp",
       "form_factor": "narrow",
-      "label": "Начало: времето и магнитните бури"
+      "label": "Времето сега, по часове и утре"
     },
     {
-      "src": "/images/screenshots/home-desktop.png",
+      "src": "/images/screenshots/app-desktop.webp",
       "sizes": "1280x800",
-      "type": "image/png",
+      "type": "image/webp",
       "form_factor": "wide",
-      "label": "Прогноза за времето и магнитни бури"
+      "label": "Прогноза за времето, магнитни бури и Луна"
     }
   ],
   "shortcuts": [
