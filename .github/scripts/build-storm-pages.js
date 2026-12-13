@@ -403,6 +403,12 @@ function monthPage(data, month) {
   };
   const stormDays = dayList(sure);
   const maybeText = maybe.length ? ` Възможна буря по 27-дневната прогноза: ${dayList(maybe)}.` : '';
+  // the active days (Kp 4, rounded) of the 3-day forecast, from the day of the data on
+  const active = days.filter(d => !d.observed && !('ap' in d) && Math.round(d.kp) === 4 && d.day >= data.issued.slice(0, 10));
+  const quietDescription = () => {
+    const lead = [active.length && `Повишена активност (Kp 4) на ${dayList(active)}`, maybe.length && `възможна буря на ${dayList(maybe)} по 27-дневната прогноза`].filter(Boolean).join(', ');
+    return `${lead ? `${lead.charAt(0).toUpperCase()}${lead.slice(1)}. ` : ''}Kp индекс за всеки ден по данни и прогноза на NOAA. Засега без измерена магнитна буря през ${name}.`;
+  };
   const past = days.filter(d => d.observed);
   const future = days.filter(d => !d.observed);
   const nothing = !days.length;
@@ -424,7 +430,12 @@ function monthPage(data, month) {
     title: nothing ? `Магнитни бури ${name} година – прогноза по дни` : sure.length && sure.length <= 4 ? `Магнитни бури ${name} година – буря на ${stormDays}`
       : sure.length ? `Магнитни бури ${name} година – ${sure.length} дни с буря (Kp до ${kpText(maxKp)})`
       : `Магнитни бури ${name} година – календар по дни`,
-    description: nothing ? `Магнитни бури през ${name}: Kp индекс за всеки ден и дните с буря по прогнозата на NOAA за 27 дни. Страницата се обновява всяка седмица.` : `${sure.length ? `Дни с магнитна буря през ${name}: ${stormDays} (Kp до ${kpText(maxKp)}).` : `Засега няма дни с магнитна буря през ${name}.`}${maybeText} Kp индекс за всеки ден по данни и прогноза на NOAA.`,
+    // What comes first (13 Dec 2026, owner): on quiet weeks the snippet said "Засега няма дни с магнитна буря",
+    // while news sites above us led with the next active day and the possible storm; so without a storm the
+    // description starts with the active days (Kp 4) of the 3-day forecast and the possible storm of the outlook
+    description: nothing ? `Магнитни бури през ${name}: Kp индекс за всеки ден и дните с буря по прогнозата на NOAA за 27 дни. Страницата се обновява всяка седмица.`
+      : sure.length ? `Дни с магнитна буря през ${name}: ${stormDays} (Kp до ${kpText(maxKp)}).${maybeText} Kp индекс за всеки ден по данни и прогноза на NOAA.`
+      : quietDescription(),
     // the date of the data, so search results can show how fresh the page is (between volatile marks below)
     jsonLd: breadcrumbs([['Weather Pulse', '/'], ['Магнитни бури', '/magnitni-buri/'], [`Магнитни бури ${name}`, url]]) +
       `  <!-- volatile --><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: `Магнитни бури през ${name}`, url: `https://weatherpulse.eu${url}`, inLanguage: 'bg', dateModified: data.issued.slice(0, 10) })}</script><!-- /volatile -->\n`,
