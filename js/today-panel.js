@@ -76,12 +76,19 @@
     [[95, 96, 99], { en: 'Thunderstorm', bg: 'Гръмотевична буря', de: 'Gewitter', it: 'Temporale', es: 'Tormenta', fr: 'Orage', ro: 'Furtună', nl: 'Onweer' }]
   ];
   if (box('weather')) {
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude.toFixed(4)}&longitude=${place.longitude.toFixed(4)}&current=temperature_2m,weather_code&daily=weather_code&forecast_days=1&timezone=auto`;   // (daily: ForecastCore wants a model in it)
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude.toFixed(4)}&longitude=${place.longitude.toFixed(4)}&current=temperature_2m,weather_code,is_day&daily=weather_code&forecast_days=1&timezone=auto`;   // (daily: ForecastCore wants a model in it)
     json(url, window.ForecastCore ? window.ForecastCore.load : null).then(data => {
       const now = data.current;
       if (!now || typeof now.temperature_2m !== 'number') return done('weather', '');
       const group = CONDITIONS.find(item => item[0].includes(now.weather_code));
       done('weather', `${place.name}: ${deg(now.temperature_2m)}${group ? ` · ${pick(group[1]).toLowerCase()}` : ''}`);
+      // the picture of the tile (css/today-panel.css) follows the sky of now; the pictures are winter ones (November–March),
+      // and never sunny peaks under clouds
+      const month = new Date().getMonth() + 1, code = now.weather_code;
+      if (tile('weather') && (month >= 11 || month <= 3)) {
+        tile('weather').dataset.sky = [71, 73, 75, 77, 85, 86].includes(code) ? 'snow'
+          : code >= 51 ? 'rain' : code >= 3 ? 'cloud' : now.is_day === 0 ? 'night' : 'sun';
+      }
       // the forecast of the same place
       const link = tile('weather');
       if (place.saved && link) {
@@ -141,5 +148,12 @@
           `<text x="16" y="20" text-anchor="middle">${Math.round(aqi)}</text></svg>`;
       }
     }).catch(() => done('air', ''));
+  }
+  // ---- the pictures of the tiles (owner, 13 Dec 2026): only after everything else has loaded, so they never slow the
+  // page; not on a data-saving connection ----
+  const pictures = () => panel.classList.add('tp-pics');
+  const later = () => ('requestIdleCallback' in window ? window.requestIdleCallback(pictures, { timeout: 3000 }) : setTimeout(pictures, 800));
+  if (!(navigator.connection && navigator.connection.saveData)) {
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
   }
 })();
