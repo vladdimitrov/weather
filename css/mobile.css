@@ -373,5 +373,5 @@ body {
   vertical-align: middle;
   width: 162px;
   height: 33px;
-  background: url(/images/brand/logo-header.webp) left center / contain no-repeat;
+  background: url(/images/brand/logo-header.webp?v=2) left center / contain no-repeat;
 }

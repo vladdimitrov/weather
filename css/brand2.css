@@ -17,7 +17,7 @@ html.brand2 .nav-brand { font-size: 0 !important; display: inline-grid !importan
 /* the logo (13 Dec 2026, owner's choice: the Earth with the gold pulse in its orbit, "WeatherPulse" in white and gold),
    a picture with a transparent background (/images/brand/logo-header.webp, 2x); the link keeps its text for screen readers */
 html.brand2 .nav-brand { grid-template-columns: auto !important; }
-html.brand2 .nav-brand::after { content: ""; grid-column: 1; grid-row: 1; align-self: end; width: 186px; height: 38px; background: url(/images/brand/logo-header.webp) left center / contain no-repeat; }
+html.brand2 .nav-brand::after { content: ""; grid-column: 1; grid-row: 1; align-self: end; width: 186px; height: 38px; background: url(/images/brand/logo-header.webp?v=2) left center / contain no-repeat; }
 @media (max-width: 420px) { html.brand2 .nav-brand::after { width: 162px; height: 33px; } }
 html.brand2 .nav-brand .nb-tag { grid-column: 1; grid-row: 2; align-self: start; font: 500 8.500px/1 'Inter', sans-serif; letter-spacing: 0.24em; text-transform: uppercase; color: var(--h2-soft); margin-top: 4px; white-space: nowrap; }
 html.brand2 .nav-menu-toggle { border-color: rgba(234, 199, 107, 0.7) !important; background: rgba(14, 79, 168, 0.18) !important; border-radius: 12px !important; color: var(--h2-gold) !important; }

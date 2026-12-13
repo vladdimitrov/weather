@@ -130,7 +130,7 @@
       const img = new Image();
       img.onload = () => resolve(img);
       img.onerror = () => resolve(null);
-      img.src = '/images/brand/logo-header.webp';
+      img.src = '/images/brand/logo-header.webp?v=2';
     });
     if (logo) ctx.drawImage(logo, PAD - 4, 38, Math.round(60 * logo.naturalWidth / logo.naturalHeight), 60);
     else { ctx.fillStyle = '#ffd54a'; ctx.font = `700 30px ${FONT}`; ctx.fillText('WeatherPulse', PAD, 80); }
