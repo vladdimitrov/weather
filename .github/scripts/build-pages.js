@@ -9,7 +9,7 @@ const path = require('path');
 const I18N = require('./i18n.js');
 
 const ROOT = process.cwd();
-const VERSION = { theme: 71, premium: 7, brand2: 5, brandHeader: 3, mobileNav: 31, languageSelector: 10, cityForecast: 29, moon: 5, lunaToday: 6, lunaLocal: 3, auroraKp: 3, placeContext: 3, skyLocal: 3, homeCities: 7, regionWeather: 9, passes: 4, share: 12, hero: 3, heroFit: 1 };
+const VERSION = { theme: 71, premium: 7, brand2: 6, brandHeader: 3, mobileNav: 31, languageSelector: 10, cityForecast: 29, moon: 5, lunaToday: 6, lunaLocal: 3, auroraKp: 3, placeContext: 3, skyLocal: 3, homeCities: 7, regionWeather: 9, passes: 4, share: 13, hero: 3, heroFit: 1 };
 
 const CITIES = require('./bg-cities.js');
 
@@ -307,7 +307,7 @@ let LOGO = 'Лого';
 let FOOTER_URLS = { about: '/za-saita/', privacy: '/poveritelnost/', cities: '/gradove/', sources: '/iztochnici/' };
 const footer = () => `  <footer style="background: var(--card-bg); border-top: 1px solid var(--card-border); padding: 10px; box-shadow: var(--shadow-glow); position: fixed; bottom: 0; left: 0; width: 100%; margin-top: 0; height: var(--footer-height); z-index: 100; display: flex; align-items: center; justify-content: space-between;">
     <div class="logo" style="flex-shrink: 0;">
-        <a href="/"><img src="/images/logo-64.webp" alt="${LOGO}" class="logo-img" width="30" height="30" style="height: 30px; width: auto;"></a>
+        <a href="/"><img src="/images/logo-64.webp?v=3" alt="${LOGO}" class="logo-img" width="30" height="30" style="height: 30px; width: auto;"></a>
     </div>
     <p style="font-size: 0.8em; color: #999; margin: 0; text-align: center; flex-grow: 1;">
       © <span class="current-year">${new Date().getFullYear()}</span> <a href="https://vyzya.com/" class="footer-link" rel="noopener" target="_blank">VYZYA</a>
@@ -339,7 +339,7 @@ const heroOf = slug => (HERO_PHOTOS.includes(slug) ? slug : 'mountain');
 // (not the weather of now): hero = 'tile-ski', 'tile-peak', 'tile-sea' or 'tile-holidays' (images/home/)
 const isTile = hero => hero.startsWith('tile-');
 
-function page({ url, title, description, body, scripts = '', jsonLd = '', head = '', image = '/images/og-image.png?v=2', lang = 'bg', multi = false, base = 'bg', langs = I18N.langsFor(url), indexed = langs, premium = false, hero = '' }) {
+function page({ url, title, description, body, scripts = '', jsonLd = '', head = '', image = '/images/og-image.png?v=3', lang = 'bg', multi = false, base = 'bg', langs = I18N.langsFor(url), indexed = langs, premium = false, hero = '' }) {
   const fixed = multi || lang === 'en';
   const NAV = I18N.NAV[lang];
   const nav = key => NAV[key];
@@ -399,14 +399,14 @@ ${jsonLd}  <script>
 ${languageScript}
     })();
   </script>
-  <link rel="icon" href="/images/favicon.ico?v=2" type="image/x-icon">
+  <link rel="icon" href="/images/favicon.ico?v=3" type="image/x-icon">
   <link rel="stylesheet" href="/css/weather.css">
   <link rel="stylesheet" href="/css/modern-form.css">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#162447">
-  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png?v=2">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png?v=3">
   <link rel="stylesheet" href="/css/theme.css?v=${VERSION.theme}">
-  <link rel="stylesheet" href="/css/mobile.css?v=10">
+  <link rel="stylesheet" href="/css/mobile.css?v=11">
 ${head}${premium ? `  <link rel="stylesheet" href="/css/premium.css?v=${VERSION.premium}">\n  <link rel="stylesheet" href="/css/brand2.css?v=${VERSION.brand2}">\n` : ''}${hero ? `  <link rel="stylesheet" href="/css/hero.css?v=${VERSION.hero}">\n` : ''}</head>
 <body style="font-family: 'Exo 2', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
