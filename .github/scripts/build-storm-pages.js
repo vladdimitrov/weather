@@ -445,7 +445,7 @@ function monthPage(data, month) {
       <p><strong>Това е архив за ${name}.</strong> Какво е сега: <a href="${monthUrl(thisMonth + '-01')}">магнитни бури през ${monthTitle(thisMonth + '-01')}</a> · <a href="/magnitni-buri/dnes/">магнитни бури днес</a> · <a href="/magnitni-buri/">Kp индекс в момента</a>.</p>
     </section>` : ''}
     <p class="storm-intro">${intro}</p>
-    ${TodayPanel.panel({ lang: 'bg', topic: 'storm-month' })}
+    ${TodayPanel.panel({ lang: 'bg', topic: 'storm-month' })}${moonNote(data, month)}
 ${nothing ? '' : `
     <section class="info-card">
       <h2>Kp индекс по дни – ${name}</h2>
@@ -754,6 +754,26 @@ function build() {
   write('magnitni-buri/zdrave', healthPage(data));
   homeLinks(data, months);
   return { months, data };
+}
+
+// "Пълнолуние (суперлуна) на 24 декември" on the storm page of this month while the full moon is at most 10
+// days ahead (13 Dec 2026, owner: the full moon/supermoon of 24 Dec and the possible storm of 25 Dec bring
+// searches on the same days; both pages are one-visit pages, so each points to the other). Says plainly that
+// the Moon does not cause storms. Changes with the day: between volatile marks.
+const Moon = require('../../js/moon.js');
+const MoonView = require('../../js/moon-view.js');
+const SUPERMOON_KM = 363400; // same definition as build-luna.js
+function moonNote(data, month) {
+  const today = data.issued.slice(0, 10);
+  if (today.slice(0, 7) !== month) return '';
+  const from = new Date(`${today}T00:00:00Z`);
+  const full = Moon.phaseEvents(from, new Date(from.getTime() + 11 * 86400000)).find(event => event.type === 2);
+  if (!full) return '';
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Sofia', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(full.time).map(p => [p.type, p.value]));
+  const day = `${parts.year}-${parts.month}-${parts.day}`;
+  if (day > addDays(today, 10)) return '';
+  const superMoon = MoonView.distance(full.time) <= SUPERMOON_KM;
+  return `\n    <!-- volatile --><p class="storm-updated">${superMoon ? 'Суперлуна' : 'Пълнолуние'} на ${date(day, { day: 'numeric', month: 'long' })} в ${parts.hour}:${parts.minute} ч. – <a href="/luna/pylnolunie/${superMoon ? '#superluna' : ''}">кога да я гледаме от България →</a> Луната не предизвиква магнитни бури: те идват от Слънцето.</p><!-- /volatile -->`;
 }
 
 module.exports = { build, monthUrl, monthTitle, monthTitleEn };

@@ -750,6 +750,29 @@ function superMoonBlock(next, all, afterLast) {
     </section>`;
 }
 
+// "Възможна магнитна буря на 25 декември" on /luna/pylnolunie/ while a storm day (Kp 5+, rounded) of the NOAA
+// forecast is at most 10 days ahead (13 Dec 2026, owner: the supermoon of 24 Dec and the possible storm of
+// 25 Dec; see moonNote in build-storm-pages.js for the other way). A day of the 3-day forecast is a storm "по
+// прогнозата", one of the 27-day outlook only "възможна"; and the Moon is not the cause.
+function stormNote(now) {
+  let data;
+  try { data = JSON.parse(fs.readFileSync(path.join(__dirname, 'storms-data.json'), 'utf8')); } catch (e) { return ''; }
+  const s = sofia(now);
+  const iso = (y, m, d) => new Date(Date.UTC(y, m, d)).toISOString().slice(0, 10);
+  const today = iso(s.year, s.month, s.day), last = iso(s.year, s.month, s.day + 10);
+  const inRange = d => d.day >= today && d.day <= last && Math.round(d.kp) >= 5;
+  const sure = (data.days || []).filter(inRange);
+  const covered = new Set((data.days || []).map(d => d.day));
+  const maybe = (data.outlook || []).filter(d => inRange(d) && !covered.has(d.day));
+  const first = [...sure, ...maybe].sort((a, b) => a.day.localeCompare(b.day))[0];
+  if (!first) return '';
+  const { monthUrl } = require('./build-storm-pages.js');
+  const [y, m, d] = first.day.split('-').map(Number);
+  const isSure = sure.includes(first);
+  return `
+    <p class="storm-updated">${isSure ? 'Магнитна буря' : 'Възможна магнитна буря'} на ${dayMonth('bg', y, m - 1, d)} ${isSure ? 'по 3-дневната прогноза на NOAA' : 'по 27-дневната прогноза на NOAA'} – <a href="${monthUrl(first.day)}">Kp индексът по дни →</a> Бурите идват от Слънцето, не от Луната.</p>`;
+}
+
 function fullMoonsPage(years, now, afterLast, visibility) {
   const lang = 'bg';
   const T = LUNA[lang];
@@ -779,7 +802,7 @@ function fullMoonsPage(years, now, afterLast, visibility) {
       <p><a href="${monthUrl(nf.s.year, nf.s.month)}">Лунен календар за ${I18N.monthName(lang, nf.s.month)} ${nf.s.year} →</a></p>
       </div></div>
     </section>
-${superMoonBlock(next, all, afterLast)}
+${superMoonBlock(next, all, afterLast)}${stormNote(now)}
 ${visibility}
 ${moonriseTable(next)}
 <!-- /volatile -->`;
