@@ -34,7 +34,7 @@ const URLS = {
   air: () => '/vremeto/kachestvo-na-vazduha/'
 };
 
-// thin line icons (the premium look: no emoji, no pictures), in the colour of the text; the air tile gets a ring with the
+// thin line icons (the premium look: no emoji), in the colour of the text (the tile pictures come later, from the CSS); the air tile gets a ring with the
 // index from js/today-panel.js instead of its icon once the number comes
 const svg = body => `<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
 const ICONS = {
@@ -66,7 +66,7 @@ function panel({ lang, topic }) {
         <span class="tp-hint">${T[name][1]}</span>
       </a>`).join('');
   return `<!-- today-panel:start -->
-    <link rel="stylesheet" href="/css/today-panel.css?v=2">
+    <link rel="stylesheet" href="/css/today-panel.css?v=3">
     <section class="today-panel" id="todayPanel" aria-labelledby="todayPanelTitle" data-tiles="${tiles.length}">
       <h2 id="todayPanelTitle">${T.title}</h2>
       <div class="today-tiles">${html}
@@ -78,7 +78,7 @@ function panel({ lang, topic }) {
 // the scripts the numbers need (moon.js for the Moon, forecast-core.js for the median of the three models; the Moon
 // pages have moon.js already: withMoon false)
 const scripts = (version = {}, withMoon = true) => `<script src="/js/forecast-core.js?v=6" defer></script>
-${withMoon ? `<script src="/js/moon.js?v=${version.moon || 5}" defer></script>\n` : ''}<script src="/js/today-panel.js?v=3" defer></script>\n`;
+${withMoon ? `<script src="/js/moon.js?v=${version.moon || 5}" defer></script>\n` : ''}<script src="/js/today-panel.js?v=4" defer></script>\n`;
 
 const MARKS = /<!-- today-panel:start -->[\s\S]*?<!-- today-panel:end -->/;
 module.exports = { panel, scripts, MARKS, TEXT };

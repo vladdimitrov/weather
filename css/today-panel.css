@@ -42,3 +42,23 @@
   .today-tile { min-height: 84px; }
 }
 @media (prefers-reduced-motion: reduce) { .tp-value.is-loading { animation: none; } }
+/* The pictures of the tiles (owner, 13 Dec 2026): the home pictures, set only when js/today-panel.js adds .tp-pics after the
+   page has loaded (a picture named only under .tp-pics is not downloaded before), faded in under a dark veil for the text.
+   The weather tile shows the sky of now (data-sky); no data, no picture. */
+.today-tile { overflow: hidden; isolation: isolate; }
+.today-tile::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 12, 30, 0.62), rgba(5, 12, 30, 0.86)), var(--tp-pic, none) center / cover no-repeat;
+  opacity: 0; transition: opacity 0.6s ease;
+}
+.today-panel.tp-pics .today-tile::before { opacity: 1; }
+.today-panel.tp-pics .today-tile[data-tile="kp"] { --tp-pic: url(/images/home/tile-aurora.webp); }
+.today-panel.tp-pics .today-tile[data-tile="moon"] { --tp-pic: url(/images/home/tile-moon.webp); }
+.today-panel.tp-pics .today-tile[data-tile="warnings"] { --tp-pic: url(/images/home/sky-cloud-m.webp); }
+.today-panel.tp-pics .today-tile[data-tile="air"] { --tp-pic: url(/images/home/tile-peak.webp); }
+.today-panel.tp-pics .today-tile[data-tile="weather"][data-sky="sun"] { --tp-pic: url(/images/home/sky-sun-m.webp); }
+.today-panel.tp-pics .today-tile[data-tile="weather"][data-sky="cloud"] { --tp-pic: url(/images/home/sky-cloud-m.webp); }
+.today-panel.tp-pics .today-tile[data-tile="weather"][data-sky="rain"] { --tp-pic: url(/images/home/sky-rain-m.webp); }
+.today-panel.tp-pics .today-tile[data-tile="weather"][data-sky="snow"] { --tp-pic: url(/images/home/sky-snow-m.webp); }
+.today-panel.tp-pics .today-tile[data-tile="weather"][data-sky="night"] { --tp-pic: url(/images/home/sky-night-m.webp); }
+@media (prefers-reduced-motion: reduce) { .today-tile::before { transition: none; } }
