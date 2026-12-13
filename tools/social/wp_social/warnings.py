@@ -18,6 +18,8 @@ from zoneinfo import ZoneInfo
 import requests
 from PIL import Image, ImageDraw
 
+from . import brand
+
 from .config import ROOT
 from .render import H, MONTHS, W, _font, _gradient
 from .utm import tagged
@@ -148,7 +150,8 @@ def render(group, today, site_label, out_path):
     if len(rows) > 7:
         d.text((W / 2, yy), "…", font=_font(36), fill=(236, 240, 255), anchor="mm")
     d.text((W / 2, 1195), "Официално предупреждение на НИМХ", font=_font(30), fill=(200, 206, 238), anchor="mm")
-    d.text((W / 2, 1275), site_label, font=_font(46, True), fill="white", anchor="mm")
+    if not brand.footer(image, d, W, 1285, site_label, _font(28)):
+        d.text((W / 2, 1275), site_label, font=_font(46, True), fill="white", anchor="mm")
     image.save(out_path, "JPEG", quality=92)
     return Path(out_path)
 

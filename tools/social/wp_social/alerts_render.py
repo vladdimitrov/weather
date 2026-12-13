@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 from .render import H, MONTHS, W, _font, bg_date
+from . import brand
 
 KP_COLORS = [(4.5, "#7CB342"), (5.5, "#FBC02D"), (6.5, "#FB8C00"), (7.5, "#E53935"), (99, "#B03FD0")]
 
@@ -146,7 +147,8 @@ def render_storm(day: date, slots, max_kp: float, level: str, scale: str, site_l
         d.rounded_rectangle([x0, min(y, bottom - 6), x1, bottom], radius=10, fill=_kp_color(kp))
         d.text(((x0 + x1) / 2, bottom + 30), start, font=_font(26), fill=(210, 216, 245), anchor="mm")
     d.text((W / 2, 1205), "Прогноза на NOAA · подробно по часове на сайта", font=_font(28), fill=(200, 206, 238), anchor="mm")
-    _text(d, (W / 2, 1290), site_label, _font(44, True), "white")
+    if not brand.footer(image, d, W, 1290, site_label, _font(28)):
+        _text(d, (W / 2, 1290), site_label, _font(44, True), "white")
     image.save(out_path, "JPEG", quality=92)
     return Path(out_path)
 
@@ -220,7 +222,8 @@ def render_full_moon(when: datetime, supermoon: bool, site_label: str, out_path:
     _text(d, (W / 2, 950), f"{when.day} {MONTHS[when.month - 1]} {when.year}", _font(58, True), "white")
     _text(d, (W / 2, 1030), f"в {when:%H:%M} ч. българско време", _font(40), (215, 224, 255))
     d.text((W / 2, 1210), "Лунен календар по месеци на сайта", font=_font(28), fill=(200, 206, 238), anchor="mm")
-    _text(d, (W / 2, 1290), site_label, _font(44, True), "white")
+    if not brand.footer(image, d, W, 1290, site_label, _font(28)):
+        _text(d, (W / 2, 1290), site_label, _font(44, True), "white")
     image.save(out_path, "JPEG", quality=92)
     return Path(out_path)
 
@@ -267,6 +270,7 @@ def render_moon_phase(when: datetime, phase: str, site_label: str, out_path: Pat
     _text(d, (W / 2, 950), f"{when.day} {MONTHS[when.month - 1]} {when.year}", _font(58, True), "white")
     _text(d, (W / 2, 1030), f"в {when:%H:%M} ч. българско време", _font(40), (215, 224, 255))
     d.text((W / 2, 1210), "Лунен календар по месеци на сайта", font=_font(28), fill=(200, 206, 238), anchor="mm")
-    _text(d, (W / 2, 1290), site_label, _font(44, True), "white")
+    if not brand.footer(image, d, W, 1290, site_label, _font(28)):
+        _text(d, (W / 2, 1290), site_label, _font(44, True), "white")
     image.save(out_path, "JPEG", quality=92)
     return Path(out_path)

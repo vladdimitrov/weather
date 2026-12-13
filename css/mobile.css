@@ -360,3 +360,18 @@ body {
     display: none !important;
   }
 }
+
+/* The logo (13 Dec 2026, owner): the Earth with the gold pulse and "WeatherPulse", on every page's top bar;
+   the link keeps its text for screen readers. html.brand2 pages place it in their own grid (brand2.css). */
+.nav-brand {
+  font-size: 0 !important;
+  text-shadow: none !important;
+}
+.nav-brand::after {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 162px;
+  height: 33px;
+  background: url(/images/brand/logo-header.webp) left center / contain no-repeat;
+}

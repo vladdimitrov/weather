@@ -23,7 +23,7 @@
     const brand = document.createElement('a');
     brand.className = 'nav-brand';
     brand.href = '/';
-    brand.textContent = 'Weather Pulse';
+    brand.textContent = 'WeatherPulse';
 
     const toggle = document.createElement('button');
     toggle.type = 'button';

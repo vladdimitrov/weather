@@ -20,6 +20,7 @@ from zoneinfo import ZoneInfo
 import requests
 from PIL import Image, ImageDraw, ImageFont
 
+from . import brand
 from .config import ROOT
 
 log = logging.getLogger(__name__)
@@ -244,7 +245,8 @@ def draw_card(path, kicker, title, level=None, verdict_text=None, lines=(), foot
         d.line([(0, y), (W, y)], fill=tuple(int(top[i] + (bottom[i] - top[i]) * t) for i in range(3)))
     pad = 64
     d.rounded_rectangle([0, 0, 18, H], radius=0, fill=COLORS.get(level, "#4fc3f7"))
-    d.text((pad, 48), "Weather Pulse", font=_font(34, True), fill="white")
+    if not brand.paste(img, (pad - 4, 34), 52):
+        d.text((pad, 48), "WeatherPulse", font=_font(34, True), fill="white")
     if stamp:  # the day of the values: a shared card can be looked at days later
         sf = _font(26)
         d.text((W - pad - sf.getlength(stamp), 54), stamp, font=sf, fill="#9fb0d0")
