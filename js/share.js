@@ -124,23 +124,17 @@
     bg.addColorStop(0, '#1b1f4a'); bg.addColorStop(1, '#4a2a6e');
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
     ctx.textBaseline = 'alphabetic';
-    // the logo beside the name, so a picture forwarded without its text still says where it is from
+    // the logo (the Earth with the pulse and "WeatherPulse"), so a picture forwarded without its text still says
+    // where it is from; the name in text if the picture does not load
     const logo = await new Promise(resolve => {
       const img = new Image();
       img.onload = () => resolve(img);
       img.onerror = () => resolve(null);
-      img.src = '/images/logo-256.webp';
+      img.src = '/images/brand/logo-header.webp';
     });
-    let brandX = PAD;
-    if (logo) {
-      ctx.save();
-      ctx.beginPath(); ctx.arc(PAD + 28, 70, 28, 0, Math.PI * 2); ctx.clip();
-      ctx.drawImage(logo, PAD, 42, 56, 56);
-      ctx.restore();
-      brandX = PAD + 72;
-    }
-    ctx.fillStyle = '#ffd54a'; ctx.font = `700 30px ${FONT}`;
-    ctx.fillText('Weather Pulse', brandX, 80);
+    if (logo) ctx.drawImage(logo, PAD - 4, 38, Math.round(60 * logo.naturalWidth / logo.naturalHeight), 60);
+    else { ctx.fillStyle = '#ffd54a'; ctx.font = `700 30px ${FONT}`; ctx.fillText('WeatherPulse', PAD, 80); }
+    ctx.fillStyle = '#ffd54a';
     ctx.font = `800 52px ${FONT}`;
     titleLines.forEach((line, i) => ctx.fillText(line, PAD, 150 + i * 62));
     let y = 150 + titleLines.length * 62;

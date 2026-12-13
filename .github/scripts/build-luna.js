@@ -170,7 +170,7 @@ ${cards.map(card => `        <a class="sky-card" href="${L(lang, card.href.split
 }
 
 // The hub page's share image, one per language (images/og-luna-<lang>.png)
-const ogImage = lang => `/images/og-luna-${lang}.png`;
+const ogImage = lang => `/images/og-luna-${lang}.png?v=2`;
 const ICS_URL = lang => L(lang, '/luna/moon-phases.ics');
 
 // A supermoon: a full moon closer than 363,400 km. There is no single definition; this one gives the

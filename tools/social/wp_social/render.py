@@ -6,6 +6,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from .config import ROOT
+from . import brand
 
 W, H = 1080, 1350
 FONT = ROOT / "fonts" / "DejaVuSans.ttf"
@@ -124,7 +125,8 @@ def render_forecast(forecasts, day: date, site_label: str, out_path: Path, title
         if rain:
             d.text((x + cw - 28, y + ch - 50), rain, font=f_rain, fill=(160, 210, 255), anchor="ra")
 
-    d.text((W / 2, 1290), site_label, font=_font(42, True), fill="white", anchor="mm")
+    if not brand.footer(img, d, W, 1290, site_label, _font(28)):
+        d.text((W / 2, 1290), site_label, font=_font(42, True), fill="white", anchor="mm")
     out_path = Path(out_path)
     img.convert("RGB").save(out_path, "JPEG", quality=92)
     return out_path
