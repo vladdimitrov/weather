@@ -39,7 +39,7 @@ const TXT = {
   skiDescription: where => `Vremea în ${where} azi și prognoza pe 7 zile: zăpadă pe pârtii (strat de zăpadă, ninsoare), temperatură, vânt și precipitații. Clima pe luni.`,
   snowH: where => `Zăpadă pe pârtii în ${where}`,
   snowIntro: 'Stratul de zăpadă acum, zăpada proaspătă din următoarele 7 zile și temperaturile minime și maxime în stațiune și sus, pe pârtii. Valorile provin dintr-un model pentru acea altitudine; nu sunt măsurate pe pârtie.',
-  snowHead: ['Locul', 'Strat de zăpadă (model)', 'Zăpadă proaspătă, 7 zile', 'Min. / max.'],
+  snowHead: ['Locul', 'Strat de zăpadă (model)', 'Zăpadă proaspătă, următoarele 7 zile', 'Min. / max.'],
   snowNote: 'Date: Open-Meteo, actualizate la fiecare oră. Zăpada reală de pe pârtie depinde și de zăpada artificială și de întreținerea pârtiilor.',
   snowNoJs: 'Tabelul se completează la încărcarea paginii.',
   m: 'm'
