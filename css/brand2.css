@@ -14,9 +14,11 @@ html.brand2 { --pm-gold: #EAC76B; --gold: #EAC76B; }
 /* ---------- header ---------- */
 html.brand2 .nav-header { background: rgba(6, 15, 36, 0.9) !important; border-bottom: 1px solid var(--h2-edge) !important; }
 html.brand2 .nav-brand { font-size: 0 !important; display: inline-grid !important; grid-template-columns: auto auto; column-gap: 9px; align-items: center; text-shadow: none !important; line-height: 1 !important; max-width: none !important; overflow: visible !important; }
-/* the new mark (/images/brand/wp-mark.svg) is hidden until the owner decides the logo (11 Dec 2026): name and tagline only */
+/* the logo (13 Dec 2026, owner's choice: the Earth with the gold pulse in its orbit, "WeatherPulse" in white and gold),
+   a picture with a transparent background (/images/brand/logo-header.webp, 2x); the link keeps its text for screen readers */
 html.brand2 .nav-brand { grid-template-columns: auto !important; }
-html.brand2 .nav-brand::after { content: "WeatherPulse"; grid-column: 1; grid-row: 1; align-self: end; font: 600 20px/1 'Inter', 'Exo 2', sans-serif; letter-spacing: -0.01em; background: linear-gradient(90deg, #fff 0 58%, var(--h2-gold) 58% 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html.brand2 .nav-brand::after { content: ""; grid-column: 1; grid-row: 1; align-self: end; width: 186px; height: 38px; background: url(/images/brand/logo-header.webp) left center / contain no-repeat; }
+@media (max-width: 420px) { html.brand2 .nav-brand::after { width: 162px; height: 33px; } }
 html.brand2 .nav-brand .nb-tag { grid-column: 1; grid-row: 2; align-self: start; font: 500 8.500px/1 'Inter', sans-serif; letter-spacing: 0.24em; text-transform: uppercase; color: var(--h2-soft); margin-top: 4px; white-space: nowrap; }
 html.brand2 .nav-menu-toggle { border-color: rgba(234, 199, 107, 0.7) !important; background: rgba(14, 79, 168, 0.18) !important; border-radius: 12px !important; color: var(--h2-gold) !important; }
 html.brand2 .nav-menu-icon, html.brand2 .nav-menu-icon::before, html.brand2 .nav-menu-icon::after { background-color: var(--h2-gold) !important; }
@@ -48,3 +50,5 @@ html.brand2 .cc-accept { background: #EAC76B; }
 html.brand2 .cc-reject { color: #EAC76B; }
 html.brand2 .moon-cycle-bar i { background: linear-gradient(90deg, rgba(234, 199, 107, 0.55), #EAC76B); }
 html.brand2 .moon-strip-day.is-today { border-color: rgba(234, 199, 107, 0.55) !important; background: rgba(234, 199, 107, 0.08); }
+html.brand2 .nav-brand .nb-tag { padding-left: 57px; }
+@media (max-width: 420px) { html.brand2 .nav-brand .nb-tag { padding-left: 50px; } }
