@@ -62,10 +62,13 @@
     // The place name follows the site language when it is the default (Sofia)
     const place = CitySearch.startPlace();
     const condition = conditions.find(c => c.codes.includes(weather.weather_code)) || conditions[2];
+    // at night a clear or partly cloudy sky gets the Moon, like the hours below
+    let nowKey = condition.key;
+    if (nightNow() && (nowKey === 'sun' || nowKey === 'cloudSun')) nowKey = nowKey === 'sun' ? 'night' : 'cloudNight';
 
     card.replaceChildren(
       element('now-place', place.country ? `${place.name}, ${place.country}` : place.name),
-      WeatherIcons.node('now-icon', condition.key, pickText(condition.text)),
+      WeatherIcons.node('now-icon', nowKey, pickText(condition.text)),
       element('now-temp', `${Math.round(weather.temperature_2m)}°`),
       element('now-desc', `${pickText(condition.text)} · ${pickText(feelsText)} ${Math.round(weather.apparent_temperature)}°`)
     );
@@ -115,14 +118,20 @@
   // never sunny peaks under "облачно". The winter pictures only November–March, else the Earth stays.
   // The picture fades in over the Earth once it has loaded (the Earth stays the first paint and the LCP).
   const SKY_RESORTS = [['bansko', 41.84, 23.49], ['pamporovo', 41.65, 24.69], ['aleko', 42.58, 23.29], ['pistes', 42.27, 23.6]];
+  // is_day of the hour of "now" (hourly data of the same answer)
+  function nightNow() {
+    if (!hourly || !hourly.is_day || !weather) return false;
+    const hourOf = text => (text || '').slice(0, 13);
+    const at = hourly.time.findIndex(t => hourOf(t) === hourOf(weather.time));
+    return at >= 0 && hourly.is_day[at] === 0;
+  }
+
   function heroSky(key, place) {
     const hero = document.querySelector('.hero-section');
     if (!hero || !weather) return;
     const month = Number((weather.time || '').slice(5, 7)) || (new Date().getMonth() + 1);
     const winter = month >= 11 || month <= 3;
-    const hourOf = text => (text || '').slice(0, 13);
-    const at = hourly && hourly.is_day ? hourly.time.findIndex(t => hourOf(t) === hourOf(weather.time)) : -1;
-    const night = at >= 0 && hourly.is_day[at] === 0;
+    const night = nightNow();
     const near = SKY_RESORTS.find(([, lat, lon]) => Math.abs(lat - place.latitude) < 0.08 && Math.abs(lon - place.longitude) < 0.1);
     let sky = '';
     if (key === 'snow') sky = 'snow';
