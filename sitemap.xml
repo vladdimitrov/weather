@@ -3315,13 +3315,13 @@
 
   <url>
     <loc>https://weatherpulse.eu/luna/2026/novolunie/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/luna/2027/novolunie/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.5</priority>
   </url>
 
@@ -4983,6 +4983,18 @@
 
   <url>
     <loc>https://weatherpulse.eu/nl/europa/spain/malaga/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/de/luna/2026/novolunie/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/de/luna/2027/novolunie/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.5</priority>
   </url>

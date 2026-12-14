@@ -117,7 +117,8 @@ const monthUrl = (year, month) => `/luna/${year}/${SLUGS[month]}/`;
 const INDEXED = ['bg'];
 // The calendar itself (hub, years, months) also in German since 14 Dec 2026 (owner: "пълнолуние декември 2026"
 // and the month pages bring many clicks; the German equivalents, in German time). The lists and the pages of
-// single full moons stay Bulgarian only.
+// single full moons stay Bulgarian only, except the yearly lists of new moons (14 Dec 2026, owner: /luna/2026/ and
+// /2027/novolunie/ brought 35 clicks in 3 months).
 const INDEXED_CAL = ['bg', 'de'];
 // In Bulgarian all full moons are on one page with an address without the year (/luna/pylnolunie/, a row per
 // full moon with an anchor); the yearly lists and the pages of single full moons redirect to it. The
@@ -370,7 +371,7 @@ function listPage(lang, year, kind, years) {
     url,
     lang,
     multi: true,
-    indexed: INDEXED,
+    indexed: kind === 'new' ? INDEXED_CAL : INDEXED,
     scripts: SCRIPTS,
     image: ogImage(lang),
     title: esc(L2.title(year)),
