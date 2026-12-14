@@ -1,16 +1,17 @@
 // A real picture in the content of the Moon and storm pages, for the thumbnail Google may show next to
 // the result (14 Dec 2026, owner: the results around ours had pictures, ours none: the Moon of the page is
 // an SVG, the title picture a CSS background, the share image a banner with text). The owner's pictures of
-// the home tiles, cropped square around the subject; marked as illustrations. Bulgarian pages only.
+// the home tiles, cropped square around the subject; marked as illustrations. Bulgarian pages, and the German
+// Moon calendar (14 Dec 2026): the texts of a language in `de`.
 const SITE = 'https://weatherpulse.eu';
 const PHOTOS = {
-  moon: { src: '/images/photo/moon-full.webp', width: 540, height: 540, position: '41% 30%', alt: 'Пълна Луна в звездното небе над облаците', caption: 'Пълнолуние (илюстрация)' },
+  moon: { src: '/images/photo/moon-full.webp', width: 540, height: 540, position: '41% 30%', alt: 'Пълна Луна в звездното небе над облаците', caption: 'Пълнолуние (илюстрация)', de: { alt: 'Voller Mond am Sternenhimmel über den Wolken', caption: 'Vollmond (Illustration)' } },
   aurora: { src: '/images/photo/aurora.webp', width: 540, height: 540, position: '50% 35%', alt: 'Полярно сияние над заснежени планини', caption: 'Полярно сияние – при силни магнитни бури, в България се вижда рядко (илюстрация)' }
 };
 
 // shown as a wide strip (object-fit), the file itself is square with the subject in it
-function figure(key) {
-  const p = PHOTOS[key];
+function figure(key, lang = 'bg') {
+  const p = { ...PHOTOS[key], ...(lang !== 'bg' && PHOTOS[key][lang] || {}) };
   return `<figure class="page-photo" style="margin:18px auto;max-width:620px;padding:0 16px">
       <img src="${p.src}" width="${p.width}" height="${p.height}" alt="${p.alt}" loading="lazy" decoding="async" style="display:block;width:100%;height:clamp(170px,28vw,260px);object-fit:cover;object-position:${p.position};border-radius:16px">
       <figcaption class="storm-updated" style="text-align:center;margin-top:6px">${p.caption}</figcaption>
@@ -20,6 +21,6 @@ function figure(key) {
 const imageObject = key => ({ '@type': 'ImageObject', url: SITE + PHOTOS[key].src, width: PHOTOS[key].width, height: PHOTOS[key].height });
 
 // a WebPage with the picture as its main image, for pages that have no WebPage JSON-LD of their own
-const webPageJson = (key, url, name) => `  <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name, url: SITE + url, inLanguage: 'bg', primaryImageOfPage: imageObject(key) })}</script>\n`;
+const webPageJson = (key, url, name, lang = 'bg') => `  <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name, url: SITE + url, inLanguage: lang, primaryImageOfPage: imageObject(key) })}</script>\n`;
 
 module.exports = { PHOTOS, figure, imageObject, webPageJson };

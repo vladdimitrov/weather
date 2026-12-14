@@ -26,7 +26,11 @@ const { page: basePage, write, redirect, VERSION } = require('./build-pages.js')
 const page = options => basePage({ premium: true, hero: ['/luna/', '/luna/pylnolunie/'].includes(options.url) ? 'tile-moon' : '', ...options });
 
 const ROOT = process.cwd();
-const ZONE = 'Europe/Sofia';
+// The time zone of the pages of a language: Sofia, and Central European time for the German pages
+// (14 Dec 2026, owner: the German calendar is indexed for "Vollmond Dezember 2026"; a German reader
+// needs German time, one hour behind Sofia). Set in the loop over the languages below.
+const ZONES = { de: 'Europe/Berlin' };
+let ZONE = 'Europe/Sofia';
 const SLUGS = ['yanuari', 'fevruari', 'mart', 'april', 'may', 'yuni', 'yuli', 'avgust', 'septemvri', 'oktomvri', 'noemvri', 'dekemvri'];
 const ICONS = Moon.ICONS;
 const HEAD = '  <link rel="stylesheet" href="/css/luna.css?v=6">\n';
@@ -52,9 +56,9 @@ const dayKey = date => { const s = sofia(date); return `${s.year}-${s.month}-${s
 const hhmm = date => { const s = sofia(date); return `${String(s.hour).padStart(2, '0')}:${String(s.minute).padStart(2, '0')}`; };
 const weekdayIndex = (year, month, day) => new Date(Date.UTC(year, month, day, 12)).getUTCDay();
 
-// Instant of 12:00 Sofia time on a date (the offset is 2 or 3 hours)
+// Instant of 12:00 local time (ZONE) on a date (the offset is 1 to 3 hours)
 function noon(year, month, day) {
-  for (const offset of [2, 3]) {
+  for (const offset of [2, 3, 1]) {
     const date = new Date(Date.UTC(year, month, day, 12 - offset));
     if (sofia(date).hour === 12) return date;
   }
@@ -108,6 +112,10 @@ const monthUrl = (year, month) => `/luna/${year}/${SLUGS[month]}/`;
 // The Moon calendar is indexed in Bulgarian only (Nov 2026: the six translations had 2 clicks in 28 days and were
 // mostly not indexed): the translations are noindex, out of the sitemap and without hreflang.
 const INDEXED = ['bg'];
+// The calendar itself (hub, years, months) also in German since 14 Dec 2026 (owner: "пълнолуние декември 2026"
+// and the month pages bring many clicks; the German equivalents, in German time). The lists and the pages of
+// single full moons stay Bulgarian only.
+const INDEXED_CAL = ['bg', 'de'];
 // In Bulgarian all full moons are on one page with an address without the year (/luna/pylnolunie/, a row per
 // full moon with an anchor); the yearly lists and the pages of single full moons redirect to it. The
 // translations keep their lists and single pages.
@@ -409,7 +417,7 @@ function monthPage(lang, year, month, years) {
   const fresh = byType(0).length ? phrase(0) : '';
   // 14 Dec 2026 (owner): Google showed this page, not /luna/pylnolunie/, for "пълнолуние декември 2026"
   // (1 722 of 2 193 impressions, position 4.5), so a supermoon month says so here too (Bulgarian only)
-  const superFull = lang === 'bg' && firstFullEvent && isSuperMoon(firstFullEvent) ? firstFullEvent : null;
+  const superFull = ['bg', 'de'].includes(lang) && firstFullEvent && isSuperMoon(firstFullEvent) ? firstFullEvent : null;
   const superDay = superFull ? (s => dayMonth(lang, s.year, s.month, s.day))(sofia(superFull.time)) : '';
   const url = monthUrl(year, month);
   const prev = month === 0 ? (years.includes(year - 1) ? [year - 1, 11] : null) : [year, month - 1];
@@ -444,19 +452,20 @@ function monthPage(lang, year, month, years) {
     url,
     lang,
     multi: true,
-    indexed: INDEXED,
+    indexed: INDEXED_CAL,
     ...(past ? { indexed: [] } : {}),
     scripts: SCRIPTS + `<script src="/js/moon-grid.js?v=4" defer></script>
 ` + PANEL_SCRIPTS,
     title: esc(superFull
-      ? `Пълнолуние ${name} ${year} – суперлуна на ${firstFull}${firstNew ? `, новолуние ${firstNew}` : ''}`
+      ? (lang === 'de' ? `Vollmond ${name} ${year} – Supermond am ${firstFull}${firstNew ? `, Neumond ${firstNew}` : ''}`
+        : `Пълнолуние ${name} ${year} – суперлуна на ${firstFull}${firstNew ? `, новолуние ${firstNew}` : ''}`)
       : T.monthTitle(name, year, Boolean(full), firstFull, firstNew)),
-    description: esc((superFull ? `Суперлуна на ${superDay} в ${hhmm(superFull.time)} ч. ` : '') + T.monthDescription({ name, year, full, fresh, fullDates: full || dates(2), freshDates: fresh || dates(0) }).replace(/(г|ч|h)\.\./g, '$1.')),
-    jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], [`${T.cal} ${year}`, `/luna/${year}/`], [`${name} ${year}`, url]]) + (lang === 'bg' && !past ? Photos.webPageJson('moon', url, `Лунен календар ${name} ${year}`) : ''),
+    description: esc((superFull ? (lang === 'de' ? `Supermond am ${superDay} um ${hhmm(superFull.time)} Uhr. ` : `Суперлуна на ${superDay} в ${hhmm(superFull.time)} ч. `) : '') + T.monthDescription({ name, year, full, fresh, fullDates: full || dates(2), freshDates: fresh || dates(0) }).replace(/(г|ч|h)\.\./g, '$1.')),
+    jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], [`${T.cal} ${year}`, `/luna/${year}/`], [`${name} ${year}`, url]]) + (INDEXED_CAL.includes(lang) && !past ? Photos.webPageJson('moon', L(lang, url), `${T.cal} ${name} ${year}`, lang) : ''),
     body: `    <p class="breadcrumbs"><a href="${calUrl}">${T.cal}</a> › <a href="${L(lang, `/luna/${year}/`)}">${year}</a> › ${name}</p>
     <h1>${T.monthH1(name, year)}</h1>
     <p class="storm-intro" id="lunaIntro">${T.monthIntro({ name, year, full, fresh, blue: blue.length > 0 })}</p>
-    <p class="storm-intro" id="lunaIntroGeneric" hidden></p>${superFull && !past ? `
+    <p class="storm-intro" id="lunaIntroGeneric" hidden></p>${superFull && lang === 'bg' && !past ? `
     <p class="storm-intro"><a href="/luna/pylnolunie/#superluna">Суперлуна на ${superDay} – кога да я гледаме от България →</a></p>` : ''}
     <p id="lunaPlace" class="storm-updated" style="margin:6px auto 14px;max-width:900px;padding:0 16px;text-align:center"></p>
 
@@ -499,7 +508,7 @@ ${dayRows}
         ${monthLinks(lang, year, month)}
       </div>
     </section>
-${lang === 'bg' && !past ? '    ' + Photos.figure('moon') + '\n' : ''}${moreLinks(lang, [
+${INDEXED_CAL.includes(lang) && !past ? '    ' + Photos.figure('moon', lang) + '\n' : ''}${moreLinks(lang, [
     `<a href="${calUrl}" class="recent-place">${T.today}</a>`,
     `<a href="${L(lang, '/vremeto/')}" class="recent-place">${T.weather}</a>`,
     `<a href="/magnitni-buri/" class="recent-place">${T.storms}</a>`,
@@ -527,7 +536,7 @@ function yearPage(lang, year, years) {
     url,
     lang,
     multi: true,
-    indexed: INDEXED,
+    indexed: INDEXED_CAL,
     scripts: SCRIPTS,
     title: esc(T.yearTitle(year)),
     description: esc(T.yearDescription(year, fullMoons.length)),
@@ -596,11 +605,11 @@ function hubPage(lang, years, now) {
     url: '/luna/',
     lang,
     multi: true,
-    indexed: INDEXED,
+    indexed: INDEXED_CAL,
     title: typeof T.hubTitle === 'function' ? T.hubTitle(years) : T.hubTitle,
     description: esc(T.hubDescription(years.join(T.joiner))),
     image: ogImage(lang),
-    jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/']]) + faq.json + (lang === 'bg' ? Photos.webPageJson('moon', '/luna/', T.hubH1) : ''),
+    jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/']]) + faq.json + (INDEXED_CAL.includes(lang) ? Photos.webPageJson('moon', L(lang, '/luna/'), T.hubH1, lang) : ''),
     body: `    <h1>${T.hubH1}</h1>
     ${lang === 'bg' ? hubAnswer(now) + '\n    ' : ''}<p class="storm-intro">${T.hubIntro}</p>
     <p id="lunaPlace" class="storm-updated" style="margin:6px auto 14px;max-width:900px;padding:0 16px;text-align:center"></p>
@@ -632,7 +641,7 @@ ${skyCards(lang, now)}
 ${T.about.map(paragraph => `      <p>${paragraph}</p>`).join('\n')}
     </section>
 ${faq.html}
-${lang === 'bg' ? '    ' + Photos.figure('moon') + '\n' : ''}${moreLinks(lang, [
+${INDEXED_CAL.includes(lang) ? '    ' + Photos.figure('moon', lang) + '\n' : ''}${moreLinks(lang, [
     `<a href="${L(lang, '/vremeto/')}" class="recent-place">${T.weather}</a>`,
     `<a href="/magnitni-buri/" class="recent-place">${T.storms}</a>`,
     `<a href="${L(lang, '/nebeto/')}" class="recent-place">${T.skyLink}</a>`,
@@ -897,6 +906,7 @@ if (visibility === null) {
   visibility = i >= 0 && j > i ? old.slice(i, j + VIS_END.length) : '';
 }
 I18N.LANGS.forEach(lang => {
+  ZONE = ZONES[lang] || 'Europe/Sofia';
   write(dir(lang, '/luna/'), hubPage(lang, years, now));
   if (lang === 'bg') write(FULL_URL.slice(1), fullMoonsPage(years, now, after, visibility));
   years.forEach(year => {
@@ -923,7 +933,7 @@ console.log(`Wrote /luna/, ${years.length} year pages and ${years.length * 12} m
 
 if (process.argv.includes('--sitemap')) {
   const today = now.toISOString().slice(0, 10);
-  const urls = INDEXED.flatMap(lang => ['/luna/', ...years.flatMap(year => [`/luna/${year}/`, ...Array.from({ length: 12 }, (_, month) => monthUrl(year, month))])].map(url => L(lang, url)));
+  const urls = INDEXED_CAL.flatMap(lang => ['/luna/', ...years.flatMap(year => [`/luna/${year}/`, ...Array.from({ length: 12 }, (_, month) => monthUrl(year, month))])].map(url => L(lang, url)));
   const file = path.join(ROOT, 'sitemap.xml');
   let sitemap = fs.readFileSync(file, 'utf8');
   const nl = sitemap.includes('\r\n') ? '\r\n' : '\n';
