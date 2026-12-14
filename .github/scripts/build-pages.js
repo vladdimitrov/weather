@@ -384,7 +384,7 @@ function page({ url, title, description, body, scripts = '', jsonLd = '', head =
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${I18N.withBrand(title)}</title>
   <link rel="canonical" href="https://weatherpulse.eu${pageUrl}" />
-${alternates}${noindex ? '  <meta name="robots" content="noindex, follow">\n' : ''}  <meta name="description" content="${description}">
+${alternates}${noindex ? '  <meta name="robots" content="noindex, follow">\n' : '  <meta name="robots" content="max-image-preview:large">\n'}  <meta name="description" content="${description}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Weather Pulse">
   <meta property="og:locale" content="${I18N.OG_LOCALE[lang]}">

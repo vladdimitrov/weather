@@ -56,6 +56,8 @@ function content(html) {
     // and in the title of the ski resorts and the seaside places (build-forecast.js)
     .replace(/<title data-title="([^"]*)">[^<]*<\/title>/, '<title>$1</title>')
     .replace(/<span class="current-year">\d+<\/span>/g, '')
+    // a hint for Google's image previews (14 Dec 2026) is not new content
+    .replace(/[ \t]*<meta name="robots" content="max-image-preview:large">\n?/, '')
     // a new version of a script or a stylesheet (?v=N) is not new content
     .replace(/(\.(?:js|css|json|ico|png|webp|svg|jpg))\?v=\d+/g, '$1');
 }
