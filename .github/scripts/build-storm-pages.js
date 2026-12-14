@@ -33,13 +33,16 @@ const LEVELS = [
 // Kp is given in thirds (4.67 = 5−): a storm starts at 5− as NOAA rounds it
 const level = kp => LEVELS.find(([min]) => Math.round(kp) >= min) || LEVELS[LEVELS.length - 1];
 // The languages of the pages of today and tomorrow (both indexed, with hreflang)
-const DAY_LANGS = ['bg', 'en', 'ro'];
+// German since 14 Dec 2026 (owner: the German equivalents of the Bulgarian pages that bring clicks); its hours are
+// in Central European time (one hour behind Sofia)
+const DAY_LANGS = ['bg', 'en', 'ro', 'de'];
 // The languages of the month pages (English since 7 Dec 2026, German since 14 Dec 2026, owner)
 const MONTH_LANGS = ['bg', 'en', 'de'];
 const LEVEL_EN = { 9: 'Extreme geomagnetic storm', 8: 'Severe geomagnetic storm', 7: 'Strong geomagnetic storm', 6: 'Moderate geomagnetic storm', 5: 'Minor geomagnetic storm', 4: 'Active', 0: 'Quiet' };
 // the name of the level in a language (the Bulgarian one is the second item of LEVELS)
 const LEVEL_RO = { 9: 'Furtună geomagnetică extremă', 8: 'Furtună geomagnetică foarte puternică', 7: 'Furtună geomagnetică puternică', 6: 'Furtună geomagnetică moderată', 5: 'Furtună geomagnetică slabă', 4: 'Activitate crescută', 0: 'Calm' };
-const levelName = (kp, lang) => (lang === 'en' ? LEVEL_EN[level(kp)[0]] : lang === 'ro' ? LEVEL_RO[level(kp)[0]] : level(kp)[1]);
+const LEVEL_DE = { 9: 'Extremer Magnetsturm', 8: 'Sehr starker Magnetsturm', 7: 'Starker Magnetsturm', 6: 'Mäßiger Magnetsturm', 5: 'Schwacher Magnetsturm', 4: 'Erhöhte Aktivität', 0: 'Ruhig' };
+const levelName = (kp, lang) => (lang === 'en' ? LEVEL_EN[level(kp)[0]] : lang === 'ro' ? LEVEL_RO[level(kp)[0]] : lang === 'de' ? LEVEL_DE[level(kp)[0]] : level(kp)[1]);
 const kpText = kp => (Math.round(kp * 10) / 10).toFixed(1);
 const date = (iso, options) => new Date(iso + 'T12:00:00Z').toLocaleDateString('bg-BG', { timeZone: 'UTC', ...options });
 const longDate = iso => date(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -102,7 +105,7 @@ function links(current, data, lang = 'bg') {
       ? [['/magnitni-buri/', 'Kp index now'], ['/magnitni-buri/dnes/', 'Magnetic storms today'], ['/magnitni-buri/utre/', 'Magnetic storms tomorrow'],
         ...monthsOf(data).map(month => [monthUrl(month + '-01'), `Magnetic storms in ${monthTitleEn(month + '-01')}`]), ['/nebeto/', 'Northern lights and the sky']]
       : lang === 'de'
-      ? [['/magnitni-buri/', 'Kp-Index jetzt'], ...monthsOf(data).map(month => [monthUrl(month + '-01'), `Magnetstürme im ${monthTitleIn('de', month + '-01')}`])]
+      ? [['/magnitni-buri/', 'Kp-Index jetzt'], ['/magnitni-buri/dnes/', 'Magnetsturm heute'], ['/magnitni-buri/utre/', 'Magnetsturm morgen'], ...monthsOf(data).map(month => [monthUrl(month + '-01'), `Magnetstürme im ${monthTitleIn('de', month + '-01')}`])]
       : [['/magnitni-buri/', 'Indicele Kp acum'], ['/magnitni-buri/dnes/', 'Furtuni magnetice azi'], ['/magnitni-buri/utre/', 'Furtuni magnetice mâine']])
       .filter(([url]) => L(lang, url) !== current);
     return `
@@ -161,7 +164,16 @@ const MEANING_RO = {
   4: 'Activitate crescută: câmpul este agitat, dar încă nu este furtună și nu are efecte asupra oamenilor.',
   0: 'Calm: nicio perturbare a câmpului geomagnetic, nu sunt așteptate probleme cu radioul sau navigația.'
 };
-const meaning = (kp, lang = 'bg') => { const found = MEANING.find(([min]) => Math.round(kp) >= min) || MEANING[MEANING.length - 1]; return lang === 'en' ? MEANING_EN[found[0]] : lang === 'ro' ? MEANING_RO[found[0]] : found[1]; };
+const MEANING_DE = {
+  9: 'Extremer Sturm: Ausfälle von Stromnetzen, GPS und Funk sind möglich, Polarlichter sind bis nach Südeuropa zu sehen.',
+  8: 'Sehr starker Sturm: Probleme mit Stromnetzen und Satelliten sind möglich, Polarlichter sind in ganz Deutschland, Österreich und der Schweiz möglich.',
+  7: 'Starker Sturm: GPS-Ungenauigkeiten und Störungen des Kurzwellenfunks sind möglich, Polarlichter sind in Deutschland gut möglich, im Süden und in den Alpen am Nordhorizont.',
+  6: 'Mäßiger Sturm: Funkstörungen in hohen Breiten sind möglich, Polarlichter am Nordhorizont in Norddeutschland.',
+  5: 'Schwacher Sturm: schwache Schwankungen in Stromnetzen und Polarlichter über Nordeuropa sind möglich; in Mitteleuropa meist keine sichtbaren Folgen.',
+  4: 'Erhöhte Aktivität: Das Magnetfeld ist unruhig, aber das ist noch kein Sturm und hat keine Folgen für Menschen.',
+  0: 'Ruhig: keine Störung des Erdmagnetfelds, keine Probleme mit Funk und Navigation zu erwarten.'
+};
+const meaning = (kp, lang = 'bg') => { const found = MEANING.find(([min]) => Math.round(kp) >= min) || MEANING[MEANING.length - 1]; return lang === 'en' ? MEANING_EN[found[0]] : lang === 'ro' ? MEANING_RO[found[0]] : lang === 'de' ? MEANING_DE[found[0]] : found[1]; };
 // The words of the pages of today and tomorrow
 const DAY = {
   bg: {
@@ -233,6 +245,30 @@ const DAY = {
     summary: ({ label, longDate, storm, name, g, quiet, kp, top }) => `${label}, ${longDate}, NOAA prognozează ${storm ? `<strong>o furtună magnetică</strong> – ${name.toLowerCase()}${g ? ` (${g})` : ''}` : quiet ? 'un câmp geomagnetic <strong>calm</strong>' : `<strong>${name.toLowerCase()}</strong>, dar nu o furtună magnetică`}. Indicele Kp maxim al zilei este ${kp}${top ? `, cu vârful între ${top[0]} și ${top[1]}, ora României` : ''}.`,
     health: ' Cei mai mulți oameni nu simt nimic.',
     about: 'Furtună magnetică înseamnă un indice Kp de 5 sau mai mult (G1 pe scara NOAA). La Kp 4 câmpul este agitat, dar încă nu este furtună. Prognoza vine de la Centrul de Predicție a Vremii Spațiale NOAA și este actualizată aici în fiecare dimineață; valoarea actuală este în caseta de mai jos. Furtunile magnetice sunt globale: indicele Kp este același pentru toată Europa.'
+  },
+  // Central European time: the slots of the data (Sofia time) one hour earlier (shiftSlots)
+  de: {
+    locale: 'de-DE', which: ['heute', 'morgen'], label: ['Heute', 'Morgen'], ahead: ['Die nächsten Tage', 'Danach'],
+    noForecast: which => `Die NOAA hat die Vorhersage für ${which} noch nicht veröffentlicht.`,
+    noForecastCard: 'Die NOAA hat die Vorhersage noch nicht veröffentlicht.',
+    peak: (from, to) => `Der Höhepunkt liegt zwischen <strong>${from}</strong> und <strong>${to} Uhr</strong> (MEZ).`,
+    byHours: label => `${label} nach Stunden →`,
+    hoursH: which => `Kp-Index nach Stunden ${which}`,
+    thHours: 'Uhrzeit (MEZ)', thLevel: 'Stufe', thDay: 'Tag', thHighest: 'Höchster Kp',
+    slotsNote: issued => `Kp wird für 3-Stunden-Intervalle angegeben. Vorhersage des NOAA SWPC vom ${issued}.`,
+    stormsTitle: 'Magnetstürme', h1: which => `Magnetsturm ${which}`,
+    genericTitle: which => `Magnetsturm ${which} – Kp-Index und Vorhersage nach Stunden`,
+    genericDescription: which => `Gibt es ${which} einen Magnetsturm? Der höchste Kp-Index, die Vorhersage in 3-Stunden-Intervallen (MEZ) und die Stufe auf der NOAA-Skala. Jeden Morgen aktualisiert.`,
+    title: (which, when, kp, short) => `Magnetsturm ${which} (${when}) – Kp ${kp}, ${short}`,
+    shortLevel: name => name.replace('Magnetsturm', 'Sturm').replace(/^./, c => c.toLowerCase()),
+    yes: (name, g) => `Ja – ${name}${g ? ` (${g})` : ''}`, no: 'Nein',
+    question: (which, when, answer, kp) => `Gibt es ${which} (${when}) einen Magnetsturm? ${answer}: höchster Kp ${kp}`,
+    peakShort: (from, to) => `, Höhepunkt ${from}–${to} Uhr.`,
+    otherShort: (other, kp, short) => ` ${other}: Kp ${kp}, ${short}.`,
+    tail: ' Kp nach Stunden laut NOAA, jeden Morgen aktualisiert.',
+    summary: ({ label, longDate, storm, name, g, quiet, kp, top }) => `${label}, ${longDate}, erwartet die NOAA ${storm ? `<strong>einen Magnetsturm</strong> – ${name}${g ? ` (${g})` : ''}` : quiet ? 'ein <strong>ruhiges</strong> Erdmagnetfeld' : `<strong>${name.replace(/^./, c => c.toLowerCase())}</strong>, aber keinen Magnetsturm`}. Der höchste Kp-Index des Tages ist ${kp}${top ? `, der Höhepunkt liegt zwischen ${top[0]} und ${top[1]} Uhr MEZ` : ''}.`,
+    health: ' Die meisten Menschen spüren nichts.',
+    about: 'Ein Magnetsturm beginnt bei einem Kp-Index von 5 (G1 auf der NOAA-Skala). Bei Kp 4 ist das Feld unruhig, aber das ist noch kein Sturm. Die Vorhersage stammt vom Space Weather Prediction Center der NOAA und wird hier jeden Morgen aktualisiert; den aktuellen Wert zeigt das Feld unten. Magnetstürme sind global: Der Kp-Index ist für ganz Europa derselbe.'
   }
 };
 const L = (lang, url) => I18N.localUrl(lang, url);
@@ -255,12 +291,15 @@ const STORM_STYLE = `  <style>
   </style>
 `;
 
+// The German pages give the hours in Central European time, one hour behind the Sofia time of the data
+const hourBack = hhmm => `${String((Number(hhmm.slice(0, 2)) + 23) % 24).padStart(2, '0')}${hhmm.slice(2)}`;
+const shiftSlots = (day, lang) => (lang === 'de' && day && day.slots ? { ...day, slots: day.slots.map(([from, to, kp]) => [hourBack(from), hourBack(to), kp]) } : day);
 const dateIn = (lang, iso, options) => new Date(iso + 'T12:00:00Z').toLocaleDateString(DAY[lang].locale, { timeZone: 'UTC', ...options });
 const dayUrl = (lang, index) => L(lang, index === 0 ? '/magnitni-buri/dnes/' : '/magnitni-buri/utre/');
 
 function dayCard(data, index, current, lang = 'bg') {
   const W = DAY[lang];
-  const day = data.days[index];
+  const day = shiftSlots(data.days[index], lang);
   const label = W.label[index];
   const url = dayUrl(lang, index);
   if (!day) return `      <div class="storm-card"><h2>${label}</h2><p>${W.noForecastCard}</p></div>`;
@@ -286,7 +325,7 @@ function dayPage(data, index, lang = 'bg') {
   const other = W.label[1 - index];
   const url = index === 0 ? '/magnitni-buri/dnes/' : '/magnitni-buri/utre/';
   const here = L(lang, url);
-  const day = data.days[index];
+  const day = shiftSlots(data.days[index], lang);
   const otherDay = data.days[1 - index];
   const [, , g] = day ? level(day.kp) : [];
   const name = day ? levelName(day.kp, lang) : '';
@@ -372,7 +411,7 @@ ${dayCard(data, 1 - index, false, lang)}
     </section>
 <!-- volatile -->${slots}${ahead}
 <!-- /volatile -->
-${lang === 'en' ? KP_WIDGET_EN : lang === 'ro' ? KP_WIDGET_RO : KP_WIDGET}
+${lang === 'en' ? KP_WIDGET_EN : lang === 'ro' ? KP_WIDGET_RO : lang === 'de' ? KP_WIDGET_DE : KP_WIDGET}
 ${links(here, data, lang)}`,
     scripts: `<script src="/js/share.js?v=${VERSION.share}" defer></script>\n`
   });
@@ -510,13 +549,12 @@ const MONTH_TEXT = {
     h1: n => `Magnetstürme im ${n}`,
     introNoneHub: (n, hub) => `Magnetstürme im ${n}: Die Vorhersage der NOAA reicht noch nicht bis in diesen Monat. Sie wird jede Woche aktualisiert, die Sturmtage (Kp 5 und mehr) erscheinen hier automatisch; den Kp-Index jetzt finden Sie auf der <a href="${hub}">Seite zu Magnetstürmen</a>.`,
     intro: (n, sure, d, kp, maybe, issued) => `Magnetstürme im ${n} nach Tagen: ${sure ? `Magnetsturm (Kp 5 und mehr) am ${d}, Kp bis ${kp}.` : 'bisher kein gemessener Sturm und keiner in der 3-Tage-Vorhersage.'}${maybe} Für vergangene Tage der gemessene Kp-Index, für die kommenden die Vorhersage der NOAA (Stand: ${issued}).`,
-    archive: (n, nowLink, todayLink, hub) => `<strong>Dies ist das Archiv für ${n}.</strong> Aktuell: ${nowLink} · <a href="${hub}">Kp-Index jetzt</a>.`,
+    archive: (n, nowLink, todayLink, hub) => `<strong>Dies ist das Archiv für ${n}.</strong> Aktuell: ${nowLink}${todayLink ? ` · <a href="${todayLink}">Magnetsturm heute</a>` : ''} · <a href="${hub}">Kp-Index jetzt</a>.`,
     nowLink: (url, n) => `<a href="${url}">Magnetstürme im ${n}</a>`,
     tableH: n => `Kp-Index nach Tagen – ${n}`, th: ['Datum', 'Tag', 'Kp', 'Stufe', ''], measured: 'gemessen', forecast: 'Vorhersage',
     note: issued => `Gemessen: der höchste 3-Stunden-Kp des Tages (Schätzung der NOAA). Vorhersage: 3-Tage- und 27-Tage-Vorhersage des NOAA SWPC vom ${issued}. Über 3 Tage hinaus beruht die Vorhersage auf der 27-tägigen Rotation der Sonne und ist nur ein Anhaltspunkt. Ein Sturm beginnt bei Kp 5 (G1 auf der NOAA-Skala).`
   }
 };
-const LEVEL_DE = { 9: 'Extremer Magnetsturm', 8: 'Sehr starker Magnetsturm', 7: 'Starker Magnetsturm', 6: 'Mäßiger Magnetsturm', 5: 'Schwacher Magnetsturm', 4: 'Erhöhte Aktivität', 0: 'Ruhig' };
 const monthTitleIn = (lang, iso) => new Date(iso.slice(0, 7) + '-15T12:00:00Z').toLocaleDateString(MONTH_TEXT[lang].locale, { timeZone: 'UTC', month: 'long', year: 'numeric' });
 const KP_WIDGET_DE = `
     <section class="info-card">
@@ -531,7 +569,6 @@ function monthPageIntl(data, month, lang) {
   const url = monthUrl(month + '-01');
   const here = L(lang, url);
   const hub = L(lang, '/magnitni-buri/');
-  // the day pages exist in English (DAY_LANGS), not in German
   const todayUrl = DAY_LANGS.includes(lang) ? L(lang, '/magnitni-buri/dnes/') : '';
   const name = monthTitleIn(lang, month + '-01');
   const fmt = (iso, options) => new Date(iso + 'T12:00:00Z').toLocaleDateString(T.locale, { timeZone: 'UTC', ...options });

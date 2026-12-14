@@ -47,18 +47,18 @@ module.exports = {
     de: {
       title: c => `Vollmond am ${c.date}${c.super ? ' (Supermond)' : ''}: Uhrzeit, Mondaufgang und Beobachtung`,
       h1: c => `Vollmond am ${c.date}`,
-      description: c => `Der Vollmond ist am ${c.date} um ${c.time} Uhr Sofioter Zeit (${c.utc} UTC). Mondaufgang ${c.rise} Uhr, Entfernung ${c.km} km${c.super ? ', ein Supermond' : ''}.`,
-      intro: c => `Der Vollmond fällt auf ${c.weekday}, den ${c.date}, um ${c.time} Uhr Sofioter Zeit (${c.utc} UTC). In diesem Moment steht der Mond genau gegenüber der Sonne und ist fast zu 100 % beleuchtet. Er ist ${c.km} km von der Erde entfernt.`,
+      description: c => `Der Vollmond ist am ${c.date} um ${c.time} Uhr MEZ (${c.utc} UTC). Mondaufgang ${c.rise} Uhr, Entfernung ${c.km} km${c.super ? ', ein Supermond' : ''}.`,
+      intro: c => `Der Vollmond fällt auf ${c.weekday}, den ${c.date}, um ${c.time} Uhr MEZ (${c.utc} UTC). In diesem Moment steht der Mond genau gegenüber der Sonne und ist fast zu 100 % beleuchtet. Er ist ${c.km} km von der Erde entfernt.`,
       superText: 'Das ist ein Supermond: ein Vollmond, bei dem der Mond der Erde besonders nah ist. Die Scheibe wirkt etwas größer und heller, der Unterschied ist mit bloßem Auge aber schwer zu sehen.',
       blueText: 'Das ist ein Blauer Mond: der zweite Vollmond in einem Kalendermonat. Der Mond wird dabei nicht blau.',
-      timesH: 'Zeiten für Sofia',
+      timesH: 'Zeiten für Berlin',
       labels: { time: 'Genaue Zeit', distance: 'Entfernung zum Mond', lit: 'Beleuchtung', rise: 'Mondaufgang', sunset: 'Sonnenuntergang', set: 'Monduntergang (am nächsten Morgen)' },
       km: 'km',
       watchH: 'Wann und wo beobachten',
-      watch: c => `Der Vollmond geht etwa bei Sonnenuntergang auf: heute Abend um ${c.rise} Uhr über dem östlichen Horizont, während die Sonne um ${c.sunset} Uhr untergeht. Tief am Horizont wirkt der Mond am schönsten, am besten also von einem offenen Ort mit freier Sicht nach Osten. Er geht am nächsten Morgen um ${c.set} Uhr unter. Die Zeiten gelten für Sofia, andere Städte weichen um wenige Minuten ab.`,
+      watch: c => `Der Vollmond geht etwa bei Sonnenuntergang auf: heute Abend um ${c.rise} Uhr über dem östlichen Horizont, während die Sonne um ${c.sunset} Uhr untergeht. Tief am Horizont wirkt der Mond am schönsten, am besten also von einem offenen Ort mit freier Sicht nach Osten. Er geht am nächsten Morgen um ${c.set} Uhr unter. Die Zeiten gelten für Berlin, andere Städte weichen um wenige Minuten ab.`,
       faqH: 'Häufige Fragen',
       faq: c => [
-        [`Wann ist der Vollmond am ${c.date}?`, `Genau um ${c.time} Uhr Sofioter Zeit, ${c.weekday}, ${c.date} (${c.utc} UTC).`],
+        [`Wann ist der Vollmond am ${c.date}?`, `Genau um ${c.time} Uhr MEZ, ${c.weekday}, ${c.date} (${c.utc} UTC).`],
         [`Ist der Vollmond am ${c.date} ein Supermond?`, c.super ? 'Ja, der Mond ist der Erde besonders nah.' : 'Nein, es ist ein gewöhnlicher Vollmond.'],
         ['Wann ist der nächste Vollmond?', c.next ? `Der nächste Vollmond ist am ${c.next}.` : 'Siehe die Liste der Vollmonde.']
       ],

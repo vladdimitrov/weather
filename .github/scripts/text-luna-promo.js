@@ -85,15 +85,15 @@ module.exports = {
       listFull: {
         title: y => `Vollmond ${y} – Termine und Uhrzeiten`,
         h1: y => `Vollmond-Termine ${y}`,
-        description: (y, n, first) => `Alle Vollmonde ${y}: ${n} Termine mit genauer Uhrzeit in bulgarischer Zeit, Supermonde und der Blaue Mond. Der erste ist am ${first}.`,
-        intro: c => `${c.year} gibt es ${c.n} Vollmonde. Der erste ist am ${c.first}, der letzte am ${c.last}.${c.blue ? ` Der zweite Vollmond am ${c.blue} ist ein „Blauer Mond“.` : ''}${c.super ? ` Supermonde: ${c.super}.` : ''} Die Zeiten gelten in bulgarischer Zeit.`,
+        description: (y, n, first) => `Alle Vollmonde ${y}: ${n} Termine mit genauer Uhrzeit in mitteleuropäischer Zeit, Supermonde und der Blaue Mond. Der erste ist am ${first}.`,
+        intro: c => `${c.year} gibt es ${c.n} Vollmonde. Der erste ist am ${c.first}, der letzte am ${c.last}.${c.blue ? ` Der zweite Vollmond am ${c.blue} ist ein „Blauer Mond“.` : ''}${c.super ? ` Supermonde: ${c.super}.` : ''} Die Zeiten gelten in mitteleuropäischer Zeit.`,
         sub: 'Vollmond'
       },
       listNew: {
         title: y => `Neumond ${y} – Termine und Uhrzeiten`,
         h1: y => `Neumond-Termine ${y}`,
-        description: (y, n, first) => `Alle Neumonde ${y}: ${n} Termine mit genauer Uhrzeit in bulgarischer Zeit. Der erste ist am ${first}.`,
-        intro: c => `${c.year} gibt es ${c.n} Neumonde. Der erste ist am ${c.first}, der letzte am ${c.last}. Der Neumond ist die dunkelste Nacht des Monats und die beste zum Beobachten von Sternen und Nebeln. Die Zeiten gelten in bulgarischer Zeit.`,
+        description: (y, n, first) => `Alle Neumonde ${y}: ${n} Termine mit genauer Uhrzeit in mitteleuropäischer Zeit. Der erste ist am ${first}.`,
+        intro: c => `${c.year} gibt es ${c.n} Neumonde. Der erste ist am ${c.first}, der letzte am ${c.last}. Der Neumond ist die dunkelste Nacht des Monats und die beste zum Beobachten von Sternen und Nebeln. Die Zeiten gelten in mitteleuropäischer Zeit.`,
         sub: 'Neumond'
       },
       cols: { n: 'Nr.', date: 'Datum', day: 'Tag', time: 'Uhrzeit', distance: 'Entfernung', note: 'Hinweis' },
@@ -102,7 +102,7 @@ module.exports = {
       listNote: 'Die Entfernung gilt vom Erdmittelpunkt zum Mondmittelpunkt im Moment der Phase. Berechnet mit dem Algorithmus von Jean Meeus; die Zeiten sind mit Daten des USNO abgeglichen.',
       faqH: 'Häufige Fragen zum Mond',
       faq: c => [
-        ['Wann ist der nächste Vollmond und Neumond?', `Der nächste Vollmond ist am ${c.full}, der nächste Neumond am ${c.fresh} (bulgarische Zeit).`],
+        ['Wann ist der nächste Vollmond und Neumond?', `Der nächste Vollmond ist am ${c.full}, der nächste Neumond am ${c.fresh} (MEZ).`],
         ['Wie lange dauert der Mondzyklus?', 'Von einem Neumond zum nächsten vergehen im Mittel 29 Tage, 12 Stunden und 44 Minuten. Das ist der synodische Monat. Der Abstand zwischen zwei Neumonden kann einige Stunden kürzer oder länger sein, weil die Bahn des Mondes eine Ellipse ist.'],
         ['Warum hat der Mond Phasen?', 'Der Mond leuchtet nicht selbst, er reflektiert Sonnenlicht. Während er die Erde umkreist, ist von hier aus ein anderer Teil seiner beleuchteten Hälfte zu sehen: von einer schmalen Sichel über das erste Viertel und den Vollmond bis zum letzten Viertel und wieder zum Neumond.'],
         ['Was ist ein Supermond?', 'Ein Supermond ist ein Vollmond, der mit dem Perigäum zusammenfällt, dem erdnächsten Punkt der Mondbahn (etwa 356.000 km, gegenüber 406.000 km im Apogäum). Er wirkt bis zu etwa 14 % größer und 30 % heller als der fernste Vollmond.'],
