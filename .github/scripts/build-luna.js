@@ -406,6 +406,10 @@ function monthPage(lang, year, month, years) {
   const firstNewEvent = byType(0)[0];
   const firstNew = firstNewEvent ? (s => dayMonth(lang, s.year, s.month, s.day))(sofia(firstNewEvent.time)) : '';
   const fresh = byType(0).length ? phrase(0) : '';
+  // 14 Dec 2026 (owner): Google showed this page, not /luna/pylnolunie/, for "пълнолуние декември 2026"
+  // (1 722 of 2 193 impressions, position 4.5), so a supermoon month says so here too (Bulgarian only)
+  const superFull = lang === 'bg' && firstFullEvent && isSuperMoon(firstFullEvent) ? firstFullEvent : null;
+  const superDay = superFull ? (s => dayMonth(lang, s.year, s.month, s.day))(sofia(superFull.time)) : '';
   const url = monthUrl(year, month);
   const prev = month === 0 ? (years.includes(year - 1) ? [year - 1, 11] : null) : [year, month - 1];
   const next = month === 11 ? (years.includes(year + 1) ? [year + 1, 0] : null) : [year, month + 1];
@@ -443,13 +447,16 @@ function monthPage(lang, year, month, years) {
     ...(past ? { indexed: [] } : {}),
     scripts: SCRIPTS + `<script src="/js/moon-grid.js?v=4" defer></script>
 ` + PANEL_SCRIPTS,
-    title: esc(T.monthTitle(name, year, Boolean(full), firstFull, firstNew)),
-    description: esc(T.monthDescription({ name, year, full, fresh, fullDates: full || dates(2), freshDates: fresh || dates(0) }).replace(/(г|ч|h)\.\./g, '$1.')),
+    title: esc(superFull
+      ? `Пълнолуние ${name} ${year} – суперлуна на ${firstFull}${firstNew ? `, новолуние ${firstNew}` : ''}`
+      : T.monthTitle(name, year, Boolean(full), firstFull, firstNew)),
+    description: esc((superFull ? `Суперлуна на ${superDay} в ${hhmm(superFull.time)} ч. ` : '') + T.monthDescription({ name, year, full, fresh, fullDates: full || dates(2), freshDates: fresh || dates(0) }).replace(/(г|ч|h)\.\./g, '$1.')),
     jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], [`${T.cal} ${year}`, `/luna/${year}/`], [`${name} ${year}`, url]]),
     body: `    <p class="breadcrumbs"><a href="${calUrl}">${T.cal}</a> › <a href="${L(lang, `/luna/${year}/`)}">${year}</a> › ${name}</p>
     <h1>${T.monthH1(name, year)}</h1>
     <p class="storm-intro" id="lunaIntro">${T.monthIntro({ name, year, full, fresh, blue: blue.length > 0 })}</p>
-    <p class="storm-intro" id="lunaIntroGeneric" hidden></p>
+    <p class="storm-intro" id="lunaIntroGeneric" hidden></p>${superFull && !past ? `
+    <p class="storm-intro"><a href="/luna/pylnolunie/#superluna">Суперлуна на ${superDay} – кога да я гледаме от България →</a></p>` : ''}
     <p id="lunaPlace" class="storm-updated" style="margin:6px auto 14px;max-width:900px;padding:0 16px;text-align:center"></p>
 
     ${PANEL(lang)}
