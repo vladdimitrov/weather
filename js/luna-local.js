@@ -1,5 +1,6 @@
 // Moon calendar pages (/luna/...): dates and times in the time zone of the visitor's place
-// (/js/place-context.js). The HTML is written in Sofia time. For another country this script
+// (/js/place-context.js). The HTML is written in Sofia time (the German pages in Berlin time, HOME below,
+// 14 Dec 2026). For another country this script
 // rebuilds the tables from /js/moon.js in that time zone and puts a country picker on the page:
 //   month page: #phaseBody (phases), #dayBody (every day), #dayNoteTz, intro #lunaIntro / #lunaIntroGeneric
 //   year page:  #yearBody (a row per month, cells 1-4)
@@ -9,13 +10,16 @@
   const bar = document.getElementById('lunaPlace');
   if (!bar || typeof PlaceContext === 'undefined' || typeof Moon === 'undefined') return;
 
+  // the time zone the static HTML of a language is written in, and the countries that use it
+  const HOME = { de: { zone: 'Europe/Berlin', codes: ['DE', 'AT', 'CH'] } };
+  const homeOf = lang => HOME[lang] || { zone: 'Europe/Sofia', codes: ['BG'] };
   const LOCALES = { bg: 'bg-BG', en: 'en-GB', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', nl: 'nl-NL' };
   const SUFFIX = { bg: ' ч.', de: ' Uhr' };
   const AT = { bg: t => `в ${t} ч.`, en: t => `at ${t}`, de: t => `um ${t} Uhr`, it: t => `alle ${t}`, es: t => `a las ${t}`, fr: t => `à ${t}`, nl: t => `om ${t}` };
   const D = {
     bg: { label: 'Показано за:', hint: 'Датите и часовете следват избраната държава.', tz: z => `Часовете са по местно време (${z}).`, note: z => `Осветеността е в 12:00 ч. местно време (${z}).`, bulgaria: 'Часовете са за България', other: 'друга държава' },
     en: { label: 'Showing for:', hint: 'Dates and times follow the chosen country.', tz: z => `Times are local time (${z}).`, note: z => `Illumination is at 12:00 local time (${z}).`, bulgaria: 'Times are for Bulgaria', other: 'another country' },
-    de: { label: 'Angezeigt für:', hint: 'Daten und Zeiten folgen dem gewählten Land.', tz: z => `Die Zeiten gelten in Ortszeit (${z}).`, note: z => `Die Beleuchtung gilt für 12:00 Uhr Ortszeit (${z}).`, bulgaria: 'Zeiten für Bulgarien', other: 'anderes Land' },
+    de: { label: 'Angezeigt für:', hint: 'Daten und Zeiten folgen dem gewählten Land.', tz: z => `Die Zeiten gelten in Ortszeit (${z}).`, note: z => `Die Beleuchtung gilt für 12:00 Uhr Ortszeit (${z}).`, bulgaria: 'Zeiten für Deutschland, Österreich und die Schweiz', other: 'anderes Land' },
     it: { label: 'Mostrato per:', hint: 'Date e orari seguono il paese scelto.', tz: z => `Gli orari sono in ora locale (${z}).`, note: z => `L'illuminazione è alle 12:00 ora locale (${z}).`, bulgaria: 'Orari per la Bulgaria', other: 'altro paese' },
     es: { label: 'Mostrado para:', hint: 'Las fechas y horas siguen al país elegido.', tz: z => `Las horas están en hora local (${z}).`, note: z => `La iluminación corresponde a las 12:00, hora local (${z}).`, bulgaria: 'Horas para Bulgaria', other: 'otro país' },
     fr: { label: 'Affiché pour :', hint: 'Les dates et les heures suivent le pays choisi.', tz: z => `Les heures sont à l’heure locale (${z}).`, note: z => `L’illumination est donnée à 12 h, heure locale (${z}).`, bulgaria: 'Heures pour la Bulgarie', other: 'autre pays' },
@@ -128,9 +132,10 @@
   let open = false;  // the picker shown (a click on "друга държава"), else one short line for Bulgaria
   function buildBar(lang, place, zone) {
     const t = D[lang];
-    const code = place.isDefault ? 'BG' : place.countryCode;
+    const home = homeOf(lang);
+    const code = place.isDefault ? home.codes[0] : place.countryCode;
     // Hick's law (12 Dec 2026, owner): almost every visitor is in Bulgaria, so no list of 46 countries on the first screen
-    if (code === 'BG' && !open) {
+    if (home.codes.includes(code) && !open) {
       bar.innerHTML = `<span class="holiday-note">${t.bulgaria} (${zone}) · <button type="button" class="luna-other" style="background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer">${t.other}</button></span>`;
       bar.querySelector('button').addEventListener('click', () => { open = true; buildBar(lang, place, zone); bar.querySelector('select').focus(); });
       return;
@@ -150,8 +155,11 @@
   async function apply() {
     const lang = PlaceContext.language();
     const place = PlaceContext.get();
-    const bulgaria = place.isDefault || place.countryCode === 'BG';
-    const zone = bulgaria ? 'Europe/Sofia' : await PlaceContext.timeZone(place);
+    const home = homeOf(lang);
+    // "bulgaria": the visitor is where the static HTML is written for (Bulgaria, or DACH on the German pages)
+    const bulgaria = place.isDefault || home.codes.includes(place.countryCode);
+    // Bulgaria needs no request on the German pages
+    const zone = bulgaria ? home.zone : place.countryCode === 'BG' ? 'Europe/Sofia' : await PlaceContext.timeZone(place);
     monthPage(lang, zone, bulgaria);
     yearPage(lang, zone, bulgaria);
     buildBar(lang, place, zone);
