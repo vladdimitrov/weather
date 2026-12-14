@@ -33,12 +33,21 @@ html.brand2 .nav-menu-icon, html.brand2 .nav-menu-icon::before, html.brand2 .nav
 
 @media (min-width: 769px) {
   html.brand2:not(.nav-compact) .header-selectors { gap: 6px !important; }
-  html.brand2:not(.nav-compact) .header-selectors .form-group.background, html.brand2:not(.nav-compact) .header-selectors .form-group.units { display: none !important; }
+  html.brand2:not(.nav-compact) .header-selectors .form-group.units { display: none !important; }
   html.brand2:not(.nav-compact) .nav-header .nav-links { order: 1; }
   html.brand2:not(.nav-compact) .header-selectors { order: 3; }
   html.brand2:not(.nav-compact) .nav-share { order: 4; }
   html.brand2:not(.nav-compact) .header-selectors .form-group { width: 118px !important; min-width: 0 !important; flex: none !important; }
   html.brand2:not(.nav-compact) .header-selectors select { width: 100% !important; padding-inline: 8px !important; font-size: 0.85rem !important; }
+  /* the background menu: a round palette button over the same select (the list opens on a click) */
+  html.brand2:not(.nav-compact) .header-selectors .form-group.background { width: 38px !important; height: 38px; padding: 0 !important; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 50%; }
+  html.brand2:not(.nav-compact) .header-selectors .form-group.background:hover { border-color: rgba(234, 199, 107, 0.7); }
+  html.brand2:not(.nav-compact) .header-selectors .form-group.background::before {
+    content: "" !important; position: absolute !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; width: auto !important; height: auto !important; margin: 0 !important; transform: none !important;
+    background: center / 18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8ecf6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z'/%3E%3Ccircle cx='7.5' cy='11' r='1.1'/%3E%3Ccircle cx='10' cy='7' r='1.1'/%3E%3Ccircle cx='14.5' cy='7' r='1.1'/%3E%3Ccircle cx='17' cy='10.5' r='1.1'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  html.brand2:not(.nav-compact) .header-selectors .form-group.background select { position: absolute; inset: 0; width: 100% !important; height: 100%; opacity: 0; cursor: pointer; }
   html.brand2:not(.nav-compact) .nav-header .nav-links { flex-wrap: nowrap !important; }
 }
 html.brand2 .nav-brand, html.brand2 .nav-brand:hover { text-decoration: none !important; }

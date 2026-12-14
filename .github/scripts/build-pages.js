@@ -9,7 +9,7 @@ const path = require('path');
 const I18N = require('./i18n.js');
 
 const ROOT = process.cwd();
-const VERSION = { theme: 71, premium: 7, brand2: 6, brandHeader: 3, mobileNav: 31, languageSelector: 10, cityForecast: 29, moon: 5, lunaToday: 6, lunaLocal: 3, auroraKp: 3, placeContext: 3, skyLocal: 3, homeCities: 7, regionWeather: 9, passes: 4, share: 13, hero: 3, heroFit: 1 };
+const VERSION = { theme: 71, premium: 7, brand2: 7, brandHeader: 3, mobileNav: 31, languageSelector: 10, cityForecast: 29, moon: 5, lunaToday: 6, lunaLocal: 3, auroraKp: 3, placeContext: 3, skyLocal: 3, homeCities: 7, regionWeather: 9, passes: 4, share: 13, hero: 3, heroFit: 1 };
 
 const CITIES = require('./bg-cities.js');
 
@@ -434,7 +434,7 @@ ${(FOOTER_TEXT = { about: NAV.about, privacy: NAV.privacy, cities: NAV.cities, s
 
 <script src="/js/mobile-nav.js?v=${VERSION.mobileNav}" defer></script>${premium ? `\n<script src="/js/brand-header.js?v=${VERSION.brandHeader}" defer></script>` : ''}
 <script src="/js/language-selector.js?v=${VERSION.languageSelector}" defer></script>
-<script src="/js/background-selector.js?v=6" defer></script>
+<script src="/js/background-selector.js?v=9" defer></script>
 ${scripts}${isTile(hero) ? `<script src="/js/hero-fit.js?v=${VERSION.heroFit}" defer></script>\n` : ''}</body>
 </html>
 `;
