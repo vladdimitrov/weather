@@ -706,7 +706,9 @@
     }
   }
 
-  if (box) { loadCity(); if (!box.dataset.days) loadNearby(); }
+  // 14 Dec 2026 (owner): the live list came from the few big cities of destinations.json (Bansko got
+  // Burgas and Veliko Tarnovo), so it shows only where the page has no static "Близки градове" block
+  if (box) { loadCity(); if (!box.dataset.days && !document.querySelector('.city-near')) loadNearby(); }
   const list = document.getElementById('cityList');
   if (list) loadTiles(list);
 
