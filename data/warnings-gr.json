@@ -1,18 +1,104 @@
 {
- "checked": "2026-12-14T05:36Z",
+ "checked": "2026-12-14T23:24Z",
  "regions": {
-  "west-makedonia": [
+  "east-peloponnisos": [
    {
     "level": "yellow",
-    "type": "low-temperature",
+    "type": "wind",
     "event": {
-     "el": "Προειδοποίηση για Χαμηλές θερμοκρασίες",
-     "en": "Moderate low-temperature warning"
+     "el": "Κίτρινη Προειδοποίηση",
+     "en": "Yellow Warning"
     },
-    "onset": "2026-12-14T00:00:00+00:00",
-    "expires": "2026-12-14T06:00:00+00:00",
+    "onset": "2026-12-15T14:00:00+00:00",
+    "expires": "2026-12-15T22:00:00+00:00",
     "types": [
-     "low-temperature"
+     "wind"
+    ]
+   }
+  ],
+  "east-sterea": [
+   {
+    "level": "yellow",
+    "type": "wind",
+    "event": {
+     "el": "Κίτρινη Προειδοποίηση",
+     "en": "Yellow Warning"
+    },
+    "onset": "2026-12-15T14:00:00+00:00",
+    "expires": "2026-12-15T22:00:00+00:00",
+    "types": [
+     "wind"
+    ]
+   }
+  ],
+  "kriti": [
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "el": "Κίτρινη Προειδοποίηση",
+     "en": "Yellow Warning"
+    },
+    "onset": "2026-12-15T02:00:00+00:00",
+    "expires": "2026-12-15T20:00:00+00:00",
+    "types": [
+     "rain"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "wind",
+    "event": {
+     "el": "Κίτρινη Προειδοποίηση",
+     "en": "Yellow Warning"
+    },
+    "onset": "2026-12-15T14:00:00+00:00",
+    "expires": "2026-12-15T19:00:00+00:00",
+    "types": [
+     "wind"
+    ]
+   },
+   {
+    "level": "orange",
+    "type": "wind",
+    "event": {
+     "el": "Πορτοκαλί Προειδοποίηση",
+     "en": "Orange Warning"
+    },
+    "onset": "2026-12-15T19:00:00+00:00",
+    "expires": "2026-12-15T22:00:00+00:00",
+    "types": [
+     "wind"
+    ]
+   }
+  ],
+  "kyklades": [
+   {
+    "level": "yellow",
+    "type": "wind",
+    "event": {
+     "el": "Προειδοποίηση για Άνεμος",
+     "en": "Moderate Wind warning"
+    },
+    "onset": "2026-12-15T14:00:00+00:00",
+    "expires": "2026-12-15T22:00:00+00:00",
+    "types": [
+     "wind"
+    ]
+   }
+  ],
+  "ne-aegean": [
+   {
+    "level": "yellow",
+    "type": "wind",
+    "event": {
+     "el": "Προειδοποίηση για Άνεμος",
+     "en": "Moderate Wind warning"
+    },
+    "onset": "2026-12-15T14:00:00+00:00",
+    "expires": "2026-12-15T22:00:00+00:00",
+    "types": [
+     "wind"
     ]
    }
   ]
