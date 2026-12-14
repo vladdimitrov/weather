@@ -4,7 +4,8 @@
 // it appears next to the language dropdown and follows its language.
 (function () {
   const STORAGE_KEY = 'defaultBackground';
-  const DEFAULT_BACKGROUND = 'sunset';
+  // the pages of the new look (html.premium) start with their night sky, the old-look pages with Sunset
+  const DEFAULT_BACKGROUND = document.documentElement.classList.contains('premium') ? 'night' : 'sunset';
 
   // Deep, rich tones: three colour stops plus a soft light from the top left corner.
   // The keys are saved in the visitor's browser, so the old ones keep their names.
@@ -39,7 +40,7 @@
     nl: { label: 'Achtergrond:', blue: 'Blauw', default: 'Standaard (paars)', dark: 'Donker', green: 'Groen', purple: 'Paars', red: 'Rood', midnight: 'Middernacht', gold: 'Goud', teal: 'Turquoise', rose: 'Roze', sunset: 'Zonsondergang', night: 'Nachthemel' }
   };
 
-  // A background the visitor picked wins; otherwise the default (Sunset)
+  // A background the visitor picked wins; otherwise the default of the page
   function getSavedBackground() {
     let saved = null;
     try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) { /* storage blocked */ }
@@ -118,6 +119,7 @@
     function translate() {
       const t = texts[document.documentElement.lang] || texts.en;
       backgroundLabel.textContent = t.label;
+      backgroundSelect.title = t.label.replace(/\s*:$/, '');
       [...backgroundSelect.options].forEach(option => {
         option.textContent = t[option.value];
       });
