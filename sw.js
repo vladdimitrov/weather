@@ -5,7 +5,7 @@
 //  - Scripts and styles with a version in the address (theme.css?v=58): cache first. A new
 //    version is a new address, so nothing stale is ever served; repeat visits do not wait for
 //    the network for them. Change such a file => raise its ?v= (see README).
-const CACHE = 'weatherpulse-v26';
+const CACHE = 'weatherpulse-v27';
 // Visited pages kept for offline use (the pages in PAGES are always kept)
 const MAX_PAGES = 60;
 
@@ -27,11 +27,15 @@ self.addEventListener('activate', event => {
 });
 
 // Forecast URLs contain today's date, so offline the exact URL is never in the
-// cache. Keep the last answer per kind of request instead.
+// cache. Keep the last answer per kind of request and per place instead: one key per
+// kind for all places (until 14 Dec 2026) answered a failed request with the hours of
+// the last place seen, e.g. another village of the same name 270 km away.
 function offlineKey(url) {
   if (url.hostname === 'api.open-meteo.com') {
     const kind = url.searchParams.has('daily') ? 'daily' : url.searchParams.has('current') ? 'current' : 'hourly';
-    return `${url.origin}${url.pathname}?last=${kind}`;
+    // the places as asked (one place, or a list for the chips of the home page)
+    const at = `${url.searchParams.get('latitude')}|${url.searchParams.get('longitude')}`;
+    return `${url.origin}${url.pathname}?last=${kind}&at=${encodeURIComponent(at)}`;
   }
   // City searches and holidays: the exact request (query, or country and year)
   if (url.hostname === 'geocoding-api.open-meteo.com' || url.hostname === 'date.nager.at') return url.href;
