@@ -3,10 +3,9 @@
 // frost in the next 7 nights, spraying windows in the next 3 days, the soil (temperature at 6 cm, moisture 3–9 cm) and the
 // rain of the last and the next 7 days. Same median of ECMWF, ICON and GFS as the forecast of the page (js/forecast-core.js).
 //
-// ENABLED is false until the owner switches it on: the CTR test of the descriptions of the Bulgarian city pages runs until
-// about 28 Dec 2026 – 4 Jan 2027 (CLAUDE.md), and nothing on those pages may change meanwhile. With ENABLED false the
-// city pages are exactly as before. To switch on: ENABLED = true, then build-pages.js and the forecast workflow.
-const ENABLED = false;
+// Switched on 14 Dec 2026 (owner: the traffic is small, no waiting for the end of the CTR test of the descriptions).
+// With ENABLED false the city pages are exactly as before (then build-pages.js and the forecast workflow).
+const ENABLED = true;
 
 // the ordinary cities (the regional cities, Asenovgrad, Dimitrovgrad, Kazanlak and Samokov): not the ski and sea resorts
 const CITIES = ['sofia', 'plovdiv', 'varna', 'burgas', 'ruse', 'stara-zagora', 'pleven', 'sliven', 'dobrich', 'shumen', 'pernik',

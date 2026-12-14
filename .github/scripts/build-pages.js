@@ -252,7 +252,7 @@ function nearbySection({ lat, lon, url, country }, lang) {
 
 // Sunrise and sunset on the 15th of every month (computed locally, sun.js; Sofia time,
 // summer time included) and the longest and shortest day: text for searches like "изгрев София"
-const { sunTimes } = require('./sun.js');
+const { sunTimes, sunTodayHtml } = require('./sun.js');
 // The same text on every Node version: ICU of Node 20 writes Bulgarian times as "07:47 ч.", newer
 // versions drop the "ч.", and the pages must not change with the machine that builds them
 const sunClock = (lang, zone = 'Europe/Sofia') => {
@@ -288,7 +288,8 @@ function sunSection(city, lang, site = {}) {
   });
   return `
     <section class="info-card city-sun-table">
-      <h2>${T.sunH(where)}</h2>
+      <h2>${T.sunH(where)}</h2>${lang === 'bg' && !site.zone ? `
+      ${sunTodayHtml(where, city.lat, city.lon)}` : ''}
       <p>${text}</p>
       <div class="table-scroll">
       <table class="kp-table climate-table">
