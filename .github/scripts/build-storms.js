@@ -14,6 +14,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const Photos = require('./photos.js');
 const I18N = require('./i18n.js');
 
 const ROOT = process.cwd();
@@ -164,7 +165,7 @@ function hubHead(html, days) {
   if (!introTag.test(html)) throw new Error('magnitni-buri/index.html: the intro was not found');
   html = html.replace(introTag, (m, open, close) => `${open}<!-- volatile -->${intro}<!-- /volatile -->${close}`);
   // the date of the data, as on the month pages (between volatile marks: the sitemap does not count it)
-  const page = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: 'https://weatherpulse.eu/magnitni-buri/', inLanguage: 'bg', dateModified: days[0].day };
+  const page = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: 'https://weatherpulse.eu/magnitni-buri/', inLanguage: 'bg', dateModified: days[0].day, primaryImageOfPage: Photos.imageObject('aurora') };
   const dated = `<!-- storm-date:start --><!-- volatile --><script type="application/ld+json">${JSON.stringify(page)}</script><!-- /volatile --><!-- storm-date:end -->`;
   const datedTag = /<!-- storm-date:start -->[\s\S]*?<!-- storm-date:end -->/;
   html = datedTag.test(html) ? html.replace(datedTag, () => dated) : html.replace('</head>', () => `  ${dated}\n</head>`);

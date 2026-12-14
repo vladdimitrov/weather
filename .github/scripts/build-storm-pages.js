@@ -20,6 +20,7 @@ const page = options => basePage({ premium: true, hero: /\/magnitni-buri\/[a-z]+
 
 const DATA_FILE = path.join(__dirname, 'storms-data.json');
 const TodayPanel = require('./text-panel.js');
+const Photos = require('./photos.js');
 const ONLY_BG = { lang: 'bg', multi: true, langs: ['bg'] };
 const esc = I18N.esc;
 // Same folder names as the Moon calendar (/luna/2026/noemvri/)
@@ -438,7 +439,7 @@ function monthPage(data, month) {
       : quietDescription(),
     // the date of the data, so search results can show how fresh the page is (between volatile marks below)
     jsonLd: breadcrumbs([['Weather Pulse', '/'], ['Магнитни бури', '/magnitni-buri/'], [`Магнитни бури ${name}`, url]]) +
-      `  <!-- volatile --><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: `Магнитни бури през ${name}`, url: `https://weatherpulse.eu${url}`, inLanguage: 'bg', dateModified: data.issued.slice(0, 10) })}</script><!-- /volatile -->\n`,
+      `  <!-- volatile --><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: `Магнитни бури през ${name}`, url: `https://weatherpulse.eu${url}`, inLanguage: 'bg', dateModified: data.issued.slice(0, 10), ...(month < thisMonth ? {} : { primaryImageOfPage: Photos.imageObject('aurora') }) })}</script><!-- /volatile -->\n`,
     body: `    <p class="breadcrumbs"><a href="/magnitni-buri/">Магнитни бури</a> › ${name}</p>
     <h1>Магнитни бури през ${name}</h1>${month < thisMonth ? `
     <section class="info-card">
@@ -460,7 +461,7 @@ ${days.map(d => `          <tr${Math.round(d.kp) >= 5 ? ' class="weekend"' : ''}
       <p class="storm-updated">Измерено: най-високият 3-часов Kp за деня (оценка на NOAA). Прогноза: 3-дневната и 27-дневната прогноза на NOAA SWPC от ${date(data.issued, { day: 'numeric', month: 'long', year: 'numeric' })} г. Прогнозата за повече от 3 дни напред се основава на въртенето на Слънцето (27 дни) и е ориентировъчна.</p>
     </section>`}
     <p class="city-actions">${monthsOf(data).includes(prev.slice(0, 7)) ? `<a class="btn" href="${monthUrl(prev)}">← ${monthTitle(prev)}</a> ` : ''}${monthsOf(data).includes(next) ? `<a class="btn" href="${monthUrl(next + '-01')}">${monthTitle(next + '-01')} →</a>` : ''}</p>
-${KP_WIDGET}
+${month < thisMonth ? '' : '    ' + Photos.figure('aurora') + '\n'}${KP_WIDGET}
 ${links(url, data)}`,
     scripts: TodayPanel.scripts(VERSION)
   });

@@ -12,6 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const Moon = require('../../js/moon.js');
+const Photos = require('./photos.js');
 const SKY_EVENTS = require('./sky-events.json');
 const MoonView = require('../../js/moon-view.js');
 const I18N = require('./i18n.js');
@@ -451,7 +452,7 @@ function monthPage(lang, year, month, years) {
       ? `Пълнолуние ${name} ${year} – суперлуна на ${firstFull}${firstNew ? `, новолуние ${firstNew}` : ''}`
       : T.monthTitle(name, year, Boolean(full), firstFull, firstNew)),
     description: esc((superFull ? `Суперлуна на ${superDay} в ${hhmm(superFull.time)} ч. ` : '') + T.monthDescription({ name, year, full, fresh, fullDates: full || dates(2), freshDates: fresh || dates(0) }).replace(/(г|ч|h)\.\./g, '$1.')),
-    jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], [`${T.cal} ${year}`, `/luna/${year}/`], [`${name} ${year}`, url]]),
+    jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], [`${T.cal} ${year}`, `/luna/${year}/`], [`${name} ${year}`, url]]) + (lang === 'bg' && !past ? Photos.webPageJson('moon', url, `Лунен календар ${name} ${year}`) : ''),
     body: `    <p class="breadcrumbs"><a href="${calUrl}">${T.cal}</a> › <a href="${L(lang, `/luna/${year}/`)}">${year}</a> › ${name}</p>
     <h1>${T.monthH1(name, year)}</h1>
     <p class="storm-intro" id="lunaIntro">${T.monthIntro({ name, year, full, fresh, blue: blue.length > 0 })}</p>
@@ -498,7 +499,7 @@ ${dayRows}
         ${monthLinks(lang, year, month)}
       </div>
     </section>
-${moreLinks(lang, [
+${lang === 'bg' && !past ? '    ' + Photos.figure('moon') + '\n' : ''}${moreLinks(lang, [
     `<a href="${calUrl}" class="recent-place">${T.today}</a>`,
     `<a href="${L(lang, '/vremeto/')}" class="recent-place">${T.weather}</a>`,
     `<a href="/magnitni-buri/" class="recent-place">${T.storms}</a>`,
@@ -599,7 +600,7 @@ function hubPage(lang, years, now) {
     title: typeof T.hubTitle === 'function' ? T.hubTitle(years) : T.hubTitle,
     description: esc(T.hubDescription(years.join(T.joiner))),
     image: ogImage(lang),
-    jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/']]) + faq.json,
+    jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/']]) + faq.json + (lang === 'bg' ? Photos.webPageJson('moon', '/luna/', T.hubH1) : ''),
     body: `    <h1>${T.hubH1}</h1>
     ${lang === 'bg' ? hubAnswer(now) + '\n    ' : ''}<p class="storm-intro">${T.hubIntro}</p>
     <p id="lunaPlace" class="storm-updated" style="margin:6px auto 14px;max-width:900px;padding:0 16px;text-align:center"></p>
@@ -631,7 +632,7 @@ ${skyCards(lang, now)}
 ${T.about.map(paragraph => `      <p>${paragraph}</p>`).join('\n')}
     </section>
 ${faq.html}
-${moreLinks(lang, [
+${lang === 'bg' ? '    ' + Photos.figure('moon') + '\n' : ''}${moreLinks(lang, [
     `<a href="${L(lang, '/vremeto/')}" class="recent-place">${T.weather}</a>`,
     `<a href="/magnitni-buri/" class="recent-place">${T.storms}</a>`,
     `<a href="${L(lang, '/nebeto/')}" class="recent-place">${T.skyLink}</a>`,
@@ -857,12 +858,13 @@ ${rows}
       : `Пълнолуние ${I18N.monthName(lang, nf.s.month)} ${nf.s.year} – ${nextDate}, ${hhmm(next.time)} ч. | кога е следващото`),
     // a supermoon goes first in the description too
     description: esc(`${isSuperMoon(next) ? 'Суперлуна: следващото' : 'Следващото'} пълнолуние е ${weekdayOf(lang, nf.s.year, nf.s.month, nf.s.day)}, ${fullDate(lang, next.time, true)}, в ${hhmm(next.time)} ч. българско време${isSuperMoon(next) ? ', най-добре се гледа вечерта преди това' : ''}. Ще се вижда ли, изгрев на Луната по градове и всички ${all.length} пълнолуния през ${y1} и ${y2} г.`),
-    jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], ['Пълнолуние', FULL_URL]]),
+    jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], ['Пълнолуние', FULL_URL]]) + Photos.webPageJson('moon', FULL_URL, `Пълнолуние – дати и часове през ${y1} и ${y2} г.`),
     body: `    <p class="breadcrumbs"><a href="/luna/">${T.cal}</a> › Пълнолуние</p>
     <h1>Пълнолуние – дати и часове през ${y1} и ${y2} г.</h1>
     <p class="storm-intro">Всички пълнолуния през ${y1} и ${y2} г. с точния момент на фазата по българско време, часа на изгрев на Луната в София и разстоянието до Земята. Отбелязани са суперлуните и синята луна.</p>
     ${PANEL('bg')}
     ${nextBlock}
+    ${Photos.figure('moon')}
 ${years.map(yearSection).join('\n')}
     <p class="storm-updated">${P.listNote} Изгревът на Луната е за София в деня на пълнолунието; в другите градове се различава с минути.</p>
 
