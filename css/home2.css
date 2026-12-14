@@ -11,7 +11,8 @@ html.home2 {
   --h2-edge: rgba(150, 185, 255, 0.22);
   --h2-glow: 0 0 0 1.5px rgba(240, 205, 112, 0.95), 0 0 26px rgba(234, 199, 107, 0.5), 0 0 60px rgba(234, 199, 107, 0.18), inset 0 0 18px rgba(234, 199, 107, 0.14);
 }
-html.home2 body { background: #050d22 !important; }
+/* the page's own night unless the visitor picked another background (js/background-selector.js) */
+html.home2 body:is(.bg-auto, .bg-night), html.home2 body:not([class*="bg-"]) { background: #050d22 !important; }
 html.home2 #main-content { max-width: 1120px; margin-inline: auto !important; padding-inline: 14px; }
 
 /* the header: css/brand2.css (shared with /weather/) */

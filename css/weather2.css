@@ -6,8 +6,10 @@ html.wx2 {
   --h2-muted: rgba(190, 205, 232, 0.66);
   --h2-glow: 0 0 0 1.5px rgba(240, 205, 112, 0.95), 0 0 22px rgba(234, 199, 107, 0.35), inset 0 0 14px rgba(234, 199, 107, 0.1);
 }
-html.wx2, html.wx2 body { background: #050d22 !important; }
-html.wx2 body { background-image: radial-gradient(ellipse 90% 520px at 50% 0%, rgba(30, 70, 150, 0.45), transparent 70%) !important; background-attachment: scroll !important; }
+/* the page's own night unless the visitor picked another background (js/background-selector.js) */
+html.wx2 { background: #050d22 !important; }
+html.wx2 body:is(.bg-auto, .bg-night), html.wx2 body:not([class*="bg-"]) { background: #050d22 !important; }
+html.wx2 body:is(.bg-auto, .bg-night), html.wx2 body:not([class*="bg-"]) { background-image: radial-gradient(ellipse 90% 520px at 50% 0%, rgba(30, 70, 150, 0.45), transparent 70%) !important; background-attachment: scroll !important; }
 html.wx2 #main-content { max-width: 1120px; margin-inline: auto !important; }
 
 /* title */
