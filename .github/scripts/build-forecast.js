@@ -126,7 +126,7 @@ function cityPages(folders) {
   folders.filter(folder => fs.existsSync(path.join(ROOT, folder))).forEach(folder => walk(path.join(ROOT, folder)));
   return found.map(file => {
     const html = read(file);
-    const box = html.match(/<div class="city-forecast" id="cityForecast" data-name="([^"]*)" data-lat="([^"]*)" data-lon="([^"]*)" data-query="([^"]*)"((?: data-[a-z]+="[^"]*")*)>/);
+    const box = html.match(/<div class="city-forecast" id="cityForecast" data-name="([^"]*)" data-lat="([^"]*)" data-lon="([^"]*)" data-query="([^"]*)"((?: data-[a-z-]+="[^"]*")*)>/);
     if (!box) return null;
     const days = Number((box[5].match(/data-days="(\d+)"/) || [])[1]) || 7;
     return {
@@ -365,6 +365,20 @@ function testWords(data, hourly) {
     'Прогноза по 3 модела – колко е сигурна, по часове и 16 дни. ';
 }
 
+// The Bulgarian pages of cities abroad (14 Dec 2026, owner, after the Search Console export for Germany: 80 % of the
+// impressions are "времето" / "времето утре" at position ~8.7 under Google's weather box, CTR 0.12 %): the same idea
+// as the Bulgarian cities, with what the box lacks for a Bulgarian abroad – Bulgarian, Sofia beside it, three models.
+// No "after X h" part (it would be one more Open-Meteo request for ~200 places). Not the seaside places (their own title).
+const isAbroad = page => page.lang === 'bg' && /^\/europe\/[a-z-]+\/[a-z-]+\/$/.test(page.url) && ABROAD_TABLE.test(page.html) &&
+  !SEA_TITLE.test((titleOf(page.html) || '').replace(/&amp;/g, '&'));
+function abroadWords(data, days) {
+  const d = data.daily;
+  if (!d || d.time.length < 2) return '';
+  const words = condition(d.weather_code[1]).text.bg;
+  return `Утре: ${whole(d.temperature_2m_min[1])} / ${whole(d.temperature_2m_max[1])}, ${words.charAt(0).toLocaleLowerCase('bg-BG') + words.slice(1)}. ` +
+    `На български, с времето в София за сравнение и прогноза по 3 модела – по часове и ${days} дни. `;
+}
+
 // The title of some Bulgarian pages also carries the numbers of the day (Nov 2026: search results show the title first):
 //   ski resorts:  "Времето в Банско – до 13 см нов сняг за 7 дни, днес 2°/12°" (no snow: the title of the generator)
 //   seaside places in Bulgaria and Greece, November to April: "Времето в Аспровалта, Гърция – днес, утре и 7 дни"
@@ -503,7 +517,9 @@ function fillAbroad(html, name, here, home) {
     const measured = SNOW_TABLE.test(html) ? NimhSnow.forResort(nimh, page.url.split('/').find(part => NimhSnow.RESORTS[part]), today) : null;
     if (SNOW_TABLE.test(html)) html = fillSnow(html, page.snow, measured, page.lang);
     const snowNow = (page.snow || measured) && { measured, fresh: page.snow ? Math.max(...page.snow.map(v => v.fresh)) : 0 };
-    html = describePage(html, inTest(page) ? testWords(data.get(page.key), hourly.get(page.key)) : forecastWords(page, data.get(page.key), snowNow));
+    html = describePage(html, inTest(page) ? testWords(data.get(page.key), hourly.get(page.key))
+      : isAbroad(page) ? (abroadWords(data.get(page.key), page.days) || forecastWords(page, data.get(page.key), snowNow))
+      : forecastWords(page, data.get(page.key), snowNow));
     html = titlePage(html, dayTitle(page, data.get(page.key), snowNow, today));
     fs.writeFileSync(page.file, html);
   });
