@@ -40,4 +40,55 @@ function sunTimes(year, month, day, lat, lon) {
   return result;
 }
 
-module.exports = { sunTimes };
+// The first sentence of the sunrise block of the Bulgarian city pages (14 Dec 2026, owner): today's and tomorrow's
+// sunrise and sunset, the date written out, so a copy Google keeps for a few days stays true (it quoted the static
+// June times of the block for "изгревът утре"). Written by build-pages.js and every morning by build-forecast.js,
+// between <!-- volatile --> marks. where: "във Варна"; now: the moment of the build (the day is the day in Sofia).
+const ZONE = 'Europe/Sofia';
+function sofiaDay(now) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: ZONE, year: 'numeric', month: 'numeric', day: 'numeric' })
+    .formatToParts(now).map(p => [p.type, p.value]));
+  return { y: Number(parts.year), m: Number(parts.month) - 1, d: Number(parts.day) };
+}
+const MONTHS_BG = ['януари', 'февруари', 'март', 'април', 'май', 'юни', 'юли', 'август', 'септември', 'октомври', 'ноември', 'декември'];
+const WEEKDAYS_BG = ['неделя', 'понеделник', 'вторник', 'сряда', 'четвъртък', 'петък', 'събота'];
+// the same text on every Node version (see sunClock in build-pages.js)
+const clockBg = date => new Intl.DateTimeFormat('en-GB', { timeZone: ZONE, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(date) + ' ч.';
+function sunTodayBg(where, lat, lon, now = new Date()) {
+  const { y, m, d } = sofiaDay(now);
+  const today = sunTimes(y, m, d, lat, lon);
+  const next = new Date(Date.UTC(y, m, d + 1));
+  const tomorrow = sunTimes(next.getUTCFullYear(), next.getUTCMonth(), next.getUTCDate(), lat, lon);
+  if (!today.sunrise || !today.sunset || !tomorrow.sunrise || !tomorrow.sunset) return '';
+  const minutes = Math.round((today.sunset - today.sunrise) / 60000);
+  const weekday = WEEKDAYS_BG[new Date(Date.UTC(y, m, d)).getUTCDay()];
+  return `Днес, ${weekday}, ${d} ${MONTHS_BG[m]} ${y} г., слънцето ${where} изгрява в ${clockBg(today.sunrise)} и залязва в ${clockBg(today.sunset)}` +
+    ` (денят е ${Math.floor(minutes / 60)} ч ${String(minutes % 60).padStart(2, '0')} мин). ` +
+    `Утре, ${next.getUTCDate()} ${MONTHS_BG[next.getUTCMonth()]}, слънцето изгрява в ${clockBg(tomorrow.sunrise)} и залязва в ${clockBg(tomorrow.sunset)}`;
+}
+// the paragraph with its marks; build-forecast.js finds it with SUN_TODAY
+const sunTodayHtml = (where, lat, lon, now) => {
+  const text = sunTodayBg(where, lat, lon, now);
+  return text ? `<!-- volatile --><p class="sun-today" id="sunToday" data-lat="${lat}" data-lon="${lon}" data-where="${where}">${text}</p><!-- /volatile -->` : '';
+};
+const SUN_TODAY = /<!-- volatile --><p class="sun-today" id="sunToday" data-lat="([^"]+)" data-lon="([^"]+)" data-where="([^"]+)">[^<]*<\/p><!-- \/volatile -->/;
+
+// The moment of a solstice: the Sun's apparent longitude reaches 90° (June) or 270° (December), found by bisection with
+// the low-precision formulas above: about 10 minutes off, so only the DAY is used (build-nebeto.js), never the hour.
+// year, which: 'june' | 'december' → Date
+function apparentLongitude(ms) {
+  const jc = (ms / 86400000 + 2440587.5 - 2451545) / 36525;
+  const L0 = (280.46646 + jc * (36000.76983 + jc * 0.0003032)) % 360;
+  const M = 357.52911 + jc * (35999.05029 - 0.0001537 * jc);
+  const C = sin(M) * (1.914602 - jc * (0.004817 + 0.000014 * jc)) + sin(2 * M) * (0.019993 - 0.000101 * jc) + sin(3 * M) * 0.000289;
+  return ((L0 + C - 0.00569 - 0.00478 * sin(125.04 - 1934.136 * jc)) % 360 + 360) % 360;
+}
+function solstice(year, which) {
+  const target = which === 'june' ? 90 : 270;
+  let lo = Date.UTC(year, which === 'june' ? 5 : 11, 15), hi = lo + 14 * 86400000;
+  const past = ms => ((apparentLongitude(ms) - target + 540) % 360) - 180 >= 0;
+  for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (past(mid)) hi = mid; else lo = mid; }
+  return new Date(Math.round(hi / 60000) * 60000);
+}
+
+module.exports = { sunTimes, sunTodayBg, sunTodayHtml, SUN_TODAY, solstice };

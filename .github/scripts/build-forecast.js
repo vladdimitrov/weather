@@ -15,6 +15,7 @@
 const fs = require('fs');
 const OmCache = require('./om-cache.js');
 const NimhSnow = require('./nimh-snow.js');
+const { sunTodayHtml, SUN_TODAY } = require('./sun.js');
 const path = require('path');
 const vm = require('vm');
 const I18N = require('./i18n.js');
@@ -320,9 +321,12 @@ function describePage(html, words) {
 // forecast is made from three models. The CONTROL group, the ski resorts, the sea and Pernik keep the usual description.
 // The groups: the 30 Bulgarian city pages (no resorts, no sea resorts, no Pernik) in the alphabetical order of the slug,
 // every second one, the first in the test group. Fixed lists: a new city is in neither until the test is decided.
+// 14 Dec 2026 (owner, after one week: test 0.49 → 0.62 %, control 0.72 → 0.64 %): no more waiting, the new description on
+// all 30 pages (the former control group added); the test is over.
 const TEST_GROUP = ['asenovgrad', 'burgas', 'dobrich', 'haskovo', 'kazanlak', 'lovech', 'pazardzhik', 'plovdiv', 'ruse', 'shumen',
-  'sliven', 'sofia', 'targovishte', 'veliko-tarnovo', 'vratsa'];
-// (control: blagoevgrad dimitrovgrad gabrovo kardzhali kyustendil montana pleven razgrad samokov silistra smolyan stara-zagora varna vidin yambol)
+  'sliven', 'sofia', 'targovishte', 'veliko-tarnovo', 'vratsa',
+  'blagoevgrad', 'dimitrovgrad', 'gabrovo', 'kardzhali', 'kyustendil', 'montana', 'pleven', 'razgrad', 'samokov', 'silistra',
+  'smolyan', 'stara-zagora', 'varna', 'vidin', 'yambol'];
 const inTest = page => page.lang === 'bg' && TEST_GROUP.some(slug => page.url === `/vremeto/${slug}/`);
 
 // Tomorrow's hours (median of the three models, local time): one request for all the test pages
@@ -492,6 +496,8 @@ function fillAbroad(html, name, here, home) {
     });
     if (count !== 1) throw new Error(`${path.relative(ROOT, page.file)}: the forecast block was not found`);
     if (page.lead && page.days >= 10 && !page.weekend) html = html.replace(LEAD, () => `<!-- volatile --><p class="storm-intro city-lead" id="cityLead" style="font-weight:600">${esc(page.lead)}</p><!-- /volatile -->`);
+    // today's and tomorrow's sunrise of the Bulgarian city pages (sun.js; computed, no request)
+    html = html.replace(SUN_TODAY, (m, lat, lon, where) => sunTodayHtml(where, Number(lat), Number(lon)) || m);
     if (ABROAD_TABLE.test(html)) html = fillAbroad(html, page.name, data.get(page.key), data.get(sofia.key));
     // the snow NIMH measured next to the resort (if any) and the most new snow of its places
     const measured = SNOW_TABLE.test(html) ? NimhSnow.forResort(nimh, page.url.split('/').find(part => NimhSnow.RESORTS[part]), today) : null;

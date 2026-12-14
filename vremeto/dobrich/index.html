@@ -194,9 +194,18 @@
       <a class="btn" href="/luna/">Лунен календар →</a>
     </p>
 
+    <style>.agro h3{margin:14px 0 6px;font-size:1rem}.agro-table td,.agro-table th{white-space:nowrap}.agro-maybe{color:#81d4fa}.agro-frost{color:#4fc3f7;font-weight:600}.agro-hard{color:#b3e5fc;font-weight:700}.agro-spray{margin:0;padding-left:1.2em}</style>
+    <section class="info-card agro" id="agro" data-lat="43.5726" data-lon="27.8273">
+      <h2>За земеделците в Добрич: слана, пръскане, почва</h2>
+      <p>Риск от слана през следващите 7 нощи, подходящи часове за пръскане през следващите 3 дни, температура и влажност на почвата и валежите за седмицата – по медианата на моделите ECMWF, ICON и GFS, като прогнозата по-горе.</p>
+      <div id="agroData"><p class="storm-loading">Зареждане…</p></div>
+      <p class="storm-updated">Ориентировъчна прогноза по модел, не измерване. Пръскане: светли часове без валеж в този и следващите 2 часа, вятър до 15 км/ч и температура 5–25 °C; винаги спазвайте етикета на препарата.</p>
+    </section>
+
 
     <section class="info-card city-sun-table">
       <h2>Изгрев и залез в Добрич</h2>
+      <!-- volatile --><p class="sun-today" id="sunToday" data-lat="43.5726" data-lon="27.8273" data-where="в Добрич">Днес, понеделник, 14 декември 2026 г., слънцето в Добрич изгрява в 07:34 ч. и залязва в 16:32 ч. (денят е 8 ч 58 мин). Утре, 15 декември, слънцето изгрява в 07:34 ч. и залязва в 16:32 ч.</p><!-- /volatile -->
       <p>Най-дългият ден в Добрич е около 21 юни: слънцето изгрява в 05:27 ч., залязва в 20:53 ч. и денят е 15 ч 26 мин. Най-краткият е около 21 декември – от 07:38 ч. до 16:34 ч., общо 8 ч 56 мин. Днешният изгрев и залез са до прогнозата по-горе.</p>
       <div class="table-scroll">
       <table class="kp-table climate-table">
@@ -355,5 +364,6 @@
 <script src="/js/moon.js?v=5" defer></script>
 <script src="/js/city-forecast.js?v=29" defer></script>
 <script src="/js/share.js?v=13" defer></script>
+<script src="/js/agro.js?v=1" defer></script>
 </body>
 </html>

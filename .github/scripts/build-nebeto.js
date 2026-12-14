@@ -23,6 +23,7 @@ const Icons = global.window.WeatherIcons;
 const EVENTS = require('./sky-events.json');
 const OmCache = require('./om-cache.js');
 const { PLACES } = require('./places.js');
+const { sunTimes, solstice } = require('./sun.js');
 
 const ROOT = process.cwd();
 const ZONE = 'Europe/Sofia';
@@ -62,6 +63,30 @@ function moonCondition(T, date) {
 // 9 Dec 2026 (owner): Google's AI answer for "пълнолуние" quoted the first sentence of /luna/pylnolunie/; this
 // one answers "кога е следващата суперлуна" etc. "Към <date>" keeps a copy Google stores for days true.
 // Changes when an event passes, so it sits between the volatile marks.
+// The solstice (14 Dec 2026, owner): while it is at most SOLSTICE_DAYS ahead (or today), the first sentence names its day
+// and the day length in Sofia. Only the day: sun.js finds the moment to about 10 minutes (no hour is written).
+const SOLSTICE_DAYS = 10;
+function solsticeSentence(now) {
+  const p = parts(now);
+  const today = Date.UTC(p.year, p.month - 1, p.day);
+  for (const year of [Number(p.year), Number(p.year) + 1]) {
+    for (const which of ['june', 'december']) {
+      const q = parts(solstice(year, which));
+      const day = Date.UTC(q.year, q.month - 1, q.day);
+      if (day < today || day - today > SOLSTICE_DAYS * 86400000) continue;
+      const sofia = PLACES.find(place => place.url === '/vremeto/sofia/');
+      const sun = sunTimes(q.year, q.month - 1, q.day, sofia.lat, sofia.lon);
+      const minutes = Math.round((sun.sunset - sun.sunrise) / 60000);
+      const length = `${Math.floor(minutes / 60)} ч ${String(minutes % 60).padStart(2, '0')} мин`;
+      const when = day === today ? 'днес' : `на ${dateText('bg', new Date(day + 12 * 3600000))}`;
+      return which === 'december'
+        ? `Зимното слънцестоене е ${when} – най-краткият ден в годината (в София ${length}); след него денят започва да нараства.`
+        : `Лятното слънцестоене е ${when} – най-дългият ден в годината (в София ${length}); след него денят започва да намалява.`;
+    }
+  }
+  return '';
+}
+
 function skyAnswer(now) {
   const sofiaDay = date => { const p = parts(date); return Date.UTC(p.year, p.month - 1, p.day); };
   const today = sofiaDay(now);
@@ -71,6 +96,7 @@ function skyAnswer(now) {
   const eclipse = upcoming(EVENTS.eclipses);
   const kmFormat = new Intl.NumberFormat('bg');
   const sentences = [
+    solsticeSentence(now),
     sm && `Следващата суперлуна е на ${dateText('bg', sm.full)} в ${clock(sm.full)} ч.${sm.distanceKm ? ` (${kmFormat.format(sm.distanceKm)} км от Земята)` : ''}.`,
     meteor && `Следващият метеорен поток е ${meteor.name.bg} с максимум на ${dateText('bg', meteor.max)}${meteor.dateOnly ? '.' : ` около ${clock(meteor.max)} ч.`}`,
     eclipse && `Следващото затъмнение, което се вижда ${eclipse.visible.bg}, е ${eclipse.name.bg.charAt(0).toLowerCase()}${eclipse.name.bg.slice(1)} на ${dateText('bg', eclipse.max)}`
