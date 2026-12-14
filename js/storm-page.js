@@ -114,10 +114,10 @@
       nl: 'Onderzoek laat bij de meeste mensen geen duidelijk effect zien. Sommige weergevoelige mensen melden hoofdpijn, vermoeidheid of slecht slapen op stormdagen. Raadpleeg bij gezondheidsklachten een arts.',
       ro: 'Cercetările nu arată un efect clar asupra majorității oamenilor. Unele persoane sensibile la vreme raportează dureri de cap, oboseală sau somn slab în zilele cu furtună. Dacă aveți probleme de sănătate, consultați un medic.'
     },
-    q5: { en: 'Can the aurora be seen in Bulgaria?', de: 'Kann man in Bulgarien Polarlichter sehen?', it: "Si può vedere l'aurora in Bulgaria?", es: '¿Se puede ver la aurora en Bulgaria?', fr: 'Peut-on voir des aurores en Bulgarie ?', nl: 'Is het noorderlicht in Bulgarije te zien?', ro: 'Poate fi văzută aurora în România?' },
+    q5: { en: 'Can the aurora be seen in Bulgaria?', de: 'Kann man in Deutschland, Österreich und der Schweiz Polarlichter sehen?', it: "Si può vedere l'aurora in Bulgaria?", es: '¿Se puede ver la aurora en Bulgaria?', fr: 'Peut-on voir des aurores en Bulgarie ?', nl: 'Is het noorderlicht in Bulgarije te zien?', ro: 'Poate fi văzută aurora în România?' },
     a5: {
       en: 'Rarely, only in extreme storms with Kp 8–9. That happened in May 2024, when the aurora was seen across Bulgaria low above the northern horizon.',
-      de: 'Selten, nur bei extremen Stürmen mit Kp 8–9. So war es im Mai 2024, als das Polarlicht in ganz Bulgarien tief über dem nördlichen Horizont zu sehen war.',
+      de: 'Ja, bei starken Stürmen. Als Faustregel: in Norddeutschland ab etwa Kp 6–7, in Mittel- und Süddeutschland, Österreich und der Schweiz ab etwa Kp 7–8, meist tief über dem nördlichen Horizont und auf Fotos deutlicher als mit bloßem Auge. Im Mai 2024 (Kp 9) war das Polarlicht im ganzen deutschsprachigen Raum zu sehen, im Oktober 2024 (Kp 8) in weiten Teilen davon. Am besten fern vom Stadtlicht, mit freiem Blick nach Norden und bei klarem Himmel.',
       it: "Raramente, solo durante tempeste estreme con Kp 8–9. È successo nel maggio 2024, quando l'aurora è stata vista in tutta la Bulgaria, bassa sull'orizzonte settentrionale.",
       es: 'Pocas veces, solo en tormentas extremas con Kp 8–9. Así ocurrió en mayo de 2024, cuando la aurora se vio en toda Bulgaria, baja sobre el horizonte norte.',
       fr: 'Rarement, seulement lors de tempêtes extrêmes avec un Kp de 8 à 9. C’est arrivé en mai 2024, quand des aurores ont été vues dans toute la Bulgarie, basses au-dessus de l’horizon nord.',
