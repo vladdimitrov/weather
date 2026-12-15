@@ -1,0 +1,74 @@
+name: Storm watch (NOAA every hour)
+
+# Every hour: rewrites the storm pages from NOAA (build-storms.js, no Open-Meteo) and commits only when the storm
+# days (Kp 5 or more: the 3-day forecast, the 27-day outlook, the measured days) changed, so on the day of a storm
+# the pages follow NOAA within about an hour instead of waiting for the forecast runs (04:47, 18:31).
+# A new storm day also opens an issue (an e-mail to the owner) with the addresses to submit in Search Console.
+# See .github/scripts/storm-watch.js. GitHub starts hourly schedules late or skips them on busy hours; the run
+# can also be started from outside (cron-job.org -> workflow_dispatch), like social.yml.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  issues: write
+
+concurrency:
+  group: storm-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check NOAA and commit the storm pages when the storm days changed
+        id: watch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # the forecast workflow may push the same pages meanwhile: start again from the new main (up to 3 times)
+          for try in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            rm -f storm-watch-issue.md
+            : > "$RUNNER_TEMP/out"
+            GITHUB_OUTPUT="$RUNNER_TEMP/out" node .github/scripts/storm-watch.js
+            if ! grep -q '^changed=true' "$RUNNER_TEMP/out"; then echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+            git add index.html magnitni-buri en/magnitni-buri de/magnitni-buri it/magnitni-buri es/magnitni-buri fr/tempetes-magnetiques nl/magnetische-stormen ro/furtuni-magnetice sitemap.xml .github/scripts/sitemap-hashes.json .github/scripts/storms-data.json
+            if git diff --cached --quiet; then echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+            git commit -q -m "Storm watch: NOAA storm days changed ($(date -u +'%F %H:%M') UTC)"
+            if ! git diff --quiet; then
+              echo "::warning::Changed but not in the commit list (left out): $(git diff --name-only | head -20 | tr '\n' ' ')"
+              git checkout -- .
+            fi
+            if git push -q origin HEAD:main; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              grep -q '^issue=true' "$RUNNER_TEMP/out" && echo "issue=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep $((try * 10))
+          done
+          exit 1
+      - name: Publish
+        if: steps.watch.outputs.pushed == 'true'
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+      # One issue per new storm (the same title is never opened twice)
+      - name: Tell the owner which pages to submit
+        if: steps.watch.outputs.issue == 'true'
+        run: |
+          title=$(head -1 storm-watch-issue.md)
+          tail -n +2 storm-watch-issue.md > "$RUNNER_TEMP/body.md"
+          gh label create storm-index --color FFA500 --description "Storm: request indexing in Search Console" --force >/dev/null
+          if gh issue list --state all --label storm-index --limit 100 --json title --jq '.[].title' | grep -Fxq "$title"; then
+            echo "Issue already exists: $title"
+          else
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md" --label storm-index
+          fi
