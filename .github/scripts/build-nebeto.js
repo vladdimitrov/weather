@@ -105,6 +105,41 @@ function skyAnswer(now) {
   return `<!-- volatile --><p class="storm-intro" id="skyAnswer">Към ${dateText('bg', now)}: ${sentences.join(' ')} Часовете са по българско време.</p><!-- /volatile -->`;
 }
 
+// ---------- the English page: the next meteor shower in the title, the description and the first sentence ----------
+// 15 Dec 2026 (owner): /en/nebeto/ was at position 3–7 for "when is the next meteor shower" and "meteor shower
+// schedule" (~160 impressions in 28 days, 0 clicks) with the generic title. The title changes only when the next
+// shower changes, so the sitemap <lastmod> moves a few times a year; the first sentence is volatile (its date).
+// No shower left in the list: the usual title and description.
+function nextMeteorsEn(now) {
+  const today = day(now);
+  const ahead = EVENTS.meteors.filter(m => day(m.max) >= today).sort((a, b) => new Date(a.max) - new Date(b.max));
+  const next = ahead[0];
+  if (!next) return null;
+  const big = ahead.find(m => Number(m.zhr.value) >= SHOWER_MIN_ZHR);
+  return { next, big: big && big !== next ? big : null };
+}
+function headEn(now) {
+  const m = nextMeteorsEn(now);
+  if (!m) return null;
+  const { next, big } = m;
+  const years = [...new Set(EVENTS.meteors.map(e => e.max.slice(0, 4)))];
+  const span = years.length > 1 ? `${years[0]}–${years[years.length - 1]}` : years[0];
+  const rate = s => `up to ${s.zhr.value} meteors an hour`;
+  return {
+    title: `Next meteor shower: ${next.name.en}, ${dateText('en', next.max)} – meteor shower calendar ${span}`,
+    description: `When is the next meteor shower? The ${next.name.en}, peaking on ${dateText('en', next.max)} (${rate(next)})` +
+      `${big ? `; the next big one is the ${big.name.en} on ${dateText('en', big.max)} (${rate(big)})` : ''}. ` +
+      'Dates of all meteor showers, eclipses and supermoons, with the Moon at each peak.'
+  };
+}
+function skyAnswerEn(now) {
+  const m = nextMeteorsEn(now);
+  if (!m) return '';
+  const peak = s => `${dateText('en', s.max)}${s.dateOnly ? '' : `, around ${clock(s.max)} Bulgarian time`}`;
+  return `<!-- volatile --><p class="storm-intro" id="skyAnswer">As of ${dateText('en', now)}: the next meteor shower is the ${m.next.name.en}, peaking on ${peak(m.next)} (up to ${m.next.zhr.value} meteors an hour).` +
+    `${m.big ? ` The next big one is the ${m.big.name.en}, on ${peak(m.big)} (up to ${m.big.zhr.value} an hour).` : ''}</p><!-- /volatile -->`;
+}
+
 // ---------- will the meteor shower be visible? (Bulgarian page) ----------
 const CLOUD_CITIES = ['sofia', 'plovdiv', 'varna', 'burgas', 'ruse'].map(slug => {
   const place = PLACES.find(p => p.url === `/vremeto/${slug}/`);
@@ -225,11 +260,11 @@ function nebetoPage(lang, shower = '') {
     lang,
     multi: true,
     premium: true,
-    title: T.title,
-    description: T.description,
+    title: (lang === 'en' && headEn(new Date()) || T).title,
+    description: (lang === 'en' && headEn(new Date()) || T).description,
     jsonLd: structured,
     body: `    <h1>${T.h1}<span id="skyH1Place"> – ${new Intl.DisplayNames([I18N.LOCALE[lang]], { type: 'region' }).of('BG')}</span></h1>
-    ${lang === 'bg' ? skyAnswer(new Date()) + '\n    ' : ''}<p class="storm-intro">${T.intro}</p>
+    ${lang === 'bg' ? skyAnswer(new Date()) + '\n    ' : lang === 'en' && skyAnswerEn(new Date()) ? skyAnswerEn(new Date()) + '\n    ' : ''}<p class="storm-intro">${T.intro}</p>
     <p id="skyPlace" class="storm-updated" style="margin:6px auto 14px;max-width:900px;padding:0 16px;text-align:center"></p>
     <p class="city-actions"><a class="btn" href="${L(lang, '/luna/')}">${T.calBtn}</a> <a class="btn" href="/magnitni-buri/">${T.stormsBtn}</a></p>
 ${lang === 'bg' && shower ? shower + '\n' : ''}
