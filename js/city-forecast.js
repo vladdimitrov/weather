@@ -33,14 +33,14 @@
   };
 
   const T = {
-    en: { now: 'Now', feels: 'feels like', wind: 'Wind', humidity: 'Humidity', days: '7-day forecast', hourly: 'Hourly forecast →', today: 'Today', tomorrow: 'Tomorrow', rain: 'chance of rain', error: 'The forecast could not be loaded. Please try again later.', locale: 'en-GB' },
-    bg: { now: 'Сега', feels: 'усеща се като', wind: 'Вятър', humidity: 'Влажност', days: 'Прогноза за 7 дни', hourly: 'По часове →', today: 'Днес', tomorrow: 'Утре', rain: 'вероятност за валеж', error: 'Прогнозата не може да се зареди. Опитайте отново по-късно.', locale: 'bg-BG' },
-    de: { now: 'Jetzt', feels: 'gefühlt', wind: 'Wind', humidity: 'Luftfeuchte', days: '7-Tage-Vorhersage', hourly: 'Stündlich →', today: 'Heute', tomorrow: 'Morgen', rain: 'Regenwahrscheinlichkeit', error: 'Die Vorhersage konnte nicht geladen werden. Bitte versuchen Sie es später erneut.', locale: 'de-DE' },
-    it: { now: 'Ora', feels: 'percepita', wind: 'Vento', humidity: 'Umidità', days: 'Previsioni a 7 giorni', hourly: 'Ora per ora →', today: 'Oggi', tomorrow: 'Domani', rain: 'probabilità di pioggia', error: 'Non è stato possibile caricare le previsioni. Riprova più tardi.', locale: 'it-IT' },
-    es: { now: 'Ahora', feels: 'sensación', wind: 'Viento', humidity: 'Humedad', days: 'Previsión a 7 días', hourly: 'Por horas →', today: 'Hoy', tomorrow: 'Mañana', rain: 'probabilidad de lluvia', error: 'No se pudo cargar la previsión. Inténtalo de nuevo más tarde.', locale: 'es-ES' },
-    fr: { now: 'Maintenant', feels: 'ressenti', wind: 'Vent', humidity: 'Humidité', days: 'Prévisions à 7 jours', hourly: 'Heure par heure →', today: 'Aujourd’hui', tomorrow: 'Demain', rain: 'probabilité de pluie', error: 'Impossible de charger les prévisions. Réessayez plus tard.', locale: 'fr-FR' },
-    ro: { now: 'Acum', feels: 'se simte ca', wind: 'Vânt', humidity: 'Umiditate', days: 'Prognoza pe 7 zile', hourly: 'Pe ore →', today: 'Azi', tomorrow: 'Mâine', rain: 'probabilitate de ploaie', error: 'Prognoza nu a putut fi încărcată. Încercați din nou mai târziu.', locale: 'ro-RO' },
-    nl: { now: 'Nu', feels: 'voelt als', wind: 'Wind', humidity: 'Luchtvochtigheid', days: '7-daagse verwachting', hourly: 'Per uur →', today: 'Vandaag', tomorrow: 'Morgen', rain: 'kans op regen', error: 'De verwachting kon niet worden geladen. Probeer het later opnieuw.', locale: 'nl-NL' }
+    en: { stale: 'Could not refresh: the forecast shown is from the date above.', now: 'Now', feels: 'feels like', wind: 'Wind', humidity: 'Humidity', days: '7-day forecast', hourly: 'Hourly forecast →', today: 'Today', tomorrow: 'Tomorrow', rain: 'chance of rain', error: 'The forecast could not be loaded. Please try again later.', locale: 'en-GB' },
+    bg: { stale: 'Не успяхме да обновим прогнозата: показана е тази от датата по-горе.', now: 'Сега', feels: 'усеща се като', wind: 'Вятър', humidity: 'Влажност', days: 'Прогноза за 7 дни', hourly: 'По часове →', today: 'Днес', tomorrow: 'Утре', rain: 'вероятност за валеж', error: 'Прогнозата не може да се зареди. Опитайте отново по-късно.', locale: 'bg-BG' },
+    de: { stale: 'Aktualisierung fehlgeschlagen: angezeigt wird die Vorhersage vom obigen Datum.', now: 'Jetzt', feels: 'gefühlt', wind: 'Wind', humidity: 'Luftfeuchte', days: '7-Tage-Vorhersage', hourly: 'Stündlich →', today: 'Heute', tomorrow: 'Morgen', rain: 'Regenwahrscheinlichkeit', error: 'Die Vorhersage konnte nicht geladen werden. Bitte versuchen Sie es später erneut.', locale: 'de-DE' },
+    it: { stale: 'Aggiornamento non riuscito: le previsioni sono quelle della data indicata sopra.', now: 'Ora', feels: 'percepita', wind: 'Vento', humidity: 'Umidità', days: 'Previsioni a 7 giorni', hourly: 'Ora per ora →', today: 'Oggi', tomorrow: 'Domani', rain: 'probabilità di pioggia', error: 'Non è stato possibile caricare le previsioni. Riprova più tardi.', locale: 'it-IT' },
+    es: { stale: 'No se pudo actualizar: se muestra la previsión de la fecha indicada arriba.', now: 'Ahora', feels: 'sensación', wind: 'Viento', humidity: 'Humedad', days: 'Previsión a 7 días', hourly: 'Por horas →', today: 'Hoy', tomorrow: 'Mañana', rain: 'probabilidad de lluvia', error: 'No se pudo cargar la previsión. Inténtalo de nuevo más tarde.', locale: 'es-ES' },
+    fr: { stale: 'Mise à jour impossible : les prévisions affichées sont celles de la date ci-dessus.', now: 'Maintenant', feels: 'ressenti', wind: 'Vent', humidity: 'Humidité', days: 'Prévisions à 7 jours', hourly: 'Heure par heure →', today: 'Aujourd’hui', tomorrow: 'Demain', rain: 'probabilité de pluie', error: 'Impossible de charger les prévisions. Réessayez plus tard.', locale: 'fr-FR' },
+    ro: { stale: 'Actualizarea a eșuat: prognoza afișată este cea de la data de mai sus.', now: 'Acum', feels: 'se simte ca', wind: 'Vânt', humidity: 'Umiditate', days: 'Prognoza pe 7 zile', hourly: 'Pe ore →', today: 'Azi', tomorrow: 'Mâine', rain: 'probabilitate de ploaie', error: 'Prognoza nu a putut fi încărcată. Încercați din nou mai târziu.', locale: 'ro-RO' },
+    nl: { stale: 'Bijwerken mislukt: de verwachting is die van de datum hierboven.', now: 'Nu', feels: 'voelt als', wind: 'Wind', humidity: 'Luchtvochtigheid', days: '7-daagse verwachting', hourly: 'Per uur →', today: 'Vandaag', tomorrow: 'Morgen', rain: 'kans op regen', error: 'De verwachting kon niet worden geladen. Probeer het later opnieuw.', locale: 'nl-NL' }
   };
   const t = () => T[document.documentElement.lang] || T.en;
   // Romanian pages exist for the resorts only: the forecast page is the English one
@@ -591,7 +591,11 @@
       loadAir();
     } catch (error) {
       console.error('City forecast:', error);
-      document.getElementById('cityNow').replaceChildren(el('p', 'storm-now-status', t().error));
+      // The forecast written into the page this morning stays (build-forecast.js): only a quiet line that
+      // it could not be refreshed; the error alone only when the page has no forecast of its own
+      const now = document.getElementById('cityNow');
+      if (now && now.querySelector('.storm-now-value')) now.append(el('p', 'storm-updated', t().stale));
+      else if (now) now.replaceChildren(el('p', 'storm-now-status', t().error));
     }
   }
 
