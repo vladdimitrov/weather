@@ -489,7 +489,7 @@ function monthPage(data, month) {
     <section class="info-card">
       <p><strong>Това е архив за ${name}.</strong> Какво е сега: <a href="${monthUrl(thisMonth + '-01')}">магнитни бури през ${monthTitle(thisMonth + '-01')}</a> · <a href="/magnitni-buri/dnes/">магнитни бури днес</a> · <a href="/magnitni-buri/">Kp индекс в момента</a>.</p>
     </section>` : ''}
-    <p class="storm-intro">${intro}</p>
+    <p class="storm-intro">${intro}</p>${nextMonthNote(data, month, 'bg')}
     ${TodayPanel.panel({ lang: 'bg', topic: 'storm-month' })}${moonNote(data, month)}
 ${nothing ? '' : `
     <section class="info-card">
@@ -612,7 +612,7 @@ function monthPageIntl(data, month, lang) {
     <section class="info-card">
       <p>${T.archive(name, T.nowLink(L(lang, monthUrl(thisMonth + '-01')), monthTitleIn(lang, thisMonth + '-01')), todayUrl, hub)}</p>
     </section>` : ''}
-    <p class="storm-intro">${intro}</p>
+    <p class="storm-intro">${intro}</p>${nextMonthNote(data, month, lang)}
     ${TodayPanel.panel({ lang, topic: 'storm-month' })}
 ${nothing ? '' : `
     <section class="info-card">
@@ -848,6 +848,19 @@ function build() {
   write('magnitni-buri/zdrave', healthPage(data));
   homeLinks(data, months);
   return { months, data };
+}
+
+// The change of month (15 Dec 2026, owner): the month page brings half of the storm clicks and its searches stop
+// with the month, so in its last 5 days it points to the page of the next month, high on the page (between
+// volatile marks: it comes and goes with the date). The month after links back through its archive card.
+const NEXT_MONTH = { bg: 'прогнозата за новия месец', en: 'the forecast for the new month', de: 'die Vorhersage für den neuen Monat' };
+function nextMonthNote(data, month, lang) {
+  const today = data.issued.slice(0, 10);
+  const next = addDays(month + '-28', 5).slice(0, 7);
+  if (today.slice(0, 7) !== month || addDays(today, 5).slice(0, 7) === month || !monthsOf(data).includes(next)) return '';
+  const href = lang === 'bg' ? monthUrl(next + '-01') : L(lang, monthUrl(next + '-01'));
+  const text = lang === 'bg' ? `Магнитни бури през ${monthTitle(next + '-01')}` : MONTH_TEXT[lang].h1(monthTitleIn(lang, next + '-01'));
+  return `\n    <!-- volatile --><p class="storm-intro"><strong><a href="${href}">${text} – ${NEXT_MONTH[lang]} →</a></strong></p><!-- /volatile -->`;
 }
 
 // "Пълнолуние (суперлуна) на 24 декември" on the storm page of this month while the full moon is at most 10
