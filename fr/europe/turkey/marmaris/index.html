@@ -120,6 +120,9 @@
     <p class="storm-intro">Prévisions météo à Marmaris (Turquie) pour aujourd’hui, demain et les 7 prochains jours : température, pluie, vent et probabilité de précipitations. Données d’Open-Meteo, mises à jour toutes les heures.</p>
 
     <div class="city-forecast" id="cityForecast" data-name="Marmaris" data-lat="36.855" data-lon="28.274" data-query="city=Marmaris&lat=36.8550&lon=28.2740&cc=TR">
+      <div class="city-alerts" id="cityAlerts" role="status">
+        <p class="city-alert city-alert-ours" style="background:#eceff1;font-weight:500;border-left:4px solid #90a4ae">D’après les prévisions (pas une vigilance officielle): Rafales de vent fortes demain : jusqu’à 65 km/h</p>
+      </div>
       <div class="kp-forecast city-now" id="cityNow">
         <h2>mardi 15 décembre</h2>
         <span class="storm-now-value" style="font-size: 1.5rem; white-space: nowrap;">7° / 14°</span>
@@ -128,7 +131,7 @@
       </div>
       <div class="kp-forecast" id="cityDays">
         <h3>Prévisions à 7 jours</h3>
-        <p class="city-summary">Dans les 7 prochains jours, le jour le plus chaud sera vendredi 18 décembre (jusqu’à 18°) et le plus froid jeudi 17 décembre (jusqu’à 6°). Des précipitations sont attendues sur 2 des jours. Les maximales sont proches des normales de décembre (moyenne 16°). Les modèles concordent jusqu’à dimanche 20 décembre ; ensuite, la prévision est moins sûre (un modèle prévoit de la pluie, un autre une journée sèche).</p>
+        <p class="city-summary">Dans les 7 prochains jours, le jour le plus chaud sera vendredi 18 décembre (jusqu’à 18°) et le plus froid jeudi 17 décembre (jusqu’à 6°). Des précipitations sont attendues sur 2 des jours. Les maximales sont proches des normales de décembre (moyenne 16°). Les modèles ECMWF, ICON et GFS concordent pour tous ces jours : la prévision est assez sûre.</p>
         <div class="city-days">
           <a class="kp-day city-day" href="/weather/?city=Marmaris&lat=36.8550&lon=28.2740&cc=TR&date=2026-12-15" title="Heure par heure →">
             <span class="kp-day-name">mar. 15</span>
@@ -137,7 +140,7 @@
             <span class="city-day-temp">7° / 14°</span>
             <span class="kp-day-status">Nuageux</span>
             <span class="city-day-rain" title="probabilité de pluie">0%</span>
-            <span class="city-day-wind">Vent 7 km/h · rafales 26</span>
+            <span class="city-day-wind">Vent 8 km/h · rafales 29</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Marmaris&lat=36.8550&lon=28.2740&cc=TR&date=2026-12-16" title="Heure par heure →">
             <span class="kp-day-name">mer. 16</span>
@@ -146,7 +149,7 @@
             <span class="city-day-temp">7° / 16°</span>
             <span class="kp-day-status">Partiellement nuageux</span>
             <span class="city-day-rain" title="probabilité de pluie">0%</span>
-            <span class="city-day-wind">Vent 18 km/h · rafales 59</span>
+            <span class="city-day-wind city-day-gusts">Vent 18 km/h · rafales 65</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Marmaris&lat=36.8550&lon=28.2740&cc=TR&date=2026-12-17" title="Heure par heure →">
             <span class="kp-day-name">jeu. 17</span>
@@ -155,16 +158,16 @@
             <span class="city-day-temp">6° / 17°</span>
             <span class="kp-day-status">Dégagé</span>
             <span class="city-day-rain" title="probabilité de pluie">0%</span>
-            <span class="city-day-wind">Vent 10 km/h · rafales 54</span>
+            <span class="city-day-wind">Vent 9 km/h · rafales 57</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Marmaris&lat=36.8550&lon=28.2740&cc=TR&date=2026-12-18" title="Heure par heure →">
             <span class="kp-day-name">ven. 18</span>
-            <span class="city-day-icon" aria-hidden="true">☁️</span>
+            <span class="city-day-icon" aria-hidden="true">⛅</span>
             <span class="city-day-date">18.12</span>
             <span class="city-day-temp">8° / 18°</span>
-            <span class="kp-day-status">Nuageux</span>
+            <span class="kp-day-status">Partiellement nuageux</span>
             <span class="city-day-rain" title="probabilité de pluie">0%</span>
-            <span class="city-day-wind">Vent 7 km/h · rafales 21</span>
+            <span class="city-day-wind">Vent 6 km/h · rafales 18</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Marmaris&lat=36.8550&lon=28.2740&cc=TR&date=2026-12-19" title="Heure par heure →">
             <span class="kp-day-name">sam. 19</span>
@@ -172,28 +175,26 @@
             <span class="city-day-date">19.12</span>
             <span class="city-day-temp">10° / 17°</span>
             <span class="kp-day-status">Bruine</span>
-            <span class="city-day-rain" title="probabilité de pluie">31% · 0.3 mm</span>
-            <span class="city-day-wind">Vent 22 km/h · rafales 54</span>
+            <span class="city-day-rain" title="probabilité de pluie">14% · 0.1 mm</span>
+            <span class="city-day-wind">Vent 19 km/h · rafales 50</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Marmaris&lat=36.8550&lon=28.2740&cc=TR&date=2026-12-20" title="Heure par heure →">
             <span class="kp-day-name">dim. 20</span>
             <span class="city-day-icon" aria-hidden="true">🌧️</span>
             <span class="city-day-date">20.12</span>
-            <span class="city-day-temp">12° / 16°</span>
+            <span class="city-day-temp">13° / 16°</span>
             <span class="kp-day-status">Pluie</span>
-            <span class="city-day-rain" title="probabilité de pluie">88% · 5.4 mm</span>
-            <span class="city-day-wind">Vent 13 km/h · rafales 51</span>
+            <span class="city-day-rain" title="probabilité de pluie">88% · 5.3 mm</span>
+            <span class="city-day-wind">Vent 19 km/h · rafales 55</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Marmaris&lat=36.8550&lon=28.2740&cc=TR&date=2026-12-21" title="Heure par heure →">
             <span class="kp-day-name">lun. 21</span>
             <span class="city-day-icon" aria-hidden="true">🌧️</span>
             <span class="city-day-date">21.12</span>
-            <span class="city-day-temp">11° / 17°</span>
+            <span class="city-day-temp">12° / 17°</span>
             <span class="kp-day-status">Pluie</span>
-            <span class="city-day-rain" title="probabilité de pluie">70% · 2.2 mm</span>
-            <span class="city-day-wind">Vent 9 km/h · rafales 46</span>
-            <span class="city-day-conf" title="L’écart entre les modèles ECMWF, ICON et GFS pour ce jour" style="font-size:0.8rem;color:#ffd54f">● moins sûre</span>
-            <span class="city-day-range" title="L’écart entre les modèles ECMWF, ICON et GFS pour ce jour" style="font-size:0.8rem;opacity:0.85">modèles: 11…15° / 17°, 0–9 mm</span>
+            <span class="city-day-rain" title="probabilité de pluie">65% · 0.6 mm</span>
+            <span class="city-day-wind">Vent 11 km/h · rafales 47</span>
           </a>
         </div>
         <p class="forecast-note">Médiane des modèles ECMWF, ICON et GFS · altitude 8 m</p>

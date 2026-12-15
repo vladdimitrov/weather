@@ -1,5 +1,5 @@
 {
- "time": "2026-12-15T09:00",
+ "time": "2026-12-15T14:00",
  "rows": [
   {
    "slug": "sofia",
@@ -10,7 +10,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "plovdiv",
@@ -21,7 +21,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "varna",
@@ -32,7 +32,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "burgas",
@@ -43,7 +43,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "ruse",
@@ -54,7 +54,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "stara-zagora",
@@ -65,7 +65,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "pleven",
@@ -76,7 +76,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "sliven",
@@ -87,7 +87,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "dobrich",
@@ -98,7 +98,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "shumen",
@@ -109,7 +109,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "pernik",
@@ -120,7 +120,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "haskovo",
@@ -131,7 +131,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "yambol",
@@ -142,7 +142,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "pazardzhik",
@@ -153,7 +153,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "blagoevgrad",
@@ -164,7 +164,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "veliko-tarnovo",
@@ -175,7 +175,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "vratsa",
@@ -186,7 +186,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "gabrovo",
@@ -197,7 +197,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "asenovgrad",
@@ -208,7 +208,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "vidin",
@@ -219,7 +219,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "kazanlak",
@@ -230,7 +230,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "kardzhali",
@@ -241,7 +241,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "kyustendil",
@@ -252,7 +252,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "montana",
@@ -263,7 +263,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "dimitrovgrad",
@@ -274,7 +274,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "lovech",
@@ -285,7 +285,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "silistra",
@@ -296,7 +296,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "targovishte",
@@ -307,7 +307,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "razgrad",
@@ -318,7 +318,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "smolyan",
@@ -329,7 +329,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "bansko",
@@ -340,7 +340,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "borovets",
@@ -351,7 +351,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "pamporovo",
@@ -362,7 +362,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "sozopol",
@@ -373,7 +373,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "nesebar",
@@ -384,7 +384,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "slanchev-bryag",
@@ -395,7 +395,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "zlatni-pyasatsi",
@@ -406,7 +406,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "albena",
@@ -417,7 +417,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "primorsko",
@@ -428,7 +428,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "kiten",
@@ -439,7 +439,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "obzor",
@@ -450,7 +450,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "pomorie",
@@ -461,7 +461,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "balchik",
@@ -472,7 +472,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "chepelare",
@@ -483,7 +483,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "dobrinishte",
@@ -494,7 +494,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "aleko",
@@ -505,7 +505,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "kartala",
@@ -516,7 +516,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "uzana",
@@ -527,7 +527,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "malyovitsa",
@@ -538,7 +538,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "panichishte",
@@ -549,7 +549,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "semkovo",
@@ -560,7 +560,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "tsigov-chark",
@@ -571,7 +571,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "osogovo",
@@ -582,7 +582,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   },
   {
    "slug": "samokov",
@@ -593,7 +593,7 @@
    "worst": 0,
    "dayAqi": 0,
    "dayPm10": 0,
-   "time": "2026-12-15T09:00"
+   "time": "2026-12-15T14:00"
   }
  ]
 }
