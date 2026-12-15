@@ -19,7 +19,7 @@
   const PAGE = {
     title: {
       en: 'Magnetic storms today – Kp index and 3-day forecast | Weather Pulse',
-      de: 'Magnetstürme heute – Kp-Index und 3-Tage-Vorhersage | Weather Pulse',
+      de: 'Sonnensturm & Magnetsturm heute – Kp-Index und Polarlichter | Weather Pulse',
       it: 'Tempeste magnetiche oggi – indice Kp e previsione a 3 giorni | Weather Pulse',
       es: 'Tormentas magnéticas hoy – índice Kp y pronóstico de 3 días | Weather Pulse',
       fr: 'Tempêtes magnétiques aujourd’hui – indice Kp et prévision à 3 jours | Weather Pulse',
@@ -29,17 +29,17 @@
     // <meta name="description"> of the translated pages (build-main.js); not shown on the page
     description: {
       en: 'Magnetic storms today, tomorrow and for the next 3 days: live Kp index, solar wind and the NOAA forecast. Updates automatically. Storm alerts.',
-      de: 'Magnetstürme heute, morgen und in den nächsten 3 Tagen: Kp-Index in Echtzeit, Sonnenwind und NOAA-Vorhersage. Automatisch aktualisiert. Benachrichtigung bei Sturm.',
+      de: 'Gibt es heute einen Sonnensturm? Kp-Index in Echtzeit, die 3-Tage-Vorhersage der NOAA und wann Polarlichter in Deutschland, Österreich und der Schweiz möglich sind. Benachrichtigung bei Sturm.',
       it: 'Tempeste magnetiche oggi, domani e nei prossimi 3 giorni: indice Kp in tempo reale, vento solare e previsione NOAA. Aggiornamento automatico. Avviso in caso di tempesta.',
       es: 'Tormentas magnéticas hoy, mañana y en los próximos 3 días: índice Kp en tiempo real, viento solar y pronóstico de la NOAA. Actualización automática. Aviso de tormenta.',
       fr: 'Tempêtes magnétiques aujourd’hui, demain et pour les 3 prochains jours : indice Kp en direct, vent solaire et prévision de la NOAA. Mise à jour automatique. Alertes de tempête.',
       nl: 'Magnetische stormen vandaag, morgen en de komende 3 dagen: live Kp-index, zonnewind en de verwachting van de NOAA. Automatisch bijgewerkt. Stormwaarschuwingen.',
       ro: 'Furtuni magnetice azi, mâine și în următoarele 3 zile: indicele Kp în timp real, vântul solar și prognoza NOAA. Actualizare automată. Alerte la furtună.'
     },
-    h1: { en: 'Magnetic storms today and tomorrow', de: 'Magnetstürme heute und morgen', it: 'Tempeste magnetiche oggi e domani', es: 'Tormentas magnéticas hoy y mañana', fr: 'Tempêtes magnétiques aujourd’hui et demain', nl: 'Magnetische stormen vandaag en morgen', ro: 'Furtuni magnetice azi și mâine' },
+    h1: { en: 'Magnetic storms today and tomorrow', de: 'Sonnensturm und Magnetsturm heute und morgen', it: 'Tempeste magnetiche oggi e domani', es: 'Tormentas magnéticas hoy y mañana', fr: 'Tempêtes magnétiques aujourd’hui et demain', nl: 'Magnetische stormen vandaag en morgen', ro: 'Furtuni magnetice azi și mâine' },
     intro: {
       en: 'Forecast of magnetic storms (geomagnetic activity) for today and the next 3 days, based on NOAA data. The data update automatically.',
-      de: 'Vorhersage der Magnetstürme (geomagnetische Aktivität) für heute und die nächsten 3 Tage nach Daten der NOAA. Die Daten werden automatisch aktualisiert.',
+      de: 'Ein Sonnensturm – ein Plasmaauswurf der Sonne – löst auf der Erde einen Magnetsturm aus. Vorhersage der geomagnetischen Aktivität für heute und die nächsten 3 Tage nach Daten der NOAA, automatisch aktualisiert.',
       it: 'Previsione delle tempeste magnetiche (attività geomagnetica) per oggi e i prossimi 3 giorni, con i dati della NOAA. I dati si aggiornano automaticamente.',
       es: 'Pronóstico de tormentas magnéticas (actividad geomagnética) para hoy y los próximos 3 días, con datos de la NOAA. Los datos se actualizan automáticamente.',
       fr: 'Prévision des tempêtes magnétiques (activité géomagnétique) pour aujourd’hui et les 3 prochains jours, d’après les données de la NOAA. Les données se mettent à jour automatiquement.',
