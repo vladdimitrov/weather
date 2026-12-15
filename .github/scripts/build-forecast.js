@@ -394,7 +394,33 @@ function titlePage(html, words) {
 }
 const SEA_TITLE = /^(Времето в .+?),? днес и температура на морето(?: \| Weather Pulse)?$/;
 const SKI_TITLE = /^Времето ((?:във|в|на) .+?) днес – сняг на пистите и прогноза(?: \| Weather Pulse)?$/;
+// Test (15 Dec 2026, owner): the 10- and 14-day pages of 6 cities carry the numbers of their days in the title,
+// "Времето в Пловдив за 10 дни – дъжд на 18 и 19 декември, от −2° до 12°"; the other cities are the control
+// (Search Console, CTR of the 10-/14-day pages, about 5 Jan 2027). Pernik and the ski resorts are not in it.
+const DAYS_TITLE_TEST = ['plovdiv', 'burgas', 'ruse', 'pleven', 'veliko-tarnovo', 'blagoevgrad'];
+const DAYS_TITLE = /^(Времето (?:във|в) .+? за (?:10|14) дни) – температура, валежи и вятър(?: \| Weather Pulse)?$/;
+const MONTHS_OF = ['януари', 'февруари', 'март', 'април', 'май', 'юни', 'юли', 'август', 'септември', 'октомври', 'ноември', 'декември'];
+function daysTitle(base, d) {
+  const head = base.match(DAYS_TITLE);
+  if (!head) return '';
+  const all = d.time.map((t, i) => i);
+  const wet = all.filter(i => ((d.precipitation_probability_max || [])[i] || 0) >= 50 || ((d.precipitation_sum || [])[i] || 0) >= 1);
+  const snowy = wet.filter(i => ((d.snowfall_sum || [])[i] || 0) >= 0.5);
+  const kind = !wet.length ? '' : snowy.length === wet.length ? 'сняг' : snowy.length ? 'дъжд и сняг' : 'дъжд';
+  const dates = list => {
+    const parts = list.map(i => ({ day: Number(d.time[i].slice(8, 10)), month: Number(d.time[i].slice(5, 7)) - 1 }));
+    const words = parts.map((p, k) => (k < parts.length - 1 && parts[k + 1].month === p.month ? `${p.day}` : `${p.day} ${MONTHS_OF[p.month]}`));
+    return words.length === 1 ? words[0] : `${words.slice(0, -1).join(', ')} и ${words[words.length - 1]}`;
+  };
+  const rain = !wet.length ? 'без валежи' : wet.length <= 3 ? `${kind} на ${dates(wet)}` : wet.length === all.length ? `${kind} всеки ден` : `${kind} в ${wet.length} от ${all.length} дни`;
+  const low = Math.min(...d.temperature_2m_min), high = Math.max(...d.temperature_2m_max);
+  return `${head[1]} – ${rain}, от ${whole(low)} до ${whole(high)}`;
+}
+
 function dayTitle(page, data, snow, today) {
+  // the 10- and 14-day pages of the title test
+  const days = page.lang === 'bg' && page.url.match(/^\/vremeto\/([a-z-]+)\/(?:10|14)-dni\/$/);
+  if (days) return DAYS_TITLE_TEST.includes(days[1]) ? daysTitle((titleOf(page.html) || '').replace(/&amp;/g, '&'), data.daily) : '';
   // only the main page of a place, in Bulgarian
   if (page.lang !== 'bg' || !/^\/(vremeto|europe\/[a-z-]+)\/[a-z-]+\/$/.test(page.url)) return '';
   const base = (titleOf(page.html) || '').replace(/&amp;/g, '&');
