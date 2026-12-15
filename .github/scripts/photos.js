@@ -1,12 +1,21 @@
 // A real picture in the content of the Moon and storm pages, for the thumbnail Google may show next to
 // the result (14 Dec 2026, owner: the results around ours had pictures, ours none: the Moon of the page is
 // an SVG, the title picture a CSS background, the share image a banner with text). The owner's pictures of
-// the home tiles, cropped square around the subject; marked as illustrations. Bulgarian pages, and the German
-// Moon calendar (14 Dec 2026): the texts of a language in `de`.
+// the home tiles, cropped square around the subject; marked as illustrations. Bulgarian pages, the German
+// Moon calendar (14 Dec 2026) and, since 15 Dec 2026, the translated storm pages: the texts of a language under its code.
 const SITE = 'https://weatherpulse.eu';
 const PHOTOS = {
   moon: { src: '/images/photo/moon-full.webp', width: 540, height: 540, position: '41% 30%', alt: 'Пълна Луна в звездното небе над облаците', caption: 'Пълнолуние (илюстрация)', de: { alt: 'Voller Mond am Sternenhimmel über den Wolken', caption: 'Vollmond (Illustration)' } },
-  aurora: { src: '/images/photo/aurora.webp', width: 540, height: 540, position: '50% 35%', alt: 'Полярно сияние над заснежени планини', caption: 'Полярно сияние – при силни магнитни бури, в България се вижда рядко (илюстрация)' }
+  // the same picture for the year pages and the lists of new moons, where "full moon" would be wrong
+  moonCal: { src: '/images/photo/moon-full.webp', width: 540, height: 540, position: '41% 30%', alt: 'Луната в звездното небе над облаците', caption: 'Луната (илюстрация)', de: { alt: 'Der Mond am Sternenhimmel über den Wolken', caption: 'Der Mond (Illustration)' } },
+  aurora: { src: '/images/photo/aurora.webp', width: 540, height: 540, position: '50% 35%', alt: 'Полярно сияние над заснежени планини', caption: 'Полярно сияние – при силни магнитни бури, в България се вижда рядко (илюстрация)',
+    en: { alt: 'Aurora over snowy mountains', caption: 'Aurora – seen during strong geomagnetic storms (illustration)' },
+    de: { alt: 'Polarlicht über verschneiten Bergen', caption: 'Polarlicht – bei starken Magnetstürmen (Illustration)' },
+    ro: { alt: 'Auroră boreală deasupra munților înzăpeziți', caption: 'Auroră boreală – la furtuni magnetice puternice (ilustrație)' },
+    it: { alt: 'Aurora boreale sopra montagne innevate', caption: 'Aurora boreale – durante forti tempeste magnetiche (illustrazione)' },
+    es: { alt: 'Aurora boreal sobre montañas nevadas', caption: 'Aurora boreal – durante tormentas magnéticas fuertes (ilustración)' },
+    fr: { alt: 'Aurore boréale au-dessus de montagnes enneigées', caption: 'Aurore boréale – lors de fortes tempêtes magnétiques (illustration)' },
+    nl: { alt: 'Noorderlicht boven besneeuwde bergen', caption: 'Noorderlicht – bij sterke magnetische stormen (illustratie)' } }
 };
 
 // shown as a wide strip (object-fit), the file itself is square with the subject in it

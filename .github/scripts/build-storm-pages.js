@@ -398,7 +398,7 @@ ${dayCard(data, 1 - index, false, lang)}
     image: '/images/cards/storm.png',
     description,
     head: STORM_STYLE,
-    jsonLd: breadcrumbs([['Weather Pulse', L(lang, '/')], [W.stormsTitle, hub], [W.h1(which), here]]),
+    jsonLd: breadcrumbs([['Weather Pulse', L(lang, '/')], [W.stormsTitle, hub], [W.h1(which), here]]) + Photos.webPageJson('aurora', here, W.h1(which), lang),
     body: `    <p class="breadcrumbs"><a href="${hub}">${W.stormsTitle}</a> › ${which}</p>
     <h1>${W.h1(which)}</h1>
     <div data-share></div>${cards}
@@ -411,6 +411,7 @@ ${dayCard(data, 1 - index, false, lang)}
     </section>
 <!-- volatile -->${slots}${ahead}
 <!-- /volatile -->
+    ${Photos.figure('aurora', lang)}
 ${lang === 'en' ? KP_WIDGET_EN : lang === 'ro' ? KP_WIDGET_RO : lang === 'de' ? KP_WIDGET_DE : KP_WIDGET}
 ${links(here, data, lang)}`,
     scripts: `<script src="/js/share.js?v=${VERSION.share}" defer></script>\n`
@@ -602,7 +603,7 @@ function monthPageIntl(data, month, lang) {
     description: nothing ? T.descNone(name) : !sure.length && maybe.length && T.descMaybeFirst ? T.descMaybeFirst(name, dayList(maybe))
       : `${sure.length ? T.descSure(name, stormDays, kpText(maxKp)) : T.descQuiet(name)}${maybeText}${T.descTail}`,
     jsonLd: breadcrumbs([['Weather Pulse', L(lang, '/')], [T.storms, hub], [`${T.storms} ${name}`, here]]) +
-      `  <!-- volatile --><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: T.h1(name), url: `https://weatherpulse.eu${here}`, inLanguage: lang, dateModified: data.issued.slice(0, 10) })}</script><!-- /volatile -->\n`,
+      `  <!-- volatile --><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: T.h1(name), url: `https://weatherpulse.eu${here}`, inLanguage: lang, dateModified: data.issued.slice(0, 10), ...(month < thisMonth ? {} : { primaryImageOfPage: Photos.imageObject('aurora') }) })}</script><!-- /volatile -->\n`,
     body: `    <p class="breadcrumbs"><a href="${hub}">${T.storms}</a> › ${name}</p>
     <h1>${T.h1(name)}</h1>${month < thisMonth ? `
     <section class="info-card">
@@ -624,7 +625,7 @@ ${days.map(d => `          <tr${Math.round(d.kp) >= 5 ? ' class="weekend"' : ''}
       <p class="storm-updated">${T.note(issuedText)}</p>
     </section>`}
     <p class="city-actions">${monthsOf(data).includes(prev.slice(0, 7)) ? `<a class="btn" href="${L(lang, monthUrl(prev))}">← ${monthTitleIn(lang, prev)}</a> ` : ''}${monthsOf(data).includes(next) ? `<a class="btn" href="${L(lang, monthUrl(next + '-01'))}">${monthTitleIn(lang, next + '-01')} →</a>` : ''}</p>
-${lang === 'de' ? KP_WIDGET_DE : KP_WIDGET_EN}
+${month < thisMonth ? '' : '    ' + Photos.figure('aurora', lang) + '\n'}${lang === 'de' ? KP_WIDGET_DE : KP_WIDGET_EN}
 ${links(here, data, lang)}`,
     scripts: TodayPanel.scripts(VERSION)
   });

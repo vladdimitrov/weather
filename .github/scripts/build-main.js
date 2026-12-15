@@ -20,6 +20,7 @@ const vm = require('vm');
 const I18N = require('./i18n.js');
 const APP_TEXT = require('./text-main.js');
 const TodayPanel = require('./text-panel.js');
+const Photos = require('./photos.js');
 const Channels = require('./channels.js');
 // The block with the channels (channels.js) of a Bulgarian page, written again from the addresses in channels.js
 function refreshChannels(file, cls) {
@@ -229,6 +230,9 @@ function storms() {
     html = html.replace(/(<(\w+)\b[^>]*\bdata-i18n="(\w+)"[^>]*>)[\s\S]*?(<\/\2>)/g, (m, open, tag, key, close) => open + esc(text(PAGE, key, lang)) + close);
     // links to Bulgarian-only pages (the research on health)
     html = html.replace(/[ \t]*<!-- bg-only:start[\s\S]*?<!-- bg-only:end -->\n/g, '');
+    // the picture for Google's thumbnail in the language of the page (photos.js, 15 Dec 2026)
+    html = once(html, /(<!-- photo:start[^>]*-->\n)[\s\S]*?(\n[ \t]*<!-- photo:end -->)/, (m, open, close) => `${open}      ${Photos.figure('aurora', lang)}${close}`, 'storm photo');
+    html = once(html, '</head>', () => Photos.webPageJson('aurora', I18N.localUrl(lang, '/magnitni-buri/'), ogTitle, lang) + '</head>', 'storm photo JSON-LD');
     html = once(html, '<!--TODAY-PANEL-->', () => TodayPanel.panel({ lang, topic: 'storms' }), 'today panel');
     // texts the script writes when it runs
     html = setText(html, 'id', 'stormAlertsButton', text(T, 'alertsOn', lang), 'alerts button');
