@@ -31,7 +31,7 @@ const ZONE = 'Europe/Sofia';
 const TEXT = {
   day: { bg: 'Ден', en: 'Day', de: 'Tag', it: 'Giorno', es: 'Día', fr: 'Jour', nl: 'Dag', ro: 'Ziua' },
   highest: { bg: 'Най-висок Kp', en: 'Highest Kp', de: 'Höchster Kp', it: 'Kp massimo', es: 'Kp máximo', fr: 'Kp maximal', nl: 'Hoogste Kp', ro: 'Kp maxim' },
-  peak: { bg: 'Пик (българско време)', en: 'Peak (Sofia time)', de: 'Spitze (Sofia-Zeit)', it: 'Picco (ora di Sofia)', es: 'Pico (hora de Sofía)', fr: 'Pic (heure de Sofia)', nl: 'Piek (tijd Sofia)', ro: 'Vârf (ora Sofiei, ca în România)' },
+  peak: { bg: 'Пик (българско време)', en: 'Peak (Sofia time)', de: 'Spitze (MEZ)', it: 'Picco (ora di Sofia)', es: 'Pico (hora de Sofía)', fr: 'Pic (heure de Sofia)', nl: 'Piek (tijd Sofia)', ro: 'Vârf (ora Sofiei, ca în România)' },
   issued: {
     bg: 'Прогноза на NOAA от', en: 'NOAA forecast of', de: 'NOAA-Vorhersage vom', it: 'Previsione NOAA del', es: 'Pronóstico de la NOAA del',
     fr: 'Prévision de la NOAA du', nl: 'NOAA-verwachting van', ro: 'Prognoza NOAA din'
@@ -110,7 +110,9 @@ function table(lang, days, today) {
   const peakOf = slots => (slots && slots.length ? slots.reduce((best, slot) => (slot[2] > best[2] ? slot : best), slots[0]) : null);
   const { kpColor: color, kpCell } = require('./kp-colors.js');
   const rows = days.map(({ day, kp, slots }) => {
-    const top = peakOf(slots);
+    // the German pages give the hours in Central European time (like /de/magnitni-buri/dnes/): one hour back
+    const back = hhmm => `${String((Number(hhmm.slice(0, 2)) + 23) % 24).padStart(2, '0')}${hhmm.slice(2)}`;
+    const top = peakOf(lang === 'de' && slots ? slots.map(([from, to, kp]) => [back(from), back(to), kp]) : slots);
     return `            <tr><td>${esc(date(day, { weekday: 'long', day: 'numeric', month: 'long' }))}</td><td style="white-space:nowrap">${kpCell(kp, (Math.round(kp * 10) / 10).toFixed(1))}</td><td><span style="color:${color(kp)}">●</span> ${esc(word(T, levelKey(kp), lang))}</td><td>${top ? `${top[0]}–${top[1]}` : '–'}</td></tr>`;
   }).join('\n');
   const level = lang === 'bg' ? 'Ниво' : word(PAGE, 'thLevel', lang);

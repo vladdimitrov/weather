@@ -75,13 +75,16 @@ const distanceKm = (lat1, lon1, lat2, lon2) => {
 // The closest city pages to a place: the nearest in the same country and the nearest across
 // the border, each list nearest first
 // (onlyIndexed: a language, to keep only the pages indexed in it)
+const NEAR_KM = 800;
 function nearby(lat, lon, url, country, onlyIndexed, keep) {
   const sorted = PLACES.filter(place => place.url !== url && (!onlyIndexed || place.indexed.includes(onlyIndexed)) && (!keep || keep(place)))
     .map(place => ({ place, km: Math.round(distanceKm(lat, lon, place.lat, place.lon)) }))
     .sort((a, b) => a.km - b.km);
   return {
     home: sorted.filter(item => item.place.country === country).slice(0, 4),
-    abroad: sorted.filter(item => item.place.country !== country).slice(0, 4)
+    // across the border only within 800 km: an indexed exception page (the Dutch Málaga, the Spanish Dublin) has no
+    // indexed neighbours in its language but Bulgaria and Greece, 2 400 km away (outside audit, 15 Dec 2026)
+    abroad: sorted.filter(item => item.place.country !== country && item.km <= NEAR_KM).slice(0, 4)
   };
 }
 
