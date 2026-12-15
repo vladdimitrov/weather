@@ -100,4 +100,4 @@ weatherpulse.eu: a static weather site on GitHub Pages, part of the VYZYA brand 
 
 ## Keep this file current
 
-Without being asked: when the owner takes a decision about the site (a language, an address, a kind of page wanted or not, a priority), or a suggestion above is done or rejected, update this file in the same pull request. Keep it short: decisions and reasons, not a log of the work.
+Without being asked: when the owner takes a decision about the site (a language, an address, a kind of page wanted or not, a priority), or a suggestion above is done or rejected, update this file in the same pull request. If the decision is one an outside auditor might propose again (a kind of page rejected, a test started or finished), also update `AUDIT_BRIEF.md` (15 Dec 2026, owner: the short Bulgarian brief given to outside SEO auditors with every audit, so they check the live site and do not repeat rejected ideas). Keep it short: decisions and reasons, not a log of the work.
