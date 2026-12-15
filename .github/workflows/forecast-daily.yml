@@ -26,7 +26,14 @@ on:
       - '*/europe/**'
       # the title of the warnings page follows the warnings (warnings.yml): no forecast run for it
       - '!vremeto/preduprezhdeniya/**'
+  # cron-job.org starts it on time with fresh=1 (15 Dec 2026: the scheduled morning run started at 14:54
+  # Sofia time); the GitHub schedule above stays as a fallback
   workflow_dispatch:
+    inputs:
+      fresh:
+        description: 'Ask Open-Meteo again (1) instead of reusing the day''s answers (0)'
+        required: false
+        default: '0'
 
 permissions:
   contents: write
@@ -44,7 +51,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       OM_CACHE_DIR: .om-cache
-      OM_CACHE_FRESH: ${{ github.event_name == 'schedule' && '1' || '0' }}
+      OM_CACHE_FRESH: ${{ (github.event_name == 'schedule' || inputs.fresh == '1') && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
