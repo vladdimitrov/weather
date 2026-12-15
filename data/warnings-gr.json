@@ -1,6 +1,21 @@
 {
- "checked": "2026-12-15T13:37Z",
+ "checked": "2026-12-15T14:37Z",
  "regions": {
+  "attiki": [
+   {
+    "level": "yellow",
+    "type": "wind",
+    "event": {
+     "el": "Προειδοποίηση για Άνεμος",
+     "en": "Moderate Wind warning"
+    },
+    "onset": "2026-12-16T00:00:00+00:00",
+    "expires": "2026-12-16T13:00:00+00:00",
+    "types": [
+     "wind"
+    ]
+   }
+  ],
   "dodekanisa": [
    {
     "level": "yellow",
