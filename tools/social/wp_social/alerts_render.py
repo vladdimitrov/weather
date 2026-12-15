@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 from .render import H, MONTHS, W, _font, bg_date
-from . import brand
+from . import brand, photos
 
 KP_COLORS = [(4.5, "#7CB342"), (5.5, "#FBC02D"), (6.5, "#FB8C00"), (7.5, "#E53935"), (99, "#B03FD0")]
 
@@ -120,7 +120,7 @@ def render_storm(day: date, slots, max_kp: float, level: str, scale: str, site_l
     sky = _sky((4, 8, 22), (14, 26, 40), seed, 700, avoid=[(60, 220), (260, 510)]) + _aurora(max_kp, seed)
     img = _land(sky, _ridge(seed + 10, 680, 120, 0.5), (16, 24, 36))
     img = _land(img, _ridge(seed + 11, 740, 80, 0.6), (6, 10, 16), fade_to=(8, 10, 20))
-    image = _to_image(img)
+    image = photos.background("aurora", (W, H)) or _to_image(img)
     panel = Image.new("RGBA", image.size, (0, 0, 0, 0))
     ImageDraw.Draw(panel).rounded_rectangle([50, 760, W - 50, 1230], radius=30, fill=(4, 6, 16, 165))
     image = Image.alpha_composite(image.convert("RGBA"), panel).convert("RGB")
@@ -211,8 +211,12 @@ def render_full_moon(when: datetime, supermoon: bool, site_label: str, out_path:
     dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
     sky = sky + np.exp(-np.clip(dist - R, 0, None) / 170)[..., None] * np.array([70, 74, 90], np.float32)  # moonlight halo
     img = _land(sky, _ridge(seed + 20, 1180, 140, 0.55), (8, 12, 22), fade_to=(4, 6, 12))
-    image = _to_image(img).convert("RGBA")
-    image.alpha_composite(_moon_disc(R, seed), (int(cx - R), int(cy - R)))
+    photo = photos.background("moon", (W, H))  # the owner's Moon; the drawn one only without the picture
+    if photo is not None:
+        image = photo.convert("RGBA")
+    else:
+        image = _to_image(img).convert("RGBA")
+        image.alpha_composite(_moon_disc(R, seed), (int(cx - R), int(cy - R)))
     image = image.convert("RGB")
     d = ImageDraw.Draw(image)
 
