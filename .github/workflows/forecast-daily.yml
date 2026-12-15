@@ -147,3 +147,15 @@ jobs:
           else
             gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md" --label moon-index
           fi
+      # The last 5 days of a month: an issue with the next month's storm and Moon pages to submit
+      - name: Issue for the new month
+        if: steps.moon.outputs.switch == 'true'
+        run: |
+          title=$(head -1 month-switch-issue.md)
+          tail -n +2 month-switch-issue.md > "$RUNNER_TEMP/switch.md"
+          gh label create month-index --color C0C0C0 --description "New month: request indexing in Search Console" --force >/dev/null
+          if gh issue list --state all --label month-index --limit 100 --json title --jq '.[].title' | grep -Fxq "$title"; then
+            echo "Issue already exists: $title"
+          else
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/switch.md" --label month-index
+          fi

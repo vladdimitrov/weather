@@ -437,6 +437,14 @@ function monthPage(lang, year, month, years) {
   // these pages, so a month turns noindex on the 1st of the next month.
   const today = sofia(new Date());
   const past = year < today.year || (year === today.year && month < today.month);
+  // The change of month (15 Dec 2026, owner), Bulgarian and German (the indexed calendars): in the last 5 days of
+  // the month a line to the next month, and on a month that is over a line to the current one (Google may still
+  // show its old copy); between volatile marks, they come and go with the date
+  const MONTH_SWITCH = { bg: ['фазите на новия месец', 'Това е архив. Сега'], de: ['die Phasen des neuen Monats', 'Dies ist ein Archiv. Aktuell'] };
+  const lastDays = year === today.year && month === today.month && today.day > daysIn(year, month) - 5;
+  const switchNote = !MONTH_SWITCH[lang] ? '' : past
+    ? `\n    <!-- volatile --><p class="storm-intro"><strong>${MONTH_SWITCH[lang][1]}: <a href="${L(lang, monthUrl(today.year, today.month))}">${T.cal} ${monthName(lang, today.month)} ${today.year} →</a></strong></p><!-- /volatile -->`
+    : lastDays && next ? `\n    <!-- volatile --><p class="storm-intro"><strong><a href="${L(lang, monthUrl(...next))}">${T.cal} ${monthName(lang, next[1])} ${next[0]} – ${MONTH_SWITCH[lang][0]} →</a></strong></p><!-- /volatile -->` : '';
 
   const phaseRows = events.map(event => {
     const s = sofia(event.time);
@@ -472,9 +480,9 @@ function monthPage(lang, year, month, years) {
     description: esc((superFull ? (lang === 'de' ? `Supermond am ${superDay} um ${hhmm(superFull.time)} Uhr. ` : `Суперлуна на ${superDay} в ${hhmm(superFull.time)} ч. `) : '') + T.monthDescription({ name, year, full, fresh, fullDates: full || dates(2), freshDates: fresh || dates(0) }).replace(/(г|ч|h)\.\./g, '$1.')),
     jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], [`${T.cal} ${year}`, `/luna/${year}/`], [`${name} ${year}`, url]]) + (INDEXED_CAL.includes(lang) && !past ? Photos.webPageJson('moon', L(lang, url), `${T.cal} ${name} ${year}`, lang) : ''),
     body: `    <p class="breadcrumbs"><a href="${calUrl}">${T.cal}</a> › <a href="${L(lang, `/luna/${year}/`)}">${year}</a> › ${name}</p>
-    <h1>${T.monthH1(name, year)}</h1>
+    <h1>${T.monthH1(name, year)}</h1>${past ? switchNote : ''}
     <p class="storm-intro" id="lunaIntro">${T.monthIntro({ name, year, full, fresh, blue: blue.length > 0 })}</p>
-    <p class="storm-intro" id="lunaIntroGeneric" hidden></p>${superFull && lang === 'bg' && !past ? `
+    <p class="storm-intro" id="lunaIntroGeneric" hidden></p>${past ? '' : switchNote}${superFull && lang === 'bg' && !past ? `
     <p class="storm-intro"><a href="/luna/pylnolunie/#superluna">Суперлуна на ${superDay} – кога да я гледаме от България →</a></p>` : ''}
     <p id="lunaPlace" class="storm-updated" style="margin:6px auto 14px;max-width:900px;padding:0 16px;text-align:center"></p>
 

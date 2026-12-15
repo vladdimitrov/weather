@@ -6,7 +6,9 @@
 //     the cloud block "Ще се вижда ли пълнолунието?" appears 10 days before;
 //   - writes moon-watch-issue.md, which the workflow turns into a GitHub issue (an e-mail to the owner) with the
 //     addresses to submit in Search Console ("Request indexing"); the same title is never opened twice.
-// Writes issue=true|false to $GITHUB_OUTPUT.
+// The change of month (15 Dec 2026, owner): in the last 5 days of a month it also writes month-switch-issue.md with the
+// pages of the next month (storms bg/en/de, Moon calendar bg/de), whose searches start with the month.
+// Writes issue=true|false and switch=true|false to $GITHUB_OUTPUT.
 // Run from the repository root: node .github/scripts/moon-watch.js
 const fs = require('fs');
 const path = require('path');
@@ -15,6 +17,8 @@ const Moon = require('../../js/moon.js');
 const ROOT = process.cwd();
 const SITEMAP = path.join(ROOT, 'sitemap.xml');
 const ISSUE = path.join(ROOT, 'moon-watch-issue.md');
+const SWITCH_ISSUE = path.join(ROOT, 'month-switch-issue.md');
+const STORM_SLUGS = ['yanuari', 'fevruari', 'mart', 'april', 'may', 'yuni', 'yuli', 'avgust', 'septemvri', 'oktomvri', 'noemvri', 'dekemvri'];
 const SITE = 'https://weatherpulse.eu';
 const WINDOW = 5; // days before the full moon
 const SLUGS = ['yanuari', 'fevruari', 'mart', 'april', 'may', 'yuni', 'yuli', 'avgust', 'septemvri', 'oktomvri', 'noemvri', 'dekemvri'];
@@ -28,6 +32,29 @@ const output = (key, value) => process.env.GITHUB_OUTPUT && fs.appendFileSync(pr
 
 const now = new Date(process.env.MOON_WATCH_NOW || Date.now());
 const today = sofiaDay(now);
+// The next month's pages, in the last 5 days of the month (the same title is never opened twice)
+const nextDay = addDays(today.slice(0, 7) + '-28', 5);
+if (addDays(today, 5).slice(0, 7) !== today.slice(0, 7)) {
+  const y = nextDay.slice(0, 4), m = Number(nextDay.slice(5, 7)) - 1;
+  const storm = `/magnitni-buri/${STORM_SLUGS[m]}-${y}/`, moon = `/luna/${y}/${SLUGS[m]}/`;
+  const title = `Нов месец: ${MONTHS_BG[m]} ${y} – заяви индексиране`;
+  fs.writeFileSync(SWITCH_ISSUE, `${title}\n` + [
+    `От 1 ${MONTHS_BG[m]} хората търсят „магнитни бури ${MONTHS_BG[m]} ${y}“ и „пълнолуние ${MONTHS_BG[m]} ${y}“. Страниците вече съществуват и страниците на този месец водят към тях.`,
+    '',
+    'За да ги покаже Google по-рано: Search Console → „Проверка на URL“ → поставяш адреса → „Заявяване на индексиране“. По един адрес, в този ред:',
+    '',
+    ...[storm, moon, `/en${storm}`, `/de${storm}`, `/de${moon}`].map(url => `1. ${SITE}${url}`),
+    '',
+    'Ако Search Console каже, че квотата за деня е изчерпана, стигат първите два.',
+    '',
+    '_Написано от moon-watch.js (ежедневната прогноза)._'
+  ].join('\n') + '\n');
+  console.log(`moon-watch: issue "${title}"`);
+  output('switch', 'true');
+} else {
+  output('switch', 'false');
+}
+
 const full = Moon.phaseEvents(new Date(now.getTime() - 86400000), new Date(now.getTime() + 40 * 86400000))
   .find(event => event.type === 2 && sofiaDay(new Date(event.time)) >= today);
 const fullDay = full && sofiaDay(new Date(full.time));
