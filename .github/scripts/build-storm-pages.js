@@ -191,12 +191,14 @@ const DAY = {
     title: (which, when, kp, short) => `Магнитни бури ${which} (${when}) – Kp ${kp}, ${short}`,
     shortLevel: name => name.toLowerCase().replace(' магнитна буря', ' буря'),
     yes: (name, g) => `Да – ${name.toLowerCase()}${g ? ` (${g})` : ''}`, no: 'Не',
-    question: (which, when, answer, kp) => `Има ли магнитна буря ${which} (${when})? ${answer}: най-висок Kp ${kp}`,
+    // "опасни дни" (15 Dec 2026, owner): about half of the searches "магнитни бури днес" add "опасни дни"
+    question: (which, when, answer, kp) => `Има ли магнитна буря ${which} (${when}) – опасен ден ли е? ${answer}: най-висок Kp ${kp}`,
     peakShort: (from, to) => `, пик ${from}–${to} ч.`,
     otherShort: (other, kp, short) => ` ${other}: Kp ${kp}, ${short}.`,
     tail: ' Kp по часове по данни на NOAA, обновява се всяка сутрин.',
     summary: ({ label, longDate, storm, name, g, quiet, kp, top }) => `${label}, ${longDate}, NOAA очаква ${storm ? `<strong>магнитна буря</strong> – ${name.toLowerCase()}${g ? ` (${g})` : ''}` : quiet ? '<strong>спокойно</strong> геомагнитно поле' : `<strong>${name.toLowerCase()}</strong>, но не магнитна буря`}. Най-високият Kp индекс за деня е ${kp}${top ? `, а пикът е между ${top[0]} и ${top[1]} ч. българско време` : ''}.`,
-    health: ' Повечето хора не усещат нищо; какво е известно за здравето е в <a href="/magnitni-buri/zdrave/">магнитни бури и здраве</a>.',
+    quietDay: which => ` „Опасни дни“ наричат дните с магнитна буря (Kp 5 и повече); ${which} не е такъв ден по прогнозата на NOAA.`,
+    health: ' „Опасни дни“ наричат дните с магнитна буря (Kp 5 и повече). Повечето хора не усещат нищо; изследванията за здравето са наблюдателни и показват слаба връзка – вижте <a href="/magnitni-buri/zdrave/">магнитни бури и здраве</a>.',
     about: 'Магнитна буря има при Kp индекс 5 и повече (G1 по скалата на NOAA). При Kp 4 полето е неспокойно, но това още не е буря. Прогнозата идва от Центъра за космическо време на NOAA и се обновява тук всяка сутрин; моментната стойност е в полето по-долу.'
   },
   en: {
@@ -405,7 +407,7 @@ ${dayCard(data, 1 - index, false, lang)}
     <section class="info-card">
       <!-- volatile -->
       <p class="storm-intro">${summary}</p>${day ? `
-      <p>${meaning(day.kp, lang)}${storm ? W.health : ''}</p>` : ''}
+      <p>${meaning(day.kp, lang)}${storm ? W.health : W.quietDay ? W.quietDay(which) : ''}</p>` : ''}
       <!-- /volatile -->
       <p>${W.about}</p>
     </section>
@@ -450,7 +452,7 @@ function monthPage(data, month) {
   const active = days.filter(d => !d.observed && !('ap' in d) && Math.round(d.kp) === 4 && d.day >= data.issued.slice(0, 10));
   const quietDescription = () => {
     const lead = [active.length && `Повишена активност (Kp 4) на ${dayList(active)}`, maybe.length && `възможна буря на ${dayList(maybe)} по 27-дневната прогноза`].filter(Boolean).join(', ');
-    return `${lead ? `${lead.charAt(0).toUpperCase()}${lead.slice(1)}. ` : ''}Kp индекс за всеки ден по данни и прогноза на NOAA. Засега без измерена магнитна буря през ${name}.`;
+    return `Опасни дни (магнитни бури) през ${name}: ${lead ? `${lead.charAt(0).toLowerCase()}${lead.slice(1)}; ` : ''}засега без измерена буря. Kp индекс за всеки ден по данни и прогноза на NOAA.`;
   };
   const past = days.filter(d => d.observed);
   const future = days.filter(d => !d.observed);
@@ -461,7 +463,7 @@ function monthPage(data, month) {
   // The first sentence answers the search (Google showed it as the snippet, Dec 2026): sure storms and the
   // 27-day outlook kept apart, as in the title and description, and the date of the data
   const issuedText = date(data.issued, { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s*г\.$/, '');
-  const intro = nothing ? `Магнитни бури през ${name} г.: прогнозата на NOAA за този месец още не стига дотук. Тя се обновява всяка седмица и дните с буря (Kp 5 и повече) се отбелязват тук автоматично; Kp индексът за днес и утре е на <a href="/magnitni-buri/dnes/">страницата за днес</a>.` : `Магнитни бури през ${name} г. по дни: ${sure.length ? `магнитна буря (Kp 5 и повече) на ${stormDays}, Kp до ${kpText(maxKp)}.` : 'засега няма измерена буря и няма буря в 3-дневната прогноза.'}${maybe.length ? ` Възможна буря по 27-дневната прогноза на NOAA: ${dayList(maybe)}.` : ''} За изминалите дни – измереният Kp индекс, за предстоящите – прогнозата на NOAA (обновено на ${issuedText} г.).`;
+  const intro = nothing ? `Магнитни бури през ${name} г.: прогнозата на NOAA за този месец още не стига дотук. Тя се обновява всяка седмица и дните с буря (Kp 5 и повече) се отбелязват тук автоматично; Kp индексът за днес и утре е на <a href="/magnitni-buri/dnes/">страницата за днес</a>.` : `Магнитни бури през ${name} г. по дни: ${sure.length ? `магнитна буря (Kp 5 и повече) на ${stormDays}, Kp до ${kpText(maxKp)}.` : 'засега няма измерена буря и няма буря в 3-дневната прогноза.'}${maybe.length ? ` Възможна буря по 27-дневната прогноза на NOAA: ${dayList(maybe)}.` : ''} За изминалите дни – измереният Kp индекс, за предстоящите – прогнозата на NOAA (обновено на ${issuedText} г.).${month < thisMonth ? '' : ' Kp по часове: <a href="/magnitni-buri/dnes/">магнитни бури днес</a> и <a href="/magnitni-buri/utre/">утре</a>.'} „Опасни дни“ наричат дните с магнитна буря (Kp 5 и повече); изследванията за здравето показват слаба връзка – <a href="/magnitni-buri/zdrave/">какво е известно</a>.`;
   return page({
     lang: 'bg',
     multi: true,
@@ -477,7 +479,7 @@ function monthPage(data, month) {
     // while news sites above us led with the next active day and the possible storm; so without a storm the
     // description starts with the active days (Kp 4) of the 3-day forecast and the possible storm of the outlook
     description: nothing ? `Магнитни бури през ${name}: Kp индекс за всеки ден и дните с буря по прогнозата на NOAA за 27 дни. Страницата се обновява всяка седмица.`
-      : sure.length ? `Дни с магнитна буря през ${name}: ${stormDays} (Kp до ${kpText(maxKp)}).${maybeText} Kp индекс за всеки ден по данни и прогноза на NOAA.`
+      : sure.length ? `Опасни дни (магнитни бури) през ${name}: ${stormDays} (Kp до ${kpText(maxKp)}).${maybeText} Kp индекс за всеки ден по данни и прогноза на NOAA.`
       : quietDescription(),
     // the date of the data, so search results can show how fresh the page is (between volatile marks below)
     jsonLd: breadcrumbs([['Weather Pulse', '/'], ['Магнитни бури', '/magnitni-buri/'], [`Магнитни бури ${name}`, url]]) +
