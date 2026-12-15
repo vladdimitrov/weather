@@ -30,6 +30,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
   pages: write
   issues: write
 
@@ -117,10 +118,16 @@ jobs:
           # another workflow may push between the pull and the push: try again (9 Dec 2026)
           for try in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && break; [ "$try" = 4 ] && exit 1; sleep $((try * 5)); done
           echo "pushed=true" >> "$GITHUB_OUTPUT"
+          echo "before=$(git rev-parse HEAD^)" >> "$GITHUB_OUTPUT"
       # A push made by Actions may not start the Pages build by itself: ask for it
       - name: Publish
         if: steps.commit.outputs.pushed == 'true'
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+      # IndexNow (Bing and others) for the pages new or changed by this push
+      - name: IndexNow
+        if: steps.commit.outputs.pushed == 'true'
+        continue-on-error: true
+        run: gh workflow run indexnow.yml -f before="${{ steps.commit.outputs.before }}"
       # One issue per full moon (the same title is never opened twice)
       - name: Tell the owner which Moon pages to submit
         if: steps.moon.outputs.issue == 'true'
