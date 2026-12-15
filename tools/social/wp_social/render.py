@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from .config import ROOT
-from . import brand
+from . import brand, photos
 
 W, H = 1080, 1350
 FONT = ROOT / "fonts" / "DejaVuSans.ttf"
@@ -84,7 +84,8 @@ def draw_icon(d, kind, cx, cy, s):
 # ---------- card ----------
 def render_forecast(forecasts, day: date, site_label: str, out_path: Path, title="ВРЕМЕТО В БЪЛГАРИЯ"):
     forecasts = forecasts[:8]
-    img = _gradient((13, 59, 122), (30, 136, 229)).convert("RGBA")
+    photo = photos.background(photos.forecast_photo((f.icon for f in forecasts), day.month), (W, H))
+    img = (photo or _gradient((13, 59, 122), (30, 136, 229))).convert("RGBA")
     overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
     od = ImageDraw.Draw(overlay)
 
