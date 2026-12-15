@@ -45,6 +45,8 @@
   // ---- the place of the visitor ----
   const SOFIA = { bg: 'София', en: 'Sofia', de: 'Sofia', it: 'Sofia', es: 'Sofía', fr: 'Sofia', ro: 'Sofia', nl: 'Sofia' };
   let place = { name: pick(SOFIA), latitude: 42.6977, longitude: 23.3219, countryCode: 'BG', saved: false };
+  // German pages: Berlin, not Sofia, until the visitor picks a place (15 Dec 2026, an outside check of the German storm page)
+  if (lang === 'de') place = { name: 'Berlin', latitude: 52.52, longitude: 13.405, countryCode: 'DE', saved: false, link: true };
   try {
     const saved = JSON.parse(localStorage.getItem('lastLocation'));
     if (saved && saved.latitude && saved.longitude && saved.city) {
@@ -91,7 +93,7 @@
       }
       // the forecast of the same place
       const link = tile('weather');
-      if (place.saved && link) {
+      if ((place.saved || place.link) && link) {
         const params = new URLSearchParams({ city: place.name, lat: place.latitude.toFixed(4), lon: place.longitude.toFixed(4) });
         if (place.countryCode) params.set('cc', place.countryCode);
         link.setAttribute('href', `${link.getAttribute('href')}?${params}`);
