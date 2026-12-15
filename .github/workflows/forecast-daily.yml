@@ -31,6 +31,7 @@ on:
 permissions:
   contents: write
   pages: write
+  issues: write
 
 concurrency:
   group: forecast-daily
@@ -91,6 +92,11 @@ jobs:
         run: node .github/scripts/build-praznici.js
       - name: Update the sitemap
         run: node .github/scripts/build-sitemap.js
+      # Up to 5 days before a full moon: today's <lastmod> on its pages and an issue with the addresses to submit
+      - name: Full moon ahead
+        id: moon
+        continue-on-error: true
+        run: node .github/scripts/moon-watch.js
       - run: node .github/scripts/check-site.js
       - name: Commit
         id: commit
@@ -115,3 +121,15 @@ jobs:
       - name: Publish
         if: steps.commit.outputs.pushed == 'true'
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+      # One issue per full moon (the same title is never opened twice)
+      - name: Tell the owner which Moon pages to submit
+        if: steps.moon.outputs.issue == 'true'
+        run: |
+          title=$(head -1 moon-watch-issue.md)
+          tail -n +2 moon-watch-issue.md > "$RUNNER_TEMP/body.md"
+          gh label create moon-index --color C0C0C0 --description "Full moon: request indexing in Search Console" --force >/dev/null
+          if gh issue list --state all --label moon-index --limit 100 --json title --jq '.[].title' | grep -Fxq "$title"; then
+            echo "Issue already exists: $title"
+          else
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md" --label moon-index
+          fi

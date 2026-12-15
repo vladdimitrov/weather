@@ -102,6 +102,7 @@ Static assets use a version in the URL (`theme.css?v=N`). When a stylesheet or s
 
 ## GitHub Actions
 
+- **Full moon ahead** (`moon-watch.js`, a step of `forecast-daily.yml`): up to 5 days before a full moon sets today's `<lastmod>` on `/luna/pylnolunie/` and the month page of that full moon (bg, de), once per full moon, and opens an issue (label `moon-index`) with the addresses to submit in Search Console.
 - **Site check** (`check.yml`): runs `check-site.js` on every pull request and push to `main`.
 - **Moon calendar** (`luna-yearly.yml`): on 1 December builds the next year's `/luna/` pages and opens a pull request (an issue if Actions may not open PRs). Pull requests opened by Actions do not start the Site check; run it by hand.
 - **Daily forecast** (`forecast-daily.yml`): every morning (03:20 UTC) runs `build-forecast.js` and `build-storms.js` and commits the city pages and `sitemap.xml` to `main` as `github-actions[bot]`, then asks Pages to publish. Also runs when the city pages change on `main`. In the browser `js/city-forecast.js` replaces the written forecast with the live one. Pull `main` before working: it gets one commit a day.
