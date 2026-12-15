@@ -32,6 +32,7 @@ const ROOT = process.cwd();
 const ZONES = { de: 'Europe/Berlin' };
 // the place of the moonrise/sunset sentences: Sofia, Berlin for German
 const HOME_AT = { de: [52.52, 13.405] };
+const HOME_SKY = { de: { latitude: 52.52, longitude: 13.405, name: 'Berlin', zone: 'Europe/Berlin' } };
 const homeAt = lang => HOME_AT[lang] || [42.6977, 23.3219];
 let ZONE = 'Europe/Sofia';
 const SLUGS = ['yanuari', 'fevruari', 'mart', 'april', 'may', 'yuni', 'yuli', 'avgust', 'septemvri', 'oktomvri', 'noemvri', 'dekemvri'];
@@ -147,7 +148,7 @@ function blueMoons(events) {
 // The "Moon today" block: the HTML /js/luna-today.js draws in the browser, for the day of the build
 function todayBlock(lang, now) {
   return `<section class="info-card moon-today" id="moonToday">
-      ${MoonView.today(lang, now, ZONE)}
+      ${MoonView.today(lang, now, ZONE, HOME_SKY[lang] || null)}
     </section>`;
 }
 
