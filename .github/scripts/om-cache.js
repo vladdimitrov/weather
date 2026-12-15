@@ -6,14 +6,35 @@
 // run of the day (UTC) asks Open-Meteo; the others of the same day take its answers from the cache.
 //
 // The workflow keeps the folder OM_CACHE_DIR between runs (actions/cache, key with the date).
-// OM_CACHE_FRESH=1 (the scheduled morning run) asks Open-Meteo again and refreshes the cache.
+// OM_CACHE_FRESH=1 (the scheduled runs, and cron-job.org's with fresh=1) asks Open-Meteo again and
+// refreshes the cache, unless another run did so less than FRESH_HOURS ago: cron-job.org starts the
+// morning and evening runs on time and GitHub's late scheduled run then reuses their answers.
 // Without OM_CACHE_DIR (a run by hand on a computer) nothing is cached.
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
 const DIR = process.env.OM_CACHE_DIR || '';
-const FRESH = process.env.OM_CACHE_FRESH === '1';
+const FRESH_HOURS = 8;
+const RUN = process.env.GITHUB_RUN_ID || 'local';
+const STAMP = DIR && path.join(DIR, 'fresh-run.json');
+// A fresh run writes its id and time; the scripts of the same run stay fresh, other runs within FRESH_HOURS do not
+function freshRun() {
+  if (process.env.OM_CACHE_FRESH !== '1') return false;
+  if (!DIR) return true;
+  try {
+    const last = JSON.parse(fs.readFileSync(STAMP, 'utf8'));
+    if (last.run !== RUN && Date.now() - Date.parse(last.at) < FRESH_HOURS * 3600e3) {
+      console.log(`om-cache: a fresh run (${last.run}) asked Open-Meteo at ${last.at}; reusing its answers.`);
+      return false;
+    }
+    if (last.run === RUN) return true;
+  } catch (e) { /* no fresh run yet */ }
+  fs.mkdirSync(DIR, { recursive: true });
+  fs.writeFileSync(STAMP, JSON.stringify({ run: RUN, at: new Date().toISOString() }));
+  return true;
+}
+const FRESH = freshRun();
 const today = () => new Date().toISOString().slice(0, 10);
 const fileOf = url => path.join(DIR, crypto.createHash('sha1').update(url).digest('hex') + '.json');
 let hits = 0;
