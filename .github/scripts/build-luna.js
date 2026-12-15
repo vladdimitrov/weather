@@ -366,17 +366,19 @@ function listPage(lang, year, kind, years) {
   const next = years.includes(year + 1) ? year + 1 : null;
   const listUrl = y => `/luna/${y}/${kind === 'full' ? 'pylnolunie' : 'novolunie'}/`;
   const listName = kind === 'full' ? P.otherKind.new : P.otherKind.full;
+  const indexed = kind === 'new' ? INDEXED_CAL : INDEXED;
+  const photo = indexed.includes(lang) && year >= sofia(new Date()).year;
   return page({
     head: HEAD,
     url,
     lang,
     multi: true,
-    indexed: kind === 'new' ? INDEXED_CAL : INDEXED,
+    indexed,
     scripts: SCRIPTS,
     image: ogImage(lang),
     title: esc(L2.title(year)),
     description: esc(L2.description(year, events.length, first).replace(/г\.\./g, 'г.')),
-    jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], [`${T.cal} ${year}`, `/luna/${year}/`], [listName + ' ' + year, url]]),
+    jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], [`${T.cal} ${year}`, `/luna/${year}/`], [listName + ' ' + year, url]]) + (photo ? Photos.webPageJson('moonCal', L(lang, url), L2.h1(year), lang) : ''),
     body: `    <p class="breadcrumbs"><a href="${L(lang, '/luna/')}">${T.cal}</a> › <a href="${L(lang, `/luna/${year}/`)}">${year}</a> › ${listName}</p>
     <h1>${L2.h1(year)}</h1>
     <p class="storm-intro">${L2.intro({ year, n: events.length, first, last, blue: blue.length ? fullDate(lang, blue[0].time, true) : '', super: supers.map(event => fullDate(lang, event.time, true)).join(', ') }).replace(/г\.\./g, 'г.')}</p>
@@ -393,7 +395,7 @@ ${rows}
       </div>
       <p class="storm-updated">${P.listNote}</p>
     </section>
-
+${photo ? '    ' + Photos.figure('moonCal', lang) + '\n' : ''}
     <p class="city-actions">
       ${prev ? `<a class="btn" href="${L(lang, listUrl(prev))}">← ${listName} ${prev}</a>` : ''}
       ${next ? `<a class="btn" href="${L(lang, listUrl(next))}">${listName} ${next} →</a>` : ''}
@@ -524,6 +526,8 @@ ${INDEXED_CAL.includes(lang) && !past ? '    ' + Photos.figure('moon', lang) + '
 }
 
 function yearPage(lang, year, years) {
+  // the picture for Google's thumbnail (photos.js): indexed languages, not a year that is over
+  const photo = INDEXED_CAL.includes(lang) && year >= sofia(new Date()).year;
   const T = LUNA[lang];
   const names = Moon.NAMES[lang];
   const events = yearEvents(year);
@@ -546,7 +550,7 @@ function yearPage(lang, year, years) {
     scripts: SCRIPTS,
     title: esc(T.yearTitle(year)),
     description: esc(T.yearDescription(year, fullMoons.length)),
-    jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], [`${T.cal} ${year}`, url]]),
+    jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], [`${T.cal} ${year}`, url]]) + (photo ? Photos.webPageJson('moonCal', L(lang, url), T.yearH1(year), lang) : ''),
     body: `    <p class="breadcrumbs"><a href="${L(lang, '/luna/')}">${T.cal}</a> › ${year}</p>
     <h1>${T.yearH1(year)}</h1>
     <p class="storm-intro" id="lunaIntro">${T.yearIntro({ year, n: fullMoons.length, blue: blue.length ? fullDate(lang, blue[0].time) : '', first: fullDate(lang, fullMoons[0].time), last: fullDate(lang, fullMoons[fullMoons.length - 1].time) })}</p>
@@ -565,7 +569,7 @@ ${rows}
       </div>
       <p class="storm-updated">${T.yearNote}</p>
     </section>
-
+${photo ? '    ' + Photos.figure('moonCal', lang) + '\n' : ''}
     <p class="city-actions">
       <a class="btn" href="${fullListLink(lang, year)}">${PROMO[lang].otherKind.new} ${year}</a>
       <a class="btn" href="${L(lang, `/luna/${year}/novolunie/`)}">${PROMO[lang].otherKind.full} ${year}</a>
