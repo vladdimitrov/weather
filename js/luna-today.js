@@ -6,11 +6,17 @@
   const target = document.getElementById('moonToday');
   if (!target || typeof Moon === 'undefined' || typeof MoonView === 'undefined') return;
 
-  // Time zone: the browser's, or that of the place picked on the forecast page (/js/place-context.js)
-  let zone;
+  // Time zone: the page's home (the HTML is written in Sofia time, the German pages in Berlin time,
+  // as /js/luna-local.js), or that of the place picked on the forecast page (/js/place-context.js).
+  // Not the browser's: Googlebot renders in US Pacific time and showed the full moon of
+  // 24 Dec 03:28 as "23 Dec 17:28" (15 Dec 2026).
+  const HOME_ZONE = document.documentElement.lang === 'de' ? 'Europe/Berlin' : 'Europe/Sofia';
+  let zone = HOME_ZONE;
+  // German pages: moonrise and moonset for Berlin (as the HTML, HOME_AT in build-luna.js), else Sofia
+  const HOME_SKY = document.documentElement.lang === 'de' ? { latitude: 52.52, longitude: 13.405, name: 'Berlin', zone: 'Europe/Berlin' } : null;
 
   // Moonrise and moonset are for the picked place (Sofia by default), in that place's time zone
-  let skyPlace = null;
+  let skyPlace = HOME_SKY;
   function render() {
     target.innerHTML = MoonView.today(document.documentElement.lang, new Date(), zone, skyPlace);
   }
@@ -18,7 +24,7 @@
   function useZone() {
     if (typeof PlaceContext === 'undefined') return;
     const place = PlaceContext.get();
-    if (place.isDefault) { zone = undefined; skyPlace = null; render(); return; }
+    if (place.isDefault) { zone = HOME_ZONE; skyPlace = HOME_SKY; render(); return; }
     PlaceContext.timeZone(place).then(value => {
       zone = value;
       skyPlace = { latitude: place.latitude, longitude: place.longitude, name: place.name, zone: value };
