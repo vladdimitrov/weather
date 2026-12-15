@@ -105,6 +105,7 @@ Static assets use a version in the URL (`theme.css?v=N`). When a stylesheet or s
 - **Site check** (`check.yml`): runs `check-site.js` on every pull request and push to `main`.
 - **Moon calendar** (`luna-yearly.yml`): on 1 December builds the next year's `/luna/` pages and opens a pull request (an issue if Actions may not open PRs). Pull requests opened by Actions do not start the Site check; run it by hand.
 - **Daily forecast** (`forecast-daily.yml`): every morning (03:20 UTC) runs `build-forecast.js` and `build-storms.js` and commits the city pages and `sitemap.xml` to `main` as `github-actions[bot]`, then asks Pages to publish. Also runs when the city pages change on `main`. In the browser `js/city-forecast.js` replaces the written forecast with the live one. Pull `main` before working: it gets one commit a day.
+- **Storm watch** (`storm-watch.yml`, `storm-watch.js`): every hour runs `build-storms.js` (NOAA only) and commits only when the storm days (Kp 5+: 3-day forecast, 27-day outlook, measured) changed, with today's `<lastmod>` on the storm hub, day and month pages; a new storm day opens an issue (label `storm-index`) with the addresses to submit in Search Console. Can also be started from outside (cron-job.org → workflow_dispatch).
 - **IndexNow** (`indexnow.yml`): after pushes to `main` that change HTML or the sitemap, waits for Pages to publish and notifies Bing and others. Do not delete the key file `fd0de53b5adf000adbdcd0dff74d4364.txt` in the root: it proves the site is ours.
 
 ## Data sources
