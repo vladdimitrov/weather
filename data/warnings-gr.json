@@ -1,35 +1,4 @@
 {
- "checked": "2026-12-16T21:07Z",
- "regions": {
-  "kriti": [
-   {
-    "level": "yellow",
-    "type": "wind",
-    "event": {
-     "el": "Προειδοποίηση για Άνεμος",
-     "en": "Moderate Wind warning"
-    },
-    "onset": "2026-12-16T13:00:00+00:00",
-    "expires": "2026-12-16T22:00:00+00:00",
-    "types": [
-     "wind"
-    ]
-   }
-  ],
-  "kyklades": [
-   {
-    "level": "yellow",
-    "type": "wind",
-    "event": {
-     "el": "Προειδοποίηση για Άνεμος",
-     "en": "Moderate Wind warning"
-    },
-    "onset": "2026-12-16T00:00:00+00:00",
-    "expires": "2026-12-16T22:00:00+00:00",
-    "types": [
-     "wind"
-    ]
-   }
-  ]
- }
+ "checked": "2026-12-16T22:07Z",
+ "regions": {}
 }
