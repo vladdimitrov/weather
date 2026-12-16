@@ -1,0 +1,29 @@
+/* Shared by the Bulgarian maps template and its generated translations. */
+html.maps-premium #main-content { max-width: 1280px; width: 100%; box-sizing: border-box; padding-inline: clamp(12px, 3vw, 32px); }
+html.maps-premium #page-title { margin: 12px auto 24px !important; line-height: 1.3; }
+html.maps-premium #main-content .form-container { max-width: none; width: 100%; box-sizing: border-box; margin: 16px auto; padding: clamp(14px, 2.5vw, 24px); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; animation: none; }
+html.maps-premium #main-content .form-group { min-width: 0; margin: 0; }
+html.maps-premium #main-content .form-group label { color: var(--pm-soft) !important; text-shadow: none; padding-left: 0; letter-spacing: 0; }
+html.maps-premium #main-content .form-group::before { display: none; }
+html.maps-premium #main-content .form-group input, html.maps-premium #main-content .form-group select { background-color: #111d35 !important; border: 1px solid var(--h2-edge) !important; border-radius: 12px !important; min-height: 46px; color: var(--pm-ink) !important; padding-left: 12px; box-shadow: none !important; }
+html.maps-premium #main-content .btn { min-height: 44px; height: auto; text-transform: none; letter-spacing: 0; white-space: normal; transform: none; }
+html.maps-premium #main-content .buttons-container { flex-wrap: wrap; }
+html.maps-premium #main-content .buttons-container .btn { flex: 1 1 220px; margin: 0; }
+html.maps-premium #mapContainer { width: 100%; box-sizing: border-box; height: clamp(440px, 65vh, 760px); margin: 16px auto; border: 1px solid var(--h2-edge); border-radius: var(--pm-radius); background: #101b32; box-shadow: none; animation: none; }
+html.maps-premium #windyMap { border-radius: inherit; }
+html.maps-premium #loadingSpinner { background: #101b32; color: var(--h2-gold); border-color: var(--h2-edge); }
+html.maps-premium #selected-city, html.maps-premium #current-layer { color: var(--h2-gold) !important; overflow-wrap: anywhere; }
+html.maps-premium #current-layer { background: rgba(234,199,107,.08); border-color: var(--h2-edge); border-radius: 999px; }
+html.maps-premium #favoritesSection { max-width: none; box-sizing: border-box; margin: 20px auto; padding: clamp(14px, 2.5vw, 24px); background: var(--pm-card) !important; border: 1px solid var(--h2-edge); border-radius: var(--pm-radius); box-shadow: none; animation: none; }
+html.maps-premium #favoritesTitle { color: var(--pm-ink) !important; text-shadow: none; font-weight: 500; }
+html.maps-premium .favorites-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+html.maps-premium .favorite-item { background: var(--pm-card); border-color: var(--h2-edge); border-radius: 12px; box-shadow: none; transform: none; min-width: 0; }
+html.maps-premium .favorite-item:hover { background: var(--pm-card-hover); }
+html.maps-premium .favorite-content { min-width: 0; overflow-wrap: anywhere; }
+html.maps-premium .favorite-coords { color: var(--pm-muted); }
+html.maps-premium .favorite-load, html.maps-premium .favorite-delete { min-height: 44px; border: 1px solid var(--h2-edge); border-radius: 10px; background: #17243d; color: var(--pm-ink); transform: none; }
+html.maps-premium .favorite-delete { color: #ffb4b4; }
+html.maps-premium #main-content :is(button,input,select,a):focus-visible { outline: 2px solid var(--h2-gold); outline-offset: 3px; }
+@media (max-width: 900px) { html.maps-premium #main-content .form-container { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 480px) { html.maps-premium #main-content .form-container { grid-template-columns: minmax(0,1fr); } html.maps-premium #main-content .buttons-container .btn { flex: 0 0 auto; width: 100%; } html.maps-premium #mapContainer { height: clamp(350px,60vh,560px); } html.maps-premium #main-content .form-group input, html.maps-premium #main-content .form-group select { font-size: 16px; } }
+@media print { html.maps-premium #mapContainer { height: 500px; border: 1px solid #000; } html.maps-premium #main-content .form-container, html.maps-premium #favoritesSection { display: none !important; } html.maps-premium #page-title, html.maps-premium #selected-city, html.maps-premium #current-layer { color: #000 !important; } }
