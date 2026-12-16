@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-16T11:37Z",
+ "checked": "2026-12-16T12:07Z",
  "regions": {
   "attiki": [
    {
@@ -84,21 +84,6 @@
     },
     "onset": "2026-12-16T00:00:00+00:00",
     "expires": "2026-12-16T22:00:00+00:00",
-    "types": [
-     "wind"
-    ]
-   }
-  ],
-  "ne-aegean": [
-   {
-    "level": "yellow",
-    "type": "wind",
-    "event": {
-     "el": "Προειδοποίηση για Άνεμος",
-     "en": "Moderate Wind warning"
-    },
-    "onset": "2026-12-16T00:00:00+00:00",
-    "expires": "2026-12-16T12:00:00+00:00",
     "types": [
      "wind"
     ]
