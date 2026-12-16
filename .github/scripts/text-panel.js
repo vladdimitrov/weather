@@ -19,11 +19,12 @@ const TEXT = {
   es: { title: 'Hoy en WeatherPulse', weather: ['El tiempo ahora', 'Pronóstico por horas →'], kp: ['Índice Kp ahora', 'Tormentas magnéticas →'], moon: ['La Luna hoy', 'Calendario lunar →'] },
   fr: { title: 'Aujourd’hui sur WeatherPulse', weather: ['Météo maintenant', 'Prévisions heure par heure →'], kp: ['Indice Kp actuel', 'Tempêtes magnétiques →'], moon: ['La Lune aujourd’hui', 'Calendrier lunaire →'] },
   nl: { title: 'Vandaag op WeatherPulse', weather: ['Weer nu', 'Verwachting per uur →'], kp: ['Kp-index nu', 'Magnetische stormen →'], moon: ['De maan vandaag', 'Maankalender →'] },
-  ro: { title: 'Azi pe WeatherPulse', weather: ['Vremea acum', 'Prognoză pe ore →'], kp: ['Indicele Kp acum', 'Furtuni magnetice →'], moon: ['Luna azi', 'Calendar lunar →'] }
+  ro: { title: 'Azi pe WeatherPulse', weather: ['Vremea acum', 'Prognoză pe ore →'], kp: ['Indicele Kp acum', 'Furtuni magnetice →'], moon: ['Luna azi', 'Calendar lunar →'] },
+  pl: { title: 'Dziś w WeatherPulse', weather: ['Pogoda teraz', 'Prognoza godzinowa →'], kp: ['Indeks Kp teraz', 'Burze magnetyczne →'], moon: ['Księżyc dziś', 'Kalendarz księżycowy →'] }
 };
 
-// the link of the translated page (Romanian has no forecast or Moon pages: the English ones)
-const link = (lang, url) => I18N.localUrl(lang === 'ro' ? 'en' : lang, url);
+// the link of the translated page (Romanian and Polish have no forecast or Moon pages: the English ones)
+const link = (lang, url) => I18N.localUrl(lang === 'ro' || lang === 'pl' ? 'en' : lang, url);
 const URLS = {
   weather: lang => link(lang, '/weather/'),
   kp: lang => I18N.localUrl(lang, '/magnitni-buri/'),
@@ -78,7 +79,7 @@ function panel({ lang, topic }) {
 // the scripts the numbers need (moon.js for the Moon, forecast-core.js for the median of the three models; the Moon
 // pages have moon.js already: withMoon false)
 const scripts = (version = {}, withMoon = true) => `<script src="/js/forecast-core.js?v=6" defer></script>
-${withMoon ? `<script src="/js/moon.js?v=${version.moon || 5}" defer></script>\n` : ''}<script src="/js/today-panel.js?v=5" defer></script>\n`;
+${withMoon ? `<script src="/js/moon.js?v=${version.moon || 6}" defer></script>\n` : ''}<script src="/js/today-panel.js?v=6" defer></script>\n`;
 
 const MARKS = /<!-- today-panel:start -->[\s\S]*?<!-- today-panel:end -->/;
 module.exports = { panel, scripts, MARKS, TEXT };

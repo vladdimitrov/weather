@@ -70,6 +70,14 @@
       reject: 'Refuz',
       settings: 'Setări cookie'
     },
+    pl: {
+      link: 'Pliki cookie',
+      more: 'Polityka prywatności',
+      message: 'Używamy analitycznych plików cookie (Google Analytics), aby zrozumieć, jak korzystasz ze strony. Zapisujemy je tylko po Twojej zgodzie.',
+      accept: 'Akceptuję',
+      reject: 'Odrzucam',
+      settings: 'Ustawienia cookie'
+    },
     nl: {
       link: 'Cookies',
       more: 'Privacybeleid',
@@ -106,8 +114,8 @@
 
   function privacyUrl() {
     const lang = pageLanguage();
-    // Romanian has no privacy page yet: the English one
-    return lang === 'bg' ? '/poveritelnost/' : '/' + (lang === 'ro' ? 'en' : lang) + '/poveritelnost/';
+    // Romanian and Polish have no privacy page: the English one
+    return lang === 'bg' ? '/poveritelnost/' : '/' + (lang === 'ro' || lang === 'pl' ? 'en' : lang) + '/poveritelnost/';
   }
 
   // Clicks on the buttons to our Telegram/Viber channels (.github/scripts/channels.js): sent to Google Analytics only when

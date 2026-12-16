@@ -2,7 +2,7 @@
 // Used by the new home page and /weather/ (html.brand2, css/brand2.css). No search button: both pages have the field.
 (function () {
   var TAGS = { bg: 'Метео · Небе · Земя', en: 'Weather · Sky · Earth', de: 'Wetter · Himmel · Erde', it: 'Meteo · Cielo · Terra',
-    es: 'Tiempo · Cielo · Tierra', fr: 'Météo · Ciel · Terre', nl: 'Weer · Hemel · Aarde', ro: 'Vreme · Cer · Pământ' };
+    es: 'Tiempo · Cielo · Tierra', fr: 'Météo · Ciel · Terre', nl: 'Weer · Hemel · Aarde', ro: 'Vreme · Cer · Pământ', pl: 'Pogoda · Niebo · Ziemia' };
   function dress() {
     var header = document.querySelector('.nav-header');
     var brand = header && header.querySelector('.nav-brand');

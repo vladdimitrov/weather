@@ -229,7 +229,8 @@
     es: ['Luna nueva', 'Luna creciente', 'Cuarto creciente', 'Gibosa creciente', 'Luna llena', 'Gibosa menguante', 'Cuarto menguante', 'Luna menguante'],
     fr: ['Nouvelle lune', 'Premier croissant', 'Premier quartier', 'Gibbeuse croissante', 'Pleine lune', 'Gibbeuse décroissante', 'Dernier quartier', 'Dernier croissant'],
     ro: ['Lună nouă', 'Semilună crescătoare', 'Primul pătrar', 'Lună crescătoare', 'Lună plină', 'Lună descrescătoare', 'Ultimul pătrar', 'Semilună descrescătoare'],
-    nl: ['Nieuwe maan', 'Wassende sikkel', 'Eerste kwartier', 'Wassende maan', 'Volle maan', 'Afnemende maan', 'Laatste kwartier', 'Afnemende sikkel']
+    nl: ['Nieuwe maan', 'Wassende sikkel', 'Eerste kwartier', 'Wassende maan', 'Volle maan', 'Afnemende maan', 'Laatste kwartier', 'Afnemende sikkel'],
+    pl: ['Nów', 'Przybywający sierp', 'Pierwsza kwadra', 'Przybywający garb', 'Pełnia', 'Ubywający garb', 'Ostatnia kwadra', 'Ubywający sierp']
   };
 
   const Moon = { phaseEvents, nextPhase, state, position, altitude, riseSet, phaseJde, jdFromDate, dateFromJd, ICONS, NAMES };

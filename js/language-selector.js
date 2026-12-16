@@ -14,7 +14,8 @@
     { value: 'es', label: 'Español' },
     { value: 'fr', label: 'Français' },
     { value: 'nl', label: 'Nederlands' },
-    { value: 'ro', label: 'Română' }
+    { value: 'ro', label: 'Română' },
+    { value: 'pl', label: 'Polski' }
   ];
 
   const labelTranslations = {
@@ -25,6 +26,7 @@
     es: 'Idioma:',
     fr: 'Langue :',
     ro: 'Limba:',
+    pl: 'Język:',
     nl: 'Taal:'
   };
 
@@ -100,6 +102,8 @@
       if (!target && alternate) target = new URL(alternate.href).pathname;
       // Romanian exists for the home page and the ski resorts only: any other page leads to the Romanian home page
       if (!target && selectedLanguage === 'ro') target = '/ro/';
+      // Polish exists for the magnetic storms only (16 Dec 2026): any other page leads to the Polish storm page
+      if (!target && selectedLanguage === 'pl') target = '/pl/burze-magnetyczne/';
       if (target && selectedLanguage !== document.documentElement.dataset.pageLang) {
         location.href = target + location.search + location.hash;
         return;

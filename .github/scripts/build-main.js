@@ -107,6 +107,11 @@ function common(html, lang, url, { title, ogTitle, description, source, pending 
       if (I18N.RO_URLS.includes(page)) return `href="${I18N.localUrl('ro', page)}${rest}"`;
       return OWN.includes(page) || fs.existsSync(path.join(ROOT, 'en', page, 'index.html')) ? `href="/en${page}${rest}"` : m;
     }
+    // Polish: the storm pages (i18n.js, hasPl), else the English page
+    if (lang === 'pl') {
+      if (I18N.hasPl(page)) return `href="${I18N.localUrl('pl', page)}${rest}"`;
+      return OWN.includes(page) || fs.existsSync(path.join(ROOT, 'en', page, 'index.html')) ? `href="/en${page}${rest}"` : m;
+    }
     const translated = OWN.includes(page) || fs.existsSync(path.join(ROOT, I18N.localUrl(lang, page), 'index.html'));
     return translated ? `href="${I18N.localUrl(lang, page)}${rest}"` : m;
   });
@@ -221,7 +226,8 @@ function storms() {
     return group[key][lang];
   };
 
-  [...TARGETS, 'ro'].forEach(lang => {
+  // Polish since 16 Dec 2026 (owner): the storm pages only
+  [...TARGETS, 'ro', 'pl'].forEach(lang => {
     const ogTitle = text(PAGE, 'title', lang).replace(/ \| Weather Pulse$/, '');
     const title = I18N.withBrand(ogTitle);
     let html = common(template, lang, '/magnitni-buri/', {
@@ -240,7 +246,7 @@ function storms() {
     const widgetName = esc(text(T, 'widgetName', lang));
     html = once(html, /(<textarea id="widgetCode"[^>]*>)[^<]*(<\/textarea>)/, (m, open, close) =>
       // the iframe and under it a plain link with the brand as its text (a link inside an iframe is not a link of the page)
-      `${open}&lt;div style="max-width:320px"&gt;&lt;iframe src="${SITE}/widget/kp.html?lang=${lang}" width="320" height="190" style="border:0;max-width:100%" title="${widgetName}" loading="lazy"&gt;&lt;/iframe&gt;&lt;p style="margin:4px 0 0;font:12px/1.4 sans-serif"&gt;${{ en: 'Data', de: 'Daten', it: 'Dati', es: 'Datos', fr: 'Données', nl: 'Gegevens', ro: 'Date' }[lang] || 'Data'}: &lt;a href="${SITE}${I18N.localUrl(lang, '/magnitni-buri/')}"&gt;WeatherPulse&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;${close}`, 'widget code');
+      `${open}&lt;div style="max-width:320px"&gt;&lt;iframe src="${SITE}/widget/kp.html?lang=${lang}" width="320" height="190" style="border:0;max-width:100%" title="${widgetName}" loading="lazy"&gt;&lt;/iframe&gt;&lt;p style="margin:4px 0 0;font:12px/1.4 sans-serif"&gt;${{ en: 'Data', de: 'Daten', it: 'Dati', es: 'Datos', fr: 'Données', nl: 'Gegevens', ro: 'Date', pl: 'Dane' }[lang] || 'Data'}: &lt;a href="${SITE}${I18N.localUrl(lang, '/magnitni-buri/')}"&gt;WeatherPulse&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;${close}`, 'widget code');
     html = once(html, /(<iframe id="widgetPreview" src=")[^"]*("[^>]* title=")[^"]*"/, (m, a, b) => `${a}/widget/kp.html?lang=${lang}${b}${widgetName}"`, 'widget preview');
     // The questions and answers of the page as FAQ data
     const faq = {
