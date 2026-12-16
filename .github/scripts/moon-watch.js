@@ -43,7 +43,8 @@ if (addDays(today, 5).slice(0, 7) !== today.slice(0, 7)) {
     '',
     'За да ги покаже Google по-рано: Search Console → „Проверка на URL“ → поставяш адреса → „Заявяване на индексиране“. По един адрес, в този ред:',
     '',
-    ...[storm, moon, `/en${storm}`, `/de${storm}`, `/de${moon}`].map(url => `1. ${SITE}${url}`),
+    // (Polish storm pages since 16 Dec 2026: /pl/burze-magnetyczne/styczen-2027/)
+    ...[storm, moon, `/en${storm}`, `/de${storm}`, `/de${moon}`, require('./i18n.js').localUrl('pl', storm)].map(url => `1. ${SITE}${url}`),
     '',
     'Ако Search Console каже, че квотата за деня е изчерпана, стигат първите два.',
     '',

@@ -9,7 +9,7 @@ const path = require('path');
 const I18N = require('./i18n.js');
 
 const ROOT = process.cwd();
-const VERSION = { theme: 71, premium: 7, brand2: 7, brandHeader: 3, mobileNav: 31, languageSelector: 10, cityForecast: 31, moon: 5, lunaToday: 7, lunaLocal: 4, auroraKp: 3, placeContext: 3, skyLocal: 3, homeCities: 7, regionWeather: 9, passes: 4, share: 13, hero: 3, heroFit: 1 };
+const VERSION = { theme: 71, premium: 7, brand2: 7, brandHeader: 4, mobileNav: 32, languageSelector: 11, cityForecast: 31, moon: 6, lunaToday: 7, lunaLocal: 4, auroraKp: 3, placeContext: 3, skyLocal: 3, homeCities: 7, regionWeather: 9, passes: 4, share: 14, hero: 3, heroFit: 1 };
 
 const CITIES = require('./bg-cities.js');
 
@@ -440,7 +440,7 @@ ${scripts}${isTile(hero) ? `<script src="/js/hero-fit.js?v=${VERSION.heroFit}" d
 `;
   // The home, forecast, maps, holiday calendar and storms pages exist in every language
   // (build-main.js): a page in another language links to its own (/en/, /en/weather/?city=...)
-  return lang === 'bg' ? html : html.replace(/href="\/(weather\/|maps\/|holliday_calendar\/|magnitni-buri\/)?(["#?])/g, (m, page = '', end) => `href="${page ? I18N.localUrl(lang, '/' + page) : `/${lang}/`}${end}`);
+  return lang === 'bg' ? html : html.replace(/href="\/(weather\/|maps\/|holliday_calendar\/|magnitni-buri\/)?(["#?])/g, (m, page = '', end) => `href="${I18N.localUrl(lang, '/' + page)}${end}`);
 }
 
 // The forecast build-forecast.js wrote into a city page stays when the page is written again

@@ -13,6 +13,7 @@
     es: { open: 'Abrir menú', close: 'Cerrar menú' },
     fr: { open: 'Ouvrir le menu', close: 'Fermer le menu' },
     ro: { open: 'Deschide meniul', close: 'Închide meniul' },
+    pl: { open: 'Otwórz menu', close: 'Zamknij menu' },
     nl: { open: 'Menu openen', close: 'Menu sluiten' }
   };
 
@@ -80,7 +81,8 @@
     es: 'Sin conexión, se muestran los últimos datos guardados.',
     fr: 'Pas de connexion internet : affichage des dernières données enregistrées.',
     ro: 'Fără conexiune la internet, se afișează ultimele date salvate.',
-    nl: 'Geen internetverbinding, de laatst opgeslagen gegevens worden getoond.'
+    nl: 'Geen internetverbinding, de laatst opgeslagen gegevens worden getoond.',
+    pl: 'Brak połączenia z internetem, wyświetlane są ostatnio zapisane dane.'
   };
 
   function initOfflineNotice() {
@@ -107,27 +109,27 @@
   // Menu links marked with data-nav (the newer pages and the "Magnetic
   // storms" link on every page); the older links are translated by each page
   const navTexts = {
-    home: { en: 'Home', bg: 'Начало', de: 'Startseite', it: 'Home', es: 'Inicio', fr: 'Accueil', ro: 'Acasă', nl: 'Home' },
-    weather: { en: 'Weather Forecast', bg: 'Прогноза за времето', de: 'Wettervorhersage', it: 'Previsioni del tempo', es: 'Pronóstico del tiempo', fr: 'Prévisions météo', ro: 'Prognoza meteo', nl: 'Weerbericht' },
-    maps: { en: 'Weather Maps', bg: 'Карти за времето', de: 'Wetterkarten', it: 'Mappe meteorologiche', es: 'Mapas del tiempo', fr: 'Cartes météo', ro: 'Hărți meteo', nl: 'Weerkaarten' },
-    holidays: { en: 'Holiday Calendar', bg: 'Календар на празниците', de: 'Feiertagskalender', it: 'Calendario delle festività', es: 'Calendario de festivos', fr: 'Calendrier des jours fériés', ro: 'Calendarul sărbătorilor', nl: 'Feestdagenkalender' },
-    sources: { en: 'Data Sources', bg: 'Източници на данни', de: 'Datenquellen', it: 'Fonti dei dati', es: 'Fuentes de datos', fr: 'Sources des données', ro: 'Surse de date', nl: 'Gegevensbronnen' },
-    sourcesShort: { en: 'Sources', bg: 'Източници', de: 'Quellen', it: 'Fonti', es: 'Fuentes', fr: 'Sources', ro: 'Surse', nl: 'Bronnen' },
-    dataBy: { en: 'Data:', bg: 'Данни:', de: 'Daten:', it: 'Dati:', es: 'Datos:', fr: 'Données :', ro: 'Date:', nl: 'Gegevens:' },
-    moon: { en: 'Moon Calendar', bg: 'Лунен календар', de: 'Mondkalender', it: 'Calendario lunare', es: 'Calendario lunar', fr: 'Calendrier lunaire', ro: 'Calendar lunar', nl: 'Maankalender' },
-    allSections: { en: 'All sections', bg: 'Всички раздели', de: 'Alle Bereiche', it: 'Tutte le sezioni', es: 'Todas las secciones', fr: 'Toutes les rubriques', ro: 'Toate secțiunile', nl: 'Alle onderdelen' },
-    sky: { en: 'The Sky', bg: 'Небето', de: 'Himmel', it: 'Il cielo', es: 'El cielo', fr: 'Le ciel', ro: 'Cerul', nl: 'De hemel' },
-    auroraLink: { en: 'Northern lights & the sky →', bg: 'Северно сияние и небето →', de: 'Polarlichter & Himmel →', it: 'Aurora e cielo →', es: 'Auroras y el cielo →', fr: 'Aurores boréales et ciel →', ro: 'Aurora boreală și cerul →', nl: 'Noorderlicht en de hemel →' },
-    resorts: { en: 'Resorts', bg: 'Курорти', de: 'Urlaubsorte', it: 'Località', es: 'Destinos', fr: 'Stations', ro: 'Stațiuni', nl: 'Vakantieoorden' },
-    storms: { en: 'Magnetic Storms', bg: 'Магнитни бури', de: 'Magnetstürme', it: 'Tempeste magnetiche', es: 'Tormentas magnéticas', fr: 'Tempêtes magnétiques', ro: 'Furtuni magnetice', nl: 'Magnetische stormen' },
-    about: { en: 'About', bg: 'За сайта', de: 'Über uns', it: 'Chi siamo', es: 'Acerca de', fr: 'À propos', ro: 'Despre site', nl: 'Over ons' },
-    privacy: { en: 'Privacy', bg: 'Поверителност', de: 'Datenschutz', it: 'Privacy', es: 'Privacidad', fr: 'Confidentialité', ro: 'Confidențialitate', nl: 'Privacy' },
-    cities: { en: 'Weather in Bulgarian cities', bg: 'Времето в градовете на България', de: 'Wetter in bulgarischen Städten', it: 'Meteo nelle città bulgare', es: 'El tiempo en ciudades de Bulgaria', fr: 'Météo dans les villes bulgares', ro: 'Vremea în orașele din Bulgaria', nl: 'Weer in Bulgaarse steden' },
-    europe: { en: 'Weather in Europe →', bg: 'Времето в Европа →', de: 'Wetter in Europa →', it: 'Meteo in Europa →', es: 'El tiempo en Europa →', fr: 'Météo en Europe →', ro: 'Vremea în Europa →', nl: 'Weer in Europa →' },
-    cityIndex: { en: 'All cities', bg: 'Всички градове', de: 'Alle Städte', it: 'Tutte le città', es: 'Todas las ciudades', fr: 'Toutes les villes', ro: 'Toate orașele', nl: 'Alle steden' },
-    allCities: { en: 'All cities →', bg: 'Всички градове →', de: 'Alle Städte →', it: 'Tutte le città →', es: 'Todas las ciudades →', fr: 'Toutes les villes →', ro: 'Toate orașele →', nl: 'Alle steden →' },
-    holidaysBg: { en: 'Public holidays in Bulgaria', bg: 'Официални празници в България', de: 'Feiertage in Bulgarien', it: 'Festività in Bulgaria', es: 'Festivos en Bulgaria', fr: 'Jours fériés en Bulgarie', ro: 'Sărbători legale în Bulgaria', nl: 'Feestdagen in Bulgarije' },
-    stormsToday: { en: '🧭 Magnetic storms today →', bg: '🧭 Магнитни бури днес →', de: '🧭 Magnetstürme heute →', it: '🧭 Tempeste magnetiche oggi →', es: '🧭 Tormentas magnéticas hoy →', fr: '🧭 Tempêtes magnétiques aujourd’hui →', ro: '🧭 Furtuni magnetice azi →', nl: '🧭 Magnetische stormen vandaag →' }
+    home: { en: 'Home', bg: 'Начало', de: 'Startseite', it: 'Home', es: 'Inicio', fr: 'Accueil', ro: 'Acasă', nl: 'Home', pl: 'Strona główna' },
+    weather: { en: 'Weather Forecast', bg: 'Прогноза за времето', de: 'Wettervorhersage', it: 'Previsioni del tempo', es: 'Pronóstico del tiempo', fr: 'Prévisions météo', ro: 'Prognoza meteo', nl: 'Weerbericht', pl: 'Prognoza pogody' },
+    maps: { en: 'Weather Maps', bg: 'Карти за времето', de: 'Wetterkarten', it: 'Mappe meteorologiche', es: 'Mapas del tiempo', fr: 'Cartes météo', ro: 'Hărți meteo', nl: 'Weerkaarten', pl: 'Mapy pogody' },
+    holidays: { en: 'Holiday Calendar', bg: 'Календар на празниците', de: 'Feiertagskalender', it: 'Calendario delle festività', es: 'Calendario de festivos', fr: 'Calendrier des jours fériés', ro: 'Calendarul sărbătorilor', nl: 'Feestdagenkalender', pl: 'Kalendarz świąt' },
+    sources: { en: 'Data Sources', bg: 'Източници на данни', de: 'Datenquellen', it: 'Fonti dei dati', es: 'Fuentes de datos', fr: 'Sources des données', ro: 'Surse de date', nl: 'Gegevensbronnen', pl: 'Źródła danych' },
+    sourcesShort: { en: 'Sources', bg: 'Източници', de: 'Quellen', it: 'Fonti', es: 'Fuentes', fr: 'Sources', ro: 'Surse', nl: 'Bronnen', pl: 'Źródła' },
+    dataBy: { en: 'Data:', bg: 'Данни:', de: 'Daten:', it: 'Dati:', es: 'Datos:', fr: 'Données :', ro: 'Date:', nl: 'Gegevens:', pl: 'Dane:' },
+    moon: { en: 'Moon Calendar', bg: 'Лунен календар', de: 'Mondkalender', it: 'Calendario lunare', es: 'Calendario lunar', fr: 'Calendrier lunaire', ro: 'Calendar lunar', nl: 'Maankalender', pl: 'Kalendarz księżycowy' },
+    allSections: { en: 'All sections', bg: 'Всички раздели', de: 'Alle Bereiche', it: 'Tutte le sezioni', es: 'Todas las secciones', fr: 'Toutes les rubriques', ro: 'Toate secțiunile', nl: 'Alle onderdelen', pl: 'Wszystkie działy' },
+    sky: { en: 'The Sky', bg: 'Небето', de: 'Himmel', it: 'Il cielo', es: 'El cielo', fr: 'Le ciel', ro: 'Cerul', nl: 'De hemel', pl: 'Niebo' },
+    auroraLink: { en: 'Northern lights & the sky →', bg: 'Северно сияние и небето →', de: 'Polarlichter & Himmel →', it: 'Aurora e cielo →', es: 'Auroras y el cielo →', fr: 'Aurores boréales et ciel →', ro: 'Aurora boreală și cerul →', nl: 'Noorderlicht en de hemel →', pl: 'Zorza polarna i niebo →' },
+    resorts: { en: 'Resorts', bg: 'Курорти', de: 'Urlaubsorte', it: 'Località', es: 'Destinos', fr: 'Stations', ro: 'Stațiuni', nl: 'Vakantieoorden', pl: 'Kurorty' },
+    storms: { en: 'Magnetic Storms', bg: 'Магнитни бури', de: 'Magnetstürme', it: 'Tempeste magnetiche', es: 'Tormentas magnéticas', fr: 'Tempêtes magnétiques', ro: 'Furtuni magnetice', nl: 'Magnetische stormen', pl: 'Burze magnetyczne' },
+    about: { en: 'About', bg: 'За сайта', de: 'Über uns', it: 'Chi siamo', es: 'Acerca de', fr: 'À propos', ro: 'Despre site', nl: 'Over ons', pl: 'O stronie' },
+    privacy: { en: 'Privacy', bg: 'Поверителност', de: 'Datenschutz', it: 'Privacy', es: 'Privacidad', fr: 'Confidentialité', ro: 'Confidențialitate', nl: 'Privacy', pl: 'Prywatność' },
+    cities: { en: 'Weather in Bulgarian cities', bg: 'Времето в градовете на България', de: 'Wetter in bulgarischen Städten', it: 'Meteo nelle città bulgare', es: 'El tiempo en ciudades de Bulgaria', fr: 'Météo dans les villes bulgares', ro: 'Vremea în orașele din Bulgaria', nl: 'Weer in Bulgaarse steden', pl: 'Pogoda w miastach Bułgarii' },
+    europe: { en: 'Weather in Europe →', bg: 'Времето в Европа →', de: 'Wetter in Europa →', it: 'Meteo in Europa →', es: 'El tiempo en Europa →', fr: 'Météo en Europe →', ro: 'Vremea în Europa →', nl: 'Weer in Europa →', pl: 'Pogoda w Europie →' },
+    cityIndex: { en: 'All cities', bg: 'Всички градове', de: 'Alle Städte', it: 'Tutte le città', es: 'Todas las ciudades', fr: 'Toutes les villes', ro: 'Toate orașele', nl: 'Alle steden', pl: 'Wszystkie miasta' },
+    allCities: { en: 'All cities →', bg: 'Всички градове →', de: 'Alle Städte →', it: 'Tutte le città →', es: 'Todas las ciudades →', fr: 'Toutes les villes →', ro: 'Toate orașele →', nl: 'Alle steden →', pl: 'Wszystkie miasta →' },
+    holidaysBg: { en: 'Public holidays in Bulgaria', bg: 'Официални празници в България', de: 'Feiertage in Bulgarien', it: 'Festività in Bulgaria', es: 'Festivos en Bulgaria', fr: 'Jours fériés en Bulgarie', ro: 'Sărbători legale în Bulgaria', nl: 'Feestdagen in Bulgarije', pl: 'Święta w Bułgarii' },
+    stormsToday: { en: '🧭 Magnetic storms today →', bg: '🧭 Магнитни бури днес →', de: '🧭 Magnetstürme heute →', it: '🧭 Tempeste magnetiche oggi →', es: '🧭 Tormentas magnéticas hoy →', fr: '🧭 Tempêtes magnétiques aujourd’hui →', ro: '🧭 Furtuni magnetice azi →', nl: '🧭 Magnetische stormen vandaag →', pl: '🧭 Burze magnetyczne dziś →' }
   };
 
   // Pages that exist as a translation in /en/, /de/, /it/, /es/: the link follows the language
@@ -136,6 +138,7 @@
   const localWords = {
     fr: { weather: 'previsions', maps: 'cartes', holliday_calendar: 'calendrier-jours-feries', 'magnitni-buri': 'tempetes-magnetiques', luna: 'lune', kurorti: 'stations', vremeto: 'meteo', praznici: 'jours-feries', nebeto: 'ciel', 'za-saita': 'a-propos', poveritelnost: 'confidentialite', iztochnici: 'sources', gradove: 'villes' },
     nl: { weather: 'weersverwachting', maps: 'weerkaarten', holliday_calendar: 'feestdagenkalender', 'magnitni-buri': 'magnetische-stormen', luna: 'maan', kurorti: 'vakantieoorden', vremeto: 'weer', praznici: 'feestdagen', nebeto: 'hemel', 'za-saita': 'over-ons', poveritelnost: 'privacy', iztochnici: 'bronnen', gradove: 'steden', europe: 'europa' },
+    pl: { 'magnitni-buri': 'burze-magnetyczne' },
     ro: { weather: 'prognoza', maps: 'harti', holliday_calendar: 'calendar-sarbatori', 'magnitni-buri': 'furtuni-magnetice', kurorti: 'statiuni', vremeto: 'vremea', praznici: 'sarbatori', nebeto: 'cerul', 'za-saita': 'despre', poveritelnost: 'confidentialitate', iztochnici: 'surse', gradove: 'orase', europe: 'europa' }
   };
   const localPage = (lang, page) => page.replace(/^[^/]+/, word => (localWords[lang] || {})[word] || word);
@@ -153,10 +156,12 @@
       }
       // the Bulgarian holiday page is /praznici/ (the calendar of other countries moved to /praznici/darzhavi/)
       const page = lang === 'bg' && link.dataset.nav === 'holidays' ? 'praznici/' : localPages[link.dataset.nav];
-      if (page !== undefined && (link.dataset.navLocal || !/^\/?(en|de|it|es|fr|nl|ro)\//.test(link.getAttribute('href') || ''))) {
+      if (page !== undefined && (link.dataset.navLocal || !/^\/?(en|de|it|es|fr|nl|ro|pl)\//.test(link.getAttribute('href') || ''))) {
         link.dataset.navLocal = '1';
         // Romanian exists for the home page and the resorts only: the other links lead to the English page
         const own = lang === 'ro' && !['', 'kurorti/'].includes(page) ? 'en' : lang;
+        // Polish exists for the magnetic storms only (16 Dec 2026)
+        if (lang === 'pl' && page !== 'magnitni-buri/') { link.setAttribute('href', '/en/' + page); return; }
         link.setAttribute('href', (own === 'bg' || !navTexts.home[own] ? '/' : '/' + own + '/') + localPage(own, page));
       }
     });
@@ -245,7 +250,8 @@
     es: { install: 'Instalar la aplicación', ios: 'En iPhone: toca Compartir (cuadrado con flecha) y luego “Añadir a pantalla de inicio”.', close: 'Cerrar' },
     fr: { install: 'Installer l’application', ios: 'Sur iPhone : touchez Partager (carré avec une flèche), puis « Sur l’écran d’accueil ».', close: 'Fermer' },
     ro: { install: 'Instalează aplicația', ios: 'Pe iPhone: atingeți Distribuie (pătrat cu săgeată), apoi „Adaugă pe ecranul principal”.', close: 'Închide' },
-    nl: { install: 'App installeren', ios: 'Op de iPhone: tik op Deel (vierkant met pijl) en daarna op ‘Zet op beginscherm’.', close: 'Sluiten' }
+    nl: { install: 'App installeren', ios: 'Op de iPhone: tik op Deel (vierkant met pijl) en daarna op ‘Zet op beginscherm’.', close: 'Sluiten' },
+    pl: { install: 'Zainstaluj aplikację', ios: 'Na iPhonie: stuknij Udostępnij (kwadrat ze strzałką), a potem „Do ekranu początkowego”.', close: 'Zamknij' }
   };
 
   function initInstall() {
@@ -352,7 +358,7 @@
   }
 
   // a link at the very top for keyboard users: straight to the content, past the menu
-  const skipTexts = { en: 'Skip to content', bg: 'Към съдържанието', de: 'Zum Inhalt springen', it: 'Vai al contenuto', es: 'Saltar al contenido', fr: 'Aller au contenu', ro: 'La conținut', nl: 'Naar de inhoud' };
+  const skipTexts = { en: 'Skip to content', bg: 'Към съдържанието', de: 'Zum Inhalt springen', it: 'Vai al contenuto', es: 'Saltar al contenido', fr: 'Aller au contenu', ro: 'La conținut', nl: 'Naar de inhoud', pl: 'Przejdź do treści' };
   function initSkipLink() {
     if (document.querySelector('.skip-link')) return;
     const target = document.querySelector('[role="main"]') || document.querySelector('main') || document.querySelector('.container');
