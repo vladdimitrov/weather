@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-16T09:37Z",
+ "checked": "2026-12-16T10:37Z",
  "regions": {
   "attiki": [
    {
@@ -26,21 +26,6 @@
     },
     "onset": "2026-12-16T00:00:00+00:00",
     "expires": "2026-12-16T17:00:00+00:00",
-    "types": [
-     "wind"
-    ]
-   }
-  ],
-  "east-peloponnisos": [
-   {
-    "level": "yellow",
-    "type": "wind",
-    "event": {
-     "el": "Προειδοποίηση για Άνεμος",
-     "en": "Moderate Wind warning"
-    },
-    "onset": "2026-12-16T00:00:00+00:00",
-    "expires": "2026-12-16T10:00:00+00:00",
     "types": [
      "wind"
     ]
