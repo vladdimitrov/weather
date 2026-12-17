@@ -123,15 +123,15 @@ module.exports = {
       listFull: {
         title: y => `Luna piena ${y} – date e orari`,
         h1: y => `Date della luna piena nel ${y}`,
-        description: (y, n, first) => `Tutte le lune piene del ${y}: ${n} date con l'ora esatta in ora bulgara, le superlune e la luna blu. La prima è il ${first}.`,
-        intro: c => `Nel ${c.year} ci sono ${c.n} lune piene. La prima è il ${c.first} e l'ultima il ${c.last}.${c.blue ? ` La seconda luna piena del ${c.blue} è una «luna blu».` : ''}${c.super ? ` Superlune: ${c.super}.` : ''} Gli orari sono in ora bulgara.`,
+        description: (y, n, first) => `Tutte le lune piene del ${y}: ${n} date con l'ora esatta in ora italiana, le superlune e la luna blu. La prima è il ${first}.`,
+        intro: c => `Nel ${c.year} ci sono ${c.n} lune piene. La prima è il ${c.first} e l'ultima il ${c.last}.${c.blue ? ` La seconda luna piena del ${c.blue} è una «luna blu».` : ''}${c.super ? ` Superlune: ${c.super}.` : ''} Gli orari sono in ora italiana.`,
         sub: 'Luna piena'
       },
       listNew: {
         title: y => `Luna nuova ${y} – date e orari`,
         h1: y => `Date della luna nuova nel ${y}`,
-        description: (y, n, first) => `Tutte le lune nuove del ${y}: ${n} date con l'ora esatta in ora bulgara. La prima è il ${first}.`,
-        intro: c => `Nel ${c.year} ci sono ${c.n} lune nuove. La prima è il ${c.first} e l'ultima il ${c.last}. La luna nuova è la notte più buia del mese e la migliore per osservare stelle e nebulose. Gli orari sono in ora bulgara.`,
+        description: (y, n, first) => `Tutte le lune nuove del ${y}: ${n} date con l'ora esatta in ora italiana. La prima è il ${first}.`,
+        intro: c => `Nel ${c.year} ci sono ${c.n} lune nuove. La prima è il ${c.first} e l'ultima il ${c.last}. La luna nuova è la notte più buia del mese e la migliore per osservare stelle e nebulose. Gli orari sono in ora italiana.`,
         sub: 'Luna nuova'
       },
       cols: { n: 'N.', date: 'Data', day: 'Giorno', time: 'Ora', distance: 'Distanza', note: 'Nota' },
@@ -140,7 +140,7 @@ module.exports = {
       listNote: 'La distanza va dal centro della Terra al centro della Luna nel momento della fase. Calcolata con l\'algoritmo di Jean Meeus; gli orari sono confrontati con i dati dell\'USNO.',
       faqH: 'Domande frequenti sulla Luna',
       faq: c => [
-        ['Quando sono la prossima luna piena e la prossima luna nuova?', `La prossima luna piena è il ${c.full}, la prossima luna nuova il ${c.fresh} (ora bulgara).`],
+        ['Quando sono la prossima luna piena e la prossima luna nuova?', `La prossima luna piena è il ${c.full}, la prossima luna nuova il ${c.fresh} (ora italiana).`],
         ['Quanto dura il ciclo lunare?', 'Da una luna nuova alla successiva passano in media 29 giorni, 12 ore e 44 minuti. È il mese sinodico. L\'intervallo tra due lune nuove può essere più breve o più lungo di qualche ora, perché l\'orbita della Luna è un\'ellisse.'],
         ['Perché la Luna ha le fasi?', 'La Luna non brilla di luce propria, riflette la luce del Sole. Mentre gira intorno alla Terra, da qui si vede una parte diversa della sua metà illuminata: da una falce sottile, passando per il primo quarto e la luna piena, fino all\'ultimo quarto e di nuovo alla luna nuova.'],
         ['Che cos\'è una superluna?', 'Una superluna è una luna piena che coincide con il perigeo, il punto più vicino dell\'orbita lunare (circa 356.000 km, contro 406.000 km all\'apogeo). Appare fino a circa il 14% più grande e il 30% più luminosa della luna piena più lontana.'],
@@ -161,15 +161,15 @@ module.exports = {
       listFull: {
         title: y => `Luna llena ${y} – fechas y horas`,
         h1: y => `Fechas de la luna llena en ${y}`,
-        description: (y, n, first) => `Todas las lunas llenas de ${y}: ${n} fechas con la hora exacta en hora de Bulgaria, las superlunas y la luna azul. La primera es el ${first}.`,
-        intro: c => `En ${c.year} hay ${c.n} lunas llenas. La primera es el ${c.first} y la última el ${c.last}.${c.blue ? ` La segunda luna llena del ${c.blue} es una «luna azul».` : ''}${c.super ? ` Superlunas: ${c.super}.` : ''} Las horas son de Bulgaria.`,
+        description: (y, n, first) => `Todas las lunas llenas de ${y}: ${n} fechas con la hora exacta en hora peninsular española, las superlunas y la luna azul. La primera es el ${first}.`,
+        intro: c => `En ${c.year} hay ${c.n} lunas llenas. La primera es el ${c.first} y la última el ${c.last}.${c.blue ? ` La segunda luna llena del ${c.blue} es una «luna azul».` : ''}${c.super ? ` Superlunas: ${c.super}.` : ''} Las horas son de la España peninsular.`,
         sub: 'Luna llena'
       },
       listNew: {
         title: y => `Luna nueva ${y} – fechas y horas`,
         h1: y => `Fechas de la luna nueva en ${y}`,
-        description: (y, n, first) => `Todas las lunas nuevas de ${y}: ${n} fechas con la hora exacta en hora de Bulgaria. La primera es el ${first}.`,
-        intro: c => `En ${c.year} hay ${c.n} lunas nuevas. La primera es el ${c.first} y la última el ${c.last}. La luna nueva es la noche más oscura del mes y la mejor para observar estrellas y nebulosas. Las horas son de Bulgaria.`,
+        description: (y, n, first) => `Todas las lunas nuevas de ${y}: ${n} fechas con la hora exacta en hora peninsular española. La primera es el ${first}.`,
+        intro: c => `En ${c.year} hay ${c.n} lunas nuevas. La primera es el ${c.first} y la última el ${c.last}. La luna nueva es la noche más oscura del mes y la mejor para observar estrellas y nebulosas. Las horas son de la España peninsular.`,
         sub: 'Luna nueva'
       },
       cols: { n: 'N.º', date: 'Fecha', day: 'Día', time: 'Hora', distance: 'Distancia', note: 'Nota' },
@@ -178,7 +178,7 @@ module.exports = {
       listNote: 'La distancia es del centro de la Tierra al centro de la Luna en el momento de la fase. Calculada con el algoritmo de Jean Meeus; las horas están contrastadas con los datos del USNO.',
       faqH: 'Preguntas frecuentes sobre la Luna',
       faq: c => [
-        ['¿Cuándo es la próxima luna llena y luna nueva?', `La próxima luna llena es el ${c.full} y la próxima luna nueva el ${c.fresh} (hora de Bulgaria).`],
+        ['¿Cuándo es la próxima luna llena y luna nueva?', `La próxima luna llena es el ${c.full} y la próxima luna nueva el ${c.fresh} (hora peninsular española).`],
         ['¿Cuánto dura el ciclo lunar?', 'De una luna nueva a la siguiente pasan de media 29 días, 12 horas y 44 minutos. Es el mes sinódico. El tiempo entre dos lunas nuevas puede ser unas horas más corto o más largo, porque la órbita de la Luna es una elipse.'],
         ['¿Por qué la Luna tiene fases?', 'La Luna no brilla por sí misma, refleja la luz del Sol. Mientras gira alrededor de la Tierra, desde aquí se ve una parte distinta de su mitad iluminada: de una fina hoz, pasando por el cuarto creciente y la luna llena, hasta el cuarto menguante y otra vez la luna nueva.'],
         ['¿Qué es una superluna?', 'Una superluna es una luna llena que coincide con el perigeo, el punto más cercano de la órbita lunar (unos 356.000 km, frente a 406.000 km en el apogeo). Se ve hasta un 14 % más grande y un 30 % más brillante que la luna llena más lejana.'],
@@ -199,15 +199,15 @@ module.exports = {
       listFull: {
         title: y => `Pleines lunes ${y} – dates et heures`,
         h1: y => `Pleines lunes en ${y}`,
-        description: (y, n, first) => `Toutes les pleines lunes de ${y} : ${n} dates avec l’heure exacte à l’heure bulgare, super-lunes et lune bleue. La première est le ${first}.`,
-        intro: c => `Il y a ${c.n} pleines lunes en ${c.year}. La première est le ${c.first} et la dernière le ${c.last}.${c.blue ? ` La deuxième pleine lune du ${c.blue} est une « lune bleue ».` : ''}${c.super ? ` Super-lunes : ${c.super}.` : ''} Les heures sont à l’heure bulgare.`,
+        description: (y, n, first) => `Toutes les pleines lunes de ${y} : ${n} dates avec l’heure exacte à l’heure de Paris, super-lunes et lune bleue. La première est le ${first}.`,
+        intro: c => `Il y a ${c.n} pleines lunes en ${c.year}. La première est le ${c.first} et la dernière le ${c.last}.${c.blue ? ` La deuxième pleine lune du ${c.blue} est une « lune bleue ».` : ''}${c.super ? ` Super-lunes : ${c.super}.` : ''} Les heures sont à l’heure de Paris.`,
         sub: 'Pleine lune'
       },
       listNew: {
         title: y => `Nouvelles lunes ${y} – dates et heures`,
         h1: y => `Nouvelles lunes en ${y}`,
-        description: (y, n, first) => `Toutes les nouvelles lunes de ${y} : ${n} dates avec l’heure exacte à l’heure bulgare. La première est le ${first}.`,
-        intro: c => `Il y a ${c.n} nouvelles lunes en ${c.year}. La première est le ${c.first} et la dernière le ${c.last}. La nouvelle lune est la nuit la plus sombre du mois et la meilleure pour observer les étoiles et les nébuleuses. Les heures sont à l’heure bulgare.`,
+        description: (y, n, first) => `Toutes les nouvelles lunes de ${y} : ${n} dates avec l’heure exacte à l’heure de Paris. La première est le ${first}.`,
+        intro: c => `Il y a ${c.n} nouvelles lunes en ${c.year}. La première est le ${c.first} et la dernière le ${c.last}. La nouvelle lune est la nuit la plus sombre du mois et la meilleure pour observer les étoiles et les nébuleuses. Les heures sont à l’heure de Paris.`,
         sub: 'Nouvelle lune'
       },
       cols: { n: 'N°', date: 'Date', day: 'Jour', time: 'Heure', distance: 'Distance', note: 'Remarque' },
@@ -216,7 +216,7 @@ module.exports = {
       listNote: 'La distance est mesurée du centre de la Terre au centre de la Lune au moment de la phase. Calculé avec l’algorithme de Jean Meeus ; les heures sont vérifiées avec les données de l’USNO.',
       faqH: 'Questions fréquentes sur la Lune',
       faq: c => [
-        ['Quand a lieu la prochaine pleine lune et la prochaine nouvelle lune ?', `La prochaine pleine lune est le ${c.full} et la prochaine nouvelle lune le ${c.fresh} (heure bulgare).`],
+        ['Quand a lieu la prochaine pleine lune et la prochaine nouvelle lune ?', `La prochaine pleine lune est le ${c.full} et la prochaine nouvelle lune le ${c.fresh} (heure de Paris).`],
         ['Combien de temps dure le cycle lunaire ?', 'D’une nouvelle lune à la suivante, il faut en moyenne 29 jours, 12 heures et 44 minutes. C’est ce qu’on appelle le mois synodique. L’intervalle entre deux nouvelles lunes peut être de quelques heures plus court ou plus long, car l’orbite de la Lune est une ellipse.'],
         ['Pourquoi la Lune a-t-elle des phases ?', 'La Lune ne brille pas par elle-même, elle réfléchit la lumière du Soleil. En tournant autour de la Terre, elle nous montre une part différente de sa moitié éclairée : d’un mince croissant au premier quartier et à la pleine lune, puis au dernier quartier et de nouveau à la nouvelle lune.'],
         ['Qu’est-ce qu’une super-lune ?', 'Une super-lune est une pleine lune qui coïncide avec le périgée, le point de l’orbite lunaire le plus proche de la Terre (environ 356 000 km, contre 406 000 km à l’apogée). Elle paraît jusqu’à environ 14 % plus grande et 30 % plus brillante que la pleine lune la plus lointaine.'],
@@ -237,15 +237,15 @@ module.exports = {
       listFull: {
         title: y => `Volle manen ${y} – data en tijden`,
         h1: y => `Volle manen in ${y}`,
-        description: (y, n, first) => `Alle volle manen in ${y}: ${n} data met de exacte tijd in Bulgaarse tijd, supermanen en de blauwe maan. De eerste is op ${first}.`,
-        intro: c => `In ${c.year} zijn er ${c.n} volle manen. De eerste is op ${c.first} en de laatste op ${c.last}.${c.blue ? ` De tweede volle maan op ${c.blue} is een "blauwe maan".` : ''}${c.super ? ` Supermanen: ${c.super}.` : ''} De tijden zijn Bulgaarse tijd.`,
+        description: (y, n, first) => `Alle volle manen in ${y}: ${n} data met de exacte tijd in Nederlandse tijd, supermanen en de blauwe maan. De eerste is op ${first}.`,
+        intro: c => `In ${c.year} zijn er ${c.n} volle manen. De eerste is op ${c.first} en de laatste op ${c.last}.${c.blue ? ` De tweede volle maan op ${c.blue} is een "blauwe maan".` : ''}${c.super ? ` Supermanen: ${c.super}.` : ''} De tijden zijn Nederlandse tijd.`,
         sub: 'Volle maan'
       },
       listNew: {
         title: y => `Nieuwe manen ${y} – data en tijden`,
         h1: y => `Nieuwe manen in ${y}`,
-        description: (y, n, first) => `Alle nieuwe manen in ${y}: ${n} data met de exacte tijd in Bulgaarse tijd. De eerste is op ${first}.`,
-        intro: c => `In ${c.year} zijn er ${c.n} nieuwe manen. De eerste is op ${c.first} en de laatste op ${c.last}. Nieuwe maan is de donkerste nacht van de maand en de beste om sterren en nevels te bekijken. De tijden zijn Bulgaarse tijd.`,
+        description: (y, n, first) => `Alle nieuwe manen in ${y}: ${n} data met de exacte tijd in Nederlandse tijd. De eerste is op ${first}.`,
+        intro: c => `In ${c.year} zijn er ${c.n} nieuwe manen. De eerste is op ${c.first} en de laatste op ${c.last}. Nieuwe maan is de donkerste nacht van de maand en de beste om sterren en nevels te bekijken. De tijden zijn Nederlandse tijd.`,
         sub: 'Nieuwe maan'
       },
       cols: { n: 'Nr.', date: 'Datum', day: 'Dag', time: 'Tijd', distance: 'Afstand', note: 'Opmerking' },
@@ -254,7 +254,7 @@ module.exports = {
       listNote: 'De afstand is gemeten van het middelpunt van de aarde tot het middelpunt van de maan op het moment van de fase. Berekend met het algoritme van Jean Meeus; de tijden zijn vergeleken met gegevens van het USNO.',
       faqH: 'Veelgestelde vragen over de maan',
       faq: c => [
-        ['Wanneer is de volgende volle maan en nieuwe maan?', `De volgende volle maan is op ${c.full} en de volgende nieuwe maan op ${c.fresh} (Bulgaarse tijd).`],
+        ['Wanneer is de volgende volle maan en nieuwe maan?', `De volgende volle maan is op ${c.full} en de volgende nieuwe maan op ${c.fresh} (Nederlandse tijd).`],
         ['Hoe lang duurt de maancyclus?', 'Van de ene nieuwe maan tot de volgende duurt gemiddeld 29 dagen, 12 uur en 44 minuten. Dat heet de synodische maand. De tijd tussen twee nieuwe manen kan een paar uur korter of langer zijn, omdat de baan van de maan een ellips is.'],
         ['Waarom heeft de maan fasen?', 'De maan geeft zelf geen licht, ze weerkaatst het zonlicht. Terwijl ze om de aarde draait, zien we telkens een ander deel van haar verlichte helft: van een dunne sikkel via het eerste kwartier en de volle maan naar het laatste kwartier en weer de nieuwe maan.'],
         ['Wat is een supermaan?', 'Een supermaan is een volle maan die samenvalt met het perigeum, het punt van de maanbaan dat het dichtst bij de aarde ligt (ongeveer 356.000 km, tegen 406.000 km in het apogeum). Ze lijkt tot ongeveer 14% groter en 30% helderder dan de verste volle maan.'],

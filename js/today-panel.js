@@ -49,6 +49,11 @@
   if (lang === 'de') place = { name: 'Berlin', latitude: 52.52, longitude: 13.405, countryCode: 'DE', saved: false, link: true };
   // Polish pages (16 Dec 2026): Warsaw
   if (lang === 'pl') place = { name: 'Warszawa', latitude: 52.2297, longitude: 21.0122, countryCode: 'PL', saved: false, link: true };
+  // the indexed Moon calendars of these languages (17 Dec 2026): their capital
+  if (lang === 'fr') place = { name: 'Paris', latitude: 48.8566, longitude: 2.3522, countryCode: 'FR', saved: false, link: true };
+  if (lang === 'es') place = { name: 'Madrid', latitude: 40.4168, longitude: -3.7038, countryCode: 'ES', saved: false, link: true };
+  if (lang === 'it') place = { name: 'Roma', latitude: 41.9028, longitude: 12.4964, countryCode: 'IT', saved: false, link: true };
+  if (lang === 'nl') place = { name: 'Amsterdam', latitude: 52.3676, longitude: 4.9041, countryCode: 'NL', saved: false, link: true };
   try {
     const saved = JSON.parse(localStorage.getItem('lastLocation'));
     if (saved && saved.latitude && saved.longitude && saved.city) {
