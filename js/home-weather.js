@@ -24,6 +24,8 @@
   };
 
   const moreText = { en: 'Forecast →', bg: 'Прогноза →', de: 'Vorhersage →', it: 'Previsioni →', es: 'Pronóstico →', fr: 'Prévisions →', ro: 'Prognoză →', nl: 'Verwachting →' };
+  const errorText = { en: 'The forecast did not load.', bg: 'Прогнозата не се зареди.', de: 'Die Vorhersage wurde nicht geladen.', it: 'Le previsioni non si sono caricate.', es: 'El pronóstico no se ha cargado.', fr: 'Les prévisions ne se sont pas chargées.', ro: 'Prognoza nu s-a încărcat.', nl: 'De verwachting is niet geladen.' };
+  const retryText = { en: 'Try again', bg: 'Опитай отново', de: 'Erneut versuchen', it: 'Riprova', es: 'Reintentar', fr: 'Réessayer', ro: 'Încearcă din nou', nl: 'Opnieuw proberen' };
   const feelsText = { en: 'feels like', bg: 'усеща се като', de: 'gefühlt', it: 'percepita', es: 'sensación', fr: 'ressenti', ro: 'se simte ca', nl: 'voelt als' };
   const dayNames = [
     { en: 'Today', bg: 'Днес', de: 'Heute', it: 'Oggi', es: 'Hoy', fr: 'Aujourd’hui', ro: 'Azi', nl: 'Vandaag' },
@@ -404,7 +406,9 @@
 
   // NOAA's Kp of the last minutes, asked once per page: js/home-today.js reads the same promise
   function kpNow() {
-    window.kpNowList = window.kpNowList || fetch('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json')
+    // at most 8 s: a slow NOAA must not keep the Kp tile waiting for ever
+    const signal = window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined;
+    window.kpNowList = window.kpNowList || fetch('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json', { signal })
       .then(r => (r.ok ? r.json() : null)).catch(() => null);
     return window.kpNowList;
   }
@@ -415,31 +419,38 @@
       '&current=temperature_2m,apparent_temperature,weather_code,relative_humidity_2m,pressure_msl,wind_speed_10m&wind_speed_unit=ms' +
       '&hourly=temperature_2m,weather_code,precipitation_probability,is_day,relative_humidity_2m,pressure_msl,wind_speed_10m' +
       '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&forecast_days=3&timezone=auto';
+    // the Kp of NOAA comes on its own: the weather is shown as soon as it is here, the Kp line joins it later
+    kpNow().then(kpResponse => {
+      if (!Array.isArray(kpResponse)) return;
+      try {
+        const last = kpResponse[kpResponse.length - 1];
+        if (!last) return;
+        kp = Math.round(parseFloat(last.estimated_kp ?? last.kp_index) * 10) / 10;
+        if (isNaN(kp)) { kp = null; return; }
+        kpTime = last.time_tag ? new Date(last.time_tag.replace(/Z?$/, 'Z')) : null;
+      } catch (e) { kp = null; return; }
+      render();
+    });
     try {
       // the same forecast as the other pages: the median of three models (/js/forecast-core.js)
-      const [data, kpResponse] = await Promise.all([
-        window.ForecastCore ? ForecastCore.load(url) : fetch(url).then(response => response.json()),
-        kpNow()
-      ]);
+      const data = await (window.ForecastCore ? ForecastCore.load(url) : fetch(url).then(response => response.json()));
       if (!data || !data.current) throw new Error('no current weather in the answer');
       weather = data.current;
       daily = data.daily || null;
       hourly = data.hourly || null;
-      // A broken answer of NOAA leaves the card without Kp, not without the weather
-      if (Array.isArray(kpResponse)) {
-        try {
-          const kpData = kpResponse;
-          const last = kpData[kpData.length - 1];
-          if (last) {
-            kp = Math.round(parseFloat(last.estimated_kp ?? last.kp_index) * 10) / 10;
-            kpTime = last.time_tag ? new Date(last.time_tag.replace(/Z?$/, 'Z')) : null;
-          }
-        } catch (e) { kp = null; }
-      }
       render();
     } catch (err) {
-      // The card stays hidden; the rest of the page works without it
+      // no forecast: a short line with "try again" instead of an empty card that waits for ever
       console.error('Error loading current weather:', err);
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'now-retry';
+      retry.textContent = pickText(retryText);
+      const hoursRoom = document.getElementById('nowHours');
+      if (hoursRoom) hoursRoom.classList.add('wx-off');
+      retry.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); card.hidden = true; card.replaceChildren(); if (hoursRoom) hoursRoom.classList.remove('wx-off'); load(); });
+      card.replaceChildren(element('now-error', pickText(errorText)), retry);
+      card.hidden = false;
     }
   }
 
