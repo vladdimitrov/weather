@@ -148,7 +148,7 @@ Object.entries(LOCAL_WORDS).forEach(([lang, words]) => Object.entries(words).for
 // ---- Home ----
 function home() {
   refreshChannels('index.html', 'home-cities');
-  const template = holidaysLinkBack(read('index.html'));
+  const template = holidaysLinkBack(read('index.html')).replace(/^.*class="nav-link"[^\n]*data-bg-page[^\n]*\n/gm, '');
   const texts = evaluate(
     ['homepageTranslations', 'elements', 'titles'].map(name => declaration(template, name, 'index.html')).join('\n'),
     ['homepageTranslations', 'elements', 'titles']);

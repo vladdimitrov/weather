@@ -1,0 +1,28 @@
+/* International holiday calendar: shared Premium / Brand2 surfaces and readable calendar states. */
+html.holidays2 .container { max-width: 1000px; width: min(100% - 24px, 1000px); box-sizing: border-box; }
+html.holidays2 .form-container { width: 100%; max-width: 800px; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: clamp(12px, 3vw, 24px); box-sizing: border-box; animation: none; }
+html.holidays2 .form-container .form-group { margin: 0; min-width: 0; }
+html.holidays2 .form-container .form-group::before { content: none; }
+html.holidays2 .form-container label { color: var(--pm-soft); text-shadow: none; padding-left: 0; font-size: .9rem; }
+html.holidays2 .form-container input, html.holidays2 .form-container select { min-height: 44px; height: auto; padding: 10px 12px; color-scheme: dark; font-size: 1rem; border: 1px solid var(--h2-edge); border-radius: 12px; }
+html.holidays2 .form-container select { padding-right: 32px; }
+html.holidays2 .form-container :is(input, select):focus-visible { outline: 2px solid var(--pm-gold); outline-offset: 2px; }
+html.holidays2 .buttons-container { grid-column: 1 / -1; flex-wrap: wrap; }
+html.holidays2 #holidayStatus { color: var(--pm-soft); text-align: center; margin: 12px 0; }
+html.holidays2 #holidayStatus:empty, html.holidays2 #calendar:empty, html.holidays2 #holidayDetails:empty { display: none; }
+html.holidays2 #calendar, html.holidays2 #holidayDetails { width: 100%; max-width: 800px; box-sizing: border-box; margin: 12px auto; padding: clamp(8px, 2vw, 20px); background: var(--pm-card); border: 1px solid var(--pm-line); border-radius: var(--pm-radius); box-shadow: none; animation: none; }
+html.holidays2 .calendar-table { table-layout: fixed; width: 100%; padding: 0; margin: 10px 0; background: transparent; box-shadow: none; border-spacing: 3px; }
+html.holidays2 .calendar-table th, html.holidays2 .calendar-cell { padding: clamp(6px, 2vw, 13px) 2px; text-shadow: none; box-shadow: none; }
+html.holidays2 .calendar-table th { background: transparent; color: var(--pm-muted); }
+html.holidays2 .calendar-table .month-header { color: var(--pm-ink); padding-top: 20px; }
+html.holidays2 .calendar-cell { background: var(--pm-card); border: 1px solid var(--pm-line); }
+html.holidays2 .calendar-cell.working-day-grid { border-color: var(--pm-line); }
+html.holidays2 .calendar-cell.weekend-aura { background: rgba(130, 170, 230, .12); color: var(--pm-soft); }
+html.holidays2 .calendar-cell.holiday { background: rgba(234,199,107,.14); color: var(--pm-gold); border-color: rgba(234,199,107,.4); }
+html.holidays2 .calendar-cell.official-holiday-red { background: rgba(241,105,110,.16); color: #ffb1b1; border-color: #ba626a; }
+html.holidays2 .calendar-cell.today { outline: 2px solid var(--pm-gold); outline-offset: -2px; }
+html.holidays2 .calendar-cell:hover { transform: none; box-shadow: none; }
+html.holidays2 .holiday-list h3, html.holidays2 .holiday-list .holiday-date, html.holidays2 #holidayDetails h3 { color: var(--pm-gold); text-shadow: none; }
+html.holidays2 .holiday-list li { box-shadow: none; border-color: var(--pm-line); }
+@media (max-width: 560px) { html.holidays2 .form-container { grid-template-columns: minmax(0, 1fr); } }
+@media print { html.holidays2 #calendar, html.holidays2 #holidayDetails { background: white !important; color: black !important; border-color: #aaa; } html.holidays2 .calendar-table th, html.holidays2 .calendar-cell, html.holidays2 .holiday-list * { color: black !important; } html.holidays2 #holidayStatus { display: none; } }
