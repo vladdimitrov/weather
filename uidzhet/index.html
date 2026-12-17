@@ -413,20 +413,24 @@
       <h3>Магнитни бури: Kp индекс сега и 3 дни</h3>
       <p>Данни на NOAA (Центъра за космическо време на САЩ), обновяват се сами. На 9 езика.</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;align-items:start">
-        <iframe id="sky-kp-preview" src="/widget/kp.html" width="320" height="190" style="border:0;max-width:100%" title="Магнитни бури — Weather Pulse" loading="lazy"></iframe>
-        <div>
+        <div id="sky-kp-box" style="padding:10px;border-radius:12px"><iframe id="sky-kp-preview" src="/widget/kp.html" width="320" height="190" style="border:0;max-width:100%;display:block;margin:0 auto" title="Магнитни бури — Weather Pulse" loading="lazy"></iframe></div>
+        <div class="sky-form" data-sky="kp" data-heights="190,215">
           <p><label for="sky-kp-lang">Език</label>
-            <select id="sky-kp-lang" data-sky="kp">
-              <option value="bg" data-src="/widget/kp.html" data-code="&lt;div style=&quot;max-width:320px&quot;>&lt;iframe src=&quot;https://weatherpulse.eu/widget/kp.html&quot; width=&quot;320&quot; height=&quot;190&quot; style=&quot;border:0;max-width:100%&quot; title=&quot;Магнитни бури — Weather Pulse&quot; loading=&quot;lazy&quot;>&lt;/iframe>&lt;p style=&quot;margin:4px 0 0;font:12px/1.4 sans-serif&quot;>Данни: &lt;a href=&quot;https://weatherpulse.eu/magnitni-buri/&quot;>WeatherPulse&lt;/a>&lt;/p>&lt;/div>">Български</option>
-              <option value="en" data-src="/widget/kp.html?lang=en" data-code="&lt;div style=&quot;max-width:320px&quot;>&lt;iframe src=&quot;https://weatherpulse.eu/widget/kp.html?lang=en&quot; width=&quot;320&quot; height=&quot;190&quot; style=&quot;border:0;max-width:100%&quot; title=&quot;Kp — Weather Pulse&quot; loading=&quot;lazy&quot;>&lt;/iframe>&lt;p style=&quot;margin:4px 0 0;font:12px/1.4 sans-serif&quot;>Data: &lt;a href=&quot;https://weatherpulse.eu/en/magnitni-buri/&quot;>WeatherPulse&lt;/a>&lt;/p>&lt;/div>">English</option>
-              <option value="de" data-src="/widget/kp.html?lang=de" data-code="&lt;div style=&quot;max-width:320px&quot;>&lt;iframe src=&quot;https://weatherpulse.eu/widget/kp.html?lang=de&quot; width=&quot;320&quot; height=&quot;190&quot; style=&quot;border:0;max-width:100%&quot; title=&quot;Kp — Weather Pulse&quot; loading=&quot;lazy&quot;>&lt;/iframe>&lt;p style=&quot;margin:4px 0 0;font:12px/1.4 sans-serif&quot;>Daten: &lt;a href=&quot;https://weatherpulse.eu/de/magnitni-buri/&quot;>WeatherPulse&lt;/a>&lt;/p>&lt;/div>">Deutsch</option>
-              <option value="it" data-src="/widget/kp.html?lang=it" data-code="&lt;div style=&quot;max-width:320px&quot;>&lt;iframe src=&quot;https://weatherpulse.eu/widget/kp.html?lang=it&quot; width=&quot;320&quot; height=&quot;190&quot; style=&quot;border:0;max-width:100%&quot; title=&quot;Kp — Weather Pulse&quot; loading=&quot;lazy&quot;>&lt;/iframe>&lt;p style=&quot;margin:4px 0 0;font:12px/1.4 sans-serif&quot;>Dati: &lt;a href=&quot;https://weatherpulse.eu/it/magnitni-buri/&quot;>WeatherPulse&lt;/a>&lt;/p>&lt;/div>">Italiano</option>
-              <option value="es" data-src="/widget/kp.html?lang=es" data-code="&lt;div style=&quot;max-width:320px&quot;>&lt;iframe src=&quot;https://weatherpulse.eu/widget/kp.html?lang=es&quot; width=&quot;320&quot; height=&quot;190&quot; style=&quot;border:0;max-width:100%&quot; title=&quot;Kp — Weather Pulse&quot; loading=&quot;lazy&quot;>&lt;/iframe>&lt;p style=&quot;margin:4px 0 0;font:12px/1.4 sans-serif&quot;>Datos: &lt;a href=&quot;https://weatherpulse.eu/es/magnitni-buri/&quot;>WeatherPulse&lt;/a>&lt;/p>&lt;/div>">Español</option>
-              <option value="fr" data-src="/widget/kp.html?lang=fr" data-code="&lt;div style=&quot;max-width:320px&quot;>&lt;iframe src=&quot;https://weatherpulse.eu/widget/kp.html?lang=fr&quot; width=&quot;320&quot; height=&quot;190&quot; style=&quot;border:0;max-width:100%&quot; title=&quot;Kp — Weather Pulse&quot; loading=&quot;lazy&quot;>&lt;/iframe>&lt;p style=&quot;margin:4px 0 0;font:12px/1.4 sans-serif&quot;>Données: &lt;a href=&quot;https://weatherpulse.eu/fr/tempetes-magnetiques/&quot;>WeatherPulse&lt;/a>&lt;/p>&lt;/div>">Français</option>
-              <option value="nl" data-src="/widget/kp.html?lang=nl" data-code="&lt;div style=&quot;max-width:320px&quot;>&lt;iframe src=&quot;https://weatherpulse.eu/widget/kp.html?lang=nl&quot; width=&quot;320&quot; height=&quot;190&quot; style=&quot;border:0;max-width:100%&quot; title=&quot;Kp — Weather Pulse&quot; loading=&quot;lazy&quot;>&lt;/iframe>&lt;p style=&quot;margin:4px 0 0;font:12px/1.4 sans-serif&quot;>Gegevens: &lt;a href=&quot;https://weatherpulse.eu/nl/magnetische-stormen/&quot;>WeatherPulse&lt;/a>&lt;/p>&lt;/div>">Nederlands</option>
-              <option value="ro" data-src="/widget/kp.html?lang=ro" data-code="&lt;div style=&quot;max-width:320px&quot;>&lt;iframe src=&quot;https://weatherpulse.eu/widget/kp.html?lang=ro&quot; width=&quot;320&quot; height=&quot;190&quot; style=&quot;border:0;max-width:100%&quot; title=&quot;Kp — Weather Pulse&quot; loading=&quot;lazy&quot;>&lt;/iframe>&lt;p style=&quot;margin:4px 0 0;font:12px/1.4 sans-serif&quot;>Date: &lt;a href=&quot;https://weatherpulse.eu/ro/furtuni-magnetice/&quot;>WeatherPulse&lt;/a>&lt;/p>&lt;/div>">Română</option>
-              <option value="pl" data-src="/widget/kp.html?lang=pl" data-code="&lt;div style=&quot;max-width:320px&quot;>&lt;iframe src=&quot;https://weatherpulse.eu/widget/kp.html?lang=pl&quot; width=&quot;320&quot; height=&quot;190&quot; style=&quot;border:0;max-width:100%&quot; title=&quot;Kp — Weather Pulse&quot; loading=&quot;lazy&quot;>&lt;/iframe>&lt;p style=&quot;margin:4px 0 0;font:12px/1.4 sans-serif&quot;>Dane: &lt;a href=&quot;https://weatherpulse.eu/pl/burze-magnetyczne/&quot;>WeatherPulse&lt;/a>&lt;/p>&lt;/div>">Polski</option>
-            </select></p>
+            <select id="sky-kp-lang">
+              <option value="bg" data-o="{&quot;src&quot;:&quot;/widget/kp.html&quot;,&quot;title&quot;:&quot;Магнитни бури — Weather Pulse&quot;,&quot;word&quot;:&quot;Данни&quot;,&quot;url&quot;:&quot;/magnitni-buri/&quot;}">Български</option>
+              <option value="en" data-o="{&quot;src&quot;:&quot;/widget/kp.html?lang=en&quot;,&quot;title&quot;:&quot;Kp — Weather Pulse&quot;,&quot;word&quot;:&quot;Data&quot;,&quot;url&quot;:&quot;/en/magnitni-buri/&quot;}">English</option>
+              <option value="de" data-o="{&quot;src&quot;:&quot;/widget/kp.html?lang=de&quot;,&quot;title&quot;:&quot;Kp — Weather Pulse&quot;,&quot;word&quot;:&quot;Daten&quot;,&quot;url&quot;:&quot;/de/magnitni-buri/&quot;}">Deutsch</option>
+              <option value="it" data-o="{&quot;src&quot;:&quot;/widget/kp.html?lang=it&quot;,&quot;title&quot;:&quot;Kp — Weather Pulse&quot;,&quot;word&quot;:&quot;Dati&quot;,&quot;url&quot;:&quot;/it/magnitni-buri/&quot;}">Italiano</option>
+              <option value="es" data-o="{&quot;src&quot;:&quot;/widget/kp.html?lang=es&quot;,&quot;title&quot;:&quot;Kp — Weather Pulse&quot;,&quot;word&quot;:&quot;Datos&quot;,&quot;url&quot;:&quot;/es/magnitni-buri/&quot;}">Español</option>
+              <option value="fr" data-o="{&quot;src&quot;:&quot;/widget/kp.html?lang=fr&quot;,&quot;title&quot;:&quot;Kp — Weather Pulse&quot;,&quot;word&quot;:&quot;Données&quot;,&quot;url&quot;:&quot;/fr/tempetes-magnetiques/&quot;}">Français</option>
+              <option value="nl" data-o="{&quot;src&quot;:&quot;/widget/kp.html?lang=nl&quot;,&quot;title&quot;:&quot;Kp — Weather Pulse&quot;,&quot;word&quot;:&quot;Gegevens&quot;,&quot;url&quot;:&quot;/nl/magnetische-stormen/&quot;}">Nederlands</option>
+              <option value="ro" data-o="{&quot;src&quot;:&quot;/widget/kp.html?lang=ro&quot;,&quot;title&quot;:&quot;Kp — Weather Pulse&quot;,&quot;word&quot;:&quot;Date&quot;,&quot;url&quot;:&quot;/ro/furtuni-magnetice/&quot;}">Română</option>
+              <option value="pl" data-o="{&quot;src&quot;:&quot;/widget/kp.html?lang=pl&quot;,&quot;title&quot;:&quot;Kp — Weather Pulse&quot;,&quot;word&quot;:&quot;Dane&quot;,&quot;url&quot;:&quot;/pl/burze-magnetyczne/&quot;}">Polski</option>
+            </select>
+            <label for="sky-kp-theme">Фон</label>
+            <select id="sky-kp-theme"><option value="dark">Тъмен</option><option value="light">Светъл (за бял сайт)</option></select>
+            <label for="sky-kp-size">Размер</label>
+            <select id="sky-kp-size"><option value="wide">Обикновен (320 px)</option><option value="narrow">Тесен (250 px, за странична колона)</option></select></p>
           <textarea id="sky-kp" rows="6" style="width:100%;font-family:monospace;font-size:12px" readonly>&lt;div style=&quot;max-width:320px&quot;>&lt;iframe src=&quot;https://weatherpulse.eu/widget/kp.html&quot; width=&quot;320&quot; height=&quot;190&quot; style=&quot;border:0;max-width:100%&quot; title=&quot;Магнитни бури — Weather Pulse&quot; loading=&quot;lazy&quot;>&lt;/iframe>&lt;p style=&quot;margin:4px 0 0;font:12px/1.4 sans-serif&quot;>Данни: &lt;a href=&quot;https://weatherpulse.eu/magnitni-buri/&quot;>WeatherPulse&lt;/a>&lt;/p>&lt;/div></textarea>
           <p><button type="button" class="btn" data-copy="sky-kp">Копирай кода</button></p>
         </div>
@@ -434,13 +438,17 @@
       <h3>Луната днес: фаза, пълнолуние, новолуние</h3>
       <p>Изчислява се в браузъра на посетителя, по българско време (на немски – по централноевропейско).</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;align-items:start">
-        <iframe id="sky-luna-preview" src="/widget/moon.html" width="320" height="190" style="border:0;max-width:100%" title="Луната днес — WeatherPulse" loading="lazy"></iframe>
-        <div>
+        <div id="sky-luna-box" style="padding:10px;border-radius:12px"><iframe id="sky-luna-preview" src="/widget/moon.html" width="320" height="190" style="border:0;max-width:100%;display:block;margin:0 auto" title="Луната днес — WeatherPulse" loading="lazy"></iframe></div>
+        <div class="sky-form" data-sky="luna" data-heights="190,225">
           <p><label for="sky-luna-lang">Език</label>
-            <select id="sky-luna-lang" data-sky="luna">
-              <option value="bg" data-src="/widget/moon.html" data-code="&lt;div style=&quot;max-width:320px&quot;>&lt;iframe src=&quot;https://weatherpulse.eu/widget/moon.html&quot; width=&quot;320&quot; height=&quot;190&quot; style=&quot;border:0;max-width:100%&quot; title=&quot;Луната днес — WeatherPulse&quot; loading=&quot;lazy&quot;>&lt;/iframe>&lt;p style=&quot;margin:4px 0 0;font:12px/1.4 sans-serif&quot;>Лунен календар: &lt;a href=&quot;https://weatherpulse.eu/luna/&quot;>WeatherPulse&lt;/a>&lt;/p>&lt;/div>">Български</option>
-              <option value="de" data-src="/widget/moon.html?lang=de" data-code="&lt;div style=&quot;max-width:320px&quot;>&lt;iframe src=&quot;https://weatherpulse.eu/widget/moon.html?lang=de&quot; width=&quot;320&quot; height=&quot;190&quot; style=&quot;border:0;max-width:100%&quot; title=&quot;Der Mond heute — WeatherPulse&quot; loading=&quot;lazy&quot;>&lt;/iframe>&lt;p style=&quot;margin:4px 0 0;font:12px/1.4 sans-serif&quot;>Mondkalender: &lt;a href=&quot;https://weatherpulse.eu/de/luna/&quot;>WeatherPulse&lt;/a>&lt;/p>&lt;/div>">Deutsch</option>
-            </select></p>
+            <select id="sky-luna-lang">
+              <option value="bg" data-o="{&quot;src&quot;:&quot;/widget/moon.html&quot;,&quot;title&quot;:&quot;Луната днес — WeatherPulse&quot;,&quot;word&quot;:&quot;Лунен календар&quot;,&quot;url&quot;:&quot;/luna/&quot;}">Български</option>
+              <option value="de" data-o="{&quot;src&quot;:&quot;/widget/moon.html?lang=de&quot;,&quot;title&quot;:&quot;Der Mond heute — WeatherPulse&quot;,&quot;word&quot;:&quot;Mondkalender&quot;,&quot;url&quot;:&quot;/de/luna/&quot;}">Deutsch</option>
+            </select>
+            <label for="sky-luna-theme">Фон</label>
+            <select id="sky-luna-theme"><option value="dark">Тъмен</option><option value="light">Светъл (за бял сайт)</option></select>
+            <label for="sky-luna-size">Размер</label>
+            <select id="sky-luna-size"><option value="wide">Обикновен (320 px)</option><option value="narrow">Тесен (250 px, за странична колона)</option></select></p>
           <textarea id="sky-luna" rows="6" style="width:100%;font-family:monospace;font-size:12px" readonly>&lt;div style=&quot;max-width:320px&quot;>&lt;iframe src=&quot;https://weatherpulse.eu/widget/moon.html&quot; width=&quot;320&quot; height=&quot;190&quot; style=&quot;border:0;max-width:100%&quot; title=&quot;Луната днес — WeatherPulse&quot; loading=&quot;lazy&quot;>&lt;/iframe>&lt;p style=&quot;margin:4px 0 0;font:12px/1.4 sans-serif&quot;>Лунен календар: &lt;a href=&quot;https://weatherpulse.eu/luna/&quot;>WeatherPulse&lt;/a>&lt;/p>&lt;/div></textarea>
           <p><button type="button" class="btn" data-copy="sky-luna">Копирай кода</button></p>
         </div>
@@ -473,6 +481,12 @@
   return '<div style="max-width:320px">\n  <iframe src="https://weatherpulse.eu' + src.replace(/&/g, '&amp;') + '" width="320" height="230" style="border:0;max-width:100%" title="Weather Pulse" loading="lazy"></iframe>\n'
     + '  <p style="margin:4px 0 0;font:12px/1.4 sans-serif"><a href="https://weatherpulse.eu' + page + '">' + text + '</a></p>\n</div>';
 }
+  function skyEmbed(o) {
+  const src = o.src + (o.light ? (o.src.indexOf('?') < 0 ? '?' : '&') + 'theme=light' : '');
+  return '<div style="max-width:' + o.width + 'px"><iframe src="https://weatherpulse.eu' + src.replace(/&/g, '&amp;') + '" width="' + o.width + '" height="' + o.height
+    + '" style="border:0;max-width:100%" title="' + o.title + '" loading="lazy"></iframe>'
+    + '<p style="margin:4px 0 0;font:12px/1.4 sans-serif">' + o.word + ': <a href="https://weatherpulse.eu' + o.url + '">WeatherPulse</a></p></div>';
+}
   // The embed code of the chosen city (the widget is /widget/weather.html)
   (function () {
     const city = document.getElementById('widgetCity');
@@ -503,12 +517,25 @@
       button.textContent = "Копирано ✓";
     }));
     update();
-    // The sky widgets: the language changes the preview and the code
-    document.querySelectorAll('select[data-sky]').forEach(select => select.addEventListener('change', () => {
-      const option = select.selectedOptions[0];
-      document.getElementById('sky-' + select.dataset.sky).value = option.dataset.code;
-      document.getElementById('sky-' + select.dataset.sky + '-preview').src = option.dataset.src;
-    }));
+    // The sky widgets: language, background and size change the preview and the code
+    document.querySelectorAll('.sky-form').forEach(form => {
+      const key = form.dataset.sky;
+      const heights = form.dataset.heights.split(',').map(Number);
+      const lang = document.getElementById('sky-' + key + '-lang');
+      const theme = document.getElementById('sky-' + key + '-theme');
+      const size = document.getElementById('sky-' + key + '-size');
+      function show() {
+        const narrow = size.value === 'narrow';
+        const o = Object.assign(JSON.parse(lang.selectedOptions[0].dataset.o), { light: theme.value === 'light', width: narrow ? 250 : 320, height: heights[narrow ? 1 : 0] });
+        document.getElementById('sky-' + key).value = skyEmbed(o);
+        const preview = document.getElementById('sky-' + key + '-preview');
+        preview.src = o.src + (o.light ? (o.src.indexOf('?') < 0 ? '?' : '&') + 'theme=light' : '');
+        preview.width = o.width;
+        preview.height = o.height;
+        document.getElementById('sky-' + key + '-box').style.background = o.light ? '#ffffff' : '';
+      }
+      [lang, theme, size].forEach(select => select.addEventListener('change', show));
+    });
   })();
 </script>
 </body>
