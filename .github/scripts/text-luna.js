@@ -1,5 +1,11 @@
 // Texts of the Moon calendar pages (build-luna.js) in the seven languages.
 // `when(date, time)` is "3 July at 14:05"; `clock(time)` is the time inside a table cell.
+// Greek month names in the genitive ("Δεκέμβριος" -> "Δεκεμβρίου", Greek writes "πανσέληνος Δεκεμβρίου 2026");
+// Intl already gives the genitive in some engines, then the name is kept
+const EL_GEN = { 'Ιανουάριος': 'Ιανουαρίου', 'Φεβρουάριος': 'Φεβρουαρίου', 'Μάρτιος': 'Μαρτίου', 'Απρίλιος': 'Απριλίου', 'Μάιος': 'Μαΐου', 'Ιούνιος': 'Ιουνίου',
+  'Ιούλιος': 'Ιουλίου', 'Αύγουστος': 'Αυγούστου', 'Σεπτέμβριος': 'Σεπτεμβρίου', 'Οκτώβριος': 'Οκτωβρίου', 'Νοέμβριος': 'Νοεμβρίου', 'Δεκέμβριος': 'Δεκεμβρίου' };
+const elGen = month => EL_GEN[month] || month;
+
 const LUNA = {
   bg: {
     cal: 'Лунен календар', today: 'Луната днес', thisMonth: 'Този месец', wholeYear: y => `Цялата ${y} г.`, joiner: ' и ',
@@ -339,8 +345,84 @@ const LUNA = {
       'Ciclul complet de la o lună nouă la următoarea (luna sinodică) durează în medie 29 de zile, 12 ore și 44 de minute. După luna nouă, Luna crește: o seceră subțire seara, spre vest, primul pătrar după aproximativ o săptămână și luna plină după aproximativ două. Apoi descrește, prin ultimul pătrar, până la următoarea lună nouă. Din emisfera nordică, Luna în creștere este luminată în dreapta, iar cea în descreștere în stânga.',
       'Se schimbă și distanța până la Lună, pentru că orbita ei este o elipsă: de la aproximativ 356.000 km la perigeu până la aproximativ 406.000 km la apogeu. Când luna plină cade aproape de perigeu, Luna pare puțin mai mare și mai strălucitoare – se vorbește atunci despre o „superlună”.'
     ]
+  },
+  // Czech and Greek (17 Dec 2026, owner): the Moon calendar only, in Prague and Athens time; not checked by native speakers
+  cs: {
+    cal: 'Lunární kalendář', today: 'Měsíc dnes', thisMonth: 'Tento měsíc', wholeYear: y => `Celý rok ${y}`, joiner: ' a ',
+    when: (d, t) => `${d} v ${t}`, clock: t => t, on: d => d,
+    lit: 'osvětleno', waxing: 'Měsíc dorůstá', waning: 'Měsíc couvá', nextFull: 'Příští úplněk', nextNew: 'Příští nov',
+    monthTitle: (n, y, full, when, fresh) => (full ? `Úplněk ${n} ${y} – ${when || 'datum a čas'}${fresh ? `, nov ${fresh}` : ''}` : `Lunární kalendář ${n} ${y} – fáze Měsíce`),
+    superTitle: (n, y, when, fresh) => `Úplněk ${n} ${y} – superúplněk ${when}${fresh ? `, nov ${fresh}` : ''}`,
+    superDescription: (d, t) => `Superúplněk ${d} v ${t}. `,
+    monthH1: (n, y) => `Lunární kalendář – ${n} ${y}`,
+    monthIntro: c => `${c.name.charAt(0).toUpperCase() + c.name.slice(1)} ${c.year}: ${c.full ? `úplněk je ${c.full}${c.blue ? ' („modrý měsíc“ – druhý úplněk v kalendářním měsíci)' : ''}` : 'tento měsíc není úplněk'}, ${c.fresh ? `nov ${c.fresh}` : 'není nov'}. Všechny časy jsou uvedeny v českém čase. Tabulka níže ukazuje fázi Měsíce a jeho osvětlenou část pro každý den.`,
+    monthDescription: c => `Lunární kalendář – ${c.name} ${c.year}: ${c.full ? `úplněk ${c.fullDates}` : 'bez úplňku'}, ${c.fresh ? `nov ${c.freshDates}` : 'bez novu'}. Fáze Měsíce a osvětlení pro každý den, v českém čase.`,
+    phasesH: (n, y) => `Fáze Měsíce – ${n} ${y}`,
+    phasesHead: ['Fáze', 'Datum', 'Den', 'Čas'],
+    daysH: (n, y) => `Fáze Měsíce den po dni – ${n} ${y}`,
+    daysHead: ['Datum', 'Den', 'Fáze', 'Osvětlení'],
+    daysNote: 'Osvětlení je uvedeno pro 12:00 českého času. Vypočteno algoritmem Jeana Meeuse („Astronomical Algorithms“); časy fází byly ověřeny s daty Námořní observatoře USA (USNO).',
+    otherMonths: y => `Další měsíce ${y}`,
+    more: 'Další na Weather Pulse', weather: 'Počasí v Bulharsku', storms: 'Magnetické bouře dnes', skyLink: 'Obloha: meteory, zatmění, superúplňky', holidays: 'Svátky',
+    yearTitle: y => `Lunární kalendář ${y} – úplňky a novy`,
+    yearDescription: (y, n) => `Lunární kalendář ${y}: data všech úplňků (${n}), novů a čtvrtí po měsících, v českém čase.`,
+    yearH1: y => `Lunární kalendář ${y}: úplňky a novy`,
+    yearIntro: c => `V roce ${c.year} je ${c.n} úplňků${c.blue ? `, přičemž úplněk ${c.blue} je „modrý měsíc“` : ''}. První úplněk je ${c.first}, poslední ${c.last}. Vyberte měsíc pro fáze den po dni. Časy jsou v českém čase.`,
+    yearH2: y => `Fáze Měsíce ${y} po měsících`,
+    month: 'Měsíc',
+    yearNote: 'Vypočteno algoritmem Jeana Meeuse; ověřeno s daty USNO.',
+    hubTitle: 'Lunární kalendář – fáze Měsíce dnes',
+    hubDescription: years => `Fáze Měsíce dnes, osvětlená část a datum příštího úplňku a novu. Lunární kalendář po měsících na ${years}, v českém čase.`,
+    hubH1: 'Lunární kalendář: fáze Měsíce dnes',
+    hubIntro: 'Jaká je dnes fáze Měsíce, jaká část je osvětlená a kdy bude příští úplněk. Měsíční kalendáře ukazují fázi pro každý den; všechna data jsou vypočtená, bez horoskopů a astrologie.',
+    hubYearH: y => `Lunární kalendář ${y} po měsících`,
+    sky: {"h":"Obloha","intro":"Nadcházející úkazy na obloze: meteorické roje, zatmění a superúplňky.","btn":"Vše o obloze →","meteor":"Meteorický roj","eclipse":"Zatmění","supermoon":"Superúplněk","peak":"maximum","km":"km"},
+    aboutH: 'Jak vznikají fáze Měsíce',
+    about: [
+      'Měsíc sám nesvítí: vidíme tu jeho část, kterou osvětluje Slunce. Jak Měsíc obíhá Zemi, mění se úhel mezi Sluncem, Zemí a Měsícem, a ze Země je vidět jiná část jeho osvětlené poloviny. To jsou fáze Měsíce.',
+      'Celý cyklus od novu k novu (synodický měsíc) trvá v průměru 29 dní, 12 hodin a 44 minut. Po novu Měsíc dorůstá: úzký srpek večer na západě, asi po týdnu první čtvrť a asi po dvou týdnech úplněk. Potom couvá přes poslední čtvrť až k dalšímu novu. Ze severní polokoule je dorůstající Měsíc osvětlen vpravo, couvající vlevo.',
+      'Mění se i vzdálenost Měsíce, protože jeho dráha je elipsa: od asi 356 000 km v perigeu po asi 406 000 km v apogeu. Když úplněk připadne blízko perigea, Měsíc vypadá o něco větší a jasnější – mluví se pak o „superúplňku“.'
+    ]
+  },
+  el: {
+    cal: 'Σεληνιακό ημερολόγιο', today: 'Η Σελήνη σήμερα', thisMonth: 'Αυτός ο μήνας', wholeYear: y => `Όλο το ${y}`, joiner: ' και ',
+    when: (d, t) => `${d} στις ${t}`, clock: t => t, on: d => `στις ${d}`,
+    lit: 'φωτισμένη', waxing: 'Η Σελήνη αυξάνεται', waning: 'Η Σελήνη μειώνεται', nextFull: 'Επόμενη πανσέληνος', nextNew: 'Επόμενη νέα σελήνη',
+    // Greek writes the month in the genitive ("πανσέληνος Δεκεμβρίου 2026"; elGen above)
+    monthTitle: (n, y, full, when, fresh) => (full ? `Πανσέληνος ${elGen(n)} ${y} – ${when || 'ημερομηνία και ώρα'}${fresh ? `, νέα σελήνη ${fresh}` : ''}` : `Σεληνιακό ημερολόγιο ${elGen(n)} ${y} – φάσεις της Σελήνης`),
+    superTitle: (n, y, when, fresh) => `Πανσέληνος ${elGen(n)} ${y} – υπερπανσέληνος ${when}${fresh ? `, νέα σελήνη ${fresh}` : ''}`,
+    superDescription: (d, t) => `Υπερπανσέληνος ${d} στις ${t}. `,
+    monthH1: (n, y) => `Σεληνιακό ημερολόγιο ${elGen(n)} ${y}`,
+    monthIntro: c => `${elGen(c.name)} ${c.year}: ${c.full ? `η πανσέληνος είναι ${c.full}${c.blue ? ' («μπλε φεγγάρι» – η δεύτερη πανσέληνος του ημερολογιακού μήνα)' : ''}` : 'δεν υπάρχει πανσέληνος'}, ${c.fresh ? `η νέα σελήνη ${c.fresh}` : 'δεν υπάρχει νέα σελήνη'}. Όλες οι ώρες είναι ώρα Ελλάδας. Ο πίνακας παρακάτω δείχνει τη φάση της Σελήνης και το φωτισμένο της μέρος για κάθε μέρα.`,
+    monthDescription: c => `Σεληνιακό ημερολόγιο ${elGen(c.name)} ${c.year}: ${c.full ? `πανσέληνος ${c.fullDates}` : 'χωρίς πανσέληνο'}, ${c.fresh ? `νέα σελήνη ${c.freshDates}` : 'χωρίς νέα σελήνη'}. Φάση και φωτισμός της Σελήνης για κάθε μέρα, σε ώρα Ελλάδας.`,
+    phasesH: (n, y) => `Φάσεις της Σελήνης – ${elGen(n)} ${y}`,
+    phasesHead: ['Φάση', 'Ημερομηνία', 'Ημέρα', 'Ώρα'],
+    daysH: (n, y) => `Η φάση της Σελήνης ανά ημέρα – ${elGen(n)} ${y}`,
+    daysHead: ['Ημερομηνία', 'Ημέρα', 'Φάση', 'Φωτισμός'],
+    daysNote: 'Ο φωτισμός αφορά τις 12:00 ώρα Ελλάδας. Υπολογίστηκε με τον αλγόριθμο του Jean Meeus («Astronomical Algorithms»)· οι ώρες των φάσεων ελέγχθηκαν με δεδομένα του Ναυτικού Αστεροσκοπείου των ΗΠΑ (USNO).',
+    otherMonths: y => `Άλλοι μήνες του ${y}`,
+    more: 'Περισσότερα στο Weather Pulse', weather: 'Ο καιρός στη Βουλγαρία', storms: 'Μαγνητικές καταιγίδες σήμερα', skyLink: 'Ο ουρανός: μετέωρα, εκλείψεις, υπερπανσέληνοι', holidays: 'Αργίες',
+    yearTitle: y => `Σεληνιακό ημερολόγιο ${y} – πανσέληνοι και νέες σελήνες`,
+    yearDescription: (y, n) => `Σεληνιακό ημερολόγιο ${y}: οι ημερομηνίες όλων των πανσελήνων (${n}), των νέων σελήνων και των τετάρτων ανά μήνα, σε ώρα Ελλάδας.`,
+    yearH1: y => `Σεληνιακό ημερολόγιο ${y}: πανσέληνοι και νέες σελήνες`,
+    yearIntro: c => `Το ${c.year} υπάρχουν ${c.n} πανσέληνοι${c.blue ? `, και η πανσέληνος της ${c.blue} είναι «μπλε φεγγάρι»` : ''}. Η πρώτη πανσέληνος είναι στις ${c.first} και η τελευταία στις ${c.last}. Επιλέξτε μήνα για τις φάσεις ανά ημέρα. Οι ώρες είναι ώρα Ελλάδας.`,
+    yearH2: y => `Φάσεις της Σελήνης ${y} ανά μήνα`,
+    month: 'Μήνας',
+    yearNote: 'Υπολογίστηκε με τον αλγόριθμο του Jean Meeus· ελέγχθηκε με δεδομένα του USNO.',
+    hubTitle: 'Σεληνιακό ημερολόγιο – η φάση της Σελήνης σήμερα',
+    hubDescription: years => `Η φάση της Σελήνης σήμερα, το φωτισμένο μέρος και πότε είναι η επόμενη πανσέληνος και νέα σελήνη. Σεληνιακό ημερολόγιο ανά μήνα για ${years}, σε ώρα Ελλάδας.`,
+    hubH1: 'Σεληνιακό ημερολόγιο: η φάση της Σελήνης σήμερα',
+    hubIntro: 'Ποια είναι η φάση της Σελήνης σήμερα, πόσο φωτισμένη είναι και πότε είναι η επόμενη πανσέληνος. Τα μηνιαία ημερολόγια δείχνουν τη φάση για κάθε μέρα· όλα τα στοιχεία είναι υπολογισμένα, χωρίς ωροσκόπια και αστρολογία.',
+    hubYearH: y => `Σεληνιακό ημερολόγιο ${y} ανά μήνα`,
+    sky: {"h":"Ο ουρανός","intro":"Επόμενα φαινόμενα στον ουρανό: βροχές μετεώρων, εκλείψεις και υπερπανσέληνοι.","btn":"Όλα για τον ουρανό →","meteor":"Βροχή μετεώρων","eclipse":"Έκλειψη","supermoon":"Υπερπανσέληνος","peak":"μέγιστο","km":"χλμ."},
+    aboutH: 'Πώς αλλάζουν οι φάσεις της Σελήνης',
+    about: [
+      'Η Σελήνη δεν έχει δικό της φως: βλέπουμε το μέρος της που φωτίζει ο Ήλιος. Καθώς η Σελήνη περιφέρεται γύρω από τη Γη, αλλάζει η γωνία ανάμεσα σε Ήλιο, Γη και Σελήνη, και από τη Γη φαίνεται διαφορετικό κομμάτι του φωτισμένου της μισού. Αυτές είναι οι φάσεις της Σελήνης.',
+      'Ο πλήρης κύκλος από νέα σελήνη σε νέα σελήνη (συνοδικός μήνας) διαρκεί κατά μέσο όρο 29 ημέρες, 12 ώρες και 44 λεπτά. Μετά τη νέα σελήνη η Σελήνη αυξάνεται: ένα λεπτό δρεπάνι το βράδυ στη δύση, το πρώτο τέταρτο μετά από περίπου μία εβδομάδα και η πανσέληνος μετά από περίπου δύο. Έπειτα μειώνεται, περνώντας από το τελευταίο τέταρτο, ως την επόμενη νέα σελήνη. Από το βόρειο ημισφαίριο η αύξουσα Σελήνη φωτίζεται δεξιά και η φθίνουσα αριστερά.',
+      'Αλλάζει και η απόσταση της Σελήνης, γιατί η τροχιά της είναι έλλειψη: από περίπου 356.000 χλμ. στο περίγειο ως περίπου 406.000 χλμ. στο απόγειο. Όταν η πανσέληνος συμπίπτει με το περίγειο, η Σελήνη φαίνεται λίγο μεγαλύτερη και φωτεινότερη – τη λέμε τότε «υπερπανσέληνο».'
+    ]
   }
 
 };
 
-module.exports = { LUNA };
+module.exports = { LUNA, elGen };

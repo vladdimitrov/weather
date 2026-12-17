@@ -15,7 +15,9 @@
     { value: 'fr', label: 'Français' },
     { value: 'nl', label: 'Nederlands' },
     { value: 'ro', label: 'Română' },
-    { value: 'pl', label: 'Polski' }
+    { value: 'pl', label: 'Polski' },
+    { value: 'cs', label: 'Čeština' },
+    { value: 'el', label: 'Ελληνικά' }
   ];
 
   const labelTranslations = {
@@ -27,6 +29,8 @@
     fr: 'Langue :',
     ro: 'Limba:',
     pl: 'Język:',
+    cs: 'Jazyk:',
+    el: 'Γλώσσα:',
     nl: 'Taal:'
   };
 
@@ -104,6 +108,9 @@
       if (!target && selectedLanguage === 'ro') target = '/ro/';
       // Polish exists for the magnetic storms only (16 Dec 2026): any other page leads to the Polish storm page
       if (!target && selectedLanguage === 'pl') target = '/pl/burze-magnetyczne/';
+      // Czech and Greek exist for the Moon calendar only (17 Dec 2026)
+      if (!target && selectedLanguage === 'cs') target = '/cs/mesic/';
+      if (!target && selectedLanguage === 'el') target = '/el/selini/';
       if (target && selectedLanguage !== document.documentElement.dataset.pageLang) {
         location.href = target + location.search + location.hash;
         return;

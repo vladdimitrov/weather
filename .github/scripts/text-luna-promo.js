@@ -347,6 +347,83 @@ module.exports = {
       share: { btn: '📤 Distribuie', copied: '✓ Link copiat' },
       cal: 'Calendar lunar',
       ics: { name: 'Fazele Lunii', super: 'superlună', blue: 'lună albastră' }
+    },
+    // Czech and Greek (17 Dec 2026): Prague and Athens time
+    cs: {
+      listFull: {
+        title: y => `Úplněk ${y} – data a časy`,
+        h1: y => `Úplňky v roce ${y}`,
+        description: (y, n, first) => `Všechny úplňky v roce ${y}: ${n} dat s přesným časem v českém čase, superúplňky a modrý měsíc. První je ${first}.`,
+        intro: c => `V roce ${c.year} je ${c.n} úplňků. První je ${c.first}, poslední ${c.last}.${c.blue ? ` Úplněk ${c.blue} je „modrý měsíc“.` : ''}${c.super ? ` Superúplňky: ${c.super}.` : ''} Časy jsou v českém čase.`,
+        sub: 'Úplněk'
+      },
+      listNew: {
+        title: y => `Nov ${y} – data a časy`,
+        h1: y => `Novy v roce ${y}`,
+        description: (y, n, first) => `Všechny novy v roce ${y}: ${n} dat s přesným časem v českém čase. První je ${first}.`,
+        intro: c => `V roce ${c.year} je ${c.n} novů. První je ${c.first}, poslední ${c.last}. Nov je nejtmavší noc měsíce a nejlepší pro pozorování hvězd a mlhovin. Časy jsou v českém čase.`,
+        sub: 'Nov'
+      },
+      cols: { n: 'Č.', date: 'Datum', day: 'Den', time: 'Čas', distance: 'Vzdálenost', note: 'Poznámka' },
+      superMoon: 'superúplněk', blueMoon: 'modrý měsíc', km: 'km',
+      otherKind: { full: 'Novy', new: 'Úplňky' },
+      listNote: 'Vzdálenost je od středu Země ke středu Měsíce v okamžiku fáze. Vypočteno algoritmem Jeana Meeuse; časy jsou ověřeny s daty USNO.',
+      faqH: 'Časté otázky o Měsíci',
+      faq: c => [
+        ['Kdy je příští úplněk a nov?', `Příští úplněk je ${c.full}, příští nov ${c.fresh} (český čas).`],
+        ['Jak dlouho trvá lunární cyklus?', 'Od novu k novu uplyne v průměru 29 dní, 12 hodin a 44 minut. To je synodický měsíc. Doba mezi dvěma novy může být o několik hodin kratší nebo delší, protože dráha Měsíce je elipsa.'],
+        ['Proč má Měsíc fáze?', 'Měsíc sám nesvítí, odráží sluneční světlo. Jak obíhá Zemi, vidíme z ní jinou část jeho osvětlené poloviny: od úzkého srpku přes první čtvrť a úplněk k poslední čtvrti a znovu k novu.'],
+        ['Co je superúplněk?', 'Superúplněk je úplněk blízko perigea, bodu dráhy Měsíce nejblíže Zemi (asi 356 000 km oproti 406 000 km v apogeu). Vypadá až o 14 % větší a o 30 % jasnější než nejvzdálenější úplněk.'],
+        ['Co je modrý měsíc?', `Modrý měsíc je druhý úplněk v jednom kalendářním měsíci. Modrou barvu nemá. ${c.blue ? `Příští je ${c.blue}.` : 'V těchto dvou letech modrý měsíc není.'}`]
+      ],
+      subscribe: {
+        h: 'Lunární kalendář ve vašem kalendáři',
+        text: years => `Přihlaste se k odběru a všechny fáze Měsíce na ${years} se objeví ve vašem kalendáři Google, Apple nebo Outlook, v přesném čase vašeho časového pásma. Kalendář se každý rok prodlužuje.`,
+        btn: '📅 Odebírat',
+        download: 'Stáhnout .ics',
+        how: 'Kalendář Google: „Další kalendáře“ → „Z adresy URL“ a vložte adresu:'
+      },
+      share: { btn: '📤 Sdílet', copied: '✓ Odkaz zkopírován' },
+      cal: 'Lunární kalendář',
+      ics: { name: 'Fáze Měsíce', super: 'superúplněk', blue: 'modrý měsíc' }
+    },
+    el: {
+      listFull: {
+        title: y => `Πανσέληνος ${y} – ημερομηνίες και ώρες`,
+        h1: y => `Οι πανσέληνοι του ${y}`,
+        description: (y, n, first) => `Όλες οι πανσέληνοι του ${y}: ${n} ημερομηνίες με την ακριβή ώρα Ελλάδας, οι υπερπανσέληνοι και το μπλε φεγγάρι. Η πρώτη είναι στις ${first}.`,
+        intro: c => `Το ${c.year} υπάρχουν ${c.n} πανσέληνοι. Η πρώτη είναι στις ${c.first} και η τελευταία στις ${c.last}.${c.blue ? ` Η πανσέληνος της ${c.blue} είναι «μπλε φεγγάρι».` : ''}${c.super ? ` Υπερπανσέληνοι: ${c.super}.` : ''} Οι ώρες είναι ώρα Ελλάδας.`,
+        sub: 'Πανσέληνος'
+      },
+      listNew: {
+        title: y => `Νέα σελήνη ${y} – ημερομηνίες και ώρες`,
+        h1: y => `Οι νέες σελήνες του ${y}`,
+        description: (y, n, first) => `Όλες οι νέες σελήνες του ${y}: ${n} ημερομηνίες με την ακριβή ώρα Ελλάδας. Η πρώτη είναι στις ${first}.`,
+        intro: c => `Το ${c.year} υπάρχουν ${c.n} νέες σελήνες. Η πρώτη είναι στις ${c.first} και η τελευταία στις ${c.last}. Η νέα σελήνη είναι η πιο σκοτεινή νύχτα του μήνα και η καλύτερη για παρατήρηση αστεριών και νεφελωμάτων. Οι ώρες είναι ώρα Ελλάδας.`,
+        sub: 'Νέα σελήνη'
+      },
+      cols: { n: 'Α/Α', date: 'Ημερομηνία', day: 'Ημέρα', time: 'Ώρα', distance: 'Απόσταση', note: 'Σημείωση' },
+      superMoon: 'υπερπανσέληνος', blueMoon: 'μπλε φεγγάρι', km: 'χλμ.',
+      otherKind: { full: 'Νέες σελήνες', new: 'Πανσέληνοι' },
+      listNote: 'Η απόσταση μετριέται από το κέντρο της Γης ως το κέντρο της Σελήνης τη στιγμή της φάσης. Υπολογίστηκε με τον αλγόριθμο του Jean Meeus· οι ώρες ελέγχθηκαν με δεδομένα του USNO.',
+      faqH: 'Συχνές ερωτήσεις για τη Σελήνη',
+      faq: c => [
+        ['Πότε είναι η επόμενη πανσέληνος και η επόμενη νέα σελήνη;', `Η επόμενη πανσέληνος είναι στις ${c.full} και η επόμενη νέα σελήνη στις ${c.fresh} (ώρα Ελλάδας).`],
+        ['Πόσο διαρκεί ο σεληνιακός κύκλος;', 'Από νέα σελήνη σε νέα σελήνη περνούν κατά μέσο όρο 29 ημέρες, 12 ώρες και 44 λεπτά. Αυτός είναι ο συνοδικός μήνας. Το διάστημα ανάμεσα σε δύο νέες σελήνες μπορεί να είναι λίγες ώρες μικρότερο ή μεγαλύτερο, γιατί η τροχιά της Σελήνης είναι έλλειψη.'],
+        ['Γιατί η Σελήνη έχει φάσεις;', 'Η Σελήνη δεν λάμπει μόνη της, ανακλά το φως του Ήλιου. Καθώς περιφέρεται γύρω από τη Γη, βλέπουμε διαφορετικό κομμάτι του φωτισμένου της μισού: από ένα λεπτό δρεπάνι, στο πρώτο τέταρτο και την πανσέληνο, ως το τελευταίο τέταρτο και ξανά στη νέα σελήνη.'],
+        ['Τι είναι η υπερπανσέληνος;', 'Υπερπανσέληνος είναι μια πανσέληνος κοντά στο περίγειο, το σημείο της τροχιάς της Σελήνης που είναι πιο κοντά στη Γη (περίπου 356.000 χλμ., έναντι 406.000 χλμ. στο απόγειο). Φαίνεται έως περίπου 14% μεγαλύτερη και 30% φωτεινότερη από την πιο μακρινή πανσέληνο.'],
+        ['Τι είναι το μπλε φεγγάρι;', `Μπλε φεγγάρι λέγεται η δεύτερη πανσέληνος μέσα σε έναν ημερολογιακό μήνα. Δεν έχει μπλε χρώμα. ${c.blue ? `Το επόμενο είναι στις ${c.blue}.` : 'Σε αυτά τα δύο χρόνια δεν υπάρχει μπλε φεγγάρι.'}`]
+      ],
+      subscribe: {
+        h: 'Το σεληνιακό ημερολόγιο στο ημερολόγιό σας',
+        text: years => `Εγγραφείτε και όλες οι φάσεις της Σελήνης για ${years} θα εμφανιστούν στο ημερολόγιο Google, Apple ή Outlook, στην ακριβή ώρα της ζώνης ώρας σας. Το ημερολόγιο επεκτείνεται κάθε χρόνο.`,
+        btn: '📅 Εγγραφή',
+        download: 'Λήψη .ics',
+        how: 'Google Calendar: «Άλλα ημερολόγια» → «Από URL» και επικολλήστε τη διεύθυνση:'
+      },
+      share: { btn: '📤 Κοινοποίηση', copied: '✓ Ο σύνδεσμος αντιγράφηκε' },
+      cal: 'Σεληνιακό ημερολόγιο',
+      ics: { name: 'Φάσεις της Σελήνης', super: 'υπερπανσέληνος', blue: 'μπλε φεγγάρι' }
     }
 
   }

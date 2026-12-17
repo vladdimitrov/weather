@@ -150,6 +150,12 @@ module.exports = {
     },
     ro: {
       watch: c => `Luna plină răsare cam odată cu apusul Soarelui: în seara aceasta la ${c.rise}, deasupra orizontului de est, în timp ce Soarele apune la ${c.sunset}. Arată cel mai frumos jos, deasupra orizontului, așa că alegeți un loc deschis, cu vedere spre est. Apune a doua zi dimineață la ${c.set}. Orele sunt pentru București; în alte orașe diferă cu câteva minute.`
+    },
+    cs: {
+      watch: c => `Úplněk vychází zhruba při západu Slunce: dnes večer v ${c.rise} nad východním obzorem, zatímco Slunce zapadá v ${c.sunset}. Nejkrásnější je nízko nad obzorem, nejlépe z otevřeného místa s výhledem na východ. Zapadá druhý den ráno v ${c.set}. Časy platí pro Prahu; v jiných městech se liší o několik minut.`
+    },
+    el: {
+      watch: c => `Η πανσέληνος ανατέλλει περίπου με τη δύση του Ήλιου: απόψε στις ${c.rise} πάνω από τον ανατολικό ορίζοντα, ενώ ο Ήλιος δύει στις ${c.sunset}. Φαίνεται πιο όμορφη χαμηλά στον ορίζοντα, γι’ αυτό διαλέξτε ένα ανοιχτό σημείο με θέα προς την ανατολή. Δύει το επόμενο πρωί στις ${c.set}. Οι ώρες αφορούν την Αθήνα· σε άλλες πόλεις διαφέρουν κατά λίγα λεπτά.`
     }
   }
 };
