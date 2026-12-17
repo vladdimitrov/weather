@@ -104,7 +104,7 @@ function common(html, lang, url, { title, ogTitle, description, source, pending 
   // Links to pages that exist in this language (Romanian: its own pages, else the English page)
   html = html.replace(/href="(\/[^"?#]*\/|\/)([?#][^"]*)?"/g, (m, page, rest = '') => {
     if (lang === 'ro') {
-      if (I18N.RO_URLS.includes(page)) return `href="${I18N.localUrl('ro', page)}${rest}"`;
+      if (I18N.hasRo(page)) return `href="${I18N.localUrl('ro', page)}${rest}"`;
       return OWN.includes(page) || fs.existsSync(path.join(ROOT, 'en', page, 'index.html')) ? `href="/en${page}${rest}"` : m;
     }
     // Polish: the storm pages (i18n.js, hasPl), else the English page

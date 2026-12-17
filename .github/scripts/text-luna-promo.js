@@ -270,6 +270,83 @@ module.exports = {
       share: { btn: '📤 Delen', copied: '✓ Link gekopieerd' },
       cal: 'Maankalender',
       ics: { name: 'Maanfasen', super: 'supermaan', blue: 'blauwe maan' }
+    },
+    // Polish and Romanian (17 Dec 2026): Warsaw and Bucharest time
+    pl: {
+      listFull: {
+        title: y => `Pełnia ${y} – daty i godziny`,
+        h1: y => `Pełnie w ${y} roku`,
+        description: (y, n, first) => `Wszystkie pełnie w ${y} roku: ${n} dat z dokładną godziną w czasie polskim, superksiężyce i niebieski księżyc. Pierwsza jest ${first}.`,
+        intro: c => `W ${c.year} roku jest ${c.n} pełni. Pierwsza jest ${c.first}, ostatnia ${c.last}.${c.blue ? ` Pełnia ${c.blue} to „niebieski księżyc”.` : ''}${c.super ? ` Superksiężyce: ${c.super}.` : ''} Godziny podano w czasie polskim.`,
+        sub: 'Pełnia'
+      },
+      listNew: {
+        title: y => `Nów ${y} – daty i godziny`,
+        h1: y => `Nowie w ${y} roku`,
+        description: (y, n, first) => `Wszystkie nowie w ${y} roku: ${n} dat z dokładną godziną w czasie polskim. Pierwszy jest ${first}.`,
+        intro: c => `W ${c.year} roku jest ${c.n} nowiów. Pierwszy jest ${c.first}, ostatni ${c.last}. Nów to najciemniejsza noc miesiąca, najlepsza do obserwacji gwiazd i mgławic. Godziny podano w czasie polskim.`,
+        sub: 'Nów'
+      },
+      cols: { n: 'Nr', date: 'Data', day: 'Dzień', time: 'Godzina', distance: 'Odległość', note: 'Uwagi' },
+      superMoon: 'superksiężyc', blueMoon: 'niebieski księżyc', km: 'km',
+      otherKind: { full: 'Nowie', new: 'Pełnie' },
+      listNote: 'Odległość liczona jest od środka Ziemi do środka Księżyca w chwili fazy. Obliczono algorytmem Jeana Meeusa; godziny sprawdzono z danymi USNO.',
+      faqH: 'Najczęstsze pytania o Księżyc',
+      faq: c => [
+        ['Kiedy jest następna pełnia i nów?', `Następna pełnia jest ${c.full}, a następny nów ${c.fresh} (czas polski).`],
+        ['Ile trwa cykl księżycowy?', 'Od nowiu do nowiu mija średnio 29 dni, 12 godzin i 44 minuty. To tak zwany miesiąc synodyczny. Odstęp między dwoma nowiami może być o kilka godzin krótszy lub dłuższy, bo orbita Księżyca jest elipsą.'],
+        ['Dlaczego Księżyc ma fazy?', 'Księżyc nie świeci sam, tylko odbija światło Słońca. Gdy okrąża Ziemię, widzimy z niej inną część jego oświetlonej połowy: od wąskiego sierpa przez pierwszą kwadrę i pełnię do ostatniej kwadry i znów do nowiu.'],
+        ['Co to jest superksiężyc?', 'Superksiężyc to pełnia, która wypada blisko perygeum, czyli najbliższego Ziemi punktu orbity Księżyca (około 356 000 km wobec 406 000 km w apogeum). Wydaje się do około 14% większy i 30% jaśniejszy niż najdalsza pełnia.'],
+        ['Co to jest niebieski księżyc?', `Niebieski księżyc to druga pełnia w jednym miesiącu kalendarzowym. Nie ma niebieskiego koloru. ${c.blue ? `Następny jest ${c.blue}.` : 'W tych dwóch latach nie ma niebieskiego księżyca.'}`]
+      ],
+      subscribe: {
+        h: 'Kalendarz księżycowy w Twoim kalendarzu',
+        text: years => `Zasubskrybuj, a wszystkie fazy Księżyca na ${years} pojawią się w Twoim kalendarzu Google, Apple lub Outlook, o dokładnej godzinie w Twojej strefie czasowej. Kalendarz jest co roku przedłużany.`,
+        btn: '📅 Subskrybuj',
+        download: 'Pobierz .ics',
+        how: 'Kalendarz Google: „Inne kalendarze” → „Z adresu URL” i wklej adres:'
+      },
+      share: { btn: '📤 Udostępnij', copied: '✓ Link skopiowany' },
+      cal: 'Kalendarz księżycowy',
+      ics: { name: 'Fazy Księżyca', super: 'superksiężyc', blue: 'niebieski księżyc' }
+    },
+    ro: {
+      listFull: {
+        title: y => `Lună plină ${y} – date și ore`,
+        h1: y => `Lunile pline din ${y}`,
+        description: (y, n, first) => `Toate lunile pline din ${y}: ${n} date cu ora exactă, în ora României, superlunile și luna albastră. Prima este pe ${first}.`,
+        intro: c => `În ${c.year} sunt ${c.n} luni pline. Prima este pe ${c.first}, ultima pe ${c.last}.${c.blue ? ` Luna plină din ${c.blue} este o „lună albastră”.` : ''}${c.super ? ` Superluni: ${c.super}.` : ''} Orele sunt în ora României.`,
+        sub: 'Lună plină'
+      },
+      listNew: {
+        title: y => `Lună nouă ${y} – date și ore`,
+        h1: y => `Lunile noi din ${y}`,
+        description: (y, n, first) => `Toate lunile noi din ${y}: ${n} date cu ora exactă, în ora României. Prima este pe ${first}.`,
+        intro: c => `În ${c.year} sunt ${c.n} luni noi. Prima este pe ${c.first}, ultima pe ${c.last}. Luna nouă este cea mai întunecată noapte a lunii și cea mai bună pentru observarea stelelor și a nebuloaselor. Orele sunt în ora României.`,
+        sub: 'Lună nouă'
+      },
+      cols: { n: 'Nr.', date: 'Data', day: 'Ziua', time: 'Ora', distance: 'Distanța', note: 'Observații' },
+      superMoon: 'superlună', blueMoon: 'lună albastră', km: 'km',
+      otherKind: { full: 'Luni noi', new: 'Luni pline' },
+      listNote: 'Distanța este de la centrul Pământului la centrul Lunii în momentul fazei. Calculat cu algoritmul lui Jean Meeus; orele sunt verificate cu datele USNO.',
+      faqH: 'Întrebări frecvente despre Lună',
+      faq: c => [
+        ['Când este următoarea lună plină și lună nouă?', `Următoarea lună plină este pe ${c.full}, iar următoarea lună nouă pe ${c.fresh} (ora României).`],
+        ['Cât durează ciclul lunar?', 'De la o lună nouă la următoarea trec în medie 29 de zile, 12 ore și 44 de minute. Aceasta este luna sinodică. Intervalul dintre două luni noi poate fi cu câteva ore mai scurt sau mai lung, pentru că orbita Lunii este o elipsă.'],
+        ['De ce are Luna faze?', 'Luna nu strălucește singură, ci reflectă lumina Soarelui. Pe măsură ce se rotește în jurul Pământului, de aici se vede o altă parte din jumătatea ei luminată: de la o seceră subțire, prin primul pătrar și luna plină, până la ultimul pătrar și din nou la luna nouă.'],
+        ['Ce este o superlună?', 'O superlună este o lună plină care cade aproape de perigeu, punctul orbitei Lunii cel mai apropiat de Pământ (circa 356.000 km, față de 406.000 km la apogeu). Pare cu până la circa 14% mai mare și cu 30% mai strălucitoare decât cea mai îndepărtată lună plină.'],
+        ['Ce este o lună albastră?', `O lună albastră este a doua lună plină dintr-o lună calendaristică. Nu are culoarea albastră. ${c.blue ? `Următoarea este pe ${c.blue}.` : 'În acești doi ani nu există lună albastră.'}`]
+      ],
+      subscribe: {
+        h: 'Calendarul lunar în calendarul dumneavoastră',
+        text: years => `Abonați-vă și toate fazele Lunii pentru ${years} vor apărea în calendarul Google, Apple sau Outlook, la ora exactă din fusul dumneavoastră orar. Calendarul este prelungit în fiecare an.`,
+        btn: '📅 Abonare',
+        download: 'Descarcă .ics',
+        how: 'Google Calendar: „Alte calendare” → „Din adresa URL” și lipiți adresa:'
+      },
+      share: { btn: '📤 Distribuie', copied: '✓ Link copiat' },
+      cal: 'Calendar lunar',
+      ics: { name: 'Fazele Lunii', super: 'superlună', blue: 'lună albastră' }
     }
 
   }

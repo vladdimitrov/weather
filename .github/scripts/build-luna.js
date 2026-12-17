@@ -38,7 +38,10 @@ const HOMES = {
   fr: { zone: 'Europe/Paris', at: [48.8566, 2.3522], city: 'Paris' },
   es: { zone: 'Europe/Madrid', at: [40.4168, -3.7038], city: 'Madrid' },
   it: { zone: 'Europe/Rome', at: [41.9028, 12.4964], city: 'Roma' },
-  nl: { zone: 'Europe/Amsterdam', at: [52.3676, 4.9041], city: 'Amsterdam' }
+  nl: { zone: 'Europe/Amsterdam', at: [52.3676, 4.9041], city: 'Amsterdam' },
+  // Polish and Romanian since 17 Dec 2026 (owner); Bucharest has the time of Sofia
+  pl: { zone: 'Europe/Warsaw', at: [52.2297, 21.0122], city: 'Warszawa' },
+  ro: { zone: 'Europe/Bucharest', at: [44.4268, 26.1025], city: 'București' }
 };
 const ZONES = Object.fromEntries(Object.entries(HOMES).map(([lang, h]) => [lang, h.zone]));
 // the place of the moonrise/sunset sentences: Sofia, else the capital above
@@ -50,7 +53,7 @@ const SLUGS = ['yanuari', 'fevruari', 'mart', 'april', 'may', 'yuni', 'yuli', 'a
 const ICONS = Moon.ICONS;
 const HEAD = '  <link rel="stylesheet" href="/css/luna.css?v=6">\n';
 const SCRIPTS = `<script src="/js/moon.js?v=${VERSION.moon}" defer></script>
-<script src="/js/moon-view.js?v=6" defer></script>
+<script src="/js/moon-view.js?v=7" defer></script>
 <script src="/js/place-context.js?v=${VERSION.placeContext}" defer></script>
 <script src="/js/luna-today.js?v=${VERSION.lunaToday}" defer></script>
 <script src="/js/luna-local.js?v=${VERSION.lunaLocal}" defer></script>\n`;
@@ -132,7 +135,7 @@ const INDEXED = ['bg'];
 // single full moons stay Bulgarian only, except the yearly lists of new moons (14 Dec 2026, owner: /luna/2026/ and
 // /2027/novolunie/ brought 35 clicks in 3 months).
 // French, Spanish, Italian and Dutch since 17 Dec 2026 (owner, see HOMES)
-const INDEXED_CAL = ['bg', 'de', 'fr', 'es', 'it', 'nl'];
+const INDEXED_CAL = ['bg', 'de', 'fr', 'es', 'it', 'nl', 'pl', 'ro'];
 // In Bulgarian all full moons are on one page with an address without the year (/luna/pylnolunie/, a row per
 // full moon with an anchor); the yearly lists and the pages of single full moons redirect to it. The
 // translations keep their lists and single pages.
@@ -140,7 +143,11 @@ const FULL_URL = '/luna/pylnolunie/';
 const fullAnchor = event => { const s = sofia(event.time); return `p-${s.year}-${String(s.month + 1).padStart(2, '0')}-${String(s.day).padStart(2, '0')}`; };
 // German has the same page since 14 Dec 2026 (owner), in Central European time; French, Spanish, Italian and
 // Dutch since 17 Dec 2026 (fullMoonsPageIntl, texts in text-fullmoon-intl.js)
-const FULL_LANGS = ['bg', 'de', 'fr', 'es', 'it', 'nl'];
+const FULL_LANGS = ['bg', 'de', 'fr', 'es', 'it', 'nl', 'pl', 'ro'];
+// the languages of the calendar: the seven of the site, Polish and Romanian (only the calendar: hub, years, months,
+// lists of new moons, /luna/pylnolunie/; MOON_PAGE in i18n.js)
+const MOON_LANGS = [...I18N.LANGS, 'pl', 'ro'];
+const FEW = ['pl', 'ro'];
 const fullListLink = (lang, year) => (FULL_LANGS.includes(lang) ? `${L(lang, FULL_URL)}#g-${year}` : L(lang, `/luna/${year}/pylnolunie/`));
 const monthLinks = (lang, year, current) => Array.from({ length: 12 }, (_, month) =>
   `<a href="${L(lang, monthUrl(year, month))}" class="recent-place"${month === current ? ' aria-current="page"' : ''}>${monthName(lang, month)}</a>`).join('\n        ');
@@ -181,9 +188,9 @@ function skyCards(lang, now) {
   const next = (list, field) => list.filter(item => new Date(item[field]) >= now).sort((a, b) => new Date(a[field]) - new Date(b[field]))[0];
   const cards = [];
   const meteor = next(SKY_EVENTS.meteors, 'max');
-  if (meteor) cards.push({ icon: '☄️', title: meteor.name[lang], sub: `${S.meteor} · ${S.peak} ${date(meteor.max)}`, href: '/nebeto/#meteorni-potoci' });
+  if (meteor) cards.push({ icon: '☄️', title: meteor.name[lang] || meteor.name.en, sub: `${S.meteor} · ${S.peak} ${date(meteor.max)}`, href: '/nebeto/#meteorni-potoci' });
   const eclipse = next(SKY_EVENTS.eclipses, 'max');
-  if (eclipse) cards.push({ icon: '🌘', title: eclipse.name[lang], sub: date(eclipse.max), href: '/nebeto/#zatmeniya' });
+  if (eclipse) cards.push({ icon: '🌘', title: eclipse.name[lang] || eclipse.name.en, sub: date(eclipse.max), href: '/nebeto/#zatmeniya' });
   const supermoon = next(SKY_EVENTS.supermoons, 'full');
   if (supermoon) cards.push({ icon: '🌕', title: S.supermoon, sub: `${date(supermoon.full)}${supermoon.distanceKm ? ` · ${supermoon.distanceKm.toLocaleString(I18N.LOCALE[lang])} ${S.km}` : ''}`, href: '/nebeto/#superluni' });
   if (!cards.length) return '';
@@ -455,7 +462,8 @@ function monthPage(lang, year, month, years) {
   // show its old copy); between volatile marks, they come and go with the date
   const MONTH_SWITCH = { bg: ['фазите на новия месец', 'Това е архив. Сега'], de: ['die Phasen des neuen Monats', 'Dies ist ein Archiv. Aktuell'],
     fr: ['les phases du nouveau mois', 'Ceci est une archive. Maintenant'], es: ['las fases del nuevo mes', 'Esto es un archivo. Ahora'],
-    it: ['le fasi del nuovo mese', 'Questo è un archivio. Ora'], nl: ['de fasen van de nieuwe maand', 'Dit is een archief. Nu'] };
+    it: ['le fasi del nuovo mese', 'Questo è un archivio. Ora'], nl: ['de fasen van de nieuwe maand', 'Dit is een archief. Nu'],
+    pl: ['fazy nowego miesiąca', 'To jest archiwum. Teraz'], ro: ['fazele lunii următoare', 'Aceasta este o arhivă. Acum'] };
   const lastDays = year === today.year && month === today.month && today.day > daysIn(year, month) - 5;
   const switchNote = !MONTH_SWITCH[lang] ? '' : past
     ? `\n    <!-- volatile --><p class="storm-intro"><strong>${MONTH_SWITCH[lang][1]}: <a href="${L(lang, monthUrl(today.year, today.month))}">${T.cal} ${monthName(lang, today.month)} ${today.year} →</a></strong></p><!-- /volatile -->`
@@ -476,7 +484,7 @@ function monthPage(lang, year, month, years) {
   }).join('\n');
 
   // the first sentence of the note names the time zone (replaced by /js/luna-local.js)
-  const noteParts = T.daysNote.match(/^(.*?)\s+((?:Изчислено|Calculated|Berechnet|Calcolata|Calculado|Calculé|Berekend) .*)$/);
+  const noteParts = T.daysNote.match(/^(.*?)\s+((?:Изчислено|Calculated|Berechnet|Calcolata|Calculado|Calculé|Berekend|Obliczono|Calculat) .*)$/);
   const noteHtml = noteParts ? `<span id="dayNoteTz">${noteParts[1]}</span> ${noteParts[2]}` : T.daysNote;
   const calUrl = L(lang, '/luna/');
   return page({
@@ -486,7 +494,7 @@ function monthPage(lang, year, month, years) {
     multi: true,
     indexed: INDEXED_CAL,
     ...(past ? { indexed: [] } : {}),
-    scripts: SCRIPTS + `<script src="/js/moon-grid.js?v=4" defer></script>
+    scripts: SCRIPTS + `<script src="/js/moon-grid.js?v=5" defer></script>
 ` + PANEL_SCRIPTS,
     title: esc(superFull
       ? (T.superTitle ? T.superTitle(name, year, firstFull, firstNew)
@@ -1062,7 +1070,7 @@ if (visibility === null) {
   const i = old.indexOf(VIS_START), j = old.indexOf(VIS_END);
   visibility = i >= 0 && j > i ? old.slice(i, j + VIS_END.length) : '';
 }
-I18N.LANGS.forEach(lang => {
+MOON_LANGS.forEach(lang => {
   ZONE = ZONES[lang] || 'Europe/Sofia';
   write(dir(lang, '/luna/'), hubPage(lang, years, now));
   if (lang === 'bg') write(FULL_URL.slice(1), fullMoonsPage(years, now, after, visibility));
@@ -1071,23 +1079,23 @@ I18N.LANGS.forEach(lang => {
     write(dir(lang, `/luna/${year}/`), yearPage(lang, year, years));
     for (let month = 0; month < 12; month++) write(dir(lang, monthUrl(year, month)), monthPage(lang, year, month, years));
     if (lang === 'bg') redirect(`luna/${year}/pylnolunie`, FULL_URL);
-    else write(dir(lang, `/luna/${year}/pylnolunie/`), listPage(lang, year, 'full', years));
+    else if (!FEW.includes(lang)) write(dir(lang, `/luna/${year}/pylnolunie/`), listPage(lang, year, 'full', years));
     write(dir(lang, `/luna/${year}/novolunie/`), listPage(lang, year, 'new', years));
   });
   allFull.forEach(event => {
     const i = chain.indexOf(event);
     if (lang === 'bg') redirect(fullMoonUrl(event).slice(1, -1), FULL_URL);
-    else write(dir(lang, fullMoonUrl(event)), fullMoonPage(lang, event, chain[i - 1], chain[i + 1], after));
+    else if (!FEW.includes(lang)) write(dir(lang, fullMoonUrl(event)), fullMoonPage(lang, event, chain[i - 1], chain[i + 1], after));
   });
   fs.writeFileSync(path.join(ROOT, dir(lang, '/luna/moon-phases.ics')), icsFile(lang, years));
   // calendars subscribed before the French and Dutch addresses got their own words keep working
   const oldIcs = `${I18N.prefix(lang).slice(1)}/luna/moon-phases.ics`.replace(/^\//, '');
-  if (lang !== 'bg' && oldIcs !== dir(lang, '/luna/moon-phases.ics')) {
+  if (['fr', 'nl'].includes(lang) && oldIcs !== dir(lang, '/luna/moon-phases.ics')) {
     fs.mkdirSync(path.dirname(path.join(ROOT, oldIcs)), { recursive: true });
     fs.writeFileSync(path.join(ROOT, oldIcs), icsFile(lang, years));
   }
 });
-console.log(`Wrote /luna/, ${years.length} year pages and ${years.length * 12} month pages (${years.join(', ')}) in ${I18N.LANGS.length} languages, the lists of full and new moons and the calendar file (moon-phases.ics).`);
+console.log(`Wrote /luna/, ${years.length} year pages and ${years.length * 12} month pages (${years.join(', ')}) in ${MOON_LANGS.length} languages, the lists of full and new moons and the calendar file (moon-phases.ics).`);
 
 if (process.argv.includes('--sitemap')) {
   const today = now.toISOString().slice(0, 10);

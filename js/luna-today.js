@@ -16,7 +16,9 @@
     fr: { latitude: 48.8566, longitude: 2.3522, name: 'Paris', zone: 'Europe/Paris' },
     es: { latitude: 40.4168, longitude: -3.7038, name: 'Madrid', zone: 'Europe/Madrid' },
     it: { latitude: 41.9028, longitude: 12.4964, name: 'Roma', zone: 'Europe/Rome' },
-    nl: { latitude: 52.3676, longitude: 4.9041, name: 'Amsterdam', zone: 'Europe/Amsterdam' }
+    nl: { latitude: 52.3676, longitude: 4.9041, name: 'Amsterdam', zone: 'Europe/Amsterdam' },
+    pl: { latitude: 52.2297, longitude: 21.0122, name: 'Warszawa', zone: 'Europe/Warsaw' },
+    ro: { latitude: 44.4268, longitude: 26.1025, name: 'București', zone: 'Europe/Bucharest' }
   };
   const HOME_SKY = HOMES[document.documentElement.lang] || null;
   const HOME_ZONE = HOME_SKY ? HOME_SKY.zone : 'Europe/Sofia';

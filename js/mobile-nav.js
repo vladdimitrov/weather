@@ -138,7 +138,7 @@
   const localWords = {
     fr: { weather: 'previsions', maps: 'cartes', holliday_calendar: 'calendrier-jours-feries', 'magnitni-buri': 'tempetes-magnetiques', luna: 'lune', kurorti: 'stations', vremeto: 'meteo', praznici: 'jours-feries', nebeto: 'ciel', 'za-saita': 'a-propos', poveritelnost: 'confidentialite', iztochnici: 'sources', gradove: 'villes' },
     nl: { weather: 'weersverwachting', maps: 'weerkaarten', holliday_calendar: 'feestdagenkalender', 'magnitni-buri': 'magnetische-stormen', luna: 'maan', kurorti: 'vakantieoorden', vremeto: 'weer', praznici: 'feestdagen', nebeto: 'hemel', 'za-saita': 'over-ons', poveritelnost: 'privacy', iztochnici: 'bronnen', gradove: 'steden', europe: 'europa' },
-    pl: { 'magnitni-buri': 'burze-magnetyczne' },
+    pl: { 'magnitni-buri': 'burze-magnetyczne', luna: 'ksiezyc' },
     ro: { weather: 'prognoza', maps: 'harti', holliday_calendar: 'calendar-sarbatori', 'magnitni-buri': 'furtuni-magnetice', kurorti: 'statiuni', vremeto: 'vremea', praznici: 'sarbatori', nebeto: 'cerul', 'za-saita': 'despre', poveritelnost: 'confidentialitate', iztochnici: 'surse', gradove: 'orase', europe: 'europa' }
   };
   const localPage = (lang, page) => page.replace(/^[^/]+/, word => (localWords[lang] || {})[word] || word);
@@ -159,9 +159,9 @@
       if (page !== undefined && (link.dataset.navLocal || !/^\/?(en|de|it|es|fr|nl|ro|pl)\//.test(link.getAttribute('href') || ''))) {
         link.dataset.navLocal = '1';
         // Romanian exists for the home page and the resorts only: the other links lead to the English page
-        const own = lang === 'ro' && !['', 'kurorti/'].includes(page) ? 'en' : lang;
-        // Polish exists for the magnetic storms only (16 Dec 2026)
-        if (lang === 'pl' && page !== 'magnitni-buri/') { link.setAttribute('href', '/en/' + page); return; }
+        const own = lang === 'ro' && !['', 'kurorti/', 'luna/'].includes(page) ? 'en' : lang;
+        // Polish exists for the magnetic storms (16 Dec 2026) and the Moon calendar (17 Dec 2026) only
+        if (lang === 'pl' && !['magnitni-buri/', 'luna/'].includes(page)) { link.setAttribute('href', '/en/' + page); return; }
         link.setAttribute('href', (own === 'bg' || !navTexts.home[own] ? '/' : '/' + own + '/') + localPage(own, page));
       }
     });

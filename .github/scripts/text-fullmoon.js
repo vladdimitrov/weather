@@ -143,6 +143,13 @@ module.exports = {
         ['Wanneer is de volgende volle maan?', c.next ? `De volgende volle maan is op ${c.next}.` : 'Zie de lijst met volle manen.']
       ],
       prev: 'Vorige volle maan', next: 'Volgende volle maan', all: y => `Alle volle manen in ${y}`
+    },
+    // Polish and Romanian (17 Dec 2026): only the sentence of /<lang>/luna/pylnolunie/ (no pages of single full moons)
+    pl: {
+      watch: c => `Pełnia wschodzi mniej więcej o zachodzie Słońca: dziś wieczorem o ${c.rise} nad wschodnim horyzontem, gdy Słońce zachodzi o ${c.sunset}. Najpiękniej wygląda nisko nad horyzontem, najlepiej z otwartego miejsca z widokiem na wschód. Zachodzi następnego ranka o ${c.set}. Godziny podano dla Warszawy; w innych miastach różnią się o kilka minut.`
+    },
+    ro: {
+      watch: c => `Luna plină răsare cam odată cu apusul Soarelui: în seara aceasta la ${c.rise}, deasupra orizontului de est, în timp ce Soarele apune la ${c.sunset}. Arată cel mai frumos jos, deasupra orizontului, așa că alegeți un loc deschis, cu vedere spre est. Apune a doua zi dimineață la ${c.set}. Orele sunt pentru București; în alte orașe diferă cu câteva minute.`
     }
   }
 };

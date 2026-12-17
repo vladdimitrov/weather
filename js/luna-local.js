@@ -13,11 +13,12 @@
   // the time zone the static HTML of a language is written in, and the countries that use it
   // French, Spanish, Italian and Dutch pages since 17 Dec 2026, in the time of their capital (all Central European time)
   const HOME = { de: { zone: 'Europe/Berlin', codes: ['DE', 'AT', 'CH'] }, fr: { zone: 'Europe/Paris', codes: ['FR', 'BE', 'CH', 'LU', 'MC'] },
-    es: { zone: 'Europe/Madrid', codes: ['ES', 'AD'] }, it: { zone: 'Europe/Rome', codes: ['IT', 'SM', 'VA', 'CH'] }, nl: { zone: 'Europe/Amsterdam', codes: ['NL', 'BE'] } };
+    es: { zone: 'Europe/Madrid', codes: ['ES', 'AD'] }, it: { zone: 'Europe/Rome', codes: ['IT', 'SM', 'VA', 'CH'] }, nl: { zone: 'Europe/Amsterdam', codes: ['NL', 'BE'] },
+    pl: { zone: 'Europe/Warsaw', codes: ['PL'] }, ro: { zone: 'Europe/Bucharest', codes: ['RO', 'MD'] } };
   const homeOf = lang => HOME[lang] || { zone: 'Europe/Sofia', codes: ['BG'] };
-  const LOCALES = { bg: 'bg-BG', en: 'en-GB', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', nl: 'nl-NL' };
+  const LOCALES = { bg: 'bg-BG', en: 'en-GB', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', nl: 'nl-NL', pl: 'pl-PL', ro: 'ro-RO' };
   const SUFFIX = { bg: ' ч.', de: ' Uhr' };
-  const AT = { bg: t => `в ${t} ч.`, en: t => `at ${t}`, de: t => `um ${t} Uhr`, it: t => `alle ${t}`, es: t => `a las ${t}`, fr: t => `à ${t}`, nl: t => `om ${t}` };
+  const AT = { bg: t => `в ${t} ч.`, en: t => `at ${t}`, de: t => `um ${t} Uhr`, it: t => `alle ${t}`, es: t => `a las ${t}`, fr: t => `à ${t}`, nl: t => `om ${t}`, pl: t => `o ${t}`, ro: t => `la ${t}` };
   const D = {
     bg: { label: 'Показано за:', hint: 'Датите и часовете следват избраната държава.', tz: z => `Часовете са по местно време (${z}).`, note: z => `Осветеността е в 12:00 ч. местно време (${z}).`, bulgaria: 'Часовете са за България', other: 'друга държава' },
     en: { label: 'Showing for:', hint: 'Dates and times follow the chosen country.', tz: z => `Times are local time (${z}).`, note: z => `Illumination is at 12:00 local time (${z}).`, bulgaria: 'Times are for Bulgaria', other: 'another country' },
@@ -25,7 +26,9 @@
     it: { label: 'Mostrato per:', hint: 'Date e orari seguono il paese scelto.', tz: z => `Gli orari sono in ora locale (${z}).`, note: z => `L'illuminazione è alle 12:00 ora locale (${z}).`, bulgaria: 'Orari per l’Italia', other: 'altro paese' },
     es: { label: 'Mostrado para:', hint: 'Las fechas y horas siguen al país elegido.', tz: z => `Las horas están en hora local (${z}).`, note: z => `La iluminación corresponde a las 12:00, hora local (${z}).`, bulgaria: 'Horas de la España peninsular', other: 'otro país' },
     fr: { label: 'Affiché pour :', hint: 'Les dates et les heures suivent le pays choisi.', tz: z => `Les heures sont à l’heure locale (${z}).`, note: z => `L’illumination est donnée à 12 h, heure locale (${z}).`, bulgaria: 'Heures pour la France, la Belgique et la Suisse', other: 'autre pays' },
-    nl: { label: 'Getoond voor:', hint: 'Data en tijden volgen het gekozen land.', tz: z => `De tijden zijn plaatselijke tijd (${z}).`, note: z => `De verlichting geldt voor 12:00 plaatselijke tijd (${z}).`, bulgaria: 'Tijden voor Nederland en België', other: 'ander land' }
+    nl: { label: 'Getoond voor:', hint: 'Data en tijden volgen het gekozen land.', tz: z => `De tijden zijn plaatselijke tijd (${z}).`, note: z => `De verlichting geldt voor 12:00 plaatselijke tijd (${z}).`, bulgaria: 'Tijden voor Nederland en België', other: 'ander land' },
+    pl: { label: 'Pokazano dla:', hint: 'Daty i godziny odpowiadają wybranemu krajowi.', tz: z => `Godziny według czasu lokalnego (${z}).`, note: z => `Oświetlenie podano na 12:00 czasu lokalnego (${z}).`, bulgaria: 'Godziny dla Polski', other: 'inny kraj' },
+    ro: { label: 'Afișat pentru:', hint: 'Datele și orele urmează țara aleasă.', tz: z => `Orele sunt în ora locală (${z}).`, note: z => `Iluminarea este la ora 12:00, ora locală (${z}).`, bulgaria: 'Orele pentru România și Republica Moldova', other: 'altă țară' }
   };
 
   // --- time zone helpers ------------------------------------------------------

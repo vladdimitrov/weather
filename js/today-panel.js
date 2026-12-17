@@ -54,6 +54,7 @@
   if (lang === 'es') place = { name: 'Madrid', latitude: 40.4168, longitude: -3.7038, countryCode: 'ES', saved: false, link: true };
   if (lang === 'it') place = { name: 'Roma', latitude: 41.9028, longitude: 12.4964, countryCode: 'IT', saved: false, link: true };
   if (lang === 'nl') place = { name: 'Amsterdam', latitude: 52.3676, longitude: 4.9041, countryCode: 'NL', saved: false, link: true };
+  if (lang === 'ro') place = { name: 'București', latitude: 44.4268, longitude: 26.1025, countryCode: 'RO', saved: false, link: true };
   try {
     const saved = JSON.parse(localStorage.getItem('lastLocation'));
     if (saved && saved.latitude && saved.longitude && saved.city) {
@@ -65,7 +66,7 @@
 
   // ---- the Moon calendar: in the language of the page (the static link is the Bulgarian, indexed address) ----
   const moonLink = tile('moon');
-  const LUNA = { en: '/en/luna/', de: '/de/luna/', it: '/it/luna/', es: '/es/luna/', fr: '/fr/lune/', nl: '/nl/maan/', ro: '/en/luna/', pl: '/en/luna/' };
+  const LUNA = { en: '/en/luna/', de: '/de/luna/', it: '/it/luna/', es: '/es/luna/', fr: '/fr/lune/', nl: '/nl/maan/', ro: '/ro/luna/', pl: '/pl/ksiezyc/' };
   if (moonLink && lang !== 'bg' && LUNA[lang]) moonLink.setAttribute('href', LUNA[lang]);
   if (typeof Moon !== 'undefined' && box('moon')) {
     const state = Moon.state(new Date());
