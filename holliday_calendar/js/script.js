@@ -187,6 +187,70 @@ document.addEventListener('DOMContentLoaded', function() {
   const useLocationButton = document.getElementById('useLocation');
   const calendarDiv = document.getElementById('calendar');
   const holidayDetailsDiv = document.getElementById('holidayDetails');
+  const countrySelect = document.getElementById('holidayCountry');
+  const status = document.getElementById('holidayStatus');
+  const countryText = {
+    bg: ['Държава', 'По град / местоположение', 'Зареждане…', 'Няма достъпни данни за тази държава и година.', 'Началната дата трябва да е преди крайната.'],
+    en: ['Country', 'By city / location', 'Loading…', 'No data available for this country and year.', 'The start date must not be after the end date.'],
+    de: ['Land', 'Nach Stadt / Standort', 'Wird geladen…', 'Keine Daten für dieses Land und Jahr verfügbar.', 'Das Startdatum darf nicht nach dem Enddatum liegen.'],
+    it: ['Paese', 'Per città / posizione', 'Caricamento…', 'Dati non disponibili per questo paese e anno.', 'La data iniziale non può essere successiva a quella finale.'],
+    es: ['País', 'Por ciudad / ubicación', 'Cargando…', 'No hay datos para este país y año.', 'La fecha inicial no puede ser posterior a la final.'],
+    fr: ['Pays', 'Par ville / position', 'Chargement…', 'Aucune donnée pour ce pays et cette année.', 'La date de début ne doit pas suivre la date de fin.'],
+    nl: ['Land', 'Op stad / locatie', 'Laden…', 'Geen gegevens voor dit land en jaar.', 'De begindatum mag niet na de einddatum liggen.']
+  };
+  const locale = document.documentElement.lang || 'en';
+  const labels = countryText[locale] || countryText.en;
+  const showStatus = text => { if (status) status.textContent = text; };
+  let requestId = 0;
+  let interacted = false;
+  function countryLabel(code, fallback) {
+    try { return new Intl.DisplayNames([locale], { type: 'region' }).of(code) || fallback || code; }
+    catch (e) { return fallback || code; }
+  }
+  function populateCountries(countries) {
+    if (!countrySelect) return;
+    const previous = countrySelect.value;
+    const options = countries.filter(c => /^[A-Z]{2}$/.test(c.countryCode))
+      .map(c => ({ code: c.countryCode, name: countryLabel(c.countryCode, c.name) }))
+      .sort((a, b) => a.name.localeCompare(b.name, locale));
+    countrySelect.replaceChildren(new Option(labels[1], ''));
+    options.forEach(c => countrySelect.add(new Option(c.name, c.code)));
+    if (previous && options.some(c => c.code === previous)) countrySelect.value = previous;
+  }
+  if (countrySelect) {
+    document.querySelector('label[for="holidayCountry"]').textContent = labels[0];
+    // Keep common countries selectable even if the country-list request fails.
+    populateCountries('AT BG BE CA CH CZ DE DK ES FI FR GB GR HR HU IE IT NL NO PL PT RO RS SE SK TR US'.split(' ').map(countryCode => ({ countryCode })));
+    fetch('https://date.nager.at/api/v3/AvailableCountries')
+      .then(response => { if (!response.ok) throw new Error('Country list'); return response.json(); })
+      .then(countries => { if (Array.isArray(countries) && countries.length) populateCountries(countries); })
+      .catch(() => { /* Keep the fallback list and location lookup. */ });
+    countrySelect.addEventListener('change', () => {
+      interacted = true;
+      requestId++;
+      showStatus('');
+      calendarDiv.replaceChildren();
+      holidayDetailsDiv.replaceChildren();
+      if (countrySelect.value) {
+        selectedPlace = null;
+        cityInput.value = latitudeInput.value = longitudeInput.value = '';
+        citySuggestions.style.display = 'none';
+        document.getElementById('selected-city').textContent = countrySelect.selectedOptions[0].textContent;
+      } else {
+        document.getElementById('selected-city').textContent = '';
+        cityInput.focus();
+      }
+    });
+    [cityInput, latitudeInput, longitudeInput].forEach(input => input.addEventListener('input', () => {
+      interacted = true;
+      if (countrySelect.value) {
+        requestId++;
+        showStatus('');
+        countrySelect.value = '';
+        document.getElementById('selected-city').textContent = '';
+      }
+    }));
+  }
 
   // Function to save location to localStorage (read back by CitySearch.startPlace)
   function saveLocationToLocalStorage(city, latitude, longitude, country, countryCode) {
@@ -209,6 +273,8 @@ document.addEventListener('DOMContentLoaded', function() {
       longitude: parseFloat(longitudeInput.value)
     }),
     onSelect: (place) => {
+      interacted = true;
+      if (countrySelect) countrySelect.value = '';
       selectedPlace = place;
       const label = `${place.name}, ${place.country}`;
       document.getElementById("selected-city").textContent = `${_t('selectedLocation')}: ${label}`;
@@ -220,6 +286,7 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   useLocationButton.addEventListener('click', function() {
+    interacted = true;
     if (navigator.geolocation) {
       useLocationButton.disabled = true;
       const originalButtonText = useLocationButton.textContent;
@@ -227,6 +294,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
       navigator.geolocation.getCurrentPosition(
         async (position) => {
+          if (countrySelect) countrySelect.value = '';
+          selectedPlace = null;
           const latitude = position.coords.latitude;
           const longitude = position.coords.longitude;
           
@@ -280,6 +349,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   loadDataButton.addEventListener('click', async function() {
     scrollWanted = loadDataButton.dataset.autoload !== 'true';
+    if (scrollWanted) interacted = true;
     delete loadDataButton.dataset.autoload;
     const city = cityInput.value.trim();
     const latitude = latitudeInput.value;
@@ -292,9 +362,22 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
 
+    if (fromDate > toDate) {
+      showStatus(labels[4]);
+      return;
+    }
+    const id = ++requestId;
+    if (countrySelect && countrySelect.value) {
+      const code = countrySelect.value;
+      const name = countrySelect.selectedOptions[0].textContent;
+      document.getElementById('selected-city').textContent = name;
+      fetchHolidays(code, name, fromDate, toDate, id);
+      return;
+    }
+
     // A place picked from the suggestions already has its country code
     if (selectedPlace && selectedPlace.countryCode && CitySearch.isAt(selectedPlace, latitude, longitude)) {
-      fetchHolidays(selectedPlace.countryCode, selectedPlace.country, fromDate, toDate);
+      fetchHolidays(selectedPlace.countryCode, selectedPlace.country, fromDate, toDate, id);
       return;
     }
 
@@ -336,10 +419,13 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
 
-    fetchHolidays(countryCode, countryName, fromDate, toDate);
+    if (id === requestId) fetchHolidays(countryCode, countryName, fromDate, toDate, id);
   });
 
-  async function fetchHolidays(countryCode, countryName, fromDate, toDate) {
+  async function fetchHolidays(countryCode, countryName, fromDate, toDate, id) {
+    showStatus(labels[2]);
+    calendarDiv.replaceChildren();
+    holidayDetailsDiv.replaceChildren();
     const fromDateParts = fromDate.split('-');
     const toDateParts = toDate.split('-');
 
@@ -360,10 +446,10 @@ document.addEventListener('DOMContentLoaded', function() {
       while (retries > 0) {
         try {
           const response = await fetch(apiUrl);
-          // 204/404 = country not supported -> show the calendar without holidays
+          // Unsupported country/year is not evidence that there are no holidays.
           if (response.status === 204 || response.status === 404) {
-            console.warn(`No holiday data for country ${countryCode}`);
-            break;
+            if (id === requestId) showStatus(labels[3]);
+            return;
           }
           if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
@@ -388,7 +474,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
       if (retries === 0) {
         console.error('Failed to fetch holidays after multiple retries.');
-        alert(_t('errorFetchingHolidays'));
+        if (id === requestId) showStatus(_t('errorFetchingHolidays'));
         return;
       }
     }
@@ -399,6 +485,8 @@ document.addEventListener('DOMContentLoaded', function() {
       return holidayDate >= startDate && holidayDate <= endDate;
     });
 
+    if (id !== requestId) return;
+    showStatus('');
     displayCalendar(filteredHolidays, startDate, endDate, countryName);
     scrollToResults(calendarDiv);
   }
@@ -411,7 +499,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const countryHeader = document.createElement('h2');
       countryHeader.textContent = countryName;
       countryHeader.style.textAlign = 'center';
-      countryHeader.style.color = '#FFD700';
+      countryHeader.style.color = 'var(--pm-gold, #EAC76B)';
       countryHeader.style.marginBottom = '15px';
       calendarDiv.appendChild(countryHeader);
     }
@@ -469,8 +557,7 @@ document.addEventListener('DOMContentLoaded', function() {
         calendarRow = document.createElement('tr');
 
         // Calculate the day of the week for the first day of the current month (0 = Monday, 6 = Sunday)
-        const firstDayOfCurrentMonth = new Date(Date.UTC(year, month, 1));
-        let startDayOfWeek = (firstDayOfCurrentMonth.getUTCDay() + 6) % 7; // 0 for Monday, 6 for Sunday
+        const startDayOfWeek = (currentDate.getUTCDay() + 6) % 7; // 0 for Monday, 6 for Sunday
 
         // Add empty cells for days before the first day of the month
         for (let i = 0; i < startDayOfWeek; i++) {
@@ -666,7 +753,9 @@ document.addEventListener('DOMContentLoaded', function() {
   // Open with the holidays of the place in the address (?city=...), the last location, or Sofia.
   // A known country code skips the reverse lookup when loading.
   setTimeout(async () => {
+    if (interacted) return;
     const place = await CitySearch.openingPlace();
+    if (interacted) return;
     selectedPlace = place.name ? place : null;
     cityInput.value = place.name;
     latitudeInput.value = place.latitude;

@@ -2,6 +2,8 @@
 
 weatherpulse.eu: a static weather site on GitHub Pages, part of the VYZYA brand (vyzya.com). The technical documentation is README.md; this file is about the goals, the decisions already taken and how to work in this repo. Read both before changing anything.
 
+- **International holidays (17 Dec 2026, owner):** keep the Bulgarian SEO pages at /praznici/ and /praznici/2027/, the international calendar at /praznici/darzhavi/ and its six translations. The international tool uses Premium/Brand2; direct country selection uses Nager.Date's supported-country list (common countries as fallback), alongside the existing city/location lookup and date range. The form remains visible for changing countries. A direct link in the Bulgarian home menu complements the existing link from /praznici/. No new SEO URLs.
+
 ## Audience and goals
 
 - Bulgarians in Bulgaria, Bulgarians abroad and foreign tourists in Bulgaria and Greece.
