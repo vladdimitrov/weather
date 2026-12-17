@@ -9,11 +9,18 @@ const RO_URLS = require('./text-ro.js').URLS;
 // Polish (16 Dec 2026, owner): the magnetic storms only – the hub, today, tomorrow and the month pages
 // (/pl/burze-magnetyczne/, /dzis/, /jutro/, /grudzien-2026/); every other link of a Polish page goes to the English page
 const PL_PAGE = /^\/magnitni-buri\/((dnes|utre)\/|[a-z]+-\d{4}\/)?$/;
-const hasPl = url => PL_PAGE.test(url);
-const ALL = [...LANGS, 'ro', 'pl'];
-const langsFor = url => [...LANGS, ...(RO_URLS.includes(url) ? ['ro'] : []), ...(hasPl(url) ? ['pl'] : [])];
-const LOCALE = { bg: 'bg-BG', en: 'en-GB', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', nl: 'nl-NL', ro: 'ro-RO', pl: 'pl-PL' };
-const OG_LOCALE = { bg: 'bg_BG', en: 'en_GB', de: 'de_DE', it: 'it_IT', es: 'es_ES', fr: 'fr_FR', nl: 'nl_NL', ro: 'ro_RO', pl: 'pl_PL' };
+// The Moon calendar in Polish and Romanian too (17 Dec 2026, owner, after Google Trends: "pełnia" and "lună plină" are
+// searched steadily every month): the hub, the years, the months, the lists of new moons and /luna/pylnolunie/; not the
+// pages of single full moons and the yearly lists of full moons (one page with all of them, as in Bulgarian)
+const MOON_PAGE = /^\/luna\/(\d{4}\/((?!pylnolunie\/)[a-z]+\/)?|pylnolunie\/|moon-phases\.ics)?$/;
+const hasPl = url => PL_PAGE.test(url) || MOON_PAGE.test(url);
+const hasRo = url => RO_URLS.includes(url) || MOON_PAGE.test(url);
+// Czech and Greek (17 Dec 2026, owner): the Moon calendar only (MOON_PAGE); every other link of their pages goes to English
+const MOON_ONLY = ['cs', 'el'];
+const ALL = [...LANGS, 'ro', 'pl', ...MOON_ONLY];
+const langsFor = url => [...LANGS, ...(hasRo(url) ? ['ro'] : []), ...(hasPl(url) ? ['pl'] : []), ...(MOON_PAGE.test(url) ? MOON_ONLY : [])];
+const LOCALE = { bg: 'bg-BG', en: 'en-GB', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', nl: 'nl-NL', ro: 'ro-RO', pl: 'pl-PL', cs: 'cs-CZ', el: 'el-GR' };
+const OG_LOCALE = { bg: 'bg_BG', en: 'en_GB', de: 'de_DE', it: 'it_IT', es: 'es_ES', fr: 'fr_FR', nl: 'nl_NL', ro: 'ro_RO', pl: 'pl_PL', cs: 'cs_CZ', el: 'el_GR' };
 
 // base: the language of the root URLs of a page family (Bulgarian everywhere)
 const prefix = (lang, base = 'bg') => (lang === base ? '' : `/${lang}`);
@@ -48,8 +55,17 @@ const SLUGS = {
   },
   // the storm pages only; the month pages are one word with the year (/pl/burze-magnetyczne/grudzien-2026/)
   pl: {
-    'magnitni-buri': 'burze-magnetyczne', dnes: 'dzis', utre: 'jutro',
+    'magnitni-buri': 'burze-magnetyczne', dnes: 'dzis', utre: 'jutro', luna: 'ksiezyc', pylnolunie: 'pelnia', novolunie: 'now',
     ...monthWords('styczen luty marzec kwiecien maj czerwiec lipiec sierpien wrzesien pazdziernik listopad grudzien')
+  },
+  // the Moon calendar only (17 Dec 2026); Greek in Latin letters (ELOT 743)
+  cs: {
+    luna: 'mesic', pylnolunie: 'uplnek', novolunie: 'nov',
+    ...monthWords('leden unor brezen duben kveten cerven cervenec srpen zari rijen listopad prosinec')
+  },
+  el: {
+    luna: 'selini', pylnolunie: 'panselinos', novolunie: 'nea-selini',
+    ...monthWords('ianouarios fevrouarios martios aprilios maios iounios ioulios avgoustos septemvrios oktovrios noemvrios dekemvrios')
   }
 };
 // "dekemvri-2026" -> "grudzien-2026" (Polish only: the other languages have no storm month pages of their own words)
@@ -59,20 +75,20 @@ const localPath = (lang, url) => (SLUGS[lang] ? url.replace(/[^/?#]+/g, (segment
 // The other way: the Bulgarian address of a path in this language
 const REVERSE = Object.fromEntries(Object.entries(SLUGS).map(([lang, words]) => [lang, Object.fromEntries(Object.entries(words).map(([bg, word]) => [word, bg]))]));
 const bgPath = (lang, url) => (REVERSE[lang] ? url.replace(/[^/?#]+/g, segment => REVERSE[lang][segment] || (lang === 'pl' && monthYear(REVERSE.pl, segment)) || segment) : url);
-const localUrl = (lang, url, base = 'bg') => ((lang === 'ro' && !RO_URLS.includes(url)) || (lang === 'pl' && !hasPl(url)) ? '/en' + url : prefix(lang, base) + localPath(lang, url));
+const localUrl = (lang, url, base = 'bg') => ((lang === 'ro' && !hasRo(url)) || (lang === 'pl' && !hasPl(url)) || (MOON_ONLY.includes(lang) && !MOON_PAGE.test(url)) ? '/en' + url : prefix(lang, base) + localPath(lang, url));
 
 // Plain links to the other language versions of a page, above the footer. The language switcher
 // in the header is drawn by JavaScript, so without these a crawler finds the translations only
 // through hreflang and the sitemap. paths: { lang: path } of the versions to link (the indexed
 // ones); data-set-lang makes /js/language-selector.js remember the choice before the page opens.
-const LANG_NAMES = { bg: 'Български', en: 'English', de: 'Deutsch', it: 'Italiano', es: 'Español', fr: 'Français', nl: 'Nederlands', ro: 'Română', pl: 'Polski' };
+const LANG_NAMES = { bg: 'Български', en: 'English', de: 'Deutsch', it: 'Italiano', es: 'Español', fr: 'Français', nl: 'Nederlands', ro: 'Română', pl: 'Polski', cs: 'Čeština', el: 'Ελληνικά' };
 const LANG_LINKS_START = '<!-- lang-links:start -->';
 const LANG_LINKS_END = '<!-- lang-links:end -->';
 function langLinks(lang, paths) {
   const others = ALL.filter(code => code !== lang && paths[code]);
   if (!others.length) return '';
   return `  ${LANG_LINKS_START}
-  <nav class="lang-links" aria-label="${{ ro: 'Limbi', pl: 'Języki' }[lang] || 'Languages'}" style="text-align: center; font-size: 0.85em; color: #999; margin: 18px 0 6px;">
+  <nav class="lang-links" aria-label="${{ ro: 'Limbi', pl: 'Języki', cs: 'Jazyky', el: 'Γλώσσες' }[lang] || 'Languages'}" style="text-align: center; font-size: 0.85em; color: #999; margin: 18px 0 6px;">
     ${others.map(code => `<a href="${paths[code]}" hreflang="${code}" lang="${code}" data-set-lang="${code}" class="footer-link">${LANG_NAMES[code]}</a>`).join(' · ')}
   </nav>
   ${LANG_LINKS_END}
@@ -94,9 +110,11 @@ const NAV = {
   fr: { home: 'Accueil', weather: 'Prévisions météo', maps: 'Cartes météo', holidays: 'Calendrier des jours fériés', storms: 'Tempêtes magnétiques', sky: 'Le ciel', sources: 'Sources des données', sourcesShort: 'Sources', moon: 'Calendrier lunaire', cities: 'Toutes les villes', about: 'À propos', privacy: 'Confidentialité', resorts: 'Stations', dataBy: 'Données :' },
   nl: { home: 'Home', weather: 'Weerbericht', maps: 'Weerkaarten', holidays: 'Feestdagenkalender', storms: 'Magnetische stormen', sky: 'De hemel', sources: 'Gegevensbronnen', sourcesShort: 'Bronnen', moon: 'Maankalender', cities: 'Alle steden', about: 'Over ons', privacy: 'Privacy', resorts: 'Vakantieoorden', dataBy: 'Gegevens:' },
   ro: { home: 'Acasă', weather: 'Prognoza meteo', maps: 'Hărți meteo', holidays: 'Calendarul sărbătorilor', storms: 'Furtuni magnetice', sky: 'Cerul', sources: 'Surse de date', sourcesShort: 'Surse', moon: 'Calendar lunar', cities: 'Toate orașele', about: 'Despre site', privacy: 'Confidențialitate', resorts: 'Stațiuni', dataBy: 'Date:' },
-  pl: { home: 'Strona główna', weather: 'Prognoza pogody', maps: 'Mapy pogody', holidays: 'Kalendarz świąt', storms: 'Burze magnetyczne', sky: 'Niebo', sources: 'Źródła danych', sourcesShort: 'Źródła', moon: 'Kalendarz księżycowy', cities: 'Wszystkie miasta', about: 'O stronie', privacy: 'Prywatność', resorts: 'Kurorty', dataBy: 'Dane:' }
+  pl: { home: 'Strona główna', weather: 'Prognoza pogody', maps: 'Mapy pogody', holidays: 'Kalendarz świąt', storms: 'Burze magnetyczne', sky: 'Niebo', sources: 'Źródła danych', sourcesShort: 'Źródła', moon: 'Kalendarz księżycowy', cities: 'Wszystkie miasta', about: 'O stronie', privacy: 'Prywatność', resorts: 'Kurorty', dataBy: 'Dane:' },
+  cs: { home: 'Úvod', weather: 'Předpověď počasí', maps: 'Mapy počasí', holidays: 'Kalendář svátků', storms: 'Magnetické bouře', sky: 'Obloha', sources: 'Zdroje dat', sourcesShort: 'Zdroje', moon: 'Lunární kalendář', cities: 'Všechna města', about: 'O webu', privacy: 'Soukromí', resorts: 'Střediska', dataBy: 'Data:' },
+  el: { home: 'Αρχική', weather: 'Πρόγνωση καιρού', maps: 'Χάρτες καιρού', holidays: 'Ημερολόγιο αργιών', storms: 'Μαγνητικές καταιγίδες', sky: 'Ο ουρανός', sources: 'Πηγές δεδομένων', sourcesShort: 'Πηγές', moon: 'Σεληνιακό ημερολόγιο', cities: 'Όλες οι πόλεις', about: 'Σχετικά', privacy: 'Απόρρητο', resorts: 'Θέρετρα', dataBy: 'Δεδομένα:' }
 };
-const LOGO_ALT = { bg: 'Лого', en: 'Logo', de: 'Logo', it: 'Logo', es: 'Logo', fr: 'Logo', nl: 'Logo', ro: 'Logo', pl: 'Logo' };
+const LOGO_ALT = { bg: 'Лого', en: 'Logo', de: 'Logo', it: 'Logo', es: 'Logo', fr: 'Logo', nl: 'Logo', ro: 'Logo', pl: 'Logo', cs: 'Logo', el: 'Λογότυπο' };
 
 const esc = text => String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -121,4 +139,4 @@ const latinName = (lang, slug) => {
   return slug.split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' ');
 };
 
-module.exports = { LANGS, ALL, RO_URLS, hasPl, langsFor, LOCALE, OG_LOCALE, prefix, localUrl, localPath, bgPath, SLUGS, LANG_NAMES, LANG_LINKS_START, LANG_LINKS_END, langLinks, withBrand, NAV, LOGO_ALT, esc, monthName, weekdayName, latinName };
+module.exports = { LANGS, MOON_ONLY, ALL, RO_URLS, hasPl, hasRo, MOON_PAGE, langsFor, LOCALE, OG_LOCALE, prefix, localUrl, localPath, bgPath, SLUGS, LANG_NAMES, LANG_LINKS_START, LANG_LINKS_END, langLinks, withBrand, NAV, LOGO_ALT, esc, monthName, weekdayName, latinName };

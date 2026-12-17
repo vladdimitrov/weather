@@ -101,7 +101,7 @@
   }
 
   // ---- the "Moon today" block ----
-  const LOCALES = { en: 'en-GB', bg: 'bg-BG', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', nl: 'nl-NL' };
+  const LOCALES = { en: 'en-GB', bg: 'bg-BG', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', nl: 'nl-NL', pl: 'pl-PL', ro: 'ro-RO', cs: 'cs-CZ', el: 'el-GR' };
   const T = {
     bg: {
       rise: 'Изгрев на Луната', set: 'Залез на Луната', untilFull: 'До пълнолунието', untilNew: 'До новолунието', d: 'д.', h: 'ч.', min: 'мин.', none: 'няма', placeFor: 'Времената са за',
@@ -144,9 +144,33 @@
       lit: 'Verlichting', age: 'Leeftijd', days: 'dagen', distance: 'Afstand', km: 'km', waxing: 'De maan is wassend', waning: 'De maan is afnemend',
       cycle: 'Maancyclus', next: 'Volgende fasen', today: 'vandaag', tomorrow: 'morgen', inDays: n => `over ${n} dagen`, at: 'om', clock: t => t,
       strip: 'De maan in de komende 14 dagen'
+    },
+    pl: {
+      rise: 'Wschód Księżyca', set: 'Zachód Księżyca', untilFull: 'Do pełni', untilNew: 'Do nowiu', d: 'd.', h: 'godz.', min: 'min', none: 'brak', placeFor: 'Godziny dla',
+      lit: 'Oświetlenie', age: 'Wiek', days: 'dni', distance: 'Odległość', km: 'km', waxing: 'Księżyc przybywa', waning: 'Księżyc ubywa',
+      cycle: 'Cykl księżycowy', next: 'Następne fazy', today: 'dziś', tomorrow: 'jutro', inDays: n => `za ${n} dni`, at: 'o', clock: t => t,
+      strip: 'Księżyc w najbliższych 14 dniach'
+    },
+    ro: {
+      rise: 'Răsăritul Lunii', set: 'Apusul Lunii', untilFull: 'Până la luna plină', untilNew: 'Până la luna nouă', d: 'z', h: 'h', min: 'min', none: 'niciunul', placeFor: 'Orele sunt pentru',
+      lit: 'Iluminare', age: 'Vârsta', days: 'zile', distance: 'Distanța', km: 'km', waxing: 'Luna este în creștere', waning: 'Luna este în descreștere',
+      cycle: 'Ciclul lunar', next: 'Fazele următoare', today: 'azi', tomorrow: 'mâine', inDays: n => `peste ${n} zile`, at: 'la', clock: t => t,
+      strip: 'Luna în următoarele 14 zile'
+    },
+    cs: {
+      rise: 'Východ Měsíce', set: 'Západ Měsíce', untilFull: 'Do úplňku', untilNew: 'Do novu', d: 'd', h: 'h', min: 'min', none: 'není', placeFor: 'Časy pro',
+      lit: 'Osvětlení', age: 'Stáří', days: 'dní', distance: 'Vzdálenost', km: 'km', waxing: 'Měsíc dorůstá', waning: 'Měsíc couvá',
+      cycle: 'Lunární cyklus', next: 'Příští fáze', today: 'dnes', tomorrow: 'zítra', inDays: n => `za ${n} dní`, at: 'v', clock: t => t,
+      strip: 'Měsíc v příštích 14 dnech'
+    },
+    el: {
+      rise: 'Ανατολή Σελήνης', set: 'Δύση Σελήνης', untilFull: 'Ως την πανσέληνο', untilNew: 'Ως τη νέα σελήνη', d: 'ημ.', h: 'ώ.', min: 'λ.', none: 'καμία', placeFor: 'Οι ώρες αφορούν',
+      lit: 'Φωτισμός', age: 'Ηλικία', days: 'ημέρες', distance: 'Απόσταση', km: 'χλμ.', waxing: 'Η Σελήνη αυξάνεται', waning: 'Η Σελήνη μειώνεται',
+      cycle: 'Σεληνιακός κύκλος', next: 'Επόμενες φάσεις', today: 'σήμερα', tomorrow: 'αύριο', inDays: n => `σε ${n} ημέρες`, at: 'στις', clock: t => t,
+      strip: 'Η Σελήνη τις επόμενες 14 ημέρες'
     }
   };
-  const SOFIA = { bg: 'София', en: 'Sofia', de: 'Sofia', it: 'Sofia', es: 'Sofía', fr: 'Sofia', nl: 'Sofia' };
+  const SOFIA = { bg: 'София', en: 'Sofia', de: 'Sofia', it: 'Sofia', es: 'Sofía', fr: 'Sofia', nl: 'Sofia', pl: 'Sofia', ro: 'Sofia', cs: 'Sofie', el: 'Σόφια' };
   const PHASE_ANGLE = [0, 90, 180, 270];
   const PHASE_NAME = [0, 2, 4, 6]; // index of Moon.NAMES for new, first quarter, full, last quarter
 

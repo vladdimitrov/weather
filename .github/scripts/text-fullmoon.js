@@ -67,18 +67,18 @@ module.exports = {
     it: {
       title: c => `Luna piena del ${c.date}${c.super ? ' (superluna)' : ''}: orario, sorgere e dove guardarla`,
       h1: c => `Luna piena del ${c.date}`,
-      description: c => `La luna piena è il ${c.date} alle ${c.time}, ora di Sofia (${c.utc} UTC). Sorgere alle ${c.rise}, distanza ${c.km} km${c.super ? ', una superluna' : ''}.`,
-      intro: c => `La luna piena cade ${c.weekday} ${c.date} alle ${c.time}, ora di Sofia (${c.utc} UTC). In quel momento la Luna è esattamente opposta al Sole e illuminata quasi al 100%. Dista ${c.km} km dalla Terra.`,
+      description: c => `La luna piena è il ${c.date} alle ${c.time}, ora italiana (${c.utc} UTC). Sorgere alle ${c.rise}, distanza ${c.km} km${c.super ? ', una superluna' : ''}.`,
+      intro: c => `La luna piena cade ${c.weekday} ${c.date} alle ${c.time}, ora italiana (${c.utc} UTC). In quel momento la Luna è esattamente opposta al Sole e illuminata quasi al 100%. Dista ${c.km} km dalla Terra.`,
       superText: 'È una superluna: una luna piena in cui la Luna è tra le più vicine alla Terra. Il disco appare un po’ più grande e luminoso, ma la differenza si nota poco a occhio nudo.',
       blueText: 'È una luna blu: la seconda luna piena nello stesso mese. La Luna non diventa blu.',
-      timesH: 'Orari per Sofia',
+      timesH: 'Orari per Roma',
       labels: { time: 'Orario esatto', distance: 'Distanza dalla Luna', lit: 'Illuminazione', rise: 'Sorgere della Luna', sunset: 'Tramonto del Sole', set: 'Tramonto della Luna (mattina dopo)' },
       km: 'km',
       watchH: 'Quando e dove guardarla',
-      watch: c => `La luna piena sorge intorno al tramonto: stasera alle ${c.rise} sull’orizzonte orientale, mentre il Sole tramonta alle ${c.sunset}. Dà il meglio vicino all’orizzonte: guardatela da un luogo aperto con vista libera a est. Tramonta la mattina dopo alle ${c.set}. Gli orari valgono per Sofia; altre città differiscono di qualche minuto.`,
+      watch: c => `La luna piena sorge intorno al tramonto: stasera alle ${c.rise} sull’orizzonte orientale, mentre il Sole tramonta alle ${c.sunset}. Dà il meglio vicino all’orizzonte: guardatela da un luogo aperto con vista libera a est. Tramonta la mattina dopo alle ${c.set}. Gli orari valgono per Roma; altre città differiscono di qualche minuto.`,
       faqH: 'Domande frequenti',
       faq: c => [
-        [`Quando è la luna piena del ${c.date}?`, `Esattamente alle ${c.time}, ora di Sofia, ${c.weekday} ${c.date} (${c.utc} UTC).`],
+        [`Quando è la luna piena del ${c.date}?`, `Esattamente alle ${c.time}, ora italiana, ${c.weekday} ${c.date} (${c.utc} UTC).`],
         [`La luna piena del ${c.date} è una superluna?`, c.super ? 'Sì, la Luna è tra le più vicine alla Terra.' : 'No, è una luna piena ordinaria.'],
         ['Quando è la prossima luna piena?', c.next ? `La prossima luna piena è il ${c.next}.` : 'Vedi l’elenco delle lune piene.']
       ],
@@ -87,18 +87,18 @@ module.exports = {
     es: {
       title: c => `Luna llena el ${c.date}${c.super ? ' (superluna)' : ''}: hora, salida de la Luna y dónde verla`,
       h1: c => `Luna llena el ${c.date}`,
-      description: c => `La luna llena es el ${c.date} a las ${c.time}, hora de Sofía (${c.utc} UTC). Salida a las ${c.rise}, distancia ${c.km} km${c.super ? ', una superluna' : ''}.`,
-      intro: c => `La luna llena cae el ${c.weekday} ${c.date} a las ${c.time}, hora de Sofía (${c.utc} UTC). En ese momento la Luna está justo frente al Sol e iluminada casi al 100 %. Está a ${c.km} km de la Tierra.`,
+      description: c => `La luna llena es el ${c.date} a las ${c.time}, hora peninsular española (${c.utc} UTC). Salida a las ${c.rise}, distancia ${c.km} km${c.super ? ', una superluna' : ''}.`,
+      intro: c => `La luna llena cae el ${c.weekday} ${c.date} a las ${c.time}, hora peninsular española (${c.utc} UTC). En ese momento la Luna está justo frente al Sol e iluminada casi al 100 %. Está a ${c.km} km de la Tierra.`,
       superText: 'Es una superluna: una luna llena en la que la Luna está entre las más cercanas a la Tierra. El disco parece algo mayor y más brillante, aunque a simple vista apenas se nota.',
       blueText: 'Es una luna azul: la segunda luna llena del mismo mes. La Luna no se ve azul.',
-      timesH: 'Horas para Sofía',
+      timesH: 'Horas para Madrid',
       labels: { time: 'Hora exacta', distance: 'Distancia a la Luna', lit: 'Iluminación', rise: 'Salida de la Luna', sunset: 'Puesta del Sol', set: 'Puesta de la Luna (a la mañana siguiente)' },
       km: 'km',
       watchH: 'Cuándo y dónde verla',
-      watch: c => `La luna llena sale hacia la puesta del Sol: esta tarde a las ${c.rise} por el horizonte este, mientras el Sol se pone a las ${c.sunset}. Luce mejor cerca del horizonte: obsérvela desde un lugar abierto con vista despejada al este. Se pone a la mañana siguiente a las ${c.set}. Las horas son para Sofía; en otras ciudades varían unos minutos.`,
+      watch: c => `La luna llena sale hacia la puesta del Sol: esta tarde a las ${c.rise} por el horizonte este, mientras el Sol se pone a las ${c.sunset}. Luce mejor cerca del horizonte: obsérvela desde un lugar abierto con vista despejada al este. Se pone a la mañana siguiente a las ${c.set}. Las horas son para Madrid; en otras ciudades varían unos minutos.`,
       faqH: 'Preguntas frecuentes',
       faq: c => [
-        [`¿Cuándo es la luna llena del ${c.date}?`, `Exactamente a las ${c.time}, hora de Sofía, el ${c.weekday} ${c.date} (${c.utc} UTC).`],
+        [`¿Cuándo es la luna llena del ${c.date}?`, `Exactamente a las ${c.time}, hora peninsular española, el ${c.weekday} ${c.date} (${c.utc} UTC).`],
         [`¿Es una superluna la luna llena del ${c.date}?`, c.super ? 'Sí, la Luna está entre las más cercanas a la Tierra.' : 'No, es una luna llena normal.'],
         ['¿Cuándo es la próxima luna llena?', c.next ? `La próxima luna llena es el ${c.next}.` : 'Consulte la lista de lunas llenas.']
       ],
@@ -107,18 +107,18 @@ module.exports = {
     fr: {
       title: c => `Pleine lune du ${c.date}${c.super ? ' (super-lune)' : ''} : heure, lever de la Lune et où l’observer`,
       h1: c => `Pleine lune du ${c.date}`,
-      description: c => `La pleine lune a lieu le ${c.date} à ${c.time}, heure de Sofia (${c.utc} UTC). Lever à ${c.rise}, distance ${c.km} km${c.super ? ', une super-lune' : ''}.`,
-      intro: c => `La pleine lune tombe le ${c.weekday} ${c.date} à ${c.time}, heure de Sofia (${c.utc} UTC). À cet instant, la Lune est exactement à l’opposé du Soleil et éclairée à près de 100 %. Elle est à ${c.km} km de la Terre.`,
+      description: c => `La pleine lune a lieu le ${c.date} à ${c.time}, heure de Paris (${c.utc} UTC). Lever à ${c.rise}, distance ${c.km} km${c.super ? ', une super-lune' : ''}.`,
+      intro: c => `La pleine lune tombe le ${c.weekday} ${c.date} à ${c.time}, heure de Paris (${c.utc} UTC). À cet instant, la Lune est exactement à l’opposé du Soleil et éclairée à près de 100 %. Elle est à ${c.km} km de la Terre.`,
       superText: 'C’est une super-lune : une pleine lune où la Lune est parmi les plus proches de la Terre. Le disque paraît un peu plus grand et plus brillant, mais la différence se remarque peu à l’œil nu.',
       blueText: 'C’est une lune bleue : la deuxième pleine lune d’un même mois. La Lune ne devient pas bleue.',
-      timesH: 'Heures pour Sofia',
+      timesH: 'Heures pour Paris',
       labels: { time: 'Heure exacte', distance: 'Distance à la Lune', lit: 'Illumination', rise: 'Lever de la Lune', sunset: 'Coucher du Soleil', set: 'Coucher de la Lune (le lendemain matin)' },
       km: 'km',
       watchH: 'Quand et où l’observer',
-      watch: c => `La pleine lune se lève vers le coucher du Soleil : ce soir à ${c.rise} à l’horizon est, tandis que le Soleil se couche à ${c.sunset}. Elle est plus belle près de l’horizon : observez-la depuis un lieu dégagé avec vue vers l’est. Elle se couche le lendemain matin à ${c.set}. Les heures valent pour Sofia ; ailleurs, elles varient de quelques minutes.`,
+      watch: c => `La pleine lune se lève vers le coucher du Soleil : ce soir à ${c.rise} à l’horizon est, tandis que le Soleil se couche à ${c.sunset}. Elle est plus belle près de l’horizon : observez-la depuis un lieu dégagé avec vue vers l’est. Elle se couche le lendemain matin à ${c.set}. Les heures valent pour Paris ; ailleurs, elles varient de quelques minutes.`,
       faqH: 'Questions fréquentes',
       faq: c => [
-        [`Quand est la pleine lune du ${c.date} ?`, `Exactement à ${c.time}, heure de Sofia, le ${c.weekday} ${c.date} (${c.utc} UTC).`],
+        [`Quand est la pleine lune du ${c.date} ?`, `Exactement à ${c.time}, heure de Paris, le ${c.weekday} ${c.date} (${c.utc} UTC).`],
         [`La pleine lune du ${c.date} est-elle une super-lune ?`, c.super ? 'Oui, la Lune est parmi les plus proches de la Terre.' : 'Non, c’est une pleine lune ordinaire.'],
         ['Quand est la prochaine pleine lune ?', c.next ? `La prochaine pleine lune est le ${c.next}.` : 'Voir la liste des pleines lunes.']
       ],
@@ -127,22 +127,35 @@ module.exports = {
     nl: {
       title: c => `Volle maan op ${c.date}${c.super ? ' (supermaan)' : ''}: tijd, maanopkomst en waar te kijken`,
       h1: c => `Volle maan op ${c.date}`,
-      description: c => `De volle maan is op ${c.date} om ${c.time}, Sofiase tijd (${c.utc} UTC). Maanopkomst ${c.rise}, afstand ${c.km} km${c.super ? ', een supermaan' : ''}.`,
-      intro: c => `De volle maan valt op ${c.weekday} ${c.date} om ${c.time}, Sofiase tijd (${c.utc} UTC). Op dat moment staat de maan precies tegenover de zon en is bijna 100% verlicht. Ze staat ${c.km} km van de aarde.`,
+      description: c => `De volle maan is op ${c.date} om ${c.time}, Nederlandse tijd (${c.utc} UTC). Maanopkomst ${c.rise}, afstand ${c.km} km${c.super ? ', een supermaan' : ''}.`,
+      intro: c => `De volle maan valt op ${c.weekday} ${c.date} om ${c.time}, Nederlandse tijd (${c.utc} UTC). Op dat moment staat de maan precies tegenover de zon en is bijna 100% verlicht. Ze staat ${c.km} km van de aarde.`,
       superText: 'Dit is een supermaan: een volle maan waarbij de maan tot de dichtstbijzijnde van de aarde hoort. De schijf lijkt iets groter en helderder, al is het verschil met het blote oog moeilijk te zien.',
       blueText: 'Dit is een blauwe maan: de tweede volle maan in één kalendermaand. De maan wordt niet blauw.',
-      timesH: 'Tijden voor Sofia',
+      timesH: 'Tijden voor Amsterdam',
       labels: { time: 'Exacte tijd', distance: 'Afstand tot de maan', lit: 'Verlichting', rise: 'Maanopkomst', sunset: 'Zonsondergang', set: 'Maanondergang (de volgende ochtend)' },
       km: 'km',
       watchH: 'Wanneer en waar kijken',
-      watch: c => `De volle maan komt rond zonsondergang op: vanavond om ${c.rise} boven de oostelijke horizon, terwijl de zon om ${c.sunset} ondergaat. Ze oogt het mooist laag boven de horizon, dus kijk vanaf een open plek met vrij uitzicht op het oosten. De maan gaat de volgende ochtend om ${c.set} onder. De tijden gelden voor Sofia; andere steden verschillen enkele minuten.`,
+      watch: c => `De volle maan komt rond zonsondergang op: vanavond om ${c.rise} boven de oostelijke horizon, terwijl de zon om ${c.sunset} ondergaat. Ze oogt het mooist laag boven de horizon, dus kijk vanaf een open plek met vrij uitzicht op het oosten. De maan gaat de volgende ochtend om ${c.set} onder. De tijden gelden voor Amsterdam; andere steden verschillen enkele minuten.`,
       faqH: 'Veelgestelde vragen',
       faq: c => [
-        [`Wanneer is de volle maan op ${c.date}?`, `Precies om ${c.time}, Sofiase tijd, op ${c.weekday} ${c.date} (${c.utc} UTC).`],
+        [`Wanneer is de volle maan op ${c.date}?`, `Precies om ${c.time}, Nederlandse tijd, op ${c.weekday} ${c.date} (${c.utc} UTC).`],
         [`Is de volle maan op ${c.date} een supermaan?`, c.super ? 'Ja, de maan hoort tot de dichtstbijzijnde van de aarde.' : 'Nee, het is een gewone volle maan.'],
         ['Wanneer is de volgende volle maan?', c.next ? `De volgende volle maan is op ${c.next}.` : 'Zie de lijst met volle manen.']
       ],
       prev: 'Vorige volle maan', next: 'Volgende volle maan', all: y => `Alle volle manen in ${y}`
+    },
+    // Polish and Romanian (17 Dec 2026): only the sentence of /<lang>/luna/pylnolunie/ (no pages of single full moons)
+    pl: {
+      watch: c => `Pełnia wschodzi mniej więcej o zachodzie Słońca: dziś wieczorem o ${c.rise} nad wschodnim horyzontem, gdy Słońce zachodzi o ${c.sunset}. Najpiękniej wygląda nisko nad horyzontem, najlepiej z otwartego miejsca z widokiem na wschód. Zachodzi następnego ranka o ${c.set}. Godziny podano dla Warszawy; w innych miastach różnią się o kilka minut.`
+    },
+    ro: {
+      watch: c => `Luna plină răsare cam odată cu apusul Soarelui: în seara aceasta la ${c.rise}, deasupra orizontului de est, în timp ce Soarele apune la ${c.sunset}. Arată cel mai frumos jos, deasupra orizontului, așa că alegeți un loc deschis, cu vedere spre est. Apune a doua zi dimineață la ${c.set}. Orele sunt pentru București; în alte orașe diferă cu câteva minute.`
+    },
+    cs: {
+      watch: c => `Úplněk vychází zhruba při západu Slunce: dnes večer v ${c.rise} nad východním obzorem, zatímco Slunce zapadá v ${c.sunset}. Nejkrásnější je nízko nad obzorem, nejlépe z otevřeného místa s výhledem na východ. Zapadá druhý den ráno v ${c.set}. Časy platí pro Prahu; v jiných městech se liší o několik minut.`
+    },
+    el: {
+      watch: c => `Η πανσέληνος ανατέλλει περίπου με τη δύση του Ήλιου: απόψε στις ${c.rise} πάνω από τον ανατολικό ορίζοντα, ενώ ο Ήλιος δύει στις ${c.sunset}. Φαίνεται πιο όμορφη χαμηλά στον ορίζοντα, γι’ αυτό διαλέξτε ένα ανοιχτό σημείο με θέα προς την ανατολή. Δύει το επόμενο πρωί στις ${c.set}. Οι ώρες αφορούν την Αθήνα· σε άλλες πόλεις διαφέρουν κατά λίγα λεπτά.`
     }
   }
 };

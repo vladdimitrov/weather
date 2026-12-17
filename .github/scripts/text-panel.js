@@ -20,7 +20,9 @@ const TEXT = {
   fr: { title: 'Aujourd’hui sur WeatherPulse', weather: ['Météo maintenant', 'Prévisions heure par heure →'], kp: ['Indice Kp actuel', 'Tempêtes magnétiques →'], moon: ['La Lune aujourd’hui', 'Calendrier lunaire →'] },
   nl: { title: 'Vandaag op WeatherPulse', weather: ['Weer nu', 'Verwachting per uur →'], kp: ['Kp-index nu', 'Magnetische stormen →'], moon: ['De maan vandaag', 'Maankalender →'] },
   ro: { title: 'Azi pe WeatherPulse', weather: ['Vremea acum', 'Prognoză pe ore →'], kp: ['Indicele Kp acum', 'Furtuni magnetice →'], moon: ['Luna azi', 'Calendar lunar →'] },
-  pl: { title: 'Dziś w WeatherPulse', weather: ['Pogoda teraz', 'Prognoza godzinowa →'], kp: ['Indeks Kp teraz', 'Burze magnetyczne →'], moon: ['Księżyc dziś', 'Kalendarz księżycowy →'] }
+  pl: { title: 'Dziś w WeatherPulse', weather: ['Pogoda teraz', 'Prognoza godzinowa →'], kp: ['Indeks Kp teraz', 'Burze magnetyczne →'], moon: ['Księżyc dziś', 'Kalendarz księżycowy →'] },
+  cs: { title: 'Dnes na WeatherPulse', weather: ['Počasí teď', 'Předpověď po hodinách →'], kp: ['Index Kp teď', 'Magnetické bouře →'], moon: ['Měsíc dnes', 'Lunární kalendář →'] },
+  el: { title: 'Σήμερα στο WeatherPulse', weather: ['Ο καιρός τώρα', 'Πρόγνωση ανά ώρα →'], kp: ['Δείκτης Kp τώρα', 'Μαγνητικές καταιγίδες →'], moon: ['Η Σελήνη σήμερα', 'Σεληνιακό ημερολόγιο →'] }
 };
 
 // the link of the translated page (Romanian and Polish have no forecast or Moon pages: the English ones)
@@ -79,7 +81,7 @@ function panel({ lang, topic }) {
 // the scripts the numbers need (moon.js for the Moon, forecast-core.js for the median of the three models; the Moon
 // pages have moon.js already: withMoon false)
 const scripts = (version = {}, withMoon = true) => `<script src="/js/forecast-core.js?v=6" defer></script>
-${withMoon ? `<script src="/js/moon.js?v=${version.moon || 6}" defer></script>\n` : ''}<script src="/js/today-panel.js?v=6" defer></script>\n`;
+${withMoon ? `<script src="/js/moon.js?v=${version.moon || 7}" defer></script>\n` : ''}<script src="/js/today-panel.js?v=9" defer></script>\n`;
 
 const MARKS = /<!-- today-panel:start -->[\s\S]*?<!-- today-panel:end -->/;
 module.exports = { panel, scripts, MARKS, TEXT };

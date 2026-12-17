@@ -1,6 +1,6 @@
 // Moon calendar pages (/luna/...): dates and times in the time zone of the visitor's place
 // (/js/place-context.js). The HTML is written in Sofia time (the German pages in Berlin time, HOME below,
-// 14 Dec 2026). For another country this script
+// 14 Dec 2026; French, Spanish, Italian and Dutch in the time of their capital, 17 Dec 2026). For another country this script
 // rebuilds the tables from /js/moon.js in that time zone and puts a country picker on the page:
 //   month page: #phaseBody (phases), #dayBody (every day), #dayNoteTz, intro #lunaIntro / #lunaIntroGeneric
 //   year page:  #yearBody (a row per month, cells 1-4)
@@ -11,19 +11,27 @@
   if (!bar || typeof PlaceContext === 'undefined' || typeof Moon === 'undefined') return;
 
   // the time zone the static HTML of a language is written in, and the countries that use it
-  const HOME = { de: { zone: 'Europe/Berlin', codes: ['DE', 'AT', 'CH'] } };
+  // French, Spanish, Italian and Dutch pages since 17 Dec 2026, in the time of their capital (all Central European time)
+  const HOME = { de: { zone: 'Europe/Berlin', codes: ['DE', 'AT', 'CH'] }, fr: { zone: 'Europe/Paris', codes: ['FR', 'BE', 'CH', 'LU', 'MC'] },
+    es: { zone: 'Europe/Madrid', codes: ['ES', 'AD'] }, it: { zone: 'Europe/Rome', codes: ['IT', 'SM', 'VA', 'CH'] }, nl: { zone: 'Europe/Amsterdam', codes: ['NL', 'BE'] },
+    pl: { zone: 'Europe/Warsaw', codes: ['PL'] }, ro: { zone: 'Europe/Bucharest', codes: ['RO', 'MD'] },
+    cs: { zone: 'Europe/Prague', codes: ['CZ', 'SK'] }, el: { zone: 'Europe/Athens', codes: ['GR', 'CY'] } };
   const homeOf = lang => HOME[lang] || { zone: 'Europe/Sofia', codes: ['BG'] };
-  const LOCALES = { bg: 'bg-BG', en: 'en-GB', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', nl: 'nl-NL' };
+  const LOCALES = { bg: 'bg-BG', en: 'en-GB', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', nl: 'nl-NL', pl: 'pl-PL', ro: 'ro-RO', cs: 'cs-CZ', el: 'el-GR' };
   const SUFFIX = { bg: ' ч.', de: ' Uhr' };
-  const AT = { bg: t => `в ${t} ч.`, en: t => `at ${t}`, de: t => `um ${t} Uhr`, it: t => `alle ${t}`, es: t => `a las ${t}`, fr: t => `à ${t}`, nl: t => `om ${t}` };
+  const AT = { bg: t => `в ${t} ч.`, en: t => `at ${t}`, de: t => `um ${t} Uhr`, it: t => `alle ${t}`, es: t => `a las ${t}`, fr: t => `à ${t}`, nl: t => `om ${t}`, pl: t => `o ${t}`, ro: t => `la ${t}`, cs: t => `v ${t}`, el: t => `στις ${t}` };
   const D = {
     bg: { label: 'Показано за:', hint: 'Датите и часовете следват избраната държава.', tz: z => `Часовете са по местно време (${z}).`, note: z => `Осветеността е в 12:00 ч. местно време (${z}).`, bulgaria: 'Часовете са за България', other: 'друга държава' },
     en: { label: 'Showing for:', hint: 'Dates and times follow the chosen country.', tz: z => `Times are local time (${z}).`, note: z => `Illumination is at 12:00 local time (${z}).`, bulgaria: 'Times are for Bulgaria', other: 'another country' },
     de: { label: 'Angezeigt für:', hint: 'Daten und Zeiten folgen dem gewählten Land.', tz: z => `Die Zeiten gelten in Ortszeit (${z}).`, note: z => `Die Beleuchtung gilt für 12:00 Uhr Ortszeit (${z}).`, bulgaria: 'Zeiten für Deutschland, Österreich und die Schweiz', other: 'anderes Land' },
-    it: { label: 'Mostrato per:', hint: 'Date e orari seguono il paese scelto.', tz: z => `Gli orari sono in ora locale (${z}).`, note: z => `L'illuminazione è alle 12:00 ora locale (${z}).`, bulgaria: 'Orari per la Bulgaria', other: 'altro paese' },
-    es: { label: 'Mostrado para:', hint: 'Las fechas y horas siguen al país elegido.', tz: z => `Las horas están en hora local (${z}).`, note: z => `La iluminación corresponde a las 12:00, hora local (${z}).`, bulgaria: 'Horas para Bulgaria', other: 'otro país' },
-    fr: { label: 'Affiché pour :', hint: 'Les dates et les heures suivent le pays choisi.', tz: z => `Les heures sont à l’heure locale (${z}).`, note: z => `L’illumination est donnée à 12 h, heure locale (${z}).`, bulgaria: 'Heures pour la Bulgarie', other: 'autre pays' },
-    nl: { label: 'Getoond voor:', hint: 'Data en tijden volgen het gekozen land.', tz: z => `De tijden zijn plaatselijke tijd (${z}).`, note: z => `De verlichting geldt voor 12:00 plaatselijke tijd (${z}).`, bulgaria: 'Tijden voor Bulgarije', other: 'ander land' }
+    it: { label: 'Mostrato per:', hint: 'Date e orari seguono il paese scelto.', tz: z => `Gli orari sono in ora locale (${z}).`, note: z => `L'illuminazione è alle 12:00 ora locale (${z}).`, bulgaria: 'Orari per l’Italia', other: 'altro paese' },
+    es: { label: 'Mostrado para:', hint: 'Las fechas y horas siguen al país elegido.', tz: z => `Las horas están en hora local (${z}).`, note: z => `La iluminación corresponde a las 12:00, hora local (${z}).`, bulgaria: 'Horas de la España peninsular', other: 'otro país' },
+    fr: { label: 'Affiché pour :', hint: 'Les dates et les heures suivent le pays choisi.', tz: z => `Les heures sont à l’heure locale (${z}).`, note: z => `L’illumination est donnée à 12 h, heure locale (${z}).`, bulgaria: 'Heures pour la France, la Belgique et la Suisse', other: 'autre pays' },
+    nl: { label: 'Getoond voor:', hint: 'Data en tijden volgen het gekozen land.', tz: z => `De tijden zijn plaatselijke tijd (${z}).`, note: z => `De verlichting geldt voor 12:00 plaatselijke tijd (${z}).`, bulgaria: 'Tijden voor Nederland en België', other: 'ander land' },
+    pl: { label: 'Pokazano dla:', hint: 'Daty i godziny odpowiadają wybranemu krajowi.', tz: z => `Godziny według czasu lokalnego (${z}).`, note: z => `Oświetlenie podano na 12:00 czasu lokalnego (${z}).`, bulgaria: 'Godziny dla Polski', other: 'inny kraj' },
+    ro: { label: 'Afișat pentru:', hint: 'Datele și orele urmează țara aleasă.', tz: z => `Orele sunt în ora locală (${z}).`, note: z => `Iluminarea este la ora 12:00, ora locală (${z}).`, bulgaria: 'Orele pentru România și Republica Moldova', other: 'altă țară' },
+    cs: { label: 'Zobrazeno pro:', hint: 'Data a časy odpovídají zvolené zemi.', tz: z => `Časy jsou v místním čase (${z}).`, note: z => `Osvětlení je pro 12:00 místního času (${z}).`, bulgaria: 'Časy pro Česko a Slovensko', other: 'jiná země' },
+    el: { label: 'Εμφάνιση για:', hint: 'Οι ημερομηνίες και οι ώρες ακολουθούν τη χώρα που επιλέξατε.', tz: z => `Οι ώρες είναι τοπική ώρα (${z}).`, note: z => `Ο φωτισμός αφορά τις 12:00 τοπική ώρα (${z}).`, bulgaria: 'Ώρες για Ελλάδα και Κύπρο', other: 'άλλη χώρα' }
   };
 
   // --- time zone helpers ------------------------------------------------------
