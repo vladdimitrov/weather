@@ -10,7 +10,7 @@ const { page, write } = require('./build-pages.js');
 const ROOT = process.cwd();
 const L = (lang, url) => I18N.localUrl(lang, url);
 // Pages that exist per language; every other internal link goes to the page at the root (translated in the browser)
-const LOCALIZED = ['/luna/', '/nebeto/', '/za-saita/', '/poveritelnost/', '/iztochnici/', '/gradove/'];
+const LOCALIZED = ['/luna/', '/nebeto/', '/za-saita/', '/poveritelnost/', '/iztochnici/', '/gradove/', '/kurorti/'];
 const links = lang => ({
   i: (url, text) => `<a href="${LOCALIZED.includes(url) ? L(lang, url) : url}">${text}</a>`,
   x: (url, text) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`
@@ -24,6 +24,8 @@ function aboutPage(lang) {
     url: '/za-saita/',
     lang,
     multi: true,
+    // the new look of the storm and Moon pages (17 Dec 2026, owner)
+    premium: true,
     title: T.title,
     description: T.description,
     // Who is behind the site, as structured data (search engines look for a clear owner)

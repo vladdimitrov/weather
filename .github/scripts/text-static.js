@@ -14,9 +14,12 @@ const ABOUT = {
     what: [
       `${i('/weather/', 'Прогноза за времето')} — за 16 дни и по часове, с диапазон на сигурност, сравнение на моделите, изгрев, залез и фаза на Луната;`,
       `${i('/magnitni-buri/', 'Магнитни бури')} — Kp индекс в реално време, прогноза за 3 дни, слънчев вятър и известия при буря;`,
+      `${i('/kurorti/', 'Курорти и сняг')} — ски курортите с новия сняг за 7 дни и измерения сняг на НИМХ, морските курорти в България и Гърция;`,
+      `${i('/vremeto/preduprezhdeniya/', 'Предупреждения')} и ${i('/vremeto/kachestvo-na-vazduha/', 'Качество на въздуха')} — официалните кодове на НИМХ и замърсяването днес;`,
       `${i('/maps/', 'Карти за времето')} — вятър, валежи, облаци и температура;`,
       `${i('/praznici/', 'Календар на празниците')} — официалните празници в държавата на избраното място.`,
-      `${i('/luna/', 'Лунен календар')} и ${i('/nebeto/', 'Небето')} — фази на Луната, метеорни потоци, затъмнения и суперлуни;`
+      `${i('/luna/', 'Лунен календар')} и ${i('/nebeto/', 'Небето')} — фази на Луната, метеорни потоци, затъмнения и суперлуни;`,
+      `${i('/uidzhet/', 'Уиджети за вашия сайт')} — безплатни карти „Магнитни бури (Kp)“, „Луната днес“ и „Времето в [град]“ с готов код.`
     ],
     hData: 'Откъде идват данните',
     data: [
@@ -45,9 +48,11 @@ const ABOUT = {
     what: [
       `${i('/weather/', 'Weather Forecast')} — 16 days and hourly, with a range of certainty, a comparison of models, sunrise, sunset and the phase of the Moon;`,
       `${i('/magnitni-buri/', 'Magnetic Storms')} — the Kp index in real time, a 3-day forecast, solar wind and storm alerts;`,
+      `${i('/kurorti/', 'Resorts and snow')} — the ski resorts with the new snow of 7 days, the seaside resorts of Bulgaria and Greece;`,
       `${i('/maps/', 'Weather Maps')} — wind, rain, clouds and temperature;`,
       `${i('/holliday_calendar/', 'Holiday Calendar')} — the public holidays of the country of the chosen place;`,
-      `${i('/luna/', 'Moon calendar')} and ${i('/nebeto/', 'The Sky')} — Moon phases, meteor showers, eclipses and supermoons;`
+      `${i('/luna/', 'Moon calendar')} and ${i('/nebeto/', 'The Sky')} — Moon phases, meteor showers, eclipses and supermoons;`,
+      `${i('/uidzhet/', 'Widgets for your site')} — free Kp and Moon cards with ready code (the page is in Bulgarian, the Kp card in 9 languages).`
     ],
     hData: 'Where the data come from',
     data: [
@@ -76,6 +81,7 @@ const ABOUT = {
     what: [
       `${i('/weather/', 'Wettervorhersage')} — für 16 Tage und stündlich, mit Sicherheitsbereich, Modellvergleich, Sonnenaufgang, Sonnenuntergang und Mondphase;`,
       `${i('/magnitni-buri/', 'Magnetstürme')} — der Kp-Index in Echtzeit, eine 3-Tage-Vorhersage, Sonnenwind und Sturmwarnungen;`,
+      `${i('/kurorti/', 'Urlaubsorte und Schnee')} — die Skigebiete mit dem Neuschnee von 7 Tagen, die Badeorte in Bulgarien und Griechenland;`,
       `${i('/maps/', 'Wetterkarten')} — Wind, Regen, Wolken und Temperatur;`,
       `${i('/holliday_calendar/', 'Feiertagskalender')} — die Feiertage des Landes des gewählten Ortes;`,
       `${i('/luna/', 'Mondkalender')} und ${i('/nebeto/', 'Himmel')} — Mondphasen, Meteorströme, Finsternisse und Supermonde;`
@@ -107,6 +113,7 @@ const ABOUT = {
     what: [
       `${i('/weather/', 'Previsioni del tempo')} — a 16 giorni e ora per ora, con intervallo di affidabilità, confronto dei modelli, alba, tramonto e fase lunare;`,
       `${i('/magnitni-buri/', 'Tempeste magnetiche')} — indice Kp in tempo reale, previsioni a 3 giorni, vento solare e avvisi di tempesta;`,
+      `${i('/kurorti/', 'Località e neve')} — le stazioni sciistiche con la neve fresca di 7 giorni, le località di mare in Bulgaria e Grecia;`,
       `${i('/maps/', 'Mappe meteorologiche')} — vento, pioggia, nuvole e temperatura;`,
       `${i('/holliday_calendar/', 'Calendario delle festività')} — le festività del paese del luogo scelto;`,
       `${i('/luna/', 'Calendario lunare')} e ${i('/nebeto/', 'Il cielo')} — fasi lunari, sciami meteorici, eclissi e superlune;`
@@ -138,6 +145,7 @@ const ABOUT = {
     what: [
       `${i('/weather/', 'Pronóstico del tiempo')} — a 16 días y por horas, con rango de fiabilidad, comparación de modelos, salida y puesta del sol y fase de la Luna;`,
       `${i('/magnitni-buri/', 'Tormentas magnéticas')} — índice Kp en tiempo real, previsión a 3 días, viento solar y avisos de tormenta;`,
+      `${i('/kurorti/', 'Estaciones y nieve')} — las estaciones de esquí con la nieve nueva de 7 días, las playas de Bulgaria y Grecia;`,
       `${i('/maps/', 'Mapas del tiempo')} — viento, lluvia, nubes y temperatura;`,
       `${i('/holliday_calendar/', 'Calendario de festivos')} — los festivos del país del lugar elegido;`,
       `${i('/luna/', 'Calendario lunar')} y ${i('/nebeto/', 'El cielo')} — fases de la Luna, lluvias de meteoros, eclipses y superlunas;`
@@ -169,6 +177,7 @@ const ABOUT = {
     what: [
       `${i('/weather/', 'Prévisions météo')} — 16 jours et heure par heure, avec une marge d’incertitude, une comparaison des modèles, le lever et le coucher du soleil et la phase de la Lune ;`,
       `${i('/magnitni-buri/', 'Tempêtes magnétiques')} — l’indice Kp en temps réel, une prévision à 3 jours, le vent solaire et des alertes de tempête ;`,
+      `${i('/kurorti/', 'Stations et neige')} — les stations de ski avec la neige fraîche sur 7 jours, les stations balnéaires de Bulgarie et de Grèce ;`,
       `${i('/maps/', 'Cartes météo')} — vent, pluie, nuages et température ;`,
       `${i('/holliday_calendar/', 'Calendrier des jours fériés')} — les jours fériés du pays du lieu choisi ;`,
       `${i('/luna/', 'Calendrier lunaire')} et ${i('/nebeto/', 'Le ciel')} — phases de la Lune, étoiles filantes, éclipses et super-lunes ;`
@@ -200,6 +209,7 @@ const ABOUT = {
     what: [
       `${i('/weather/', 'Weerbericht')} — 16 dagen en per uur, met een onzekerheidsmarge, een vergelijking van modellen, zonsopkomst, zonsondergang en de maanfase;`,
       `${i('/magnitni-buri/', 'Magnetische stormen')} — de Kp-index in realtime, een verwachting voor 3 dagen, de zonnewind en stormwaarschuwingen;`,
+      `${i('/kurorti/', 'Vakantieoorden en sneeuw')} — de skigebieden met de nieuwe sneeuw van 7 dagen, de badplaatsen in Bulgarije en Griekenland;`,
       `${i('/maps/', 'Weerkaarten')} — wind, regen, bewolking en temperatuur;`,
       `${i('/holliday_calendar/', 'Feestdagenkalender')} — de officiële feestdagen van het land van de gekozen plaats;`,
       `${i('/luna/', 'Maankalender')} en ${i('/nebeto/', 'De hemel')} — maanfasen, meteorenzwermen, verduisteringen en supermanen;`
