@@ -679,7 +679,7 @@ ${`
       <p>${P.subscribe.text(years.join('–'))}</p>
       <p class="city-actions"><a class="btn" href="webcal://weatherpulse.eu${ICS_URL(lang)}">${P.subscribe.btn}</a> <a class="btn" href="${ICS_URL(lang)}" download>${P.subscribe.download}</a></p>
       <p class="storm-updated">${P.subscribe.how} <code>https://weatherpulse.eu${ICS_URL(lang)}</code></p>
-    </section>`}
+${lang === 'bg' ? '      <p class="storm-updated"><a href="/uidzhet/#nebe">Уиджет „Луната днес“ за вашия сайт или блог – безплатно →</a></p>\n' : ''}    </section>`}
     ${lang === 'bg' ? Channels.block('info-card') : ''}
 ${skyCards(lang, now)}
     <section class="info-card moon-about">

@@ -446,6 +446,48 @@ function embedCode(lat, lon, name, page, lang) {
   return '<div style="max-width:320px">\n  <iframe src="https://weatherpulse.eu' + src.replace(/&/g, '&amp;') + '" width="320" height="230" style="border:0;max-width:100%" title="Weather Pulse" loading="lazy"></iframe>\n'
     + '  <p style="margin:4px 0 0;font:12px/1.4 sans-serif"><a href="https://weatherpulse.eu' + page + '">' + text + '</a></p>\n</div>';
 }
+// The sky widgets (Kp from NOAA, the Moon computed in the browser): free data, so any site may embed them.
+// The same code as on /magnitni-buri/; the link under the frame is the brand name, to the page of its language.
+const SITE = 'https://weatherpulse.eu';
+const KP_WORD = { bg: 'Данни', en: 'Data', de: 'Daten', it: 'Dati', es: 'Datos', fr: 'Données', nl: 'Gegevens', ro: 'Date', pl: 'Dane' };
+const KP_NAMES = { bg: 'Български', en: 'English', de: 'Deutsch', it: 'Italiano', es: 'Español', fr: 'Français', nl: 'Nederlands', ro: 'Română', pl: 'Polski' };
+const SKY_WIDGETS = {
+  kp: {
+    langs: Object.keys(KP_WORD), height: 190,
+    src: lang => '/widget/kp.html' + (lang === 'bg' ? '' : '?lang=' + lang),
+    title: lang => lang === 'bg' ? 'Магнитни бури — Weather Pulse' : 'Kp — Weather Pulse',
+    link: lang => [KP_WORD[lang], I18N.localUrl(lang, '/magnitni-buri/')]
+  },
+  luna: {
+    langs: ['bg', 'de'], height: 190,
+    src: lang => '/widget/moon.html' + (lang === 'bg' ? '' : '?lang=' + lang),
+    title: lang => lang === 'de' ? 'Der Mond heute — WeatherPulse' : 'Луната днес — WeatherPulse',
+    link: lang => [lang === 'de' ? 'Mondkalender' : 'Лунен календар', I18N.localUrl(lang, '/luna/')]
+  }
+};
+function skyCode(key, lang) {
+  const w = SKY_WIDGETS[key];
+  const [word, url] = w.link(lang);
+  return `<div style="max-width:320px"><iframe src="${SITE}${w.src(lang)}" width="320" height="${w.height}" style="border:0;max-width:100%" title="${w.title(lang)}" loading="lazy"></iframe>`
+    + `<p style="margin:4px 0 0;font:12px/1.4 sans-serif">${word}: <a href="${SITE}${url}">WeatherPulse</a></p></div>`;
+}
+function skyBlock(key, T) {
+  const w = SKY_WIDGETS[key];
+  return `      <h3>${T[key + 'H']}</h3>
+      <p>${T[key + 'Text']}</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;align-items:start">
+        <iframe id="sky-${key}-preview" src="${w.src('bg')}" width="320" height="${w.height}" style="border:0;max-width:100%" title="${w.title('bg')}" loading="lazy"></iframe>
+        <div>
+          <p><label for="sky-${key}-lang">${T.language}</label>
+            <select id="sky-${key}-lang" data-sky="${key}">
+              ${w.langs.map(lang => `<option value="${lang}" data-src="${esc(w.src(lang))}" data-code="${esc(skyCode(key, lang))}">${KP_NAMES[lang]}</option>`).join('\n              ')}
+            </select></p>
+          <textarea id="sky-${key}" rows="6" style="width:100%;font-family:monospace;font-size:12px" readonly>${esc(skyCode(key, 'bg'))}</textarea>
+          <p><button type="button" class="btn" data-copy="sky-${key}">${T.copy}</button></p>
+        </div>
+      </div>`;
+}
+
 // The resorts of the section for hotels, ski schools and guest houses
 const HOTEL_RESORTS = ['bansko', 'borovets', 'pamporovo', 'chepelare', 'dobrinishte'];
 
@@ -499,6 +541,14 @@ ${HOTEL_RESORTS.map(slug => {
       </div>`;
 }).join('\n')}
       <p class="storm-updated">${T.hotelsEnglish}</p>
+    </section>
+
+    <section class="info-card" id="nebe">
+      <h2>${T.skyH}</h2>
+      <p>${T.skyIntro}</p>
+${skyBlock('kp', T)}
+${skyBlock('luna', T)}
+      <p class="storm-updated">${T.skyNote}</p>
     </section>`,
     scripts: `<script>
   ${embedCode.toString()}
@@ -532,6 +582,12 @@ ${HOTEL_RESORTS.map(slug => {
       button.textContent = ${JSON.stringify(T.copied)};
     }));
     update();
+    // The sky widgets: the language changes the preview and the code
+    document.querySelectorAll('select[data-sky]').forEach(select => select.addEventListener('change', () => {
+      const option = select.selectedOptions[0];
+      document.getElementById('sky-' + select.dataset.sky).value = option.dataset.code;
+      document.getElementById('sky-' + select.dataset.sky + '-preview').src = option.dataset.src;
+    }));
   })();
 </script>\n`
   });

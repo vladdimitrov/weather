@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Луната днес — WeatherPulse</title>
+  <!-- Embeddable card for other sites: <iframe src="https://weatherpulse.eu/widget/moon.html" width="320" height="190">.
+       The Moon is computed in the browser (/js/moon.js, /js/moon-view.js): no requests to other services, no cookies
+       or analytics. ?lang=de for German (Central European time, links to /de/luna/); Bulgarian otherwise (Sofia time). -->
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: transparent; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #ffffff; }
+    a.card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      height: 100%;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      border-radius: 14px;
+      background: #162447;
+      color: inherit;
+      text-decoration: none;
+    }
+    .title { color: #FFD700; font-weight: 700; font-size: 15px; }
+    .row { display: flex; align-items: center; gap: 12px; }
+    .disc { flex: 0 0 76px; width: 76px; height: 76px; }
+    .disc svg { display: block; width: 76px; height: 76px; }
+    .phase { font-size: 17px; font-weight: 600; }
+    .lit { font-size: 13px; color: rgba(255, 255, 255, 0.8); }
+    .next { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; text-align: center; }
+    .next div { padding: 4px 2px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); }
+    .next .name { display: block; color: #FFD700; }
+    .footer { margin-top: auto; font-size: 11px; color: rgba(255, 255, 255, 0.7); text-align: right; }
+  </style>
+</head>
+<body>
+  <a class="card" id="card" href="https://weatherpulse.eu/luna/" target="_blank" rel="noopener">
+    <span class="title" id="title">Луната днес</span>
+    <span class="row">
+      <span class="disc" id="disc" aria-hidden="true"></span>
+      <span><span class="phase" id="phase"></span><br><span class="lit" id="lit"></span></span>
+    </span>
+    <span class="next" id="next"></span>
+    <span class="footer">weatherpulse.eu</span>
+  </a>
+  <script src="/js/moon.js?v=7"></script>
+  <script src="/js/moon-view.js?v=8"></script>
+  <script>
+    (function () {
+      const texts = {
+        bg: { title: 'Луната днес', lit: 'осветена', full: 'Пълнолуние', fresh: 'Новолуние', at: 'ч.', zone: 'Europe/Sofia', locale: 'bg-BG', month: 'long', href: 'https://weatherpulse.eu/luna/' },
+        de: { title: 'Der Mond heute', lit: 'beleuchtet', full: 'Vollmond', fresh: 'Neumond', at: 'Uhr', zone: 'Europe/Berlin', locale: 'de-DE', month: 'short', href: 'https://weatherpulse.eu/de/luna/' }
+      };
+      const requested = new URLSearchParams(location.search).get('lang');
+      const language = texts[requested] ? requested : 'bg';
+      const t = texts[language];
+      document.documentElement.lang = language;
+      document.title = t.title + ' — WeatherPulse';
+      document.getElementById('title').textContent = t.title;
+      document.getElementById('card').href = t.href;
+
+      const now = new Date();
+      const state = Moon.state(now);
+      document.getElementById('disc').innerHTML = MoonView.svg(state.angle, 76);
+      document.getElementById('phase').textContent = Moon.NAMES[language][state.index];
+      document.getElementById('lit').textContent = t.lit + ' ' + Math.round(state.fraction * 100) + ' %';
+
+      const when = time => time.toLocaleDateString(t.locale, { day: 'numeric', month: t.month, timeZone: t.zone })
+        + ', ' + time.toLocaleTimeString(t.locale, { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: t.zone }) + ' ' + t.at;
+      const full = Moon.nextPhase(now, 2);
+      const fresh = Moon.nextPhase(now, 0);
+      document.getElementById('next').innerHTML = [[t.full, full], [t.fresh, fresh]]
+        .sort((a, b) => a[1] - b[1])
+        .map(([name, time]) => `<div><span class="name">${name}</span>${when(time)}</div>`).join('');
+    })();
+  </script>
+</body>
+</html>
