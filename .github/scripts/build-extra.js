@@ -353,7 +353,7 @@ ${ranking(0, 'low', -1)}
   return page({
     ...ONLY_BG,
     url,
-    premium: slug === 'snyag-kurorti',
+    premium: slug === 'snyag-kurorti' || slug === 'preduprezhdeniya',
     hero: slug === 'snyag-kurorti' ? 'tile-peak' : '',
     title: R.title,
     description: R.description,
