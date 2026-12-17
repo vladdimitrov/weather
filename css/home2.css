@@ -378,3 +378,7 @@ html.home2 .hero-section .hero-sky.in { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { html.home2 .hero-section .hero-sky { transition: none; } }
 /* links the Bulgarian home page already has in another block (Hick's law, 12 Dec 2026); build-main.js drops the mark in the translations */
 [data-intl-only] { display: none !important; }
+/* no forecast (Open-Meteo did not answer): one line and "try again" instead of an empty card (js/home-weather.js) */
+html.home2 .now-card .now-error { grid-column: 1 / -1; color: var(--h2-text, #e8eefc); font-size: 1rem; }
+html.home2 .now-card .now-retry { grid-column: 1 / -1; justify-self: start; margin-top: 10px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--h2-gold, #eac76b); background: transparent; color: var(--h2-gold, #eac76b); font: inherit; font-weight: 500; cursor: pointer; }
+html.home2 #nowHours.wx-off { display: none !important; }
