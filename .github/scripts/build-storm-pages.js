@@ -84,7 +84,7 @@ const KP_WIDGET = `
       <h2>Kp индекс сега</h2>
       <iframe src="/widget/kp.html?lang=bg" width="320" height="190" style="border:0;max-width:100%;display:block;margin:0 auto" title="Kp индекс сега" loading="lazy"></iframe>
       <p class="city-actions" style="text-align:center"><a class="btn" href="/magnitni-buri/">Kp в реално време, графика и слънчев вятър →</a></p>
-      <p class="storm-updated" style="text-align:center">Обновява се на всеки няколко минути по данни на NOAA.</p>
+      <p class="storm-updated" style="text-align:center">Обновява се на всеки няколко минути по данни на NOAA. <a href="/uidzhet/#nebe">Сложете го на вашия сайт – безплатно →</a></p>
     </section>`;
 
 function breadcrumbs(items) {

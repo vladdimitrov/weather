@@ -926,7 +926,8 @@ ${years.map(yearSection).join('\n')}
     <p class="city-actions">
 ${years.map(year => `      <a class="btn" href="/luna/${year}/novolunie/">${P.otherKind.full} ${year}</a>`).join('\n')}
 ${years.map(year => `      <a class="btn" href="/luna/${year}/">${T.cal} ${year}</a>`).join('\n')}
-    </p>`
+    </p>
+    <p class="storm-updated"><a href="/uidzhet/#nebe">Уиджет „Луната днес“ за вашия сайт или блог – безплатно →</a></p>`
   });
   // (only the head: the picture of the Moon has a <title> of its own)
   const head = html.indexOf('</head>');

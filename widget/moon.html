@@ -13,7 +13,7 @@
     * { box-sizing: border-box; }
     html, body { margin: 0; height: 100%; background: transparent; }
     body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #ffffff; }
-    a.card {
+    .card {
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -22,9 +22,10 @@
       border: 1px solid rgba(255, 215, 0, 0.45);
       border-radius: 14px;
       background: #162447;
-      color: inherit;
-      text-decoration: none;
     }
+    a.main { display: flex; flex-direction: column; gap: 6px; flex: 1; color: inherit; text-decoration: none; }
+    .footer a { color: inherit; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
     .title { color: #FFD700; font-weight: 700; font-size: 15px; }
     .row { display: flex; align-items: center; gap: 12px; }
     .disc { flex: 0 0 76px; width: 76px; height: 76px; }
@@ -37,14 +38,14 @@
     .footer { margin-top: auto; font-size: 11px; color: rgba(255, 255, 255, 0.7); text-align: right; }
     /* light card for white sites: ?theme=light */
     html.light body { color: #1a2238; }
-    html.light a.card { background: #ffffff; border-color: rgba(20, 30, 60, 0.16); }
+    html.light .card { background: #ffffff; border-color: rgba(20, 30, 60, 0.16); }
     html.light .title, html.light .next .name { color: #8a6a00; }
     html.light .lit { color: #4a5268; }
     html.light .next div { background: rgba(20, 30, 60, 0.05); }
     html.light .footer { color: #5a6275; }
     /* narrow (sidebar, about 250 px) */
     @media (max-width: 280px) {
-      a.card { padding: 10px 11px; gap: 5px; }
+      .card { padding: 10px 11px; gap: 5px; }
       .row { gap: 10px; }
       .disc, .disc svg { flex-basis: 60px; width: 60px; height: 60px; }
       .phase { font-size: 15px; }
@@ -54,15 +55,17 @@
   <script>if (new URLSearchParams(location.search).get('theme') === 'light') document.documentElement.className = 'light';</script>
 </head>
 <body>
-  <a class="card" id="card" href="https://weatherpulse.eu/luna/" target="_blank" rel="noopener">
+  <div class="card">
+  <a class="main" id="card" href="https://weatherpulse.eu/luna/" target="_blank" rel="noopener">
     <span class="title" id="title">Луната днес</span>
     <span class="row">
       <span class="disc" id="disc" aria-hidden="true"></span>
       <span><span class="phase" id="phase"></span><br><span class="lit" id="lit"></span></span>
     </span>
     <span class="next" id="next"></span>
-    <span class="footer">weatherpulse.eu</span>
   </a>
+    <span class="footer"><a id="get" href="https://weatherpulse.eu/uidzhet/#nebe" target="_blank" rel="noopener">за вашия сайт</a> · <a id="home" href="https://weatherpulse.eu/luna/" target="_blank" rel="noopener">weatherpulse.eu</a></span>
+  </div>
   <script src="/js/moon.js?v=7"></script>
   <script src="/js/moon-view.js?v=8"></script>
   <script>
@@ -78,6 +81,8 @@
       document.title = t.title + ' — WeatherPulse';
       document.getElementById('title').textContent = t.title;
       document.getElementById('card').href = t.href;
+      document.getElementById('home').href = t.href;
+      if (language === 'de') document.getElementById('get').textContent = 'für Ihre Website';
 
       const now = new Date();
       const state = Moon.state(now);
