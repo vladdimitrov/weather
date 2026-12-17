@@ -453,36 +453,49 @@ const KP_WORD = { bg: 'Данни', en: 'Data', de: 'Daten', it: 'Dati', es: 'Da
 const KP_NAMES = { bg: 'Български', en: 'English', de: 'Deutsch', it: 'Italiano', es: 'Español', fr: 'Français', nl: 'Nederlands', ro: 'Română', pl: 'Polski' };
 const SKY_WIDGETS = {
   kp: {
-    langs: Object.keys(KP_WORD), height: 190,
+    langs: Object.keys(KP_WORD), height: { wide: 190, narrow: 215 },
     src: lang => '/widget/kp.html' + (lang === 'bg' ? '' : '?lang=' + lang),
     title: lang => lang === 'bg' ? 'Магнитни бури — Weather Pulse' : 'Kp — Weather Pulse',
     link: lang => [KP_WORD[lang], I18N.localUrl(lang, '/magnitni-buri/')]
   },
   luna: {
-    langs: ['bg', 'de'], height: 190,
+    langs: ['bg', 'de'], height: { wide: 190, narrow: 225 },
     src: lang => '/widget/moon.html' + (lang === 'bg' ? '' : '?lang=' + lang),
     title: lang => lang === 'de' ? 'Der Mond heute — WeatherPulse' : 'Луната днес — WeatherPulse',
     link: lang => [lang === 'de' ? 'Mondkalender' : 'Лунен календар', I18N.localUrl(lang, '/luna/')]
   }
 };
-function skyCode(key, lang) {
+const SKY_WIDTH = { wide: 320, narrow: 250 };
+// The code a site pastes for a sky widget; also put into the script of /uidzhet/ (skyEmbed.toString()),
+// so the page and the generator write the same code. o: { src, title, word, url, light, width, height }
+function skyEmbed(o) {
+  const src = o.src + (o.light ? (o.src.indexOf('?') < 0 ? '?' : '&') + 'theme=light' : '');
+  return '<div style="max-width:' + o.width + 'px"><iframe src="https://weatherpulse.eu' + src.replace(/&/g, '&amp;') + '" width="' + o.width + '" height="' + o.height
+    + '" style="border:0;max-width:100%" title="' + o.title + '" loading="lazy"></iframe>'
+    + '<p style="margin:4px 0 0;font:12px/1.4 sans-serif">' + o.word + ': <a href="https://weatherpulse.eu' + o.url + '">WeatherPulse</a></p></div>';
+}
+function skyOptions(key, lang) {
   const w = SKY_WIDGETS[key];
   const [word, url] = w.link(lang);
-  return `<div style="max-width:320px"><iframe src="${SITE}${w.src(lang)}" width="320" height="${w.height}" style="border:0;max-width:100%" title="${w.title(lang)}" loading="lazy"></iframe>`
-    + `<p style="margin:4px 0 0;font:12px/1.4 sans-serif">${word}: <a href="${SITE}${url}">WeatherPulse</a></p></div>`;
+  return { src: w.src(lang), title: w.title(lang), word, url };
 }
 function skyBlock(key, T) {
   const w = SKY_WIDGETS[key];
+  const first = { ...skyOptions(key, 'bg'), light: false, width: SKY_WIDTH.wide, height: w.height.wide };
   return `      <h3>${T[key + 'H']}</h3>
       <p>${T[key + 'Text']}</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;align-items:start">
-        <iframe id="sky-${key}-preview" src="${w.src('bg')}" width="320" height="${w.height}" style="border:0;max-width:100%" title="${w.title('bg')}" loading="lazy"></iframe>
-        <div>
+        <div id="sky-${key}-box" style="padding:10px;border-radius:12px"><iframe id="sky-${key}-preview" src="${first.src}" width="${first.width}" height="${first.height}" style="border:0;max-width:100%;display:block;margin:0 auto" title="${first.title}" loading="lazy"></iframe></div>
+        <div class="sky-form" data-sky="${key}" data-heights="${w.height.wide},${w.height.narrow}">
           <p><label for="sky-${key}-lang">${T.language}</label>
-            <select id="sky-${key}-lang" data-sky="${key}">
-              ${w.langs.map(lang => `<option value="${lang}" data-src="${esc(w.src(lang))}" data-code="${esc(skyCode(key, lang))}">${KP_NAMES[lang]}</option>`).join('\n              ')}
-            </select></p>
-          <textarea id="sky-${key}" rows="6" style="width:100%;font-family:monospace;font-size:12px" readonly>${esc(skyCode(key, 'bg'))}</textarea>
+            <select id="sky-${key}-lang">
+              ${w.langs.map(lang => `<option value="${lang}" data-o="${esc(JSON.stringify(skyOptions(key, lang)))}">${KP_NAMES[lang]}</option>`).join('\n              ')}
+            </select>
+            <label for="sky-${key}-theme">${T.theme}</label>
+            <select id="sky-${key}-theme"><option value="dark">${T.dark}</option><option value="light">${T.light}</option></select>
+            <label for="sky-${key}-size">${T.size}</label>
+            <select id="sky-${key}-size"><option value="wide">${T.wide}</option><option value="narrow">${T.narrow}</option></select></p>
+          <textarea id="sky-${key}" rows="6" style="width:100%;font-family:monospace;font-size:12px" readonly>${esc(skyEmbed(first))}</textarea>
           <p><button type="button" class="btn" data-copy="sky-${key}">${T.copy}</button></p>
         </div>
       </div>`;
@@ -552,6 +565,7 @@ ${skyBlock('luna', T)}
     </section>`,
     scripts: `<script>
   ${embedCode.toString()}
+  ${skyEmbed.toString()}
   // The embed code of the chosen city (the widget is /widget/weather.html)
   (function () {
     const city = document.getElementById('widgetCity');
@@ -582,12 +596,25 @@ ${skyBlock('luna', T)}
       button.textContent = ${JSON.stringify(T.copied)};
     }));
     update();
-    // The sky widgets: the language changes the preview and the code
-    document.querySelectorAll('select[data-sky]').forEach(select => select.addEventListener('change', () => {
-      const option = select.selectedOptions[0];
-      document.getElementById('sky-' + select.dataset.sky).value = option.dataset.code;
-      document.getElementById('sky-' + select.dataset.sky + '-preview').src = option.dataset.src;
-    }));
+    // The sky widgets: language, background and size change the preview and the code
+    document.querySelectorAll('.sky-form').forEach(form => {
+      const key = form.dataset.sky;
+      const heights = form.dataset.heights.split(',').map(Number);
+      const lang = document.getElementById('sky-' + key + '-lang');
+      const theme = document.getElementById('sky-' + key + '-theme');
+      const size = document.getElementById('sky-' + key + '-size');
+      function show() {
+        const narrow = size.value === 'narrow';
+        const o = Object.assign(JSON.parse(lang.selectedOptions[0].dataset.o), { light: theme.value === 'light', width: narrow ? ${SKY_WIDTH.narrow} : ${SKY_WIDTH.wide}, height: heights[narrow ? 1 : 0] });
+        document.getElementById('sky-' + key).value = skyEmbed(o);
+        const preview = document.getElementById('sky-' + key + '-preview');
+        preview.src = o.src + (o.light ? (o.src.indexOf('?') < 0 ? '?' : '&') + 'theme=light' : '');
+        preview.width = o.width;
+        preview.height = o.height;
+        document.getElementById('sky-' + key + '-box').style.background = o.light ? '#ffffff' : '';
+      }
+      [lang, theme, size].forEach(select => select.addEventListener('change', show));
+    });
   })();
 </script>\n`
   });

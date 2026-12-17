@@ -7,7 +7,8 @@
   <title>Луната днес — WeatherPulse</title>
   <!-- Embeddable card for other sites: <iframe src="https://weatherpulse.eu/widget/moon.html" width="320" height="190">.
        The Moon is computed in the browser (/js/moon.js, /js/moon-view.js): no requests to other services, no cookies
-       or analytics. ?lang=de for German (Central European time, links to /de/luna/); Bulgarian otherwise (Sofia time). -->
+       or analytics. ?lang=de for German (Central European time, links to /de/luna/); Bulgarian otherwise (Sofia time).
+       ?theme=light for white sites; any width from about 240 px. -->
   <style>
     * { box-sizing: border-box; }
     html, body { margin: 0; height: 100%; background: transparent; }
@@ -34,7 +35,23 @@
     .next div { padding: 4px 2px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); }
     .next .name { display: block; color: #FFD700; }
     .footer { margin-top: auto; font-size: 11px; color: rgba(255, 255, 255, 0.7); text-align: right; }
+    /* light card for white sites: ?theme=light */
+    html.light body { color: #1a2238; }
+    html.light a.card { background: #ffffff; border-color: rgba(20, 30, 60, 0.16); }
+    html.light .title, html.light .next .name { color: #8a6a00; }
+    html.light .lit { color: #4a5268; }
+    html.light .next div { background: rgba(20, 30, 60, 0.05); }
+    html.light .footer { color: #5a6275; }
+    /* narrow (sidebar, about 250 px) */
+    @media (max-width: 280px) {
+      a.card { padding: 10px 11px; gap: 5px; }
+      .row { gap: 10px; }
+      .disc, .disc svg { flex-basis: 60px; width: 60px; height: 60px; }
+      .phase { font-size: 15px; }
+      .next { grid-template-columns: 1fr; gap: 4px; }
+    }
   </style>
+  <script>if (new URLSearchParams(location.search).get('theme') === 'light') document.documentElement.className = 'light';</script>
 </head>
 <body>
   <a class="card" id="card" href="https://weatherpulse.eu/luna/" target="_blank" rel="noopener">
