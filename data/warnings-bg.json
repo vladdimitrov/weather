@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-18T07:07Z",
+ "checked": "2026-12-18T08:07Z",
  "provinces": {
   "haskovo": [
    {
@@ -46,82 +46,7 @@
     ]
    }
   ],
-  "pazardzhik": [
-   {
-    "level": "yellow",
-    "type": "fog",
-    "event": {
-     "bg": "Мъгла",
-     "en": "Fog"
-    },
-    "onset": "2026-12-18T00:00:01+02:00",
-    "expires": "2026-12-19T00:00:00+02:00",
-    "types": [
-     "fog"
-    ]
-   }
-  ],
-  "pernik": [
-   {
-    "level": "yellow",
-    "type": "fog",
-    "event": {
-     "bg": "Мъгла",
-     "en": "Fog"
-    },
-    "onset": "2026-12-18T00:00:01+02:00",
-    "expires": "2026-12-19T00:00:00+02:00",
-    "types": [
-     "fog"
-    ]
-   }
-  ],
   "pleven": [
-   {
-    "level": "yellow",
-    "type": "fog",
-    "event": {
-     "bg": "Мъгла",
-     "en": "Fog"
-    },
-    "onset": "2026-12-18T00:00:01+02:00",
-    "expires": "2026-12-19T00:00:00+02:00",
-    "types": [
-     "fog"
-    ]
-   }
-  ],
-  "plovdiv": [
-   {
-    "level": "yellow",
-    "type": "fog",
-    "event": {
-     "bg": "Мъгла",
-     "en": "Fog"
-    },
-    "onset": "2026-12-18T00:00:01+02:00",
-    "expires": "2026-12-19T00:00:00+02:00",
-    "types": [
-     "fog"
-    ]
-   }
-  ],
-  "sofia-city": [
-   {
-    "level": "yellow",
-    "type": "fog",
-    "event": {
-     "bg": "Мъгла",
-     "en": "Fog"
-    },
-    "onset": "2026-12-18T00:00:01+02:00",
-    "expires": "2026-12-19T00:00:00+02:00",
-    "types": [
-     "fog"
-    ]
-   }
-  ],
-  "sofia-province": [
    {
     "level": "yellow",
     "type": "fog",
