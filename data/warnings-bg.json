@@ -1,20 +1,7 @@
 {
- "checked": "2026-12-18T21:07Z",
+ "checked": "2026-12-18T22:07Z",
  "provinces": {
   "haskovo": [
-   {
-    "level": "yellow",
-    "type": "fog",
-    "event": {
-     "bg": "Мъгла",
-     "en": "Fog"
-    },
-    "onset": "2026-12-18T00:00:01+02:00",
-    "expires": "2026-12-19T00:00:00+02:00",
-    "types": [
-     "fog"
-    ]
-   },
    {
     "level": "yellow",
     "type": "fog",
@@ -44,35 +31,7 @@
     ]
    }
   ],
-  "kyustendil": [
-   {
-    "level": "yellow",
-    "type": "fog",
-    "event": {
-     "bg": "Мъгла",
-     "en": "Fog"
-    },
-    "onset": "2026-12-18T00:00:01+02:00",
-    "expires": "2026-12-19T00:00:00+02:00",
-    "types": [
-     "fog"
-    ]
-   }
-  ],
   "montana": [
-   {
-    "level": "yellow",
-    "type": "fog",
-    "event": {
-     "bg": "Мъгла",
-     "en": "Fog"
-    },
-    "onset": "2026-12-18T00:00:01+02:00",
-    "expires": "2026-12-19T00:00:00+02:00",
-    "types": [
-     "fog"
-    ]
-   },
    {
     "level": "yellow",
     "type": "fog",
@@ -88,19 +47,6 @@
    }
   ],
   "pleven": [
-   {
-    "level": "yellow",
-    "type": "fog",
-    "event": {
-     "bg": "Мъгла",
-     "en": "Fog"
-    },
-    "onset": "2026-12-18T00:00:01+02:00",
-    "expires": "2026-12-19T00:00:00+02:00",
-    "types": [
-     "fog"
-    ]
-   },
    {
     "level": "yellow",
     "type": "fog",
@@ -135,19 +81,6 @@
     "level": "yellow",
     "type": "fog",
     "event": {
-     "bg": "Мъгла",
-     "en": "Fog"
-    },
-    "onset": "2026-12-18T00:00:01+02:00",
-    "expires": "2026-12-19T00:00:00+02:00",
-    "types": [
-     "fog"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "fog",
-    "event": {
      "bg": "Мъгла!",
      "en": "Fog!"
     },
@@ -159,19 +92,6 @@
    }
   ],
   "veliko-tarnovo": [
-   {
-    "level": "yellow",
-    "type": "fog",
-    "event": {
-     "bg": "Мъгла",
-     "en": "Fog"
-    },
-    "onset": "2026-12-18T00:00:01+02:00",
-    "expires": "2026-12-19T00:00:00+02:00",
-    "types": [
-     "fog"
-    ]
-   },
    {
     "level": "yellow",
     "type": "fog",
@@ -191,19 +111,6 @@
     "level": "yellow",
     "type": "fog",
     "event": {
-     "bg": "Мъгла",
-     "en": "Fog"
-    },
-    "onset": "2026-12-18T00:00:01+02:00",
-    "expires": "2026-12-19T00:00:00+02:00",
-    "types": [
-     "fog"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "fog",
-    "event": {
      "bg": "Мъгла!",
      "en": "Fog!"
     },
@@ -215,19 +122,6 @@
    }
   ],
   "vratsa": [
-   {
-    "level": "yellow",
-    "type": "fog",
-    "event": {
-     "bg": "Мъгла",
-     "en": "Fog"
-    },
-    "onset": "2026-12-18T00:00:01+02:00",
-    "expires": "2026-12-19T00:00:00+02:00",
-    "types": [
-     "fog"
-    ]
-   },
    {
     "level": "yellow",
     "type": "fog",
