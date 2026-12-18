@@ -103,7 +103,7 @@ async function outlook() {
   return days;
 }
 
-function table(lang, days, today) {
+function table(lang, days, today, longRange) {
   const locale = I18N.LOCALE[lang];
   const date = (iso, options) => new Date(iso + 'T12:00:00Z').toLocaleDateString(locale, { timeZone: 'UTC', ...options });
   // the 3-hour interval of the highest Kp of the day (Sofia time), the first one when several are equal
@@ -125,14 +125,54 @@ function table(lang, days, today) {
 ${rows}
         </tbody>
       </table></div>
-      <p class="storm-updated">${TEXT.issued[lang]} ${esc(date(today, { day: 'numeric', month: 'long', year: 'numeric' }))}</p>${lang === 'bg' ? `
-      <p class="city-actions"><a class="btn" href="/magnitni-buri/dnes/">Магнитни бури днес по часове →</a> <a class="btn" href="/magnitni-buri/utre/">Утре →</a> <a class="btn" href="${StormPages.monthUrl(today)}">През ${StormPages.monthTitle(today)} →</a> <a class="btn" href="/magnitni-buri/kp-indeks/">Какво е Kp индекс →</a></p>
+      <p class="storm-updated">${TEXT.issued[lang]} ${esc(date(today, { day: 'numeric', month: 'long', year: 'numeric' }))}</p>${lang === 'bg' ? `${nextDays(days, longRange)}
+      <p class="city-actions"><a class="btn" href="/magnitni-buri/dnes/">Магнитни бури днес по часове →</a> <a class="btn" href="/magnitni-buri/utre/">Утре →</a> <a class="btn" href="/magnitni-buri/tazi-sedmitsa/">Тази седмица →</a> <a class="btn" href="${StormPages.monthUrl(today)}">През ${StormPages.monthTitle(today)} →</a> <a class="btn" href="/magnitni-buri/kp-indeks/">Какво е Kp индекс →</a></p>
       <p class="storm-updated">${days.some(d => Math.round(d.kp) >= 5) ? 'Буря и възможни сияния: ' : ''}Облачно ли ще е тази нощ? <a href="/weather/">Почасова прогноза за вашия град →</a></p>` : lang === 'en' ? `
       <p class="city-actions"><a class="btn" href="/en/magnitni-buri/dnes/">Today by the hour →</a> <a class="btn" href="/en/magnitni-buri/utre/">Tomorrow →</a> <a class="btn" href="/en${StormPages.monthUrl(today)}">In ${StormPages.monthTitleEn(today)} →</a></p>` : lang === 'de' ? `
       <p class="city-actions"><a class="btn" href="/de/magnitni-buri/dnes/">Heute nach Stunden →</a> <a class="btn" href="/de/magnitni-buri/utre/">Morgen →</a> <a class="btn" href="/de${StormPages.monthUrl(today)}">Im ${StormPages.monthTitleIn('de', today)} →</a></p>` : lang === 'ro' ? `
       <p class="city-actions"><a class="btn" href="/ro/furtuni-magnetice/azi/">Azi pe ore →</a> <a class="btn" href="/ro/furtuni-magnetice/maine/">Mâine →</a></p>` : lang === 'pl' ? `
       <p class="city-actions"><a class="btn" href="/pl/burze-magnetyczne/dzis/">Dziś godzina po godzinie →</a> <a class="btn" href="/pl/burze-magnetyczne/jutro/">Jutro →</a> <a class="btn" href="${I18N.localUrl('pl', StormPages.monthUrl(today))}">${StormPages.monthTitleIn('pl', today).replace(/^./, c => c.toUpperCase())} →</a></p>` : ''}
     ${END}`;
+}
+
+// "Магнитни бури през следващите дни" (18 Dec 2026, owner): the general query "магнитни бури" (~400 impressions a week)
+// showed the month page at ~19, not this page, and the sites above us lead with the days ("опасни дни", "по дни"),
+// while our 27-day outlook (#stormOutlook) came only in the browser. So the Bulgarian hub has, under the 3-day table,
+// the days after it from NOAA's 27-day outlook (storms-data.json, at most NEXT_DAYS rows), a sentence with the possible
+// storms (Kp 5+) and the active days (Kp 4), and that the outlook is only a rough guide. Inside the kp-forecast marks,
+// which build-sitemap.js leaves out (a new outlook is not new content). No outlook: no block.
+const NEXT_DAYS = 14;
+const lowerBg = text => text.charAt(0).toLocaleLowerCase('bg-BG') + text.slice(1);
+function nextDays(days, longRange) {
+  const last = days[days.length - 1].day;
+  const rows = (longRange || []).filter(d => d.day > last).slice(0, NEXT_DAYS);
+  if (!rows.length) return '';
+  const { kpColor: color, kpCell } = require('./kp-colors.js');
+  const date = (iso, options) => new Date(iso + 'T12:00:00Z').toLocaleDateString('bg-BG', { timeZone: 'UTC', ...options });
+  const list = items => {
+    const names = items.map(d => date(d.day, { day: 'numeric', month: 'long' }));
+    return names.length > 1 ? `${names.slice(0, -1).join(', ')} и ${names[names.length - 1]}` : names[0];
+  };
+  const storms = rows.filter(d => Math.round(d.kp) >= 5);
+  const active = rows.filter(d => Math.round(d.kp) === 4);
+  const span = `до ${date(rows[rows.length - 1].day, { day: 'numeric', month: 'long' })}`;
+  const sentence = storms.length || active.length
+    ? 'се очаква ' + [storms.length && `възможна магнитна буря (Kp 5 или повече) на ${list(storms)}`, active.length && `повишена активност (Kp 4) на ${list(active)}`].filter(Boolean).join('; ') + `. Останалите дни ${span} – спокойно.`
+    : `не се очакват дни с магнитна буря ${span} – всички са спокойни (Kp под 4).`;
+  const tableRows = rows.map(d => `            <tr${Math.round(d.kp) >= 5 ? ' class="weekend"' : ''}><td>${esc(date(d.day, { weekday: 'short', day: 'numeric', month: 'long' }))}</td><td style="white-space:nowrap">${kpCell(d.kp, String(d.kp))}</td><td><span style="color:${color(d.kp)}">●</span> ${esc(Math.round(d.kp) >= 5 ? `Възможна ${lowerBg(word(T, levelKey(d.kp), 'bg'))}` : word(T, levelKey(d.kp), 'bg'))}</td></tr>`).join('\n');
+  // .storm-next: js/storm-page.js keeps this block when it replaces the 3-day table with the live chart
+  return `
+      <div class="storm-next">
+      <h3 id="sledvashti-dni">Магнитни бури през следващите дни</h3>
+      <p>По 27-дневната прогноза на NOAA ${esc(sentence)}</p>
+      <div style="overflow-x:auto"><table class="kp-table">
+        <thead><tr><th>Ден</th><th>Kp (до)</th><th>Ниво</th></tr></thead>
+        <tbody>
+${tableRows}
+        </tbody>
+      </table></div>
+      <p class="storm-updated">Дългосрочната прогноза е ориентировъчна: NOAA я обновява веднъж седмично, а бурите обикновено се потвърждават или отпадат 1–3 дни преди деня – тогава ги показва прогнозата за 3 дни по-горе.</p>
+      </div>`;
 }
 
 // The title and description of the Bulgarian /magnitni-buri/ carry the Kp of today (Nov 2026: 1 278 impressions
@@ -179,12 +219,16 @@ function hubHead(html, days) {
 (async function main() {
   const { days, past } = await forecast();
   const today = days[0].day;
+  // NOAA's 27-day outlook (optional): the one of the day before when NOAA does not answer
+  const saved = fs.existsSync(DATA_FILE) ? JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')) : {};
+  let longRange = saved.outlook || null;
+  try { longRange = await outlook(); } catch (error) { console.warn(error.message); }
   const urls = [];
   I18N.langsFor('/magnitni-buri/').forEach(lang => {
     const url = I18N.localUrl(lang, '/magnitni-buri/');
     const file = path.join(ROOT, url, 'index.html');
     let html = read(file);
-    const block = `<div class="kp-forecast" id="stormForecast">${table(lang, days, today)}</div>`;
+    const block = `<div class="kp-forecast" id="stormForecast">${table(lang, days, today, longRange)}</div>`;
     const marked = new RegExp(`<div class="kp-forecast" id="stormForecast">${START}[\\s\\S]*?${END}</div>`);
     if (marked.test(html)) html = html.replace(marked, () => block);
     else if (html.includes(EMPTY)) html = html.replace(EMPTY, () => block);
@@ -197,12 +241,9 @@ function hubHead(html, days) {
   console.log(`Storm forecast of ${today} (${days.map(d => d.kp).join(', ')}) written to ${urls.length} pages.`);
 
   // The data of the Bulgarian storm pages: keep the past days (about 13 months)
-  const saved = fs.existsSync(DATA_FILE) ? JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')) : {};
   const history = { ...(saved.history || {}), ...Object.fromEntries([...past].map(([day, kp]) => [day, Math.round(kp * 100) / 100])) };
   const oldest = new Date(Date.now() - 400 * 86400000).toISOString().slice(0, 10);
   Object.keys(history).forEach(day => { if (day < oldest) delete history[day]; });
-  let longRange = saved.outlook || null;
-  try { longRange = await outlook(); } catch (error) { console.warn(error.message); }
   const data = { issued: today, days, outlook: longRange && longRange.filter(d => d.day >= today), history };
   fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 1) + '\n');
   const { months } = StormPages.build();

@@ -445,7 +445,10 @@
     // the links of the static block (today, tomorrow, the month, the Kp index, the hourly forecast) stay under
     // the live chart: before Dec 2026 the chart replaced them and the page had no link to the month forecast
     if (box.dataset.links === undefined) {
-      box.dataset.links = [...box.querySelectorAll('p.city-actions, p.storm-updated')].filter(p => p.querySelector('a')).map(p => p.outerHTML).join('');
+      // the links under the table and the block "next days" of the Bulgarian page (build-storms.js, the 27-day outlook)
+      box.dataset.links = [...box.querySelectorAll('.storm-next, p.city-actions, p.storm-updated')]
+        .filter(el => el.classList.contains('storm-next') || (el.querySelector('a') && !el.closest('.storm-next')))
+        .map(el => el.outerHTML).join('');
     }
     box.innerHTML =
       `<h3>${t('forecastTitle')}</h3>` +
@@ -558,7 +561,8 @@
   // ---- 27-day outlook ----
   function renderOutlook() {
     const box = $('stormOutlook');
-    if (!data.outlook) return;
+    // the Bulgarian page has the outlook as a table in its HTML (build-storms.js): no second strip of the same days
+    if (!data.outlook || document.querySelector('.storm-next')) return;
     const strip = data.outlook.map(day => {
       const label = day.date.toLocaleDateString(locale(), { day: 'numeric', month: 'short', timeZone: 'UTC' });
       return `<span class="outlook-day kp-${level(day.kp)}" title="${label}: Kp ${day.kp}"><span class="outlook-kp">${day.kp}</span><span class="outlook-date">${day.date.getUTCDate()}</span></span>`;
