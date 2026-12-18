@@ -120,15 +120,18 @@
     <p class="storm-intro">Weather forecast for Palermo, Italy, for today, tomorrow and the next 7 days: temperature, rain, wind and chance of precipitation. Data from Open-Meteo, updated every hour.</p>
 
     <div class="city-forecast" id="cityForecast" data-name="Palermo" data-lat="38.1157" data-lon="13.3615" data-query="city=Palermo&lat=38.1157&lon=13.3615&cc=IT">
+      <div class="city-alerts" id="cityAlerts" role="status">
+        <p class="city-alert city-alert-ours" style="background:#eceff1;font-weight:500;border-left:4px solid #90a4ae">From the forecast (not an official warning): Strong wind gusts tomorrow: up to 61 km/h</p>
+      </div>
       <div class="kp-forecast city-now" id="cityNow">
         <h2>Friday 18 December</h2>
         <span class="storm-now-value" style="font-size: 1.5rem; white-space: nowrap;">13° / 19°</span>
-        <p class="storm-now-status">Cloudy · chance of rain 5%</p>
+        <p class="storm-now-status">Cloudy · chance of rain 13%</p>
         <p class="storm-updated">Forecast issued on 18 December 2026</p>
       </div>
       <div class="kp-forecast" id="cityDays">
         <h3>7-day forecast</h3>
-        <p class="city-summary">Over the next 7 days the warmest day is Sunday 20 December (up to 20°) and the coldest Wednesday 23 December (down to 10°). Rain or snow is expected on 4 of the days. Daytime temperatures are close to normal for December (average high 16°). The models agree up to Monday 21 December; after that the forecast is less certain (one model gives rain, another a dry day).</p>
+        <p class="city-summary">Over the next 7 days the warmest day is Saturday 19 December (up to 19°) and the coldest Tuesday 22 December (down to 10°). Rain or snow is expected on 4 of the days. Daytime temperatures are close to normal for December (average high 16°). The models agree up to Monday 21 December; after that the forecast is less certain (one model gives rain, another a dry day).</p>
         <div class="city-days">
           <a class="kp-day city-day" href="/weather/?city=Palermo&lat=38.1157&lon=13.3615&cc=IT&date=2026-12-18" title="Hourly forecast →">
             <span class="kp-day-name">Fri 18</span>
@@ -136,7 +139,7 @@
             <span class="city-day-date">18.12</span>
             <span class="city-day-temp">13° / 19°</span>
             <span class="kp-day-status">Cloudy</span>
-            <span class="city-day-rain" title="chance of rain">5%</span>
+            <span class="city-day-rain" title="chance of rain">13%</span>
             <span class="city-day-wind">Wind 15 km/h · gusts 39</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Palermo&lat=38.1157&lon=13.3615&cc=IT&date=2026-12-19" title="Hourly forecast →">
@@ -146,56 +149,56 @@
             <span class="city-day-temp">13° / 19°</span>
             <span class="kp-day-status">Cloudy</span>
             <span class="city-day-rain" title="chance of rain">0%</span>
-            <span class="city-day-wind">Wind 21 km/h · gusts 57</span>
+            <span class="city-day-wind city-day-gusts">Wind 20 km/h · gusts 61</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Palermo&lat=38.1157&lon=13.3615&cc=IT&date=2026-12-20" title="Hourly forecast →">
             <span class="kp-day-name">Sun 20</span>
             <span class="city-day-icon" aria-hidden="true">☁️</span>
             <span class="city-day-date">20.12</span>
-            <span class="city-day-temp">14° / 20°</span>
+            <span class="city-day-temp">14° / 19°</span>
             <span class="kp-day-status">Cloudy</span>
-            <span class="city-day-rain" title="chance of rain">35% · 0.2 mm</span>
-            <span class="city-day-wind city-day-gusts">Wind 27 km/h · gusts 78</span>
+            <span class="city-day-rain" title="chance of rain">28%</span>
+            <span class="city-day-wind city-day-gusts">Wind 24 km/h · gusts 81</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Palermo&lat=38.1157&lon=13.3615&cc=IT&date=2026-12-21" title="Hourly forecast →">
             <span class="kp-day-name">Mon 21</span>
             <span class="city-day-icon" aria-hidden="true">🌧️</span>
             <span class="city-day-date">21.12</span>
-            <span class="city-day-temp">11° / 15°</span>
+            <span class="city-day-temp">10° / 15°</span>
             <span class="kp-day-status">Rain</span>
-            <span class="city-day-rain" title="chance of rain">90% · 9.3 mm</span>
-            <span class="city-day-wind">Wind 20 km/h · gusts 50</span>
+            <span class="city-day-rain" title="chance of rain">92% · 9.6 mm</span>
+            <span class="city-day-wind">Wind 20 km/h · gusts 57</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Palermo&lat=38.1157&lon=13.3615&cc=IT&date=2026-12-22" title="Hourly forecast →">
             <span class="kp-day-name">Tue 22</span>
-            <span class="city-day-icon" aria-hidden="true">🌧️</span>
+            <span class="city-day-icon" aria-hidden="true">☁️</span>
             <span class="city-day-date">22.12</span>
-            <span class="city-day-temp">11° / 16°</span>
-            <span class="kp-day-status">Rain</span>
-            <span class="city-day-rain" title="chance of rain">70% · 7.0 mm</span>
-            <span class="city-day-wind city-day-gusts">Wind 27 km/h · gusts 71</span>
-            <span class="city-day-conf" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;color:#ff8a65">● uncertain</span>
-            <span class="city-day-range" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;opacity:0.85">models: 11…13° / 15…17°, 0–15 mm</span>
+            <span class="city-day-temp">10° / 14°</span>
+            <span class="kp-day-status">Cloudy</span>
+            <span class="city-day-rain" title="chance of rain">73% · 0.6 mm</span>
+            <span class="city-day-wind">Wind 18 km/h · gusts 39</span>
+            <span class="city-day-conf" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;color:#ffd54f">● less certain</span>
+            <span class="city-day-range" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;opacity:0.85">models: 10…13° / 14…17°, 0–6 mm</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Palermo&lat=38.1157&lon=13.3615&cc=IT&date=2026-12-23" title="Hourly forecast →">
             <span class="kp-day-name">Wed 23</span>
             <span class="city-day-icon" aria-hidden="true">🌧️</span>
             <span class="city-day-date">23.12</span>
-            <span class="city-day-temp">10° / 14°</span>
+            <span class="city-day-temp">11° / 15°</span>
             <span class="kp-day-status">Rain</span>
-            <span class="city-day-rain" title="chance of rain">58% · 10.3 mm</span>
-            <span class="city-day-wind city-day-gusts">Wind 14 km/h · gusts 70</span>
-            <span class="city-day-conf" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;color:#ff8a65">● uncertain</span>
-            <span class="city-day-range" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;opacity:0.85">models: 9…12° / 13…15°, 0–19 mm</span>
+            <span class="city-day-rain" title="chance of rain">61% · 5.3 mm</span>
+            <span class="city-day-wind">Wind 9 km/h · gusts 43</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Palermo&lat=38.1157&lon=13.3615&cc=IT&date=2026-12-24" title="Hourly forecast →">
             <span class="kp-day-name">Thu 24</span>
-            <span class="city-day-icon" aria-hidden="true">🌧️</span>
+            <span class="city-day-icon" aria-hidden="true">🌦️</span>
             <span class="city-day-date">24.12</span>
-            <span class="city-day-temp">11° / 14°</span>
-            <span class="kp-day-status">Rain</span>
-            <span class="city-day-rain" title="chance of rain">68% · 7.9 mm</span>
-            <span class="city-day-wind">Wind 17 km/h · gusts 55</span>
+            <span class="city-day-temp">12° / 16°</span>
+            <span class="kp-day-status">Drizzle</span>
+            <span class="city-day-rain" title="chance of rain">62% · 2.5 mm</span>
+            <span class="city-day-wind">Wind 17 km/h · gusts 59</span>
+            <span class="city-day-conf" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;color:#ffd54f">● less certain</span>
+            <span class="city-day-range" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;opacity:0.85">models: 10…12° / 14…16°, 0–7 mm</span>
           </a>
         </div>
         <p class="forecast-note">Median of ECMWF, ICON and GFS models · elevation 32 m</p>
