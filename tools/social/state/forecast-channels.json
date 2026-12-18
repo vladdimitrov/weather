@@ -1,9 +1,4 @@
 {
- "2026-12-03": {
-  "channels": {
-   "telegram": 7
-  }
- },
  "2026-12-04": {
   "channels": {
    "telegram": 9
@@ -72,6 +67,11 @@
  "2026-12-17": {
   "channels": {
    "telegram": 25
+  }
+ },
+ "2026-12-18": {
+  "channels": {
+   "telegram": 26
   }
  }
 }
