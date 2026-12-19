@@ -272,7 +272,7 @@ const DAY = {
     health: ' Cei mai mulți oameni nu simt nimic.',
     about: 'Furtună magnetică înseamnă un indice Kp de 5 sau mai mult (G1 pe scara NOAA). La Kp 4 câmpul este agitat, dar încă nu este furtună. Prognoza vine de la Centrul de Predicție a Vremii Spațiale NOAA și este actualizată aici în fiecare dimineață; valoarea actuală este în caseta de mai jos. Furtunile magnetice sunt globale: indicele Kp este același pentru toată Europa.'
   },
-  // Central European time: the slots of the data (Sofia time) one hour earlier (shiftSlots)
+  // Central European time: the slots of the data (Sofia time) one hour earlier (cetDays)
   de: {
     locale: 'de-DE', which: ['heute', 'morgen'], label: ['Heute', 'Morgen'], ahead: ['Die nächsten Tage', 'Danach'],
     noForecast: which => `Die NOAA hat die Vorhersage für ${which} noch nicht veröffentlicht.`,
@@ -296,7 +296,7 @@ const DAY = {
     health: ' Die meisten Menschen spüren nichts.',
     about: 'Ein Magnetsturm beginnt bei einem Kp-Index von 5 (G1 auf der NOAA-Skala). Bei Kp 4 ist das Feld unruhig, aber das ist noch kein Sturm. Die Vorhersage stammt vom Space Weather Prediction Center der NOAA und wird hier jeden Morgen aktualisiert; den aktuellen Wert zeigt das Feld unten. Magnetstürme sind global: Der Kp-Index ist für ganz Europa derselbe.'
   },
-  // Polish (16 Dec 2026): Central European time like the German pages (shiftSlots); the searches are "burza magnetyczna dziś"
+  // Polish (16 Dec 2026): Central European time like the German pages (cetDays); the searches are "burza magnetyczna dziś"
   pl: {
     locale: 'pl-PL', which: ['dziś', 'jutro'], label: ['Dziś', 'Jutro'], ahead: ['Kolejne dni', 'Później'],
     noForecast: which => `NOAA nie opublikowała jeszcze prognozy na ${which}.`,
@@ -343,13 +343,30 @@ const STORM_STYLE = `  <style>
 
 // The German pages give the hours in Central European time, one hour behind the Sofia time of the data
 const hourBack = hhmm => `${String((Number(hhmm.slice(0, 2)) + 23) % 24).padStart(2, '0')}${hhmm.slice(2)}`;
-const shiftSlots = (day, lang) => ((lang === 'de' || lang === 'pl') && day && day.slots ? { ...day, slots: day.slots.map(([from, to, kp]) => [hourBack(from), hourBack(to), kp]) } : day);
+// The days of the German and Polish pages in Central European time (19 Dec 2026, after an outside audit): the slots of
+// the data are Sofia time, one hour later. In winter every NOAA slot (00, 03 … 21 UTC) starts on the same calendar day
+// in Sofia and in Berlin, so only the hours move. In summer (EEST, UTC+3) the slot of 21 UTC starts at 00:00 in Sofia
+// (the next day) but at 23:00 in Berlin (the day before): it goes back to its Central European day, and that day's
+// highest Kp is taken again from its slots.
+const CET_LANGS = ['de', 'pl'];
+function cetDays(days) {
+  const back = ([from, to, kp]) => [hourBack(from), hourBack(to), kp];
+  return days.map((day, i) => {
+    if (!day || !day.slots || !day.slots.length) return day;
+    const own = day.slots.filter(slot => slot[0] !== '00:00').map(back);
+    const next = days[i + 1] && days[i + 1].slots ? days[i + 1].slots.filter(slot => slot[0] === '00:00').map(back) : [];
+    if (own.length === day.slots.length && !next.length) return { ...day, slots: own };
+    const slots = own.concat(next);
+    return slots.length ? { ...day, slots, kp: Math.max(...slots.map(slot => slot[2])) } : { ...day, slots: [] };
+  });
+}
+const daysIn = (data, lang) => (CET_LANGS.includes(lang) ? cetDays(data.days || []) : data.days || []);
 const dateIn = (lang, iso, options) => new Date(iso + 'T12:00:00Z').toLocaleDateString(DAY[lang].locale, { timeZone: 'UTC', ...options });
 const dayUrl = (lang, index) => L(lang, index === 0 ? '/magnitni-buri/dnes/' : '/magnitni-buri/utre/');
 
 function dayCard(data, index, current, lang = 'bg') {
   const W = DAY[lang];
-  const day = shiftSlots(data.days[index], lang);
+  const day = daysIn(data, lang)[index];
   const label = W.label[index];
   const url = dayUrl(lang, index);
   if (!day) return `      <div class="storm-card"><h2>${label}</h2><p>${W.noForecastCard}</p></div>`;
@@ -375,8 +392,8 @@ function dayPage(data, index, lang = 'bg') {
   const other = W.label[1 - index];
   const url = index === 0 ? '/magnitni-buri/dnes/' : '/magnitni-buri/utre/';
   const here = L(lang, url);
-  const day = shiftSlots(data.days[index], lang);
-  const otherDay = data.days[1 - index];
+  const day = daysIn(data, lang)[index];
+  const otherDay = daysIn(data, lang)[1 - index];
   const [, , g] = day ? level(day.kp) : [];
   const name = day ? levelName(day.kp, lang) : '';
   const top = peak(day);
@@ -952,7 +969,7 @@ function moonNote(data, month) {
   return `\n    <!-- volatile --><p class="storm-updated">${superMoon ? 'Суперлуна' : 'Пълнолуние'} на ${date(day, { day: 'numeric', month: 'long' })} в ${parts.hour}:${parts.minute} ч. – <a href="/luna/pylnolunie/${superMoon ? '#superluna' : ''}">кога да я гледаме от България →</a> Луната не предизвиква магнитни бури: те идват от Слънцето.</p><!-- /volatile -->`;
 }
 
-module.exports = { build, monthUrl, monthTitle, monthTitleEn, monthTitleIn };
+module.exports = { build, monthUrl, monthTitle, monthTitleEn, monthTitleIn, daysIn };
 if (require.main === module) {
   const { months } = build();
   console.log(`Wrote /magnitni-buri/dnes/, /utre/, /vchera/, /tazi-sedmitsa/, /kp-indeks/, /zdrave/ and ${months.length} month page(s).`);
