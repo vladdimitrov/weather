@@ -491,6 +491,43 @@ ${links(here, data, lang)}`,
   return html;
 }
 
+// ---- The storm days of a month, one heading each (19 Dec 2026, owner: "always ahead") ----
+// On 18 Dec iskra.bg's "Магнитни бури на 19 декември 2026 г." passed our month page for a day: people search a single
+// day too, and news sites write one article per day. So the current and future month pages have one heading per storm
+// day (with an id Google can link to): measured storms, the 3-day forecast (with the peak and the link to today or
+// tomorrow by the hour) and, apart, the possible storms of the 27-day outlook. The heading carries the rounded Kp and
+// the level (they change only with the storm days, like the title); the peak hours (they move with every NOAA update) and the
+// link to today/tomorrow sit between volatile marks. No new pages.
+const MONTH_SLUG_BG = ['yanuari', 'fevruari', 'mart', 'april', 'may', 'yuni', 'yuli', 'avgust', 'septemvri', 'oktomvri', 'noemvri', 'dekemvri'];
+const stormAnchor = iso => `buria-${Number(iso.slice(8, 10))}-${MONTH_SLUG_BG[Number(iso.slice(5, 7)) - 1]}`;
+function stormDaysSection(data, days, name) {
+  const storms = days.filter(d => Math.round(d.kp) >= 5);
+  if (!storms.length) return '';
+  const today = data.issued.slice(0, 10), tomorrow = addDays(today, 1);
+  const long = iso => date(iso, { day: 'numeric', month: 'long', year: 'numeric' });
+  const item = d => {
+    const kp = Math.round(d.kp);
+    const [, levelName, g] = level(d.kp);
+    const when = `${long(d.day)} (${date(d.day, { weekday: 'long' })})`;
+    if ('ap' in d) return `      <h3 id="${stormAnchor(d.day)}">Възможна магнитна буря на ${long(d.day)} – Kp ${kp}</h3>
+      <p>По 27-дневната прогноза на NOAA за ${when} се очаква Kp ${kp}${g ? ` (${g})` : ''}. Тази прогноза е ориентировъчна: бурята обикновено се потвърждава или отпада 1–3 дни преди деня, когато влезе в 3-дневната прогноза.</p>`;
+    if (d.observed) return `      <h3 id="${stormAnchor(d.day)}">Магнитна буря на ${long(d.day)} – Kp ${kp}, ${shortLevel(levelName)}${g ? ` (${g})` : ''}</h3>
+      <p>Измерено: най-високият 3-часов Kp индекс на ${when} е ${kpText(d.kp)} по данни на NOAA.</p>`;
+    const forecast = data.days.find(f => f.day === d.day);
+    const top = peak(forecast);
+    // today/tomorrow moves every day: between volatile marks, like the peak
+    const link = d.day === today ? '<!-- volatile --> <a href="/magnitni-buri/dnes/">Kp по часове днес →</a><!-- /volatile -->'
+      : d.day === tomorrow ? '<!-- volatile --> <a href="/magnitni-buri/utre/">Kp по часове утре →</a><!-- /volatile -->' : '';
+    return `      <h3 id="${stormAnchor(d.day)}">Магнитна буря на ${long(d.day)} – Kp ${kp}, ${shortLevel(levelName)}${g ? ` (${g})` : ''}</h3>
+      <p>По 3-дневната прогноза на NOAA за ${when}.${top ? `<!-- volatile --> Най-силна между ${top[0]} и ${top[1]} ч. (Kp ${kpText(top[2])}).<!-- /volatile -->` : ''}${link}</p>`;
+  };
+  return `
+    <section class="info-card storm-days">
+      <h2>Дни с магнитна буря през ${name}</h2>
+${storms.map(item).join('\n')}
+    </section>`;
+}
+
 // ---- A month ----
 function monthPage(data, month) {
   const url = monthUrl(month + '-01');
@@ -555,7 +592,7 @@ function monthPage(data, month) {
       <p><strong>Това е архив за ${name}.</strong> Какво е сега: <a href="${monthUrl(thisMonth + '-01')}">магнитни бури през ${monthTitle(thisMonth + '-01')}</a> · <a href="/magnitni-buri/dnes/">магнитни бури днес</a> · <a href="/magnitni-buri/">Kp индекс в момента</a>.</p>
     </section>` : ''}
     <p class="storm-intro">${intro}</p>${nextMonthNote(data, month, 'bg')}
-    ${TodayPanel.panel({ lang: 'bg', topic: 'storm-month' })}${moonNote(data, month)}
+    ${TodayPanel.panel({ lang: 'bg', topic: 'storm-month' })}${moonNote(data, month)}${month < thisMonth ? '' : stormDaysSection(data, days, name)}
 ${nothing ? '' : `
     <section class="info-card">
       <h2>Kp индекс по дни – ${name}</h2>
