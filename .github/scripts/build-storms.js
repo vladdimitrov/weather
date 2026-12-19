@@ -109,10 +109,9 @@ function table(lang, days, today, longRange) {
   // the 3-hour interval of the highest Kp of the day (Sofia time), the first one when several are equal
   const peakOf = slots => (slots && slots.length ? slots.reduce((best, slot) => (slot[2] > best[2] ? slot : best), slots[0]) : null);
   const { kpColor: color, kpCell } = require('./kp-colors.js');
-  const rows = days.map(({ day, kp, slots }) => {
-    // the German and Polish pages give the hours in Central European time (like /de/magnitni-buri/dnes/): one hour back
-    const back = hhmm => `${String((Number(hhmm.slice(0, 2)) + 23) % 24).padStart(2, '0')}${hhmm.slice(2)}`;
-    const top = peakOf((lang === 'de' || lang === 'pl') && slots ? slots.map(([from, to, kp]) => [back(from), back(to), kp]) : slots);
+  // the German and Polish pages give the days and hours in Central European time (like /de/magnitni-buri/dnes/)
+  const rows = StormPages.daysIn({ days }, lang).map(({ day, kp, slots }) => {
+    const top = peakOf(slots);
     return `            <tr><td>${esc(date(day, { weekday: 'long', day: 'numeric', month: 'long' }))}</td><td style="white-space:nowrap">${kpCell(kp, (Math.round(kp * 10) / 10).toFixed(1))}</td><td><span style="color:${color(kp)}">●</span> ${esc(word(T, levelKey(kp), lang))}</td><td>${top ? `${top[0]}–${top[1]}` : '–'}</td></tr>`;
   }).join('\n');
   const level = lang === 'bg' ? 'Ниво' : word(PAGE, 'thLevel', lang);

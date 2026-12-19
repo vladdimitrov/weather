@@ -28,12 +28,18 @@ const storm = kp => Math.round(Number(kp)) >= 5;
 const monthUrl = iso => `/magnitni-buri/${MONTH_SLUG[Number(iso.slice(5, 7)) - 1]}-${iso.slice(0, 4)}/`;
 const dayText = iso => `${Number(iso.slice(8, 10))} ${MONTHS_BG[Number(iso.slice(5, 7)) - 1]}`;
 
-// The storm days the pages are built from
+// The storm days the pages are built from, each with its level ("2026-12-20:5"; 19 Dec 2026, after an outside audit:
+// with the days only, a storm raised from Kp 5 to Kp 7 on the same day waited up to 14 hours for the next forecast
+// run while the news sites wrote "strong storm"). The level is the rounded Kp (5 = G1 … 9 = G5), not the hours of the
+// peak: NOAA moves those with every update, and the pages would be committed almost every hour.
+const entry = (day, kp) => `${day}:${Math.round(Number(kp))}`;
+const dayOf = item => item.slice(0, 10);
+const levelOf = item => Number(item.slice(11));
 function signature(data, today) {
   return {
-    forecast: (data.days || []).filter(d => storm(d.kp)).map(d => d.day).sort(),
-    outlook: (data.outlook || []).filter(d => d.day >= today && storm(d.kp)).map(d => d.day).sort(),
-    measured: Object.entries(data.history || {}).filter(([day, kp]) => day >= addDays(today, -3) && storm(kp)).map(([day]) => day).sort()
+    forecast: (data.days || []).filter(d => storm(d.kp)).map(d => entry(d.day, d.kp)).sort(),
+    outlook: (data.outlook || []).filter(d => d.day >= today && storm(d.kp)).map(d => entry(d.day, d.kp)).sort(),
+    measured: Object.entries(data.history || {}).filter(([day, kp]) => day >= addDays(today, -3) && storm(kp)).map(([day, kp]) => entry(day, kp)).sort()
   };
 }
 const read = () => (fs.existsSync(DATA) ? JSON.parse(fs.readFileSync(DATA, 'utf8')) : {});
@@ -55,7 +61,7 @@ console.log(`storm-watch: storm days ${JSON.stringify(before)} -> ${JSON.stringi
 // The sitemap, then today's <lastmod> on the storm pages touched by the change
 execFileSync('node', [path.join(__dirname, 'build-sitemap.js')], { stdio: 'inherit' });
 const changedDays = [...new Set(Object.keys(after).flatMap(key =>
-  [...after[key].filter(d => !before[key].includes(d)), ...before[key].filter(d => !after[key].includes(d))]))];
+  [...after[key].filter(d => !before[key].includes(d)), ...before[key].filter(d => !after[key].includes(d))]).map(dayOf))];
 const months = [...new Set(changedDays.map(monthUrl))];
 const hubOrDay = /\/(magnitni-buri|furtuni-magnetice|magnetische-stormen|tempetes-magnetiques|burze-magnetyczne)\/((dnes|utre|azi|maine|dzis|jutro)\/)?$/;
 // the Polish month pages have their own words (/pl/burze-magnetyczne/grudzien-2026/)
@@ -72,9 +78,13 @@ fs.writeFileSync(SITEMAP, sitemap);
 console.log(`storm-watch: <lastmod> ${today} on ${touched} storm pages.`);
 output('changed', 'true');
 
-// New storm days: the issue for the owner
+// New storm days, or a storm that became stronger (a higher level on the same day): the issue for the owner.
+// A weaker or a cancelled storm rewrites the pages but opens no issue.
 const LABEL = { forecast: '3-дневната прогноза на NOAA', outlook: '27-дневната прогноза на NOAA (възможна буря)', measured: 'измерена' };
-const fresh = Object.keys(after).flatMap(key => after[key].filter(d => !before[key].includes(d)).map(day => ({ key, day })));
+const fresh = Object.keys(after).flatMap(key => after[key].filter(item => {
+  const old = before[key].find(b => dayOf(b) === dayOf(item));
+  return !old || levelOf(item) > levelOf(old);
+}).map(item => ({ key, day: dayOf(item), kp: levelOf(item), stronger: before[key].some(b => dayOf(b) === dayOf(item)) })));
 if (!fresh.length) {
   output('issue', 'false');
   process.exit(0);
@@ -88,11 +98,11 @@ const urls = [...new Set([
   // the Polish month page (16 Dec 2026): last, the Bulgarian ones come first if the daily quota is short
   ...fresh.map(item => require('./i18n.js').localUrl('pl', monthUrl(item.day)))
 ])];
-const title = `Магнитна буря на ${dayText(first.day)} (${LABEL[first.key]}) – заяви индексиране`;
+const title = `${first.stronger ? 'По-силна магнитна буря' : 'Магнитна буря'} на ${dayText(first.day)} (Kp ${first.kp}, ${LABEL[first.key]}) – заяви индексиране`;
 fs.writeFileSync(ISSUE, `${title}\n` + [
-  'Нови дни с магнитна буря (Kp 5 или повече):',
+  'Нови дни с магнитна буря (Kp 5 или повече) или по-силна буря в ден, който вече я имаше:',
   '',
-  ...fresh.map(item => `- ${dayText(item.day)} ${item.day.slice(0, 4)} – ${LABEL[item.key]}`),
+  ...fresh.map(item => `- ${dayText(item.day)} ${item.day.slice(0, 4)} – Kp ${item.kp}${item.stronger ? ' (по-силна)' : ''}, ${LABEL[item.key]}`),
   '',
   'Страниците вече са обновени. За да ги види Google по-бързо: Search Console → „Проверка на URL“ → поставяш адреса → „Заявяване на индексиране“. По един адрес, в този ред:',
   '',
