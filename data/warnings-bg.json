@@ -1,6 +1,21 @@
 {
- "checked": "2026-12-19T09:07Z",
+ "checked": "2026-12-19T10:07Z",
  "provinces": {
+  "blagoevgrad": [
+   {
+    "level": "yellow",
+    "type": "fog",
+    "event": {
+     "bg": "Мъгла",
+     "en": "Fog"
+    },
+    "onset": "2026-12-20T00:00:01+02:00",
+    "expires": "2026-12-20T14:00:00+02:00",
+    "types": [
+     "fog"
+    ]
+   }
+  ],
   "haskovo": [
    {
     "level": "yellow",
@@ -11,6 +26,19 @@
     },
     "onset": "2026-12-19T00:00:01+02:00",
     "expires": "2026-12-20T00:00:00+02:00",
+    "types": [
+     "fog"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "fog",
+    "event": {
+     "bg": "Мъгла",
+     "en": "Fog"
+    },
+    "onset": "2026-12-20T00:00:01+02:00",
+    "expires": "2026-12-20T14:00:00+02:00",
     "types": [
      "fog"
     ]
@@ -31,6 +59,21 @@
     ]
    }
   ],
+  "kyustendil": [
+   {
+    "level": "yellow",
+    "type": "fog",
+    "event": {
+     "bg": "Мъгла",
+     "en": "Fog"
+    },
+    "onset": "2026-12-20T00:00:01+02:00",
+    "expires": "2026-12-20T14:00:00+02:00",
+    "types": [
+     "fog"
+    ]
+   }
+  ],
   "montana": [
    {
     "level": "yellow",
@@ -41,6 +84,49 @@
     },
     "onset": "2026-12-19T00:00:01+02:00",
     "expires": "2026-12-20T00:00:00+02:00",
+    "types": [
+     "fog"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "fog",
+    "event": {
+     "bg": "Мъгла",
+     "en": "Fog"
+    },
+    "onset": "2026-12-20T00:00:01+02:00",
+    "expires": "2026-12-20T14:00:00+02:00",
+    "types": [
+     "fog"
+    ]
+   }
+  ],
+  "pazardzhik": [
+   {
+    "level": "yellow",
+    "type": "fog",
+    "event": {
+     "bg": "Мъгла",
+     "en": "Fog"
+    },
+    "onset": "2026-12-20T00:00:01+02:00",
+    "expires": "2026-12-20T14:00:00+02:00",
+    "types": [
+     "fog"
+    ]
+   }
+  ],
+  "pernik": [
+   {
+    "level": "yellow",
+    "type": "fog",
+    "event": {
+     "bg": "Мъгла",
+     "en": "Fog"
+    },
+    "onset": "2026-12-20T00:00:01+02:00",
+    "expires": "2026-12-20T14:00:00+02:00",
     "types": [
      "fog"
     ]
@@ -59,6 +145,34 @@
     "types": [
      "fog"
     ]
+   },
+   {
+    "level": "yellow",
+    "type": "fog",
+    "event": {
+     "bg": "Мъгла",
+     "en": "Fog"
+    },
+    "onset": "2026-12-20T00:00:01+02:00",
+    "expires": "2026-12-20T14:00:00+02:00",
+    "types": [
+     "fog"
+    ]
+   }
+  ],
+  "plovdiv": [
+   {
+    "level": "yellow",
+    "type": "fog",
+    "event": {
+     "bg": "Мъгла",
+     "en": "Fog"
+    },
+    "onset": "2026-12-20T00:00:01+02:00",
+    "expires": "2026-12-20T14:00:00+02:00",
+    "types": [
+     "fog"
+    ]
    }
   ],
   "sliven": [
@@ -71,6 +185,49 @@
     },
     "onset": "2026-12-19T00:00:01+02:00",
     "expires": "2026-12-20T00:00:00+02:00",
+    "types": [
+     "fog"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "fog",
+    "event": {
+     "bg": "Мъгла",
+     "en": "Fog"
+    },
+    "onset": "2026-12-20T00:00:01+02:00",
+    "expires": "2026-12-20T14:00:00+02:00",
+    "types": [
+     "fog"
+    ]
+   }
+  ],
+  "sofia-city": [
+   {
+    "level": "yellow",
+    "type": "fog",
+    "event": {
+     "bg": "Мъгла",
+     "en": "Fog"
+    },
+    "onset": "2026-12-20T00:00:01+02:00",
+    "expires": "2026-12-20T14:00:00+02:00",
+    "types": [
+     "fog"
+    ]
+   }
+  ],
+  "sofia-province": [
+   {
+    "level": "yellow",
+    "type": "fog",
+    "event": {
+     "bg": "Мъгла",
+     "en": "Fog"
+    },
+    "onset": "2026-12-20T00:00:01+02:00",
+    "expires": "2026-12-20T14:00:00+02:00",
     "types": [
      "fog"
     ]
@@ -89,6 +246,19 @@
     "types": [
      "fog"
     ]
+   },
+   {
+    "level": "yellow",
+    "type": "fog",
+    "event": {
+     "bg": "Мъгла",
+     "en": "Fog"
+    },
+    "onset": "2026-12-20T00:00:01+02:00",
+    "expires": "2026-12-20T14:00:00+02:00",
+    "types": [
+     "fog"
+    ]
    }
   ],
   "veliko-tarnovo": [
@@ -101,6 +271,19 @@
     },
     "onset": "2026-12-19T00:00:01+02:00",
     "expires": "2026-12-20T00:00:00+02:00",
+    "types": [
+     "fog"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "fog",
+    "event": {
+     "bg": "Мъгла",
+     "en": "Fog"
+    },
+    "onset": "2026-12-20T00:00:01+02:00",
+    "expires": "2026-12-20T14:00:00+02:00",
     "types": [
      "fog"
     ]
@@ -119,6 +302,19 @@
     "types": [
      "fog"
     ]
+   },
+   {
+    "level": "yellow",
+    "type": "fog",
+    "event": {
+     "bg": "Мъгла",
+     "en": "Fog"
+    },
+    "onset": "2026-12-20T00:00:01+02:00",
+    "expires": "2026-12-20T14:00:00+02:00",
+    "types": [
+     "fog"
+    ]
    }
   ],
   "vratsa": [
@@ -134,6 +330,19 @@
     "types": [
      "fog"
     ]
+   },
+   {
+    "level": "yellow",
+    "type": "fog",
+    "event": {
+     "bg": "Мъгла",
+     "en": "Fog"
+    },
+    "onset": "2026-12-20T00:00:01+02:00",
+    "expires": "2026-12-20T14:00:00+02:00",
+    "types": [
+     "fog"
+    ]
    }
   ],
   "yambol": [
@@ -146,6 +355,19 @@
     },
     "onset": "2026-12-19T00:00:01+02:00",
     "expires": "2026-12-20T00:00:00+02:00",
+    "types": [
+     "fog"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "fog",
+    "event": {
+     "bg": "Мъгла",
+     "en": "Fog"
+    },
+    "onset": "2026-12-20T00:00:01+02:00",
+    "expires": "2026-12-20T14:00:00+02:00",
     "types": [
      "fog"
     ]
