@@ -318,6 +318,42 @@ ${rows}
 ${VIS_END}`;
 }
 
+// "Ще се вижда ли?" in the descriptions (19 Dec 2026, owner): for "пълнолуние декември 2026" we were at position ~3.4
+// with a CTR of 1.5 %: Google's AI overview gave the date, the hour and the distance (from our page) above the
+// results, so nobody needed to click. What it does not say is whether the Moon will be seen tonight. So in the last
+// CLOUD_DAYS days before a full moon the descriptions of /luna/pylnolunie/ and of its month page carry one sentence
+// from the cloud block above: the night to watch (the one before a morning full moon, else the night of the day),
+// the verdict per city. Read from the block's HTML, so the block of the day before serves when Open-Meteo is silent.
+// Volatile, like the block. No block or no numbers: no sentence.
+const CLOUD_DAYS = 5;
+const inBg = name => (/^[ВвФф]/.test(name) ? 'във ' : 'в ') + name;
+function cloudLine(visibility, next, now) {
+  if (!visibility) return '';
+  const s = sofia(next.time), today = sofia(now);
+  const ahead = Math.round((Date.UTC(s.year, s.month, s.day) - Date.UTC(today.year, today.month, today.day)) / 86400000);
+  if (ahead < 0 || ahead > CLOUD_DAYS) return '';
+  // the night to watch: before a full moon of the small hours or the morning, else the night of its day
+  const column = Number(hhmm(next.time).slice(0, 2)) < 12 ? 0 : 1;
+  const night = addDays(s, column - 1);
+  const byWord = new Map();
+  for (const row of visibility.match(/<tr><td><a [^>]*>[^<]+<\/a><\/td>(?:<td>[\s\S]*?<\/td>){2}<\/tr>/g) || []) {
+    const city = row.match(/<a [^>]*>([^<]+)<\/a>/)[1];
+    const cell = row.match(/<td>(?:<strong>([^<]+)<\/strong>|–)[\s\S]*?<\/td>/g).slice(1)[column] || '';
+    const word = (cell.match(/<strong>([^<]+)<\/strong>/) || [])[1];
+    if (!word) continue;
+    if (!byWord.has(word)) byWord.set(word, []);
+    byWord.get(word).push(city);
+  }
+  if (!byWord.size) return '';
+  // "в София, Пловдив и Бургас": the preposition once, before the first city
+  const list = names => inBg(names[0]) + (names.length > 2 ? `, ${names.slice(1, -1).join(', ')}` : '') + (names.length > 1 ? ` и ${names[names.length - 1]}` : '');
+  const parts = [...byWord.entries()].sort((a, b) => b[1].length - a[1].length).map(([word, cities]) => `${word} ${list(cities)}`);
+  const morning = addDays(night, 1);
+  const from = night.month === morning.month ? String(night.day) : dmBg(night);
+  return `Ще се вижда ли? По прогнозата за нощта ${from} → ${dmBg(morning)}: ${parts.join('; ')}.`;
+}
+let CLOUD = { month: '', line: '' };
+
 // The calendar file to subscribe to: every phase of the years as an event at its exact UTC time,
 // so each calendar shows it in the time zone of its owner
 function icsFile(lang, years) {
@@ -450,6 +486,8 @@ function monthPage(lang, year, month, years) {
   // 14 Dec 2026 (owner): Google showed this page, not /luna/pylnolunie/, for "пълнолуние декември 2026"
   // (1 722 of 2 193 impressions, position 4.5), so a supermoon month says so here too (Bulgarian only)
   const superFull = (lang === 'bg' || T.superTitle) && firstFullEvent && isSuperMoon(firstFullEvent) ? firstFullEvent : null;
+  // the cloud sentence of the full moon ahead (cloudLine), on its month page, Bulgarian only
+  const cloudHere = lang === 'bg' && CLOUD.line && CLOUD.month === `${year}-${month}`;
   const superDay = superFull ? (s => dayMonth(lang, s.year, s.month, s.day))(sofia(superFull.time)) : '';
   const url = monthUrl(year, month);
   const prev = month === 0 ? (years.includes(year - 1) ? [year - 1, 11] : null) : [year, month - 1];
@@ -491,7 +529,7 @@ function monthPage(lang, year, month, years) {
   const noteParts = T.daysNote.match(/^(.*?)\s+((?:Изчислено|Calculated|Berechnet|Calcolata|Calculado|Calculé|Berekend|Obliczono|Calculat|Vypočteno|Υπολογίστηκε) .*)$/);
   const noteHtml = noteParts ? `<span id="dayNoteTz">${noteParts[1]}</span> ${noteParts[2]}` : T.daysNote;
   const calUrl = L(lang, '/luna/');
-  return page({
+  const html = page({
     head: HEAD,
     url,
     lang,
@@ -504,7 +542,7 @@ function monthPage(lang, year, month, years) {
       ? (T.superTitle ? T.superTitle(name, year, firstFull, firstNew)
         : `Пълнолуние ${name} ${year} – суперлуна на ${firstFull}${firstNew ? `, новолуние ${firstNew}` : ''}`)
       : T.monthTitle(name, year, Boolean(full), firstFull, firstNew)),
-    description: esc((superFull ? (T.superDescription ? T.superDescription(superDay, hhmm(superFull.time)) : `Суперлуна на ${superDay} в ${hhmm(superFull.time)} ч. `) : '') + T.monthDescription({ name, year, full, fresh, fullDates: full || dates(2), freshDates: fresh || dates(0) }).replace(/(г|ч|h)\.\./g, '$1.')),
+    description: esc((superFull ? (T.superDescription ? T.superDescription(superDay, hhmm(superFull.time)) : `Суперлуна на ${superDay} в ${hhmm(superFull.time)} ч. `) : '') + (cloudHere ? `${CLOUD.line} ` : '') + T.monthDescription({ name, year, full, fresh, fullDates: full || dates(2), freshDates: fresh || dates(0) }).replace(/(г|ч|h)\.\./g, '$1.')),
     jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], [`${T.cal} ${year}`, `/luna/${year}/`], [`${name} ${year}`, url]]) + (INDEXED_CAL.includes(lang) && !past ? Photos.webPageJson('moon', L(lang, url), `${T.cal} ${name} ${year}`, lang) : ''),
     body: `    <p class="breadcrumbs"><a href="${calUrl}">${T.cal}</a> › <a href="${L(lang, `/luna/${year}/`)}">${year}</a> › ${name}</p>
     <h1>${T.monthH1(name, year)}</h1>${past ? switchNote : ''}
@@ -559,6 +597,8 @@ ${INDEXED_CAL.includes(lang) && !past ? '    ' + Photos.figure('moon', lang) + '
     `<a href="${L(lang, '/nebeto/')}" class="recent-place">${T.skyLink}</a>`
   ])}`
   });
+  // the cloud sentence changes every day: then the description sits between volatile marks (like /luna/pylnolunie/)
+  return cloudHere ? html.replace(/<meta (?:name="description"|property="og:description") content="[^"]*">/g, m => `<!-- volatile -->${m}<!-- /volatile -->`) : html;
 }
 
 function yearPage(lang, year, years) {
@@ -912,7 +952,8 @@ ${rows}
       ? `Пълнолуние ${I18N.monthName(lang, nf.s.month)} ${nf.s.year} – суперлуна на ${nextDate}, ${hhmm(next.time)} ч.`
       : `Пълнолуние ${I18N.monthName(lang, nf.s.month)} ${nf.s.year} – ${nextDate}, ${hhmm(next.time)} ч. | кога е следващото`),
     // a supermoon goes first in the description too
-    description: esc(`${isSuperMoon(next) ? 'Суперлуна: следващото' : 'Следващото'} пълнолуние е ${weekdayOf(lang, nf.s.year, nf.s.month, nf.s.day)}, ${fullDate(lang, next.time, true)}, в ${hhmm(next.time)} ч. българско време${isSuperMoon(next) ? ', най-добре се гледа вечерта преди това' : ''}. Ще се вижда ли, изгрев на Луната по градове и всички ${all.length} пълнолуния през ${y1} и ${y2} г.`),
+    // (19 Dec 2026) in the last days the cloud sentence comes second: the reason to click that Google's AI overview lacks
+    description: esc(`${isSuperMoon(next) ? 'Суперлуна: следващото' : 'Следващото'} пълнолуние е ${weekdayOf(lang, nf.s.year, nf.s.month, nf.s.day)}, ${fullDate(lang, next.time, true)}, в ${hhmm(next.time)} ч. българско време${isSuperMoon(next) && !cloudLine(visibility, next, now) ? ', най-добре се гледа вечерта преди това' : ''}. ${cloudLine(visibility, next, now) ? `${cloudLine(visibility, next, now)} Изгрев на Луната по градове и всички ${all.length} пълнолуния през ${y1} и ${y2} г.` : `Ще се вижда ли, изгрев на Луната по градове и всички ${all.length} пълнолуния през ${y1} и ${y2} г.`}`),
     jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], ['Пълнолуние', FULL_URL]]) + Photos.webPageJson('moon', FULL_URL, `Пълнолуние – дати и часове през ${y1} и ${y2} г.`),
     body: `    <p class="breadcrumbs"><a href="/luna/">${T.cal}</a> › Пълнолуние</p>
     <h1>Пълнолуние – дати и часове през ${y1} и ${y2} г.</h1>
@@ -1075,6 +1116,9 @@ if (visibility === null) {
   const i = old.indexOf(VIS_START), j = old.indexOf(VIS_END);
   visibility = i >= 0 && j > i ? old.slice(i, j + VIS_END.length) : '';
 }
+// the cloud sentence of the descriptions in the last days before the full moon (cloudLine)
+ZONE = 'Europe/Sofia';
+{ const s = sofia(nextFull.time); CLOUD = { month: `${s.year}-${s.month}`, line: cloudLine(visibility, nextFull, now) }; }
 MOON_LANGS.forEach(lang => {
   ZONE = ZONES[lang] || 'Europe/Sofia';
   write(dir(lang, '/luna/'), hubPage(lang, years, now));
