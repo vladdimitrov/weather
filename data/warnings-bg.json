@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20T07:07Z",
+ "checked": "2026-12-20T08:07Z",
  "provinces": {
   "blagoevgrad": [
    {
@@ -122,21 +122,6 @@
    }
   ],
   "sliven": [
-   {
-    "level": "yellow",
-    "type": "fog",
-    "event": {
-     "bg": "Мъгла",
-     "en": "Fog"
-    },
-    "onset": "2026-12-20T00:00:01+02:00",
-    "expires": "2026-12-20T14:00:00+02:00",
-    "types": [
-     "fog"
-    ]
-   }
-  ],
-  "sofia-city": [
    {
     "level": "yellow",
     "type": "fog",
