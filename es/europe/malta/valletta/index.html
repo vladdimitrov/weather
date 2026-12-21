@@ -120,6 +120,9 @@
     <p class="storm-intro">Previsión del tiempo en La Valeta, Malta, para hoy, mañana y los próximos 7 días: temperatura, lluvia, viento y probabilidad de precipitación. Datos de Open-Meteo, actualizados cada hora.</p>
 
     <div class="city-forecast" id="cityForecast" data-name="La Valeta" data-lat="35.8989" data-lon="14.5146" data-query="city=La+Valeta&lat=35.8989&lon=14.5146&cc=MT">
+      <div class="city-alerts" id="cityAlerts" role="status">
+        <p class="city-alert city-alert-ours" style="background:#eceff1;font-weight:500;border-left:4px solid #90a4ae">Según la previsión (no es un aviso oficial): Rachas de viento fuertes hoy: hasta 62 km/h</p>
+      </div>
       <div class="kp-forecast city-now" id="cityNow">
         <h2>lunes, 21 de diciembre</h2>
         <span class="storm-now-value" style="font-size: 1.5rem; white-space: nowrap;">13° / 16°</span>
@@ -128,7 +131,7 @@
       </div>
       <div class="kp-forecast" id="cityDays">
         <h3>Previsión a 7 días</h3>
-        <p class="city-summary">En los próximos 7 días el día más cálido será el viernes, 25 de diciembre (hasta 17°) y el más frío el miércoles, 23 de diciembre (hasta 12°). Se esperan precipitaciones en 4 de los días. Las máximas están cerca de lo normal para diciembre (media de 17°). Los modelos ECMWF, ICON y GFS coinciden en todos estos días, así que la previsión es bastante fiable.</p>
+        <p class="city-summary">En los próximos 7 días el día más cálido será el lunes, 21 de diciembre (hasta 16°) y el más frío el miércoles, 23 de diciembre (hasta 11°). Se esperan precipitaciones en 5 de los días. Las máximas están cerca de lo normal para diciembre (media de 17°). Los modelos coinciden hasta el miércoles, 23 de diciembre; después la previsión es menos segura (un modelo da lluvia y otro un día seco).</p>
         <div class="city-days">
           <a class="kp-day city-day" href="/weather/?city=La+Valeta&lat=35.8989&lon=14.5146&cc=MT&date=2026-12-21" title="Por horas →">
             <span class="kp-day-name">lun 21</span>
@@ -136,8 +139,8 @@
             <span class="city-day-date">21.12</span>
             <span class="city-day-temp">13° / 16°</span>
             <span class="kp-day-status">Llovizna</span>
-            <span class="city-day-rain" title="probabilidad de lluvia">87% · 2.2 mm</span>
-            <span class="city-day-wind">Viento 27 km/h · rachas 58</span>
+            <span class="city-day-rain" title="probabilidad de lluvia">87% · 2.3 mm</span>
+            <span class="city-day-wind city-day-gusts">Viento 28 km/h · rachas 62</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=La+Valeta&lat=35.8989&lon=14.5146&cc=MT&date=2026-12-22" title="Por horas →">
             <span class="kp-day-name">mar 22</span>
@@ -145,53 +148,57 @@
             <span class="city-day-date">22.12</span>
             <span class="city-day-temp">12° / 16°</span>
             <span class="kp-day-status">Llovizna</span>
-            <span class="city-day-rain" title="probabilidad de lluvia">83% · 1.7 mm</span>
-            <span class="city-day-wind">Viento 22 km/h · rachas 52</span>
+            <span class="city-day-rain" title="probabilidad de lluvia">83% · 1.8 mm</span>
+            <span class="city-day-wind">Viento 21 km/h · rachas 45</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=La+Valeta&lat=35.8989&lon=14.5146&cc=MT&date=2026-12-23" title="Por horas →">
             <span class="kp-day-name">mié 23</span>
-            <span class="city-day-icon" aria-hidden="true">🌦️</span>
+            <span class="city-day-icon" aria-hidden="true">🌧️</span>
             <span class="city-day-date">23.12</span>
-            <span class="city-day-temp">12° / 15°</span>
-            <span class="kp-day-status">Llovizna</span>
-            <span class="city-day-rain" title="probabilidad de lluvia">82% · 5.2 mm</span>
-            <span class="city-day-wind">Viento 18 km/h · rachas 37</span>
+            <span class="city-day-temp">11° / 15°</span>
+            <span class="kp-day-status">Lluvia</span>
+            <span class="city-day-rain" title="probabilidad de lluvia">91% · 2.8 mm</span>
+            <span class="city-day-wind">Viento 16 km/h · rachas 45</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=La+Valeta&lat=35.8989&lon=14.5146&cc=MT&date=2026-12-24" title="Por horas →">
             <span class="kp-day-name">jue 24</span>
-            <span class="city-day-icon" aria-hidden="true">🌦️</span>
+            <span class="city-day-icon" aria-hidden="true">☁️</span>
             <span class="city-day-date">24.12</span>
             <span class="city-day-temp">13° / 16°</span>
-            <span class="kp-day-status">Llovizna</span>
-            <span class="city-day-rain" title="probabilidad de lluvia">88% · 1.0 mm</span>
-            <span class="city-day-wind">Viento 20 km/h · rachas 48</span>
+            <span class="kp-day-status">Nublado</span>
+            <span class="city-day-rain" title="probabilidad de lluvia">93% · 3.1 mm</span>
+            <span class="city-day-wind">Viento 23 km/h · rachas 53</span>
+            <span class="city-day-conf" title="Cuánto difieren los modelos ECMWF, ICON y GFS para este día" style="font-size:0.8rem;color:#ffd54f">● menos segura</span>
+            <span class="city-day-range" title="Cuánto difieren los modelos ECMWF, ICON y GFS para este día" style="font-size:0.8rem;opacity:0.85">modelos: 12…13° / 15…16°, 0–7 mm</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=La+Valeta&lat=35.8989&lon=14.5146&cc=MT&date=2026-12-25" title="Por horas →">
             <span class="kp-day-name">vie 25</span>
             <span class="city-day-icon" aria-hidden="true">☁️</span>
             <span class="city-day-date">25.12</span>
-            <span class="city-day-temp">13° / 17°</span>
+            <span class="city-day-temp">12° / 16°</span>
             <span class="kp-day-status">Nublado</span>
-            <span class="city-day-rain" title="probabilidad de lluvia">41% · 0.2 mm</span>
-            <span class="city-day-wind city-day-gusts">Viento 22 km/h · rachas 62</span>
+            <span class="city-day-rain" title="probabilidad de lluvia">32%</span>
+            <span class="city-day-wind city-day-gusts">Viento 23 km/h · rachas 60</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=La+Valeta&lat=35.8989&lon=14.5146&cc=MT&date=2026-12-26" title="Por horas →">
             <span class="kp-day-name">sáb 26</span>
-            <span class="city-day-icon" aria-hidden="true">☁️</span>
+            <span class="city-day-icon" aria-hidden="true">🌧️</span>
             <span class="city-day-date">26.12</span>
-            <span class="city-day-temp">12° / 16°</span>
-            <span class="kp-day-status">Nublado</span>
-            <span class="city-day-rain" title="probabilidad de lluvia">39%</span>
-            <span class="city-day-wind">Viento 26 km/h · rachas 58</span>
+            <span class="city-day-temp">12° / 15°</span>
+            <span class="kp-day-status">Lluvia</span>
+            <span class="city-day-rain" title="probabilidad de lluvia">34% · 0.9 mm</span>
+            <span class="city-day-wind city-day-gusts">Viento 29 km/h · rachas 63</span>
+            <span class="city-day-conf" title="Cuánto difieren los modelos ECMWF, ICON y GFS para este día" style="font-size:0.8rem;color:#ff8a65">● incierta</span>
+            <span class="city-day-range" title="Cuánto difieren los modelos ECMWF, ICON y GFS para este día" style="font-size:0.8rem;opacity:0.85">modelos: 11…14° / 14…16°, 0–15 mm</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=La+Valeta&lat=35.8989&lon=14.5146&cc=MT&date=2026-12-27" title="Por horas →">
             <span class="kp-day-name">dom 27</span>
-            <span class="city-day-icon" aria-hidden="true">🌦️</span>
+            <span class="city-day-icon" aria-hidden="true">🌧️</span>
             <span class="city-day-date">27.12</span>
-            <span class="city-day-temp">12° / 17°</span>
-            <span class="kp-day-status">Llovizna</span>
-            <span class="city-day-rain" title="probabilidad de lluvia">30% · 0.1 mm</span>
-            <span class="city-day-wind">Viento 22 km/h · rachas 54</span>
+            <span class="city-day-temp">14° / 16°</span>
+            <span class="kp-day-status">Lluvia</span>
+            <span class="city-day-rain" title="probabilidad de lluvia">25% · 2.5 mm</span>
+            <span class="city-day-wind city-day-gusts">Viento 21 km/h · rachas 62</span>
           </a>
         </div>
         <p class="forecast-note">Mediana de los modelos ECMWF, ICON y GFS · altitud 48 m</p>

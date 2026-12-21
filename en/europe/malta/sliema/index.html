@@ -120,6 +120,9 @@
     <p class="storm-intro">Weather forecast for Sliema, Malta, for today, tomorrow and the next 7 days: temperature, rain, wind and chance of precipitation. Data from Open-Meteo, updated every hour.</p>
 
     <div class="city-forecast" id="cityForecast" data-name="Sliema" data-lat="35.9122" data-lon="14.5043" data-query="city=Sliema&lat=35.9122&lon=14.5043&cc=MT">
+      <div class="city-alerts" id="cityAlerts" role="status">
+        <p class="city-alert city-alert-ours" style="background:#eceff1;font-weight:500;border-left:4px solid #90a4ae">From the forecast (not an official warning): Strong wind gusts today: up to 62 km/h</p>
+      </div>
       <div class="kp-forecast city-now" id="cityNow">
         <h2>Monday 21 December</h2>
         <span class="storm-now-value" style="font-size: 1.5rem; white-space: nowrap;">13° / 16°</span>
@@ -128,7 +131,7 @@
       </div>
       <div class="kp-forecast" id="cityDays">
         <h3>7-day forecast</h3>
-        <p class="city-summary">Over the next 7 days the warmest day is Friday 25 December (up to 17°) and the coldest Wednesday 23 December (down to 12°). Rain or snow is expected on 4 of the days. Daytime temperatures are close to normal for December (average high 17°). The ECMWF, ICON and GFS models agree on all these days, so the forecast is fairly certain.</p>
+        <p class="city-summary">Over the next 7 days the warmest day is Monday 21 December (up to 16°) and the coldest Wednesday 23 December (down to 12°). Rain or snow is expected on 5 of the days. Daytime temperatures are close to normal for December (average high 17°). The models agree up to Wednesday 23 December; after that the forecast is less certain (one model gives rain, another a dry day).</p>
         <div class="city-days">
           <a class="kp-day city-day" href="/weather/?city=Sliema&lat=35.9122&lon=14.5043&cc=MT&date=2026-12-21" title="Hourly forecast →">
             <span class="kp-day-name">Mon 21</span>
@@ -136,8 +139,8 @@
             <span class="city-day-date">21.12</span>
             <span class="city-day-temp">13° / 16°</span>
             <span class="kp-day-status">Drizzle</span>
-            <span class="city-day-rain" title="chance of rain">87% · 2.2 mm</span>
-            <span class="city-day-wind">Wind 27 km/h · gusts 58</span>
+            <span class="city-day-rain" title="chance of rain">87% · 2.3 mm</span>
+            <span class="city-day-wind city-day-gusts">Wind 28 km/h · gusts 62</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Sliema&lat=35.9122&lon=14.5043&cc=MT&date=2026-12-22" title="Hourly forecast →">
             <span class="kp-day-name">Tue 22</span>
@@ -145,53 +148,57 @@
             <span class="city-day-date">22.12</span>
             <span class="city-day-temp">12° / 16°</span>
             <span class="kp-day-status">Drizzle</span>
-            <span class="city-day-rain" title="chance of rain">83% · 1.7 mm</span>
-            <span class="city-day-wind">Wind 22 km/h · gusts 52</span>
+            <span class="city-day-rain" title="chance of rain">83% · 1.8 mm</span>
+            <span class="city-day-wind">Wind 21 km/h · gusts 45</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Sliema&lat=35.9122&lon=14.5043&cc=MT&date=2026-12-23" title="Hourly forecast →">
             <span class="kp-day-name">Wed 23</span>
-            <span class="city-day-icon" aria-hidden="true">🌦️</span>
+            <span class="city-day-icon" aria-hidden="true">🌧️</span>
             <span class="city-day-date">23.12</span>
             <span class="city-day-temp">12° / 15°</span>
-            <span class="kp-day-status">Drizzle</span>
-            <span class="city-day-rain" title="chance of rain">82% · 5.2 mm</span>
-            <span class="city-day-wind">Wind 18 km/h · gusts 37</span>
+            <span class="kp-day-status">Rain</span>
+            <span class="city-day-rain" title="chance of rain">91% · 2.8 mm</span>
+            <span class="city-day-wind">Wind 16 km/h · gusts 45</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Sliema&lat=35.9122&lon=14.5043&cc=MT&date=2026-12-24" title="Hourly forecast →">
             <span class="kp-day-name">Thu 24</span>
-            <span class="city-day-icon" aria-hidden="true">🌦️</span>
+            <span class="city-day-icon" aria-hidden="true">☁️</span>
             <span class="city-day-date">24.12</span>
             <span class="city-day-temp">13° / 16°</span>
-            <span class="kp-day-status">Drizzle</span>
-            <span class="city-day-rain" title="chance of rain">88% · 1.0 mm</span>
-            <span class="city-day-wind">Wind 20 km/h · gusts 48</span>
+            <span class="kp-day-status">Cloudy</span>
+            <span class="city-day-rain" title="chance of rain">93% · 3.1 mm</span>
+            <span class="city-day-wind">Wind 23 km/h · gusts 53</span>
+            <span class="city-day-conf" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;color:#ffd54f">● less certain</span>
+            <span class="city-day-range" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;opacity:0.85">models: 12…13° / 15…17°, 0–7 mm</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Sliema&lat=35.9122&lon=14.5043&cc=MT&date=2026-12-25" title="Hourly forecast →">
             <span class="kp-day-name">Fri 25</span>
             <span class="city-day-icon" aria-hidden="true">☁️</span>
             <span class="city-day-date">25.12</span>
-            <span class="city-day-temp">13° / 17°</span>
+            <span class="city-day-temp">12° / 16°</span>
             <span class="kp-day-status">Cloudy</span>
-            <span class="city-day-rain" title="chance of rain">41% · 0.2 mm</span>
-            <span class="city-day-wind city-day-gusts">Wind 22 km/h · gusts 62</span>
+            <span class="city-day-rain" title="chance of rain">32%</span>
+            <span class="city-day-wind city-day-gusts">Wind 23 km/h · gusts 60</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Sliema&lat=35.9122&lon=14.5043&cc=MT&date=2026-12-26" title="Hourly forecast →">
             <span class="kp-day-name">Sat 26</span>
-            <span class="city-day-icon" aria-hidden="true">☁️</span>
+            <span class="city-day-icon" aria-hidden="true">🌧️</span>
             <span class="city-day-date">26.12</span>
             <span class="city-day-temp">12° / 16°</span>
-            <span class="kp-day-status">Cloudy</span>
-            <span class="city-day-rain" title="chance of rain">39%</span>
-            <span class="city-day-wind">Wind 26 km/h · gusts 58</span>
+            <span class="kp-day-status">Rain</span>
+            <span class="city-day-rain" title="chance of rain">34% · 0.9 mm</span>
+            <span class="city-day-wind city-day-gusts">Wind 29 km/h · gusts 63</span>
+            <span class="city-day-conf" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;color:#ff8a65">● uncertain</span>
+            <span class="city-day-range" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;opacity:0.85">models: 11…14° / 14…16°, 0–15 mm</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Sliema&lat=35.9122&lon=14.5043&cc=MT&date=2026-12-27" title="Hourly forecast →">
             <span class="kp-day-name">Sun 27</span>
-            <span class="city-day-icon" aria-hidden="true">🌦️</span>
+            <span class="city-day-icon" aria-hidden="true">🌧️</span>
             <span class="city-day-date">27.12</span>
-            <span class="city-day-temp">12° / 17°</span>
-            <span class="kp-day-status">Drizzle</span>
-            <span class="city-day-rain" title="chance of rain">30% · 0.1 mm</span>
-            <span class="city-day-wind">Wind 22 km/h · gusts 54</span>
+            <span class="city-day-temp">14° / 16°</span>
+            <span class="kp-day-status">Rain</span>
+            <span class="city-day-rain" title="chance of rain">25% · 2.5 mm</span>
+            <span class="city-day-wind city-day-gusts">Wind 21 km/h · gusts 62</span>
           </a>
         </div>
         <p class="forecast-note">Median of ECMWF, ICON and GFS models · elevation 35 m</p>
