@@ -1,33 +1,7 @@
 {
- "checked": "2026-12-21T21:37Z",
+ "checked": "2026-12-21T22:07Z",
  "regions": {
   "attiki": [
-   {
-    "level": "yellow",
-    "type": "thunderstorm",
-    "event": {
-     "el": "Προειδοποίηση για Καταιγίδες",
-     "en": "Moderate Thunderstorm warning"
-    },
-    "onset": "2026-12-21T20:00:00+00:00",
-    "expires": "2026-12-21T22:00:00+00:00",
-    "types": [
-     "thunderstorm"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για Βροχές",
-     "en": "Moderate Rain warning"
-    },
-    "onset": "2026-12-21T20:00:00+00:00",
-    "expires": "2026-12-21T22:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
    {
     "level": "yellow",
     "type": "thunderstorm",
@@ -56,32 +30,6 @@
    }
   ],
   "central-makedonia": [
-   {
-    "level": "orange",
-    "type": "thunderstorm",
-    "event": {
-     "el": "Προειδοποίηση για Καταιγίδες",
-     "en": "Severe Thunderstorm warning"
-    },
-    "onset": "2026-12-21T20:00:00+00:00",
-    "expires": "2026-12-21T22:00:00+00:00",
-    "types": [
-     "thunderstorm"
-    ]
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για Βροχές",
-     "en": "Severe Rain warning"
-    },
-    "onset": "2026-12-21T20:00:00+00:00",
-    "expires": "2026-12-21T22:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
    {
     "level": "orange",
     "type": "rain",
@@ -142,32 +90,6 @@
     "level": "orange",
     "type": "thunderstorm",
     "event": {
-     "el": "Προειδοποίηση για Καταιγίδες",
-     "en": "Severe Thunderstorm warning"
-    },
-    "onset": "2026-12-21T20:00:00+00:00",
-    "expires": "2026-12-21T22:00:00+00:00",
-    "types": [
-     "thunderstorm"
-    ]
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για Βροχές",
-     "en": "Severe Rain warning"
-    },
-    "onset": "2026-12-21T20:00:00+00:00",
-    "expires": "2026-12-21T22:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
-   {
-    "level": "orange",
-    "type": "thunderstorm",
-    "event": {
      "el": "Πορτοκαλί Προειδοποίηση",
      "en": "Orange Warning"
     },
@@ -192,32 +114,6 @@
    }
   ],
   "east-peloponnisos": [
-   {
-    "level": "yellow",
-    "type": "wind",
-    "event": {
-     "el": "Κίτρινη Προειδοποίηση",
-     "en": "Yellow Warning"
-    },
-    "onset": "2026-12-21T15:00:00+00:00",
-    "expires": "2026-12-21T21:59:00+00:00",
-    "types": [
-     "wind"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για Βροχές",
-     "en": "Moderate Rain warning"
-    },
-    "onset": "2026-12-21T15:00:00+00:00",
-    "expires": "2026-12-21T22:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
    {
     "level": "yellow",
     "type": "thunderstorm",
@@ -248,19 +144,6 @@
   "east-sterea": [
    {
     "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για Βροχές",
-     "en": "Moderate Rain warning"
-    },
-    "onset": "2026-12-21T18:00:00+00:00",
-    "expires": "2026-12-21T22:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
-   {
-    "level": "yellow",
     "type": "thunderstorm",
     "event": {
      "el": "Κίτρινη Προειδοποίηση",
@@ -289,32 +172,6 @@
   "epirus": [
    {
     "level": "orange",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για έντονα φαινόμενα βροχής",
-     "en": "Severe Rain warning"
-    },
-    "onset": "2026-12-21T12:00:00+00:00",
-    "expires": "2026-12-21T21:59:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
-   {
-    "level": "orange",
-    "type": "thunderstorm",
-    "event": {
-     "el": "Προειδοποίηση για καταγίδιες",
-     "en": "Severe Thunderstorm warning"
-    },
-    "onset": "2026-12-21T14:00:00+00:00",
-    "expires": "2026-12-21T21:59:00+00:00",
-    "types": [
-     "thunderstorm"
-    ]
-   },
-   {
-    "level": "orange",
     "type": "thunderstorm",
     "event": {
      "el": "Πορτοκαλί Προειδοποίηση",
@@ -341,45 +198,6 @@
    }
   ],
   "ionian-islands": [
-   {
-    "level": "yellow",
-    "type": "wind",
-    "event": {
-     "el": "Κίτρινη Προειδοποίηση",
-     "en": "Yellow Warning"
-    },
-    "onset": "2026-12-20T16:00:00+00:00",
-    "expires": "2026-12-21T21:59:00+00:00",
-    "types": [
-     "wind"
-    ]
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για έντονα φαινόμενα βροχής",
-     "en": "Severe Rain warning"
-    },
-    "onset": "2026-12-21T10:00:00+00:00",
-    "expires": "2026-12-21T21:59:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
-   {
-    "level": "orange",
-    "type": "thunderstorm",
-    "event": {
-     "el": "Προειδοποίηση για καταγίδιες",
-     "en": "Severe Thunderstorm warning"
-    },
-    "onset": "2026-12-21T12:00:00+00:00",
-    "expires": "2026-12-21T21:59:00+00:00",
-    "types": [
-     "thunderstorm"
-    ]
-   },
    {
     "level": "orange",
     "type": "thunderstorm",
@@ -426,45 +244,6 @@
   "kyklades": [
    {
     "level": "yellow",
-    "type": "wind",
-    "event": {
-     "el": "Κίτρινη Προειδοποίηση",
-     "en": "Yellow Warning"
-    },
-    "onset": "2026-12-21T16:00:00+00:00",
-    "expires": "2026-12-21T21:59:00+00:00",
-    "types": [
-     "wind"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "thunderstorm",
-    "event": {
-     "el": "Προειδοποίηση για Καταιγίδες",
-     "en": "Moderate Thunderstorm warning"
-    },
-    "onset": "2026-12-21T20:00:00+00:00",
-    "expires": "2026-12-21T22:00:00+00:00",
-    "types": [
-     "thunderstorm"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για Βροχές",
-     "en": "Moderate Rain warning"
-    },
-    "onset": "2026-12-21T20:00:00+00:00",
-    "expires": "2026-12-21T22:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
-   {
-    "level": "yellow",
     "type": "thunderstorm",
     "event": {
      "el": "Κίτρινη Προειδοποίηση",
@@ -491,32 +270,6 @@
    }
   ],
   "ne-aegean": [
-   {
-    "level": "yellow",
-    "type": "wind",
-    "event": {
-     "el": "Κίτρινη Προειδοποίηση",
-     "en": "Yellow Warning"
-    },
-    "onset": "2026-12-21T18:00:00+00:00",
-    "expires": "2026-12-21T21:59:00+00:00",
-    "types": [
-     "wind"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για Βροχές",
-     "en": "Moderate Rain warning"
-    },
-    "onset": "2026-12-21T21:00:00+00:00",
-    "expires": "2026-12-21T22:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
    {
     "level": "orange",
     "type": "thunderstorm",
@@ -558,48 +311,7 @@
     ]
    }
   ],
-  "thessalia": [
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για Βροχές",
-     "en": "Moderate Rain warning"
-    },
-    "onset": "2026-12-21T19:00:00+00:00",
-    "expires": "2026-12-21T22:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "thunderstorm",
-    "event": {
-     "el": "Προειδοποίηση για Καταιγίδες",
-     "en": "Moderate Thunderstorm warning"
-    },
-    "onset": "2026-12-21T21:00:00+00:00",
-    "expires": "2026-12-21T22:00:00+00:00",
-    "types": [
-     "thunderstorm"
-    ]
-   }
-  ],
   "thraki": [
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για Βροχές",
-     "en": "Moderate Rain warning"
-    },
-    "onset": "2026-12-21T21:00:00+00:00",
-    "expires": "2026-12-21T22:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
    {
     "level": "orange",
     "type": "thunderstorm",
@@ -640,61 +352,7 @@
     ]
    }
   ],
-  "west-makedonia": [
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για Βροχές",
-     "en": "Moderate Rain warning"
-    },
-    "onset": "2026-12-21T19:00:00+00:00",
-    "expires": "2026-12-21T22:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   }
-  ],
   "west-peloponnisos": [
-   {
-    "level": "yellow",
-    "type": "wind",
-    "event": {
-     "el": "Κίτρινη Προειδοποίηση",
-     "en": "Yellow Warning"
-    },
-    "onset": "2026-12-21T12:00:00+00:00",
-    "expires": "2026-12-21T21:59:00+00:00",
-    "types": [
-     "wind"
-    ]
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για έντονα φαινόμενα βροχής",
-     "en": "Severe Rain warning"
-    },
-    "onset": "2026-12-21T12:00:00+00:00",
-    "expires": "2026-12-21T21:59:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
-   {
-    "level": "orange",
-    "type": "thunderstorm",
-    "event": {
-     "el": "Προειδοποίηση για καταγίδιες",
-     "en": "Severe Thunderstorm warning"
-    },
-    "onset": "2026-12-21T14:00:00+00:00",
-    "expires": "2026-12-21T21:59:00+00:00",
-    "types": [
-     "thunderstorm"
-    ]
-   },
    {
     "level": "orange",
     "type": "thunderstorm",
@@ -723,32 +381,6 @@
    }
   ],
   "west-sterea": [
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για έντονα φαινόμενα βροχής",
-     "en": "Severe Rain warning"
-    },
-    "onset": "2026-12-21T12:00:00+00:00",
-    "expires": "2026-12-21T21:59:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
-   {
-    "level": "orange",
-    "type": "thunderstorm",
-    "event": {
-     "el": "Προειδοποίηση για καταγίδιες",
-     "en": "Severe Thunderstorm warning"
-    },
-    "onset": "2026-12-21T14:00:00+00:00",
-    "expires": "2026-12-21T21:59:00+00:00",
-    "types": [
-     "thunderstorm"
-    ]
-   },
    {
     "level": "orange",
     "type": "thunderstorm",
