@@ -552,8 +552,16 @@ function monthPage(data, month) {
   const maybeText = maybe.length ? ` Възможна буря по 27-дневната прогноза: ${dayList(maybe)}.` : '';
   // the active days (Kp 4, rounded) of the 3-day forecast, from the day of the data on
   const active = days.filter(d => !d.observed && !('ap' in d) && Math.round(d.kp) === 4 && d.day >= data.issued.slice(0, 10));
+  // A quiet month without active days or a possible storm (21 Dec 2026, owner): the snippet said only "засега без
+  // измерена буря", and in the first days of December the page stood at position 5 with a CTR of 7–13 %; so it names
+  // the most active days of the 27-day outlook (Kp 4 rounded, at most 3 days, from the day of the data on), "без буря"
+  const outlookTop = (() => {
+    const ahead = days.filter(d => 'ap' in d && d.day >= data.issued.slice(0, 10) && Math.round(d.kp) === 4);
+    return ahead.length && ahead.length <= 3 ? ahead : [];
+  })();
+  const outlookText = !active.length && !maybe.length && outlookTop.length ? `най-активни дни по 27-дневната прогноза на NOAA – ${dayList(outlookTop)} (Kp 4, без буря)` : '';
   const quietDescription = () => {
-    const lead = [active.length && `Повишена активност (Kp 4) на ${dayList(active)}`, maybe.length && `възможна буря на ${dayList(maybe)} по 27-дневната прогноза`].filter(Boolean).join(', ');
+    const lead = [active.length && `Повишена активност (Kp 4) на ${dayList(active)}`, maybe.length && `възможна буря на ${dayList(maybe)} по 27-дневната прогноза`, outlookText].filter(Boolean).join(', ');
     return `Опасни дни (магнитни бури) през ${name}: ${lead ? `${lead.charAt(0).toLowerCase()}${lead.slice(1)}; ` : ''}засега без измерена буря. Kp индекс за всеки ден по данни и прогноза на NOAA.`;
   };
   const past = days.filter(d => d.observed);
@@ -565,7 +573,7 @@ function monthPage(data, month) {
   // The first sentence answers the search (Google showed it as the snippet, Dec 2026): sure storms and the
   // 27-day outlook kept apart, as in the title and description, and the date of the data
   const issuedText = date(data.issued, { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s*г\.$/, '');
-  const intro = nothing ? `Магнитни бури през ${name} г.: прогнозата на NOAA за този месец още не стига дотук. Тя се обновява всяка седмица и дните с буря (Kp 5 и повече) се отбелязват тук автоматично; Kp индексът за днес и утре е на <a href="/magnitni-buri/dnes/">страницата за днес</a>.` : `Магнитни бури през ${name} г. по дни: ${sure.length ? `магнитна буря (Kp 5 и повече) на ${stormDays}, Kp до ${kpText(maxKp)}.` : 'засега няма измерена буря и няма буря в 3-дневната прогноза.'}${maybe.length ? ` Възможна буря по 27-дневната прогноза на NOAA: ${dayList(maybe)}.` : ''} За изминалите дни – измереният Kp индекс, за предстоящите – прогнозата на NOAA (обновено на ${issuedText} г.).${month < thisMonth ? '' : ' Kp по часове: <a href="/magnitni-buri/dnes/">магнитни бури днес</a> и <a href="/magnitni-buri/utre/">утре</a>.'} „Опасни дни“ наричат дните с магнитна буря (Kp 5 и повече); изследванията за здравето показват слаба връзка – <a href="/magnitni-buri/zdrave/">какво е известно</a>.`;
+  const intro = nothing ? `Магнитни бури през ${name} г.: прогнозата на NOAA за този месец още не стига дотук. Тя се обновява всяка седмица и дните с буря (Kp 5 и повече) се отбелязват тук автоматично; Kp индексът за днес и утре е на <a href="/magnitni-buri/dnes/">страницата за днес</a>.` : `Магнитни бури през ${name} г. по дни: ${sure.length ? `магнитна буря (Kp 5 и повече) на ${stormDays}, Kp до ${kpText(maxKp)}.` : 'засега няма измерена буря и няма буря в 3-дневната прогноза.'}${maybe.length ? ` Възможна буря по 27-дневната прогноза на NOAA: ${dayList(maybe)}.` : ''}${!sure.length && outlookText ? ` ${outlookText.charAt(0).toUpperCase()}${outlookText.slice(1)}.` : ''} За изминалите дни – измереният Kp индекс, за предстоящите – прогнозата на NOAA (обновено на ${issuedText} г.).${month < thisMonth ? '' : ' Kp по часове: <a href="/magnitni-buri/dnes/">магнитни бури днес</a> и <a href="/magnitni-buri/utre/">утре</a>.'} „Опасни дни“ наричат дните с магнитна буря (Kp 5 и повече); изследванията за здравето показват слаба връзка – <a href="/magnitni-buri/zdrave/">какво е известно</a>.`;
   return page({
     lang: 'bg',
     multi: true,
