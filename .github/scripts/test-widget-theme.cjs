@@ -75,7 +75,11 @@ const weather={current:{weather_code:1,temperature_2m:7.1,apparent_temperature:4
     await preview.scrollIntoViewIfNeeded();
     const code=await page.locator('#'+codeId).inputValue();
     assert.ok(code.includes('theme=custom&amp;bg=243b53'),code.slice(0,300));
-    await check(page.frameLocator('#'+previewId),'#243b53','custom');
+    try { await check(page.frameLocator('#'+previewId),'#243b53','custom'); }
+    catch(error) {
+      console.error('Preview diagnostic',previewId,await preview.getAttribute('src'),page.frames().map(f=>f.url()));
+      throw error;
+    }
     await select.selectOption('transparent');
     assert.ok((await page.locator('#'+codeId).inputValue()).includes('theme=transparent&amp;bg=243b53'));
     await check(page.frameLocator('#'+previewId),'#243b53','transparent');

@@ -518,6 +518,7 @@
       const option = city.selectedOptions[0];
       const page = (lang.value === 'bg' ? '' : '/' + lang.value) + option.value;
       const query = new URLSearchParams({ lat: option.dataset.lat, lon: option.dataset.lon, name: option.dataset['name' + (lang.value === 'bg' ? 'Bg' : 'En')], page, lang: lang.value });
+      preview.loading = 'eager';
       preview.src = themedSrc('/widget/weather.html?' + query, weatherTheme.value, weatherColor.value);
       document.getElementById('widget-color-wrap').hidden = !hasOwnColor(weatherTheme.value);
       document.getElementById('widgetPreviewBox').style.background = previewBackground(weatherTheme.value, weatherColor.value);
@@ -552,6 +553,7 @@
         const o = Object.assign(JSON.parse(lang.selectedOptions[0].dataset.o), { theme: theme.value, color: color.value, width: wide ? 540 : narrow ? 250 : 320, height: wide ? 290 : heights[narrow ? 1 : 0] });
         document.getElementById('sky-' + key).value = skyEmbed(o);
         const preview = document.getElementById('sky-' + key + '-preview');
+        preview.loading = 'eager';
         preview.src = themedSrc(o.src, o.theme, o.color);
         document.getElementById('sky-' + key + '-color-wrap').hidden = !hasOwnColor(o.theme);
         preview.width = o.width;
