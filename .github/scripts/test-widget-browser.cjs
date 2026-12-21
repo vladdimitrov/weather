@@ -16,6 +16,7 @@ const weather = {
   daily: { time: forecast.map(d => d.time_tag.slice(0, 10)), weather_code: [1, 3, 61],
     temperature_2m_max: [8, 6, 5], temperature_2m_min: [-1, 0, 1] }
 };
+const art = {moon:'/images/home/tile-moon.webp',kp:'/images/home/tile-aurora.webp',weather:'/images/home/sky-cloud-m.webp'};
 const gallery = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <style>:root{color-scheme:dark;background:#060e20;color:#f7f2e9;font:16px system-ui}
 main{max-width:1080px;margin:32px auto;text-align:center;padding:0 12px}
@@ -25,7 +26,7 @@ iframe{width:100%;height:290px;border:0;border-radius:20px;color-scheme:inherit;
 small{display:block;color:#eac76b;margin-top:8px}
 @media(max-width:720px){.grid{grid-template-columns:1fr}iframe{height:305px}}
 @media(max-width:360px){iframe{height:250px}}</style>
-<main><h1>Небето днес</h1><p>Фазата на Луната и магнитната активност – по данни, не по тълкувание</p>
+<main><h1>Небето днес</h1><p>Фазата на Луната и магнитната активност</p>
 <div class="grid"><div><iframe title="Луната днес" src="https://weatherpulse.eu/widget/moon.html?theme=auto"></iframe><small>Лунен календар: WeatherPulse</small></div>
 <div><iframe title="Магнитни бури" src="https://weatherpulse.eu/widget/kp.html?theme=auto"></iframe><small>Магнитни бури: WeatherPulse</small></div></div></main>`;
 (async () => {
@@ -36,7 +37,7 @@ small{display:block;color:#eac76b;margin-top:8px}
     page.on('pageerror', e => errors.push(String(e)));
     await page.route('**/*', async route => {
       const url = new URL(route.request().url());
-      if (url.hostname === 'weatherpulse.eu' && /^\/(?:widget|js)\/[a-z0-9.-]+$/.test(url.pathname)) {
+      if (url.hostname === 'weatherpulse.eu' && (/^\/(?:widget|js)\/[a-z0-9.-]+$/.test(url.pathname) || Object.values(art).includes(url.pathname))) {
         const file = path.join(root, url.pathname);
         if (fs.existsSync(file)) return route.fulfill({ path: file });
       }
@@ -62,13 +63,16 @@ small{display:block;color:#eac76b;margin-top:8px}
     for (const [width,height] of dimensions) for (const theme of ['dark','light']) {
       const page = await makePage(width,height);
       const extra = kind==='weather' ? '&lat=42.6977&lon=23.3219&name=София&page=/vremeto/sofia/' : '';
+      const artwork = page.waitForResponse(response => new URL(response.url()).pathname === art[kind] && response.ok());
       await page.goto('https://weatherpulse.eu/widget/'+kind+'.html?theme='+theme+extra);
+      await artwork;
+      assert.ok(await page.locator('.card').evaluate((el, expected) => getComputedStyle(el,'::before').backgroundImage.includes(expected), art[kind]), 'first-party art is rendered');
       await page.locator(kind==='moon'?'#next div':'#days div').first().waitFor();
       await fit(page,kind+' '+width+' '+theme);
       if(kind==='kp') assert.equal(await page.locator('.dial b').innerText(),'0.3');
       if(kind==='moon') assert.ok((await page.locator('#lit').innerText()).includes('%'));
       if(kind==='weather') assert.equal(await page.locator('#now b').innerText(),'7°');
-      if(width===320) await page.screenshot({path:path.join(output,`${kind}-compact-${theme}.png`)});
+      if(width===320 || width===520) await page.screenshot({path:path.join(output,`${kind}-${width===320?'compact':'wide'}-${theme}.png`)});
       await page.close();
     }
   }
