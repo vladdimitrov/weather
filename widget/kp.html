@@ -1,76 +1,22 @@
 <!DOCTYPE html>
-<html lang="bg">
+<html lang="bg" class="kp-widget">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <title>Магнитни бури — Weather Pulse</title>
   <!-- Embeddable card for other sites: <iframe src="https://weatherpulse.eu/widget/kp.html" width="320" height="190">.
-       Self-contained (no site scripts, no cookies or analytics). ?lang=en, de, it, es, fr, nl, ro or pl for other languages; &theme=light for white sites; any width from about 240 px. -->
-  <style>
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      height: 100%;
-      background: transparent;
-    }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      color: #ffffff;
-    }
-    .card {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      height: 100%;
-      padding: 12px 14px;
-      border: 1px solid rgba(255, 215, 0, 0.45);
-      border-radius: 14px;
-      background: #162447;
-    }
-    a.main { display: flex; flex-direction: column; gap: 6px; flex: 1; color: inherit; text-decoration: none; }
-    .footer a { color: inherit; text-decoration: none; }
-    .footer a:hover { text-decoration: underline; }
-    .title { color: #FFD700; font-weight: 700; font-size: 15px; }
-    .now { display: flex; align-items: center; gap: 8px; font-size: 14px; }
-    .now b { font-size: 26px; }
-    .scale { display: inline-flex; gap: 2px; }
-    .scale span { width: 7px; height: 13px; border-radius: 2px; background: rgba(255, 255, 255, 0.18); }
-    .scale span.calm { background: #2ecc71; }
-    .scale span.active { background: #f1c40f; }
-    .scale span.storm { background: #e74c3c; }
-    .days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: 12px; text-align: center; }
-    .days div { padding: 4px 2px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); }
-    .days .name { display: block; color: #FFD700; text-transform: capitalize; }
-    .days .storm-day { background: rgba(231, 76, 60, 0.35); }
-    .footer { margin-top: auto; font-size: 11px; color: rgba(255, 255, 255, 0.7); text-align: right; }
-    /* loading: the pulse line of the site (css/theme.css), self-contained here */
-    .wp-pulse { display: block; width: 100%; max-width: 220px; height: 34px; margin: 4px auto; background: linear-gradient(90deg, rgba(255,213,79,0.35) 0 34%, #ffd54f 45%, #fffbe8 50%, rgba(255,213,79,0.35) 56% 100%) 0 0 / 200% 100%; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 64'%3E%3Cpath d='M0 34H96l8-10 8 10h14l9-30 12 56 10-38 6 12h137' fill='none' stroke='%23000' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 64'%3E%3Cpath d='M0 34H96l8-10 8 10h14l9-30 12 56 10-38 6 12h137' fill='none' stroke='%23000' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; animation: wpPulseRun 1.6s linear 15; }
-    @keyframes wpPulseRun { from { background-position: 110% 0; } to { background-position: -40% 0; } }
-    @media (prefers-reduced-motion: reduce) { .wp-pulse { animation: none; } }
-    /* light card for white sites: ?theme=light */
-    html.light body { color: #1a2238; }
-    html.light .card { background: #ffffff; border-color: rgba(20, 30, 60, 0.16); }
-    html.light .title, html.light .days .name { color: #8a6a00; }
-    html.light .scale span[class=""] { background: rgba(20, 30, 60, 0.12); }
-    html.light .days div { background: rgba(20, 30, 60, 0.05); }
-    html.light .days .storm-day { background: rgba(231, 76, 60, 0.18); }
-    html.light .footer { color: #5a6275; }
-    /* narrow (sidebar, about 250 px) */
-    @media (max-width: 280px) {
-      .card { padding: 10px 11px; gap: 5px; }
-      .now { flex-wrap: wrap; gap: 4px 8px; }
-      .now b { font-size: 22px; }
-      .scale span { width: 5px; }
-      .days { gap: 4px; font-size: 11px; }
-    }
-  </style>
-  <script>if (new URLSearchParams(location.search).get('theme') === 'light') document.documentElement.className = 'light';</script>
+       Self-contained (no site scripts, no cookies or analytics). ?lang=en, de, it, es, fr, nl, ro or pl for other languages; &theme=light for white sites; any width from about 240 px; theme=auto follows the browser's preferred color scheme. -->
+  <link rel="stylesheet" href="/widget/premium.css?v=1">
+  <script>
+    const widgetTheme = new URLSearchParams(location.search).get('theme');
+    if (widgetTheme === 'light' || widgetTheme === 'auto') document.documentElement.classList.add(widgetTheme);
+  </script>
 </head>
 <body>
   <div class="card">
   <a class="main" id="card" href="https://weatherpulse.eu/magnitni-buri/" target="_blank" rel="noopener">
-    <span class="title" id="title">🧭 Магнитни бури</span>
+    <span class="title" id="title">Магнитни бури</span>
     <span class="now" id="now"><span class="wp-pulse" aria-hidden="true"></span></span>
     <span class="days" id="days"></span>
   </a>
@@ -79,15 +25,15 @@
   <script>
     (function () {
       const texts = {
-        bg: { title: '🧭 Магнитни бури', now: 'Kp сега', today: 'Днес', tomorrow: 'Утре', calm: 'спокойно', active: 'повишено', storm: 'буря', error: 'Няма данни в момента', locale: 'bg-BG' },
-        en: { title: '🧭 Magnetic storms', now: 'Kp now', today: 'Today', tomorrow: 'Tomorrow', calm: 'calm', active: 'active', storm: 'storm', error: 'Data unavailable', locale: 'en-GB' },
-        de: { title: '🧭 Magnetstürme', now: 'Kp aktuell', today: 'Heute', tomorrow: 'Morgen', calm: 'ruhig', active: 'erhöht', storm: 'Sturm', error: 'Keine Daten verfügbar', locale: 'de-DE' },
-        it: { title: '🧭 Tempeste magnetiche', now: 'Kp ora', today: 'Oggi', tomorrow: 'Domani', calm: 'calmo', active: 'elevato', storm: 'tempesta', error: 'Dati non disponibili', locale: 'it-IT' },
-        es: { title: '🧭 Tormentas magnéticas', now: 'Kp ahora', today: 'Hoy', tomorrow: 'Mañana', calm: 'tranquilo', active: 'elevado', storm: 'tormenta', error: 'Sin datos por ahora', locale: 'es-ES' },
-        fr: { title: '🧭 Tempêtes magnétiques', now: 'Kp actuel', today: 'Aujourd’hui', tomorrow: 'Demain', calm: 'calme', active: 'élevé', storm: 'tempête', error: 'Données indisponibles', locale: 'fr-FR' },
-        nl: { title: '🧭 Magnetische stormen', now: 'Kp nu', today: 'Vandaag', tomorrow: 'Morgen', calm: 'rustig', active: 'verhoogd', storm: 'storm', error: 'Geen gegevens beschikbaar', locale: 'nl-NL' },
-        ro: { title: '🧭 Furtuni magnetice', now: 'Kp acum', today: 'Azi', tomorrow: 'Mâine', calm: 'calm', active: 'activ', storm: 'furtună', error: 'Date indisponibile', locale: 'ro-RO' },
-        pl: { title: '🧭 Burze magnetyczne', now: 'Kp teraz', today: 'Dziś', tomorrow: 'Jutro', calm: 'spokojnie', active: 'aktywnie', storm: 'burza', error: 'Brak danych', locale: 'pl-PL' }
+        bg: { title: 'Магнитни бури', now: 'Kp сега', today: 'Днес', tomorrow: 'Утре', calm: 'спокойно', active: 'повишено', storm: 'буря', error: 'Няма данни в момента', locale: 'bg-BG' },
+        en: { title: 'Magnetic storms', now: 'Kp now', today: 'Today', tomorrow: 'Tomorrow', calm: 'calm', active: 'active', storm: 'storm', error: 'Data unavailable', locale: 'en-GB' },
+        de: { title: 'Magnetstürme', now: 'Kp aktuell', today: 'Heute', tomorrow: 'Morgen', calm: 'ruhig', active: 'erhöht', storm: 'Sturm', error: 'Keine Daten verfügbar', locale: 'de-DE' },
+        it: { title: 'Tempeste magnetiche', now: 'Kp ora', today: 'Oggi', tomorrow: 'Domani', calm: 'calmo', active: 'elevato', storm: 'tempesta', error: 'Dati non disponibili', locale: 'it-IT' },
+        es: { title: 'Tormentas magnéticas', now: 'Kp ahora', today: 'Hoy', tomorrow: 'Mañana', calm: 'tranquilo', active: 'elevado', storm: 'tormenta', error: 'Sin datos por ahora', locale: 'es-ES' },
+        fr: { title: 'Tempêtes magnétiques', now: 'Kp actuel', today: 'Aujourd’hui', tomorrow: 'Demain', calm: 'calme', active: 'élevé', storm: 'tempête', error: 'Données indisponibles', locale: 'fr-FR' },
+        nl: { title: 'Magnetische stormen', now: 'Kp nu', today: 'Vandaag', tomorrow: 'Morgen', calm: 'rustig', active: 'verhoogd', storm: 'storm', error: 'Geen gegevens beschikbaar', locale: 'nl-NL' },
+        ro: { title: 'Furtuni magnetice', now: 'Kp acum', today: 'Azi', tomorrow: 'Mâine', calm: 'calm', active: 'activ', storm: 'furtună', error: 'Date indisponibile', locale: 'ro-RO' },
+        pl: { title: 'Burze magnetyczne', now: 'Kp teraz', today: 'Dziś', tomorrow: 'Jutro', calm: 'spokojnie', active: 'aktywnie', storm: 'burza', error: 'Brak danych', locale: 'pl-PL' }
       };
       const requested = new URLSearchParams(location.search).get('lang');
       const language = texts[requested] ? requested : 'bg';
@@ -97,15 +43,18 @@
       document.getElementById('get').textContent = { bg: 'за вашия сайт', en: 'for your site', de: 'für Ihre Website', it: 'per il tuo sito', es: 'para tu web', fr: 'pour votre site', nl: 'voor je site', ro: 'pentru site-ul tău', pl: 'na Twoją stronę' }[language];
 
       const level = kp => Math.round(kp) >= 5 ? 'storm' : Math.round(kp) >= 4 ? 'active' : 'calm';
-      const scale = kp => '<span class="scale">' + Array.from({ length: 10 }, (_, i) => `<span class="${i <= Math.round(kp) ? (i >= 7 ? 'storm' : i >= 5 ? 'active' : 'calm') : ''}"></span>`).join('') + '</span>';
 
       Promise.all([
-        fetch('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json').then(r => r.json()),
-        fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json').then(r => r.json())
+        fetch('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+        fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
       ]).then(([now, forecast]) => {
         const last = now[now.length - 1];
         const kpNow = Math.round(parseFloat(last.estimated_kp ?? last.kp_index) * 10) / 10;
-        document.getElementById('now').innerHTML = `${t.now}: <b>${kpNow}</b> ${scale(kpNow)} ${t[level(kpNow)]}`;
+        if (!Number.isFinite(kpNow) || kpNow < 0 || kpNow > 9) throw new Error('Invalid Kp');
+        const status = level(kpNow);
+        document.getElementById('now').innerHTML =
+          `<span class="dial ${status}" style="--progress:${kpNow / 9 * 100}%"><span class="dial-inner"><b>${kpNow.toFixed(1)}</b><small>Kp / 9</small></span></span>` +
+          `<span class="reading"><small>${t.now}</small><strong class="${status}">${t[status]}</strong></span>`;
 
         const start = new Date(); start.setHours(0, 0, 0, 0);
         const days = [];
