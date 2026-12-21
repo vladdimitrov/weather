@@ -25,3 +25,4 @@ jobs:
       - run: node .github/scripts/check-site.js
       - run: node .github/scripts/test-moon.js
       - run: node .github/scripts/test-sun.js
+      - run: node --test .github/scripts/test-kp-current.js

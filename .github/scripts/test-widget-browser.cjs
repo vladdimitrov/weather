@@ -43,7 +43,7 @@ small{display:block;color:#eac76b;margin-top:8px}
       }
       if (url.hostname === 'services.swpc.noaa.gov' || url.hostname === 'api.open-meteo.com') {
         if (failed) return route.fulfill({status:503,headers:{'Access-Control-Allow-Origin':'*'},body:''});
-        const data = url.hostname === 'api.open-meteo.com' ? weather : url.pathname.includes('1m') ? [{ estimated_kp: 0.3 }] : forecast;
+        const data = url.hostname === 'api.open-meteo.com' ? weather : url.pathname.includes('1m') ? [{ estimated_kp: 0.3, time_tag: date.toISOString() }] : forecast;
         return route.fulfill({json:data, headers:{'Access-Control-Allow-Origin':'*'}});
       }
       if (url.hostname === 'preview.astropulse.test') return route.fulfill({contentType:'text/html',body:gallery});
@@ -68,6 +68,7 @@ small{display:block;color:#eac76b;margin-top:8px}
       await artwork;
       assert.ok(await page.locator('.card').evaluate((el, expected) => getComputedStyle(el,'::before').backgroundImage.includes(expected), art[kind]), 'first-party art is rendered');
       await page.locator(kind==='moon'?'#next div':'#days div').first().waitFor();
+      if(kind==='kp') await page.locator('.dial b').waitFor();
       await fit(page,kind+' '+width+' '+theme);
       if(kind==='kp') assert.equal(await page.locator('.dial b').innerText(),'0.3');
       if(kind==='moon') assert.ok((await page.locator('#lit').innerText()).includes('%'));
@@ -80,6 +81,7 @@ small{display:block;color:#eac76b;margin-top:8px}
     const page=await makePage(250,215);
     await page.goto('https://weatherpulse.eu/widget/kp.html?lang='+lang);
     await page.locator('#days div').first().waitFor();
+    await page.locator('.dial b').waitFor();
     await fit(page,'kp narrow '+lang); await page.close();
   }
   for (const kind of ['kp','weather']) {
@@ -94,11 +96,41 @@ small{display:block;color:#eac76b;margin-top:8px}
     for(const kind of ['moon','kp']) {
       const frame=page.frameLocator('iframe[src*="/'+kind+'.html"]');
       await frame.locator(kind==='moon'?'#next div':'#days div').first().waitFor();
+      if(kind==='kp') await frame.locator('.dial b').waitFor();
       await fit(frame,'gallery '+kind+' '+width);
     }
     await page.screenshot({path:path.join(output,'sky-'+width+'.png'),fullPage:true});
     await page.close();
   }
+  // Match the reported regression: a widget left open changes from 1.0 to
+  // 0.3 within a minute without a reload, showing NOAA's actual timestamp.
+  const changing = await makePage(320,190);
+  let sampleCount=0;
+  await changing.route('**/planetary_k_index_1m.json', async route=>{
+    sampleCount++;
+    if(sampleCount>=3) return route.fulfill({status:503,headers:{'Access-Control-Allow-Origin':'*'},body:''});
+    const measurement=new Date(date.getTime()+(sampleCount-1)*60000).toISOString();
+    return route.fulfill({json:[{estimated_kp:sampleCount===1?1.0:0.3,time_tag:measurement}],headers:{'Access-Control-Allow-Origin':'*'}});
+  });
+  await changing.clock.install({time:date});
+  await changing.goto('https://weatherpulse.eu/widget/kp.html');
+  await changing.locator('.dial b').filter({hasText:/^1\.0$/}).waitFor();
+  assert.equal(await changing.locator('.kp-updated time').getAttribute('datetime'),date.toISOString());
+  await changing.clock.fastForward(61000);
+  await changing.locator('.dial b').filter({hasText:/^0\.3$/}).waitFor();
+  const updated=await changing.locator('.kp-updated time').getAttribute('datetime');
+  assert.equal(updated,new Date(date.getTime()+60000).toISOString());
+  await changing.clock.fastForward(61000);
+  await changing.getByText('Няма данни в момента',{exact:true}).waitFor();
+  assert.equal(await changing.locator('.dial b').innerText(),'0.3');
+  assert.equal(await changing.locator('.kp-updated time').getAttribute('datetime'),updated);
+  await fit(changing,'last known value on error'); await changing.close();
+  const onlyNow = await makePage(320,190);
+  await onlyNow.route('**/noaa-planetary-k-index-forecast.json',route=>route.fulfill({status:503,headers:{'Access-Control-Allow-Origin':'*'},body:''}));
+  await onlyNow.goto('https://weatherpulse.eu/widget/kp.html');
+  await onlyNow.locator('.dial b').waitFor();
+  assert.equal(await onlyNow.locator('.dial b').innerText(),'0.3');
+  await onlyNow.close();
   // Auto theme uses the browser preference. Host sites with an explicit theme
   // switch can set theme=dark or theme=light directly on the frame URL.
   const auto=await makePage(320,190);

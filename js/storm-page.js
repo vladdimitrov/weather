@@ -3,7 +3,6 @@
 // check itself runs in /sw.js). The page is written in Bulgarian (for search
 // engines); the texts below translate it to the other site languages.
 (function () {
-  const KP_NOW_URL = 'https://services.swpc.noaa.gov/json/planetary_k_index_1m.json';
   const KP_FORECAST_URL = 'https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json';
   const SPEED_URL = 'https://services.swpc.noaa.gov/products/summary/solar-wind-speed.json';
   const FIELD_URL = 'https://services.swpc.noaa.gov/products/summary/solar-wind-mag-field.json';
@@ -340,7 +339,7 @@
   }
 
   // The last data, so a language change can redraw without loading again
-  const data = { now: null, nowFailed: false, forecast: null, wind: null, outlook: null, flares: null };
+  const data = { now: null, nowFailed: false, nowStale: false, forecast: null, wind: null, outlook: null, flares: null };
 
   // ---- Kp now ----
   // The premium look (html.premium, all storm pages): an arc 0–9 in the colours of the NOAA levels with a
@@ -385,23 +384,21 @@
       `<div class="storm-now-value kp-${level(kp)}">${kp}</div>` +
       `<div>${kpScale(kp)}${gBadge(kp)}</div>`) +
       `<div class="storm-now-status"${premium ? ` style="color:${levelColor(kp)}"` : ''}>${statusText(kp)}${premium ? gBadge(kp) : ''}</div>` +
-      `<div class="storm-updated">${t('updated')}: ${time.toLocaleString(locale(), { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</div>`;
+      `<div class="storm-updated">${t('updated')}: ${time.toLocaleString(locale(), { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}${data.nowStale ? ' · ' + t('noData') : ''}</div>`;
   }
 
-  async function loadNow() {
-    try {
-      const list = await getJson(KP_NOW_URL);
-      const last = list[list.length - 1];
-      data.now = {
-        kp: Math.round(parseFloat(last.estimated_kp ?? last.kp_index) * 10) / 10,
-        time: new Date(last.time_tag + (last.time_tag.endsWith('Z') ? '' : 'Z'))
-      };
+  function startLiveKp() {
+    KpCurrent.poll(sample => {
+      data.now = sample;
       data.nowFailed = false;
-    } catch (err) {
+      data.nowStale = false;
+      renderNow();
+    }, err => {
       console.error('Error loading Kp:', err);
-      if (!data.now) data.nowFailed = true;
-    }
-    renderNow();
+      data.nowFailed = !data.now;
+      data.nowStale = Boolean(data.now);
+      renderNow();
+    });
   }
 
   // ---- 3-day forecast, per day and in 3-hour steps ----
@@ -707,12 +704,11 @@
 
   translatePage();
   renderWidget();
-  loadNow();
+  startLiveKp();
   loadForecast();
   loadWind();
   loadOutlook();
   loadFlares();
-  setInterval(loadNow, 5 * 60 * 1000);
   setInterval(loadFlares, 10 * 60 * 1000);
   setInterval(loadWind, 5 * 60 * 1000);
   initAlerts();
