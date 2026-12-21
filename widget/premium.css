@@ -1,0 +1,136 @@
+/* WeatherPulse embeds — responsive premium theme, no external fonts or assets. */
+:root {
+  color-scheme: dark;
+  --panel: #0d1830;
+  --surface: #111f37;
+  --text: #f7f2e9;
+  --muted: #bec8d8;
+  --gold: #eac76b;
+  --border: #cba87565;
+  --track: #263650;
+  --calm: #80cbb2;
+  --active: #eac76b;
+  --storm: #f0a29b;
+  --serif: Georgia, "Times New Roman", serif;
+}
+html.light {
+  color-scheme: light;
+  --panel: #fffaf0;
+  --surface: #f3ebdc;
+  --text: #302a28;
+  --muted: #625b53;
+  --gold: #7d5c1f;
+  --border: #97733d65;
+  --track: #ded4c0;
+  --calm: #246754;
+  --active: #7d5c1f;
+  --storm: #a53d39;
+}
+@media (prefers-color-scheme: light) {
+  html.auto {
+    color-scheme: light;
+    --panel: #fffaf0;
+    --surface: #f3ebdc;
+    --text: #302a28;
+    --muted: #625b53;
+    --gold: #7d5c1f;
+    --border: #97733d65;
+    --track: #ded4c0;
+    --calm: #246754;
+    --active: #7d5c1f;
+    --storm: #a53d39;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: transparent; }
+body { font: 13px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text); }
+.card {
+  display: flex; flex-direction: column; gap: 7px;
+  min-height: 100vh; padding: 11px 13px;
+  border: 1px solid var(--border); border-radius: 16px;
+  background: var(--panel);
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 3px; }
+a.main { display: flex; flex: 1; flex-direction: column; gap: 7px; }
+.title { display: block; color: var(--gold); font: 19px/1.2 var(--serif); overflow-wrap: anywhere; }
+a.main:hover .title, a.title:hover, .footer a:hover, a.footer:hover { text-decoration: underline; text-underline-offset: 3px; }
+.row, .now { display: flex; align-items: center; gap: 13px; min-height: 70px; }
+.disc, .dial, .weather-widget .now > .icon {
+  flex: 0 0 70px; width: 70px; height: 70px;
+  display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--surface);
+}
+.disc { padding: 6px; }
+.disc svg { display: block; width: 100%; height: 100%; }
+.phase, .reading strong { display: block; font: 19px/1.2 var(--serif); }
+.lit, .reading small { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+.reading { min-width: 0; }
+.dial {
+  --indicator: var(--gold);
+  position: relative; border: 0; padding: 4px;
+  background: conic-gradient(var(--indicator) 0 var(--progress, 0%), var(--track) var(--progress, 0%) 100%);
+}
+.dial.calm { --indicator: var(--calm); }
+.dial.active { --indicator: var(--active); }
+.dial.storm { --indicator: var(--storm); }
+.dial-inner {
+  width: 100%; height: 100%; border-radius: 50%;
+  background: var(--panel); display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.dial b { font: 25px/1 var(--serif); font-variant-numeric: tabular-nums; }
+.dial small { font-size: 10px; color: var(--muted); margin-top: 3px; }
+.reading strong.calm { color: var(--calm); }
+.reading strong.active { color: var(--active); }
+.reading strong.storm { color: var(--storm); }
+.next, .days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; font-size: 12px; text-align: center; }
+.days { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.next div, .days div { padding: 5px 3px; border-radius: 8px; background: var(--surface); overflow-wrap: anywhere; }
+.next .name, .days .name { display: block; color: var(--gold); font-size: 11px; margin-bottom: 2px; }
+.days .name { text-transform: capitalize; }
+.days .storm-day { box-shadow: inset 0 0 0 1px var(--storm); color: var(--storm); }
+.footer { margin-top: auto; font-size: 10px; color: var(--muted); text-align: right; }
+.weather-widget .now { gap: 11px; }
+.weather-widget .now > .icon { font-size: 34px; }
+.weather-widget .now b { display: block; font: 30px/1.1 var(--serif); }
+.weather-widget .now .reading small { margin-top: 2px; }
+.weather-widget .days .icon { display: block; font-size: 19px; line-height: 1.15; margin: 2px 0; }
+.wp-pulse { width: 25px; height: 25px; margin: auto; border: 2px solid var(--track); border-top-color: var(--gold); border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .wp-pulse { animation: none; } }
+@media (max-width: 280px) {
+  .card { padding: 10px; gap: 6px; }
+  .title { font-size: 17px; }
+  .row, .now { gap: 10px; }
+  .phase, .reading strong { font-size: 17px; }
+  .next, .days { gap: 4px; font-size: 11px; }
+  .next .name, .days .name { font-size: 10px; }
+}
+@media (min-height: 245px) and (min-width: 290px) {
+  .card { padding: 16px 20px; gap: 10px; border-radius: 20px; }
+  a.main { gap: 10px; }
+  .title { font-size: 25px; }
+  .row, .now { gap: clamp(14px, 4vw, 24px); min-height: 112px; }
+  .disc, .dial, .weather-widget .now > .icon { flex-basis: 112px; width: 112px; height: 112px; }
+  .disc { padding: 9px; }
+  .dial { padding: 6px; }
+  .dial b { font-size: 39px; }
+  .dial small { font-size: 12px; }
+  .phase, .reading strong { font-size: clamp(20px, 4.7vw, 26px); }
+  .lit, .reading small { font-size: 14px; }
+  .next, .days { font-size: 14px; gap: 9px; }
+  .next .name, .days .name { font-size: 12px; }
+  .next div, .days div { padding: 7px 4px; border-radius: 10px; }
+  .footer { font-size: 11px; }
+  .weather-widget .now > .icon { font-size: 49px; }
+  .weather-widget .now b { font-size: 42px; }
+}
+/* Avoid clipped content in older 190px embeds even at the compact width. */
+@media (max-height: 200px) {
+  .card { padding-block: 9px; gap: 5px; }
+  a.main { gap: 5px; }
+  .row, .now { min-height: 64px; }
+  .disc, .dial { flex-basis: 64px; width: 64px; height: 64px; }
+  .next div, .days div { padding-block: 4px; }
+}
