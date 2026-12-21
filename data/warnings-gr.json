@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-21T02:07Z",
+ "checked": "2026-12-21T03:07Z",
  "regions": {
   "east-peloponnisos": [
    {
@@ -17,19 +17,6 @@
    }
   ],
   "epirus": [
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Κίτρινη Προειδοποίηση",
-     "en": "Yellow Warning"
-    },
-    "onset": "2026-12-20T12:00:00+00:00",
-    "expires": "2026-12-21T03:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
    {
     "level": "yellow",
     "type": "rain",
@@ -58,19 +45,6 @@
    }
   ],
   "ionian-islands": [
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Κίτρινη Προειδοποίηση",
-     "en": "Yellow Warning"
-    },
-    "onset": "2026-12-20T12:00:00+00:00",
-    "expires": "2026-12-21T03:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
    {
     "level": "yellow",
     "type": "wind",
@@ -149,19 +123,6 @@
      "el": "Κίτρινη Προειδοποίηση",
      "en": "Yellow Warning"
     },
-    "onset": "2026-12-20T12:00:00+00:00",
-    "expires": "2026-12-21T03:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Κίτρινη Προειδοποίηση",
-     "en": "Yellow Warning"
-    },
     "onset": "2026-12-21T12:00:00+00:00",
     "expires": "2026-12-21T21:59:00+00:00",
     "types": [
@@ -184,19 +145,6 @@
    }
   ],
   "west-sterea": [
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Κίτρινη Προειδοποίηση",
-     "en": "Yellow Warning"
-    },
-    "onset": "2026-12-20T12:00:00+00:00",
-    "expires": "2026-12-21T03:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
    {
     "level": "yellow",
     "type": "rain",
