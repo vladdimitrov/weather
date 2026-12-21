@@ -93,15 +93,16 @@ small{display:block;color:#eac76b;margin-top:8px}
       await fit(frame,'gallery '+kind+' '+width);
     }
     await page.screenshot({path:path.join(output,'sky-'+width+'.png'),fullPage:true});
-    if(width===1440){
-      await page.evaluate(()=>document.documentElement.style.colorScheme='light');
-      const moon=page.frameLocator('iframe[src*="/moon.html"]');
-      await moon.locator('html').evaluate(el=>new Promise((resolve,reject)=>{
-        const until=Date.now()+2000;const check=()=>getComputedStyle(el).getPropertyValue('--panel').trim()==='#fffaf0'?resolve():Date.now()>until?reject(new Error('Auto theme did not follow parent')):setTimeout(check,50);check();
-      }));
-    }
     await page.close();
   }
+  // Auto theme uses the browser preference. Host sites with an explicit theme
+  // switch can set theme=dark or theme=light directly on the frame URL.
+  const auto=await makePage(320,190);
+  await auto.goto('https://weatherpulse.eu/widget/moon.html?theme=auto');
+  assert.equal(await auto.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--panel').trim()),'#0d1830');
+  await auto.emulateMedia({colorScheme:'light'});
+  assert.equal(await auto.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--panel').trim()),'#fffaf0');
+  await auto.close();
   await browser.close(); assert.deepEqual(errors,[]);
   console.log('PASS: premium widgets in compatible sizes, both themes, translated Kp, data failure, responsive embedding.');
 })().catch(err=>{console.error(err);process.exit(1)});

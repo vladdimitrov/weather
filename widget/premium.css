@@ -26,6 +26,7 @@ html.light {
   --active: #7d5c1f;
   --storm: #a53d39;
 }
+html.auto { color-scheme: light dark; }
 @media (prefers-color-scheme: light) {
   html.auto {
     color-scheme: light;
