@@ -123,6 +123,7 @@ a.main:hover .title, a.title:hover, .footer a:hover, a.footer:hover { text-decor
   .next .name, .days .name { font-size: 12px; }
   .next div, .days div { padding: 7px 4px; border-radius: 10px; }
   .footer { font-size: 11px; }
+  .weather-widget .card { padding-block: 12px; gap: 8px; }
   .weather-widget .now > .icon { font-size: 49px; }
   .weather-widget .now b { font-size: 42px; }
 }
