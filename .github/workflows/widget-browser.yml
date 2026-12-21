@@ -1,10 +1,10 @@
 name: Widget browser review
 on:
   pull_request:
-    paths: ['widget/**', '.github/scripts/test-widget-browser.cjs', '.github/workflows/widget-browser.yml']
+    paths: ['widget/**', '.github/scripts/test-widget-browser.cjs', '.github/scripts/test-widget-theme.cjs', '.github/workflows/widget-browser.yml']
   push:
     branches: [main]
-    paths: ['widget/**', '.github/scripts/test-widget-browser.cjs', '.github/workflows/widget-browser.yml']
+    paths: ['widget/**', '.github/scripts/test-widget-browser.cjs', '.github/scripts/test-widget-theme.cjs', '.github/workflows/widget-browser.yml']
 permissions:
   contents: read
 jobs:
@@ -19,6 +19,7 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.63.0
       - run: npx playwright install --with-deps chromium
       - run: node .github/scripts/test-widget-browser.cjs
+      - run: node .github/scripts/test-widget-theme.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

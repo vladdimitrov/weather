@@ -336,12 +336,16 @@
         </select>
         <label for="widgetLang">Език</label>
         <select id="widgetLang"><option value="bg">Български</option><option value="en">English</option></select>
+        <label for="widgetTheme">Фон</label>
+        <select id="widgetTheme"><option value="dark">Тъмен</option><option value="light">Светъл (за бял сайт)</option><option value="auto">Според системната тема</option><option value="custom">Собствен цвят</option><option value="transparent">Прозрачен</option></select>
+        <span id="widget-color-wrap" hidden><label for="widget-color">Цвят на сайта</label> <input type="color" id="widget-color" value="#0d1830"></span>
       </p>
+      <p class="storm-updated">Изберете „Собствен цвят“, за да съвпадне фонът с този на вашия сайт, или „Прозрачен“ за фон с изображение. При прозрачен фон посоченият цвят определя контраста на текста.</p>
       <h2>Код за вашия сайт</h2>
       <textarea id="widgetCode" rows="4" style="width:100%;font-family:monospace" readonly></textarea>
       <p><button type="button" class="btn" id="copyWidget">Копирай кода</button></p>
       <h2>Преглед</h2>
-      <iframe id="widgetPreview" src="/widget/weather.html?lat=42.6977&amp;lon=23.3219&amp;name=%D0%A1%D0%BE%D1%84%D0%B8%D1%8F&amp;page=%2Fvremeto%2Fsofia%2F" width="320" height="230" style="border:0" title="Уиджет за времето" loading="lazy"></iframe>
+      <div id="widgetPreviewBox" style="padding:10px;border-radius:12px"><iframe id="widgetPreview" src="/widget/weather.html?lat=42.6977&amp;lon=23.3219&amp;name=%D0%A1%D0%BE%D1%84%D0%B8%D1%8F&amp;page=%2Fvremeto%2Fsofia%2F" width="320" height="230" style="border:0;max-width:100%;display:block;margin:0 auto" title="Уиджет за времето" loading="lazy"></iframe></div>
       <p class="storm-updated">Кодът включва видим линк „Прогноза: WeatherPulse“ под уиджета – моля, оставете го. Ако имате въпрос или искате друг размер, пишете ни (адресът е на страница „За сайта“).</p>
     </section>
 
@@ -410,6 +414,7 @@
     <section class="info-card" id="nebe">
       <h2>Уиджети за магнитни бури и Луната</h2>
       <p>За сайтове и блогове за здраве, природа, астрономия и всичко останало: Kp индексът сега и прогнозата за 3 дни или Луната днес с идващите пълнолуние и новолуние. Безплатни са и за търговски сайтове.</p>
+      <p class="storm-updated">В меню „Фон“ изберете собствен цвят на сайта или прозрачен уиджет. Цветът на текста се настройва автоматично според посочения фон.</p>
       <h3>Магнитни бури: Kp индекс сега и 3 дни</h3>
       <p>Данни на NOAA (Центъра за космическо време на САЩ), обновяват се сами. На 9 езика.</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;align-items:start">
@@ -428,7 +433,8 @@
               <option value="pl" data-o="{&quot;src&quot;:&quot;/widget/kp.html?lang=pl&quot;,&quot;title&quot;:&quot;Kp — Weather Pulse&quot;,&quot;word&quot;:&quot;Dane&quot;,&quot;url&quot;:&quot;/pl/burze-magnetyczne/&quot;}">Polski</option>
             </select>
             <label for="sky-kp-theme">Фон</label>
-            <select id="sky-kp-theme"><option value="dark">Тъмен</option><option value="light">Светъл (за бял сайт)</option><option value="auto">Според системната тема</option></select>
+            <select id="sky-kp-theme"><option value="dark">Тъмен</option><option value="light">Светъл (за бял сайт)</option><option value="auto">Според системната тема</option><option value="custom">Собствен цвят</option><option value="transparent">Прозрачен</option></select>
+            <span id="sky-kp-color-wrap" hidden><label for="sky-kp-color">Цвят на сайта</label> <input type="color" id="sky-kp-color" value="#0d1830"></span>
             <label for="sky-kp-size">Размер</label>
             <select id="sky-kp-size"><option value="wide">Обикновен (320 px)</option><option value="narrow">Тесен (250 px, за странична колона)</option><option value="premium">Широк (540 px)</option></select></p>
           <textarea id="sky-kp" rows="6" style="width:100%;font-family:monospace;font-size:12px" readonly>&lt;div style=&quot;max-width:320px&quot;>&lt;iframe src=&quot;https://weatherpulse.eu/widget/kp.html&quot; width=&quot;320&quot; height=&quot;190&quot; style=&quot;border:0;max-width:100%&quot; title=&quot;Магнитни бури — Weather Pulse&quot; loading=&quot;lazy&quot;>&lt;/iframe>&lt;p style=&quot;margin:4px 0 0;font:12px/1.4 sans-serif&quot;>Данни: &lt;a href=&quot;https://weatherpulse.eu/magnitni-buri/&quot;>WeatherPulse&lt;/a>&lt;/p>&lt;/div></textarea>
@@ -446,7 +452,8 @@
               <option value="de" data-o="{&quot;src&quot;:&quot;/widget/moon.html?lang=de&quot;,&quot;title&quot;:&quot;Der Mond heute — WeatherPulse&quot;,&quot;word&quot;:&quot;Mondkalender&quot;,&quot;url&quot;:&quot;/de/luna/&quot;}">Deutsch</option>
             </select>
             <label for="sky-luna-theme">Фон</label>
-            <select id="sky-luna-theme"><option value="dark">Тъмен</option><option value="light">Светъл (за бял сайт)</option><option value="auto">Според системната тема</option></select>
+            <select id="sky-luna-theme"><option value="dark">Тъмен</option><option value="light">Светъл (за бял сайт)</option><option value="auto">Според системната тема</option><option value="custom">Собствен цвят</option><option value="transparent">Прозрачен</option></select>
+            <span id="sky-luna-color-wrap" hidden><label for="sky-luna-color">Цвят на сайта</label> <input type="color" id="sky-luna-color" value="#0d1830"></span>
             <label for="sky-luna-size">Размер</label>
             <select id="sky-luna-size"><option value="wide">Обикновен (320 px)</option><option value="narrow">Тесен (250 px, за странична колона)</option><option value="premium">Широк (540 px)</option></select></p>
           <textarea id="sky-luna" rows="6" style="width:100%;font-family:monospace;font-size:12px" readonly>&lt;div style=&quot;max-width:320px&quot;>&lt;iframe src=&quot;https://weatherpulse.eu/widget/moon.html&quot; width=&quot;320&quot; height=&quot;190&quot; style=&quot;border:0;max-width:100%&quot; title=&quot;Луната днес — WeatherPulse&quot; loading=&quot;lazy&quot;>&lt;/iframe>&lt;p style=&quot;margin:4px 0 0;font:12px/1.4 sans-serif&quot;>Лунен календар: &lt;a href=&quot;https://weatherpulse.eu/luna/&quot;>WeatherPulse&lt;/a>&lt;/p>&lt;/div></textarea>
@@ -475,14 +482,24 @@
 <script src="/js/language-selector.js?v=12" defer></script>
 <script src="/js/background-selector.js?v=9" defer></script>
 <script>
-  function embedCode(lat, lon, name, page, lang) {
-  const src = '/widget/weather.html?' + new URLSearchParams({ lat: lat, lon: lon, name: name, page: page, lang: lang });
+  function hasOwnColor(theme) { return theme === 'custom' || theme === 'transparent'; }
+  function themedSrc(src, theme, color) {
+    const url = new URL(src, location.origin);
+    if (theme !== 'dark') url.searchParams.set('theme', theme);
+    if (hasOwnColor(theme)) url.searchParams.set('bg', color.replace(/^#/, ''));
+    return url.pathname + url.search;
+  }
+  function previewBackground(theme, color) {
+    return hasOwnColor(theme) ? color : theme === 'light' ? '#fffaf0' : '';
+  }
+  function embedCode(lat, lon, name, page, lang, theme, color) {
+  const src = themedSrc('/widget/weather.html?' + new URLSearchParams({ lat: lat, lon: lon, name: name, page: page, lang: lang }), theme, color);
   const text = lang === 'bg' ? 'Прогноза: WeatherPulse' : 'Forecast: WeatherPulse';
   return '<div style="max-width:320px">\n  <iframe src="https://weatherpulse.eu' + src.replace(/&/g, '&amp;') + '" width="320" height="230" style="border:0;max-width:100%" title="Weather Pulse" loading="lazy"></iframe>\n'
     + '  <p style="margin:4px 0 0;font:12px/1.4 sans-serif"><a href="https://weatherpulse.eu' + page + '">' + text + '</a></p>\n</div>';
 }
   function skyEmbed(o) {
-  const src = o.src + (o.theme !== 'dark' ? (o.src.indexOf('?') < 0 ? '?' : '&') + 'theme=' + o.theme : '');
+  const src = themedSrc(o.src, o.theme, o.color);
   return '<div style="max-width:' + o.width + 'px"><iframe src="https://weatherpulse.eu' + src.replace(/&/g, '&amp;') + '" width="' + o.width + '" height="' + o.height
     + '" style="border:0;max-width:100%" title="' + o.title + '" loading="lazy"></iframe>'
     + '<p style="margin:4px 0 0;font:12px/1.4 sans-serif">' + o.word + ': <a href="https://weatherpulse.eu' + o.url + '">WeatherPulse</a></p></div>';
@@ -491,6 +508,8 @@
   (function () {
     const city = document.getElementById('widgetCity');
     const lang = document.getElementById('widgetLang');
+    const weatherTheme = document.getElementById('widgetTheme');
+    const weatherColor = document.getElementById('widget-color');
     const code = document.getElementById('widgetCode');
     const preview = document.getElementById('widgetPreview');
     const wanted = new URLSearchParams(location.search).get('grad');
@@ -499,12 +518,15 @@
       const option = city.selectedOptions[0];
       const page = (lang.value === 'bg' ? '' : '/' + lang.value) + option.value;
       const query = new URLSearchParams({ lat: option.dataset.lat, lon: option.dataset.lon, name: option.dataset['name' + (lang.value === 'bg' ? 'Bg' : 'En')], page, lang: lang.value });
-      const src = '/widget/weather.html?' + query;
-      preview.src = src;
-      code.value = embedCode(option.dataset.lat, option.dataset.lon, option.dataset['name' + (lang.value === 'bg' ? 'Bg' : 'En')], page, lang.value);
+      preview.src = themedSrc('/widget/weather.html?' + query, weatherTheme.value, weatherColor.value);
+      document.getElementById('widget-color-wrap').hidden = !hasOwnColor(weatherTheme.value);
+      document.getElementById('widgetPreviewBox').style.background = previewBackground(weatherTheme.value, weatherColor.value);
+      code.value = embedCode(option.dataset.lat, option.dataset.lon, option.dataset['name' + (lang.value === 'bg' ? 'Bg' : 'En')], page, lang.value, weatherTheme.value, weatherColor.value);
     }
     city.addEventListener('change', update);
     lang.addEventListener('change', update);
+    weatherTheme.addEventListener('change', update);
+    weatherColor.addEventListener('change', update);
     document.getElementById('copyWidget').addEventListener('click', event => {
       code.select();
       (navigator.clipboard ? navigator.clipboard.writeText(code.value) : Promise.reject()).catch(() => document.execCommand('copy'));
@@ -524,17 +546,19 @@
       const lang = document.getElementById('sky-' + key + '-lang');
       const theme = document.getElementById('sky-' + key + '-theme');
       const size = document.getElementById('sky-' + key + '-size');
+      const color = document.getElementById('sky-' + key + '-color');
       function show() {
         const narrow = size.value === 'narrow', wide = size.value === 'premium';
-        const o = Object.assign(JSON.parse(lang.selectedOptions[0].dataset.o), { theme: theme.value, width: wide ? 540 : narrow ? 250 : 320, height: wide ? 290 : heights[narrow ? 1 : 0] });
+        const o = Object.assign(JSON.parse(lang.selectedOptions[0].dataset.o), { theme: theme.value, color: color.value, width: wide ? 540 : narrow ? 250 : 320, height: wide ? 290 : heights[narrow ? 1 : 0] });
         document.getElementById('sky-' + key).value = skyEmbed(o);
         const preview = document.getElementById('sky-' + key + '-preview');
-        preview.src = o.src + (o.theme !== 'dark' ? (o.src.indexOf('?') < 0 ? '?' : '&') + 'theme=' + o.theme : '');
+        preview.src = themedSrc(o.src, o.theme, o.color);
+        document.getElementById('sky-' + key + '-color-wrap').hidden = !hasOwnColor(o.theme);
         preview.width = o.width;
         preview.height = o.height;
-        document.getElementById('sky-' + key + '-box').style.background = o.theme === 'light' ? '#fffaf0' : '';
+        document.getElementById('sky-' + key + '-box').style.background = previewBackground(o.theme, o.color);
       }
-      [lang, theme, size].forEach(select => select.addEventListener('change', show));
+      [lang, theme, size, color].forEach(select => select.addEventListener('change', show));
     });
   })();
 </script>
