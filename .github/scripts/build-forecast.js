@@ -394,6 +394,8 @@ function titlePage(html, words) {
 }
 const SEA_TITLE = /^(Времето в .+?),? днес и температура на морето(?: \| Weather Pulse)?$/;
 const SKI_TITLE = /^Времето ((?:във|в|на) .+?) днес – сняг на пистите и прогноза(?: \| Weather Pulse)?$/;
+//   Romanian ski resorts: "Vremea în Bansko – până la 37 cm zăpadă nouă în 7 zile, azi 0°/10°" (no new snow: the generator's title)
+const RO_SKI_TITLE = /^(Vremea în .+?) – prognoza meteo pe 7 zile(?: \| Weather Pulse)?$/;
 // Test (15 Dec 2026, owner): the 10- and 14-day pages of 6 cities carry the numbers of their days in the title,
 // "Времето в Пловдив за 10 дни – дъжд на 18 и 19 декември, от −2° до 12°"; the other cities are the control
 // (Search Console, CTR of the 10-/14-day pages, about 5 Jan 2027). Pernik and the ski resorts are not in it.
@@ -421,11 +423,16 @@ function dayTitle(page, data, snow, today) {
   // the 10- and 14-day pages of the title test
   const days = page.lang === 'bg' && page.url.match(/^\/vremeto\/([a-z-]+)\/(?:10|14)-dni\/$/);
   if (days) return DAYS_TITLE_TEST.includes(days[1]) ? daysTitle((titleOf(page.html) || '').replace(/&amp;/g, '&'), data.daily) : '';
-  // only the main page of a place, in Bulgarian
-  if (page.lang !== 'bg' || !/^\/(vremeto|europe\/[a-z-]+)\/[a-z-]+\/$/.test(page.url)) return '';
   const base = (titleOf(page.html) || '').replace(/&amp;/g, '&');
   const d = data.daily;
   const todayRange = `${whole(d.temperature_2m_min[0])}/${whole(d.temperature_2m_max[0])}`;
+  // the Romanian ski resorts (21 Dec 2026, owner): the same new snow of 7 days and today as the Bulgarian title
+  if (page.lang === 'ro') {
+    const roSki = /^\/ro\/vremea\/[a-z-]+\/$/.test(page.url) && base.match(RO_SKI_TITLE);
+    return roSki && snow && snow.fresh >= 1 ? `${roSki[1]} – până la ${snow.fresh} cm zăpadă nouă în 7 zile, azi ${todayRange}` : '';
+  }
+  // only the main page of a place, in Bulgarian
+  if (page.lang !== 'bg' || !/^\/(vremeto|europe\/[a-z-]+)\/[a-z-]+\/$/.test(page.url)) return '';
   const ski = base.match(SKI_TITLE);
   if (ski) {
     if (snow && snow.fresh >= 1) return `Времето ${ski[1]} – до ${snow.fresh} см нов сняг за 7 дни, днес ${todayRange}`;
