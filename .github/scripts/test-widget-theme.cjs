@@ -24,7 +24,7 @@ const weather={current:{weather_code:1,temperature_2m:7.1,apparent_temperature:4
 (async()=>{
   const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
   async function makePage(width=520,height=290){
-    const page=await browser.newPage({viewport:{width,height},locale:'bg-BG',colorScheme:'dark'});
+    const page=await browser.newPage({viewport:{width,height},locale:'bg-BG',colorScheme:'dark',serviceWorkers:'block'});
     await page.route('**/*',async route=>{
       const url=new URL(route.request().url());
       if(url.hostname==='weatherpulse.eu'){
@@ -42,8 +42,8 @@ const weather={current:{weather_code:1,temperature_2m:7.1,apparent_temperature:4
   }
   async function check(target, color, mode){
     const html=target.locator('html[style*="--panel: '+color+'"]');
-    await html.waitFor();
-    if(mode==='transparent')await target.locator('.card[style*="transparent"]').waitFor();
+    await html.waitFor({state:'attached'});
+    if(mode==='transparent')await target.locator('.card[style*="transparent"]').waitFor({state:'attached'});
     assert.equal(await html.evaluate(el=>getComputedStyle(el).getPropertyValue('--panel').trim()),color);
     const bg=await target.locator('.card').evaluate(el=>getComputedStyle(el).backgroundColor);
     const expected=mode==='transparent'?'rgba(0, 0, 0, 0)':'rgb('+color.slice(1).match(/../g).map(c=>parseInt(c,16)).join(', ')+')';
@@ -75,14 +75,33 @@ const weather={current:{weather_code:1,temperature_2m:7.1,apparent_temperature:4
     await preview.scrollIntoViewIfNeeded();
     const code=await page.locator('#'+codeId).inputValue();
     assert.ok(code.includes('theme=custom&amp;bg=243b53'),code.slice(0,300));
-    try { await check(page.frameLocator('#'+previewId),'#243b53','custom'); }
-    catch(error) {
-      console.error('Preview diagnostic',previewId,await preview.getAttribute('src'),page.frames().map(f=>f.url()));
-      throw error;
+    // The preview and generator are same-origin. Check the actual DOM and
+    // computed color directly after the lazy/eager frame navigation.
+    async function verifyPreview(mode) {
+      try {
+        await page.waitForFunction(({id,mode})=>{
+          const frame=document.getElementById(id);
+          const doc=frame.contentDocument;
+          if(!doc||!doc.querySelector('.card'))return false;
+          const root=doc.documentElement;
+          const expected=mode==='transparent'?'rgba(0, 0, 0, 0)':'rgb(36, 59, 83)';
+          return root.style.getPropertyValue('--panel').trim()==='#243b53' &&
+            frame.contentWindow.getComputedStyle(doc.querySelector('.card')).backgroundColor===expected;
+        },{id:previewId,mode},{timeout:10000});
+      } catch(error) {
+        console.error('Preview diagnostic',previewId,await preview.evaluate(frame=>{
+          const doc=frame.contentDocument;
+          return {src:frame.src,actual:doc?.URL,htmlStyle:doc?.documentElement?.getAttribute('style'),
+            head:doc?.head?.innerHTML?.slice(0,1500),body:doc?.body?.innerText?.slice(0,300),
+            computed:doc?.querySelector('.card')?frame.contentWindow.getComputedStyle(doc.querySelector('.card')).backgroundColor:null};
+        }));
+        throw error;
+      }
     }
+    await verifyPreview('custom');
     await select.selectOption('transparent');
     assert.ok((await page.locator('#'+codeId).inputValue()).includes('theme=transparent&amp;bg=243b53'));
-    await check(page.frameLocator('#'+previewId),'#243b53','transparent');
+    await verifyPreview('transparent');
     await select.selectOption('dark');
     assert.ok(!(await page.locator('#'+codeId).inputValue()).includes('bg=243b53'));
     assert.equal(await page.locator('#'+colorId).isVisible(),false);
