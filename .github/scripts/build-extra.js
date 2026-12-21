@@ -362,7 +362,7 @@ ${ranking(0, 'low', -1)}
     <p class="breadcrumbs"><a href="/vremeto/">${TXT.bg.hubName}</a> › ${R.h1}</p>
     <h1>${R.h1}</h1>
     <div data-share></div>
-    <p class="storm-intro">${R.intro}</p>
+    <p class="storm-intro">${R.intro.replace('{n}', CITIES.length)}</p>
 ${main}
 ${sections}
 ${extra}
