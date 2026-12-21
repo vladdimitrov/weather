@@ -128,9 +128,10 @@ a.main:hover .title, a.title:hover, .footer a:hover, a.footer:hover { text-decor
 }
 /* Avoid clipped content in older 190px embeds even at the compact width. */
 @media (max-height: 200px) {
-  .card { padding-block: 9px; gap: 5px; }
-  a.main { gap: 5px; }
-  .row, .now { min-height: 64px; }
-  .disc, .dial { flex-basis: 64px; width: 64px; height: 64px; }
-  .next div, .days div { padding-block: 4px; }
+  .card { padding-block: 7px; gap: 4px; }
+  a.main { gap: 4px; }
+  .title { font-size: 18px; }
+  .row, .now { min-height: 60px; }
+  .disc, .dial { flex-basis: 60px; width: 60px; height: 60px; }
+  .next div, .days div { padding-block: 3px; line-height: 1.25; }
 }
