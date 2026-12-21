@@ -419,10 +419,27 @@ function daysTitle(base, d) {
   return `${head[1]} – ${rain}, от ${whole(low)} до ${whole(high)}`;
 }
 
+// The 10- and 14-day pages of the ski resorts (21 Dec 2026, owner; not part of the test above): the new snow of
+// those days, the same sum as the line at the top of the page, "Времето в Банско за 10 дни – около 40 см нов сняг,
+// от −6° до 5°"; less than 1 cm: the title of the generator. Search Console, 28 days to 19 Dec: "времето банско 10 дни"
+// 467 impressions at 1.5% CTR, position 9; "времето в банско 10 дни" 185 at 0%.
+const SKI_DAYS_TITLE = /^(Времето (?:във|в|на) .+? за (?:10|14) дни) – сняг, температура и вятър(?: \| Weather Pulse)?$/;
+function skiDaysTitle(base, d) {
+  const head = base.match(SKI_DAYS_TITLE);
+  if (!head) return '';
+  const fresh = Math.round((d.snowfall_sum || []).reduce((sum, v) => sum + (v || 0), 0));
+  if (fresh < 1) return '';
+  return `${head[1]} – около ${fresh} см нов сняг, от ${whole(Math.min(...d.temperature_2m_min))} до ${whole(Math.max(...d.temperature_2m_max))}`;
+}
+
 function dayTitle(page, data, snow, today) {
-  // the 10- and 14-day pages of the title test
+  // the 10- and 14-day pages: the ski resorts, and the cities of the title test
   const days = page.lang === 'bg' && page.url.match(/^\/vremeto\/([a-z-]+)\/(?:10|14)-dni\/$/);
-  if (days) return DAYS_TITLE_TEST.includes(days[1]) ? daysTitle((titleOf(page.html) || '').replace(/&amp;/g, '&'), data.daily) : '';
+  if (days) {
+    const base = (titleOf(page.html) || '').replace(/&amp;/g, '&');
+    if (SKI_DAYS_TITLE.test(base)) return skiDaysTitle(base, data.daily);
+    return DAYS_TITLE_TEST.includes(days[1]) ? daysTitle(base, data.daily) : '';
+  }
   const base = (titleOf(page.html) || '').replace(/&amp;/g, '&');
   const d = data.daily;
   const todayRange = `${whole(d.temperature_2m_min[0])}/${whole(d.temperature_2m_max[0])}`;

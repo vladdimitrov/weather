@@ -7,6 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const { PROVINCES } = require('./bg-provinces.js');
+const CITIES = require('./bg-cities.js');
 
 const FILE = path.resolve(__dirname, '..', '..', 'data', 'warnings-bg.json');
 // "checked" is written on every good run (CHECK_HOURS: a run more than an hour after the last one).
@@ -70,7 +71,7 @@ function head(data, now = Date.now()) {
   const tomorrow = byLevel(data, todayEnd, dayEnd(todayEnd + 3600e3)).filter(g => !today.some(t => t.level === g.level && g.provinces.every(p => t.provinces.includes(p))));
   const description = `НИМХ, днес (${dateWords(now)}): ${today.map(part).join('; ')}.` +
     (tomorrow.length ? ` Утре: ${tomorrow.map(g => `${LEVEL[g.level]} код в ${where(g.provinces)}`).join(', ')}.` : '') +
-    ' Официалните кодове по области и прогнозата за 45 града за днес и утре.';
+    ` Официалните кодове по области и прогнозата за ${CITIES.length} града за днес и утре.`;
   return { title, description };
 }
 
