@@ -7,7 +7,7 @@
   <title>Магнитни бури — Weather Pulse</title>
   <!-- Embeddable card for other sites: <iframe src="https://weatherpulse.eu/widget/kp.html" width="320" height="190">.
        Self-contained (no site scripts, no cookies or analytics). ?lang=en, de, it, es, fr, nl, ro or pl for other languages; &theme=light for white sites; any width from about 240 px; theme=auto follows the browser's preferred color scheme. -->
-  <link rel="stylesheet" href="/widget/premium.css?v=2">
+  <link rel="stylesheet" href="/widget/premium.css?v=3">
   <script>
     const widgetTheme = new URLSearchParams(location.search).get('theme');
     if (widgetTheme === 'light' || widgetTheme === 'auto') document.documentElement.classList.add(widgetTheme);
@@ -22,18 +22,19 @@
   </a>
     <span class="footer"><a id="get" href="https://weatherpulse.eu/uidzhet/#nebe" target="_blank" rel="noopener">за вашия сайт</a> · <a id="home" href="https://weatherpulse.eu/magnitni-buri/" target="_blank" rel="noopener">weatherpulse.eu</a></span>
   </div>
+  <script src="/js/kp-current.js?v=1"></script>
   <script>
     (function () {
       const texts = {
-        bg: { title: 'Магнитни бури', now: 'Kp сега', today: 'Днес', tomorrow: 'Утре', calm: 'спокойно', active: 'повишено', storm: 'буря', error: 'Няма данни в момента', locale: 'bg-BG' },
-        en: { title: 'Magnetic storms', now: 'Kp now', today: 'Today', tomorrow: 'Tomorrow', calm: 'calm', active: 'active', storm: 'storm', error: 'Data unavailable', locale: 'en-GB' },
-        de: { title: 'Magnetstürme', now: 'Kp aktuell', today: 'Heute', tomorrow: 'Morgen', calm: 'ruhig', active: 'erhöht', storm: 'Sturm', error: 'Keine Daten verfügbar', locale: 'de-DE' },
-        it: { title: 'Tempeste magnetiche', now: 'Kp ora', today: 'Oggi', tomorrow: 'Domani', calm: 'calmo', active: 'elevato', storm: 'tempesta', error: 'Dati non disponibili', locale: 'it-IT' },
-        es: { title: 'Tormentas magnéticas', now: 'Kp ahora', today: 'Hoy', tomorrow: 'Mañana', calm: 'tranquilo', active: 'elevado', storm: 'tormenta', error: 'Sin datos por ahora', locale: 'es-ES' },
-        fr: { title: 'Tempêtes magnétiques', now: 'Kp actuel', today: 'Aujourd’hui', tomorrow: 'Demain', calm: 'calme', active: 'élevé', storm: 'tempête', error: 'Données indisponibles', locale: 'fr-FR' },
-        nl: { title: 'Magnetische stormen', now: 'Kp nu', today: 'Vandaag', tomorrow: 'Morgen', calm: 'rustig', active: 'verhoogd', storm: 'storm', error: 'Geen gegevens beschikbaar', locale: 'nl-NL' },
-        ro: { title: 'Furtuni magnetice', now: 'Kp acum', today: 'Azi', tomorrow: 'Mâine', calm: 'calm', active: 'activ', storm: 'furtună', error: 'Date indisponibile', locale: 'ro-RO' },
-        pl: { title: 'Burze magnetyczne', now: 'Kp teraz', today: 'Dziś', tomorrow: 'Jutro', calm: 'spokojnie', active: 'aktywnie', storm: 'burza', error: 'Brak danych', locale: 'pl-PL' }
+        bg: { title: 'Магнитни бури', now: 'Kp сега', updated: 'Обновено', today: 'Днес', tomorrow: 'Утре', calm: 'спокойно', active: 'повишено', storm: 'буря', error: 'Няма данни в момента', locale: 'bg-BG' },
+        en: { title: 'Magnetic storms', now: 'Kp now', updated: 'Updated', today: 'Today', tomorrow: 'Tomorrow', calm: 'calm', active: 'active', storm: 'storm', error: 'Data unavailable', locale: 'en-GB' },
+        de: { title: 'Magnetstürme', now: 'Kp aktuell', updated: 'Aktualisiert', today: 'Heute', tomorrow: 'Morgen', calm: 'ruhig', active: 'erhöht', storm: 'Sturm', error: 'Keine Daten verfügbar', locale: 'de-DE' },
+        it: { title: 'Tempeste magnetiche', now: 'Kp ora', updated: 'Aggiornato', today: 'Oggi', tomorrow: 'Domani', calm: 'calmo', active: 'elevato', storm: 'tempesta', error: 'Dati non disponibili', locale: 'it-IT' },
+        es: { title: 'Tormentas magnéticas', now: 'Kp ahora', updated: 'Actualizado', today: 'Hoy', tomorrow: 'Mañana', calm: 'tranquilo', active: 'elevado', storm: 'tormenta', error: 'Sin datos por ahora', locale: 'es-ES' },
+        fr: { title: 'Tempêtes magnétiques', now: 'Kp actuel', updated: 'Actualisé', today: 'Aujourd’hui', tomorrow: 'Demain', calm: 'calme', active: 'élevé', storm: 'tempête', error: 'Données indisponibles', locale: 'fr-FR' },
+        nl: { title: 'Magnetische stormen', now: 'Kp nu', updated: 'Bijgewerkt', today: 'Vandaag', tomorrow: 'Morgen', calm: 'rustig', active: 'verhoogd', storm: 'storm', error: 'Geen gegevens beschikbaar', locale: 'nl-NL' },
+        ro: { title: 'Furtuni magnetice', now: 'Kp acum', updated: 'Actualizat', today: 'Azi', tomorrow: 'Mâine', calm: 'calm', active: 'activ', storm: 'furtună', error: 'Date indisponibile', locale: 'ro-RO' },
+        pl: { title: 'Burze magnetyczne', now: 'Kp teraz', updated: 'Aktualizacja', today: 'Dziś', tomorrow: 'Jutro', calm: 'spokojnie', active: 'aktywnie', storm: 'burza', error: 'Brak danych', locale: 'pl-PL' }
       };
       const requested = new URLSearchParams(location.search).get('lang');
       const language = texts[requested] ? requested : 'bg';
@@ -44,37 +45,56 @@
 
       const level = kp => Math.round(kp) >= 5 ? 'storm' : Math.round(kp) >= 4 ? 'active' : 'calm';
 
-      Promise.all([
-        fetch('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-        fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      ]).then(([now, forecast]) => {
-        const last = now[now.length - 1];
-        const kpNow = Math.round(parseFloat(last.estimated_kp ?? last.kp_index) * 10) / 10;
-        if (!Number.isFinite(kpNow) || kpNow < 0 || kpNow > 9) throw new Error('Invalid Kp');
+      const nowNode = document.getElementById('now');
+      const daysNode = document.getElementById('days');
+      let last = null, forecastPending = false;
+      function renderCurrent(sample, stale = false) {
+        const { kp: kpNow, time } = sample;
         const status = level(kpNow);
-        document.getElementById('now').innerHTML =
+        // Show the actual NOAA observation time (local browser time), not the request time.
+        const today = new Date().toDateString() === time.toDateString();
+        const options = { hour: '2-digit', minute: '2-digit', ...(!today ? { day: 'numeric', month: 'short' } : {}) };
+        nowNode.innerHTML =
           `<span class="dial ${status}" style="--progress:${kpNow / 9 * 100}%"><span class="dial-inner"><b>${kpNow.toFixed(1)}</b><small>Kp / 9</small></span></span>` +
-          `<span class="reading"><small>${t.now}</small><strong class="${status}">${t[status]}</strong></span>`;
+          `<span class="reading"><small>${stale ? t.error : t.now}</small><strong class="${status}">${t[status]}</strong><small class="kp-updated">${t.updated}: <time datetime="${time.toISOString()}">${time.toLocaleString(t.locale, options)}</time></small></span>`;
+      }
 
-        const start = new Date(); start.setHours(0, 0, 0, 0);
-        const days = [];
-        forecast.forEach(entry => {
-          const time = new Date(String(entry.time_tag) + 'Z');
-          const kp = parseFloat(entry.kp);
-          if (time < start || isNaN(kp)) return;
-          const key = time.toLocaleDateString(t.locale);
-          let day = days.find(d => d.key === key);
-          if (!day) { if (days.length === 3) return; day = { key, time, kp: 0 }; days.push(day); }
-          day.kp = Math.max(day.kp, kp);
-        });
-        document.getElementById('days').innerHTML = days.map((day, i) => {
-          const name = i === 0 ? t.today : i === 1 ? t.tomorrow : day.time.toLocaleDateString(t.locale, { weekday: 'long' });
-          const kp = Math.round(day.kp * 10) / 10;
-          return `<div class="${Math.round(kp) >= 5 ? 'storm-day' : ''}"><span class="name">${name}</span>Kp ${kp}</div>`;
-        }).join('');
-      }).catch(() => {
-        document.getElementById('now').textContent = t.error;
+      KpCurrent.poll(sample => { last = sample; renderCurrent(sample); }, () => {
+        if (last) renderCurrent(last, true);
+        else nowNode.textContent = t.error;
       });
+
+      async function loadForecast() {
+        if (forecastPending) return;
+        forecastPending = true;
+        try {
+          const response = await fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json', { cache: 'no-store' });
+          if (!response.ok) throw new Error(response.status);
+          const forecast = await response.json();
+          const start = new Date(); start.setHours(0, 0, 0, 0);
+          const days = [];
+          forecast.forEach(entry => {
+            const stamp = String(entry.time_tag);
+            const time = new Date(stamp + (stamp.endsWith('Z') ? '' : 'Z'));
+            const kp = parseFloat(entry.kp);
+            if (!Number.isFinite(time.getTime()) || time < start || !Number.isFinite(kp)) return;
+            const key = time.toLocaleDateString(t.locale);
+            let day = days.find(d => d.key === key);
+            if (!day) { if (days.length === 3) return; day = { key, time, kp: 0 }; days.push(day); }
+            day.kp = Math.max(day.kp, kp);
+          });
+          daysNode.innerHTML = days.map((day, i) => {
+            const name = i === 0 ? t.today : i === 1 ? t.tomorrow : day.time.toLocaleDateString(t.locale, { weekday: 'long' });
+            const kp = Math.round(day.kp * 10) / 10;
+            return `<div class="${Math.round(kp) >= 5 ? 'storm-day' : ''}"><span class="name">${name}</span>Kp ${kp}</div>`;
+          }).join('');
+        } catch {
+          daysNode.replaceChildren();
+        } finally { forecastPending = false; }
+      }
+      loadForecast();
+      setInterval(loadForecast, 15 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) loadForecast(); });
     })();
   </script>
 </body>

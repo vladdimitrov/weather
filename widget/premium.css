@@ -175,3 +175,7 @@ a.main:hover .title, a.title:hover, .footer a:hover, a.footer:hover { text-decor
   .card .title { max-width: 75%; }
   .card .row, .card .now { max-width: 76%; }
 }
+
+/* Compact observation timestamp; preserve the existing widget dimensions. */
+.reading .kp-updated { font-size: 10px; margin-top: 3px; }
+@media (min-height: 245px) and (min-width: 290px) { .reading .kp-updated { font-size: 11px; } }
