@@ -33,7 +33,9 @@ const sofiaDay = ms => new Date(ms).toLocaleDateString('en-CA', { timeZone: 'Eur
 function dayEnd(ms) {
   // the first minute of the next day in Sofia (DST-safe: forward by hours, back by minutes)
   const day = sofiaDay(ms);
-  let t = ms;
+  // from a whole minute: from 15:20:12 the end was 00:00:12, after the onset 00:00:01 of tomorrow's codes
+  // ("Оранжев код днес (21 декември)" for the codes of 22 December, seen 21 Dec 2026)
+  let t = Math.floor(ms / 60e3) * 60e3;
   while (sofiaDay(t) === day) t += 3600e3;
   while (sofiaDay(t - 60e3) !== day) t -= 60e3;
   return t;
@@ -75,6 +77,27 @@ function head(data, now = Date.now()) {
   return { title, description };
 }
 
+// The start of the description of a Bulgarian city page in a province with an official code of NIMH
+// today or tomorrow (build-forecast.js, 21 Dec 2026, owner): "Оранжев код на НИМХ утре (22 декември) –
+// валежи и вятър. " The page showed the code only when it opened (js/city-forecast.js), so the search
+// result of Kardzhali said "Утре: 9° / 14°, дъжд" on a day of an orange code. '' without a code, for an
+// unknown province and when the warnings are not fresh (never a code we do not know).
+function cityLead(data, province, now = Date.now()) {
+  if (!province || isStale(data, now)) return '';
+  const only = { provinces: { [province]: ((data.provinces || {})[province]) || [] } };
+  const todayEnd = dayEnd(now);
+  const today = byLevel(only, now, todayEnd)[0];
+  const tomorrow = byLevel(only, todayEnd, dayEnd(todayEnd + 3600e3))[0];
+  const kinds = g => (g.kinds.length ? ` – ${join(g.kinds.slice(0, 2))}` : '');
+  // tomorrow only when it is a code of its own: none today, or a higher one
+  const next = tomorrow && (!today || RANK[tomorrow.level] > RANK[today.level]) ? tomorrow : null;
+  const tomorrowDate = dateWords(todayEnd + 3600e3);
+  if (today && next) return `${upper(LEVEL[today.level])} код на НИМХ днес${kinds(today)}, ${LEVEL[next.level]} утре (${tomorrowDate})${kinds(next)}. `;
+  if (today) return `${upper(LEVEL[today.level])} код на НИМХ днес${kinds(today)}. `;
+  if (next) return `${upper(LEVEL[next.level])} код на НИМХ утре (${tomorrowDate})${kinds(next)}. `;
+  return '';
+}
+
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Puts the title and description of the day (or the usual ones, base) into the HTML of the page
 function apply(html, base, data, now = Date.now()) {
@@ -92,4 +115,4 @@ function apply(html, base, data, now = Date.now()) {
 }
 const read = () => { try { return JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (e) { return null; } };
 
-module.exports = { head, apply, read, isStale, CHECK_HOURS, STALE_HOURS };
+module.exports = { head, apply, read, cityLead, isStale, CHECK_HOURS, STALE_HOURS };

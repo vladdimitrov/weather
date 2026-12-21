@@ -19,6 +19,7 @@ const { sunTodayHtml, SUN_TODAY } = require('./sun.js');
 const path = require('path');
 const vm = require('vm');
 const I18N = require('./i18n.js');
+const WarningsHead = require('./warnings-head.js');
 
 const ROOT = process.cwd();
 const API = 'https://api.open-meteo.com/v1/forecast';
@@ -131,7 +132,8 @@ function cityPages(folders) {
     const days = Number((box[5].match(/data-days="(\d+)"/) || [])[1]) || 7;
     return {
       file, html, lang: (html.match(/<html lang="(\w+)"/) || [])[1], name: box[1], lat: box[2], lon: box[3], query: box[4],
-      days: Math.min(Math.max(days, 7), 16), weekend: box[5].includes('data-weekend')
+      days: Math.min(Math.max(days, 7), 16), weekend: box[5].includes('data-weekend'),
+      warn: (box[5].match(/ data-warn="([a-z-]+)"/) || [])[1]
     };
   }).filter(Boolean);
 }
@@ -534,6 +536,8 @@ function fillAbroad(html, name, here, home) {
   const places = [...new Map(pages.concat(withBlock ? [sofia] : []).map(page => [page.key, page])).values()].sort((a, b) => a.days - b.days);
   const data = await forecasts(places);
   const today = new Date().toISOString().slice(0, 10);
+  // the official codes of NIMH (data/warnings-bg.json, build-warnings.js) for the start of the Bulgarian descriptions
+  const warnings = WarningsHead.read();
 
   // the hours of tomorrow for the description test (TEST_GROUP); without them the description just has no "after X h" part
   let hourly = new Map();
@@ -567,9 +571,11 @@ function fillAbroad(html, name, here, home) {
     const measured = SNOW_TABLE.test(html) ? NimhSnow.forResort(nimh, page.url.split('/').find(part => NimhSnow.RESORTS[part]), today) : null;
     if (SNOW_TABLE.test(html)) html = fillSnow(html, page.snow, measured, page.lang);
     const snowNow = (page.snow || measured) && { measured, fresh: page.snow ? Math.max(...page.snow.map(v => v.fresh)) : 0 };
-    html = describePage(html, inTest(page) ? testWords(data.get(page.key), hourly.get(page.key))
+    // a code of NIMH in the province of the page first (Bulgarian pages under /vremeto/, not Pernik; CLAUDE.md "Official warnings")
+    const code = page.lang === 'bg' && page.url.startsWith('/vremeto/') && !page.url.startsWith('/vremeto/pernik/') ? WarningsHead.cityLead(warnings, page.warn) : '';
+    html = describePage(html, code + (inTest(page) ? testWords(data.get(page.key), hourly.get(page.key))
       : isAbroad(page) ? (abroadWords(data.get(page.key), page.days) || forecastWords(page, data.get(page.key), snowNow))
-      : forecastWords(page, data.get(page.key), snowNow));
+      : forecastWords(page, data.get(page.key), snowNow)));
     html = titlePage(html, dayTitle(page, data.get(page.key), snowNow, today));
     fs.writeFileSync(page.file, html);
   });
