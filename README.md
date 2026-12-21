@@ -85,6 +85,7 @@ All scripts are in `.github/scripts/` and are run from the repository root with 
 | `node .github/scripts/build-europe.js` | Writes the Europe pages (all languages) |
 | `node .github/scripts/build-luna.js [year] [--sitemap]` | Writes the Moon calendar pages (the year and the next one) |
 | `node .github/scripts/build-nebeto.js [--sitemap]` | Writes `/nebeto/` from `sky-events.json`; add next year's events there every autumn (IMO calendar for meteors) |
+| `node .github/scripts/build-headlines.js` | Writes the headlines of the day into "Актуално" of `index.html` from the pages written today (no request); run after the other generators |
 | `node .github/scripts/test-moon.js` | Checks `js/moon.js` against USNO phase times (`moon-reference.json`) |
 | `node .github/scripts/test-sun.js` | Checks `sun.js` (sunrise/sunset on the city pages) against Open-Meteo (`sun-reference.json`) |
 | `node .github/scripts/build-climate.js [--europe]` | Refreshes `climate.json` (monthly climate from the ERA5 archive); rarely needed. `--europe` does the cities of the Europe pages into `climate-europe.json` (about 25 minutes; an interrupted run continues) |

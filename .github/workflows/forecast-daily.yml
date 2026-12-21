@@ -102,6 +102,10 @@ jobs:
       - name: Write the holiday page
         continue-on-error: true
         run: node .github/scripts/build-praznici.js
+      # "Актуално" on the home page: the headlines of the day, taken from the pages written above (no request)
+      - name: Write the home headlines
+        continue-on-error: true
+        run: node .github/scripts/build-headlines.js
       - name: Update the sitemap
         run: node .github/scripts/build-sitemap.js
       # Up to 5 days before a full moon: today's <lastmod> on its pages and an issue with the addresses to submit
