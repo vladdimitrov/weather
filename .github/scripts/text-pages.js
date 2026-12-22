@@ -52,6 +52,21 @@ const TXT = {
     snowHead: ['Място', 'Покривка по модела', 'Нов сняг, следв. 7 дни', 'Мин. / макс.'],
     snowNote: 'Данни: Open-Meteo, обновяват се на всеки час. Реалната покривка на пистата зависи и от изкуствения сняг и обработката.',
     snowNoJs: 'Таблицата се попълва, когато страницата се зареди.',
+    // hiking places (HIKE_POINTS in build-pages.js; only the Seven Rila Lakes so far)
+    hike: {
+      h1: 'Времето на Рилските езера',
+      title: 'Времето на Рилските езера днес, утре и за 7 дни',
+      description: 'Прогноза за Седемте рилски езера за 7 дни: температура при хижата и при Сълзата (2535 м), вятър, валежи и сняг. Климат по месеци.',
+      h: 'Температура и сняг от хижата до Сълзата',
+      intro: 'Седемте рилски езера са разположени стъпаловидно между 2095 и 2535 м. Между хижа Рилски езера и най-високото езеро, Сълзата, има над 400 м разлика, затова горе обикновено е с 2–3° по-студено. Таблицата показва всяка височина поотделно.',
+      head: ['Място', 'Покривка по модела', 'Нов сняг, следв. 7 дни', 'Мин. / макс. за 7 дни'],
+      note: 'Данни: Open-Meteo, модел за съответната височина, не измерване на място. Надморските височини са закръглени.',
+      text: [
+        ['Какво да гледате преди тръгване', 'Вятъра и часа на валежа, не само температурата. По билото и край горните езера е открито и няма подслон, а през лятото гръмотевичните бури в планината се развиват най-често следобед – почасовата прогноза показва кога се очаква валеж. Дори през август сутрин може да е около 5–10°, затова вземете топла и непромокаема дреха.'],
+        ['Как се стига', 'От Сапарева баня и Паничище има път до хижа Пионерска, а оттам лифт до хижа Рилски езера. При силен вятър лифтът може да спре: проверете при оператора му дали работи. През зимата за лавинната опасност и състоянието на пътеките питайте Планинската спасителна служба; тази прогноза не ги оценява.'],
+        ['Кои са седемте езера', 'Отгоре надолу: Сълзата, Окото, Бъбрека, Близнака, Трилистника, Рибното и Долното езеро. От Долното езеро започва река Джерман.']
+      ]
+    },
     // seaside places (BG_SEA in build-pages.js, the sea points of text-extra.js for /europe/): title and the live sea table
     seaTitle: where => `Времето ${where} днес и температура на морето`,
     seaDescription: where => `Времето ${where} днес и за 7 дни и температурата на морската вода сега: температура, валежи, вятър и вълни. Обновява се на всеки час.`,
@@ -102,6 +117,20 @@ const TXT = {
     bestH: where => `Best time to visit ${where}`,
     bestText: b => `The most pleasant weather in ${b.where} is usually in ${b.months}: average highs are ${b.from === b.to ? `around ${b.from}C` : `between ${b.from}C and ${b.to}C`}, with up to ${b.rain} days of rain a month.${b.hot ? ` In ${b.hot} it is hot, over 30°C in the afternoon on average.` : ''}${b.cold ? ` In ${b.cold} nights are frosty (below −3°C on average) and snow is common.` : ''}`,
     recordText: r => `The highest temperature in ${r.where} in ${r.years} was ${r.max}C (${r.maxDate}) and the lowest ${r.min}C (${r.minDate}).`,
+    hike: {
+      h1: 'Weather at the Seven Rila Lakes',
+      title: 'Seven Rila Lakes weather today – 7-day forecast',
+      description: 'Weather forecast for the Seven Rila Lakes, Bulgaria, for 7 days: temperature at the hut and at the highest lake (2,535 m), wind, rain and snow. Climate by month.',
+      h: 'Temperature and snow from the hut to the highest lake',
+      intro: 'The Seven Rila Lakes lie in steps between 2,095 and 2,535 m. The highest one, the Tear (Salzata), is more than 400 m above the Rila Lakes hut, so it is usually 2–3° colder up there. The table shows each height separately.',
+      head: ['Place', 'Snow depth (model)', 'New snow, next 7 days', 'Min / max in 7 days'],
+      note: 'Data: Open-Meteo, a model for each height, not a measurement on the spot. Elevations are rounded.',
+      text: [
+        ['What to check before you go', 'The wind and the hour of the rain, not only the temperature. The ridge and the upper lakes are open, with no shelter, and in summer mountain thunderstorms develop mostly in the afternoon; the hourly forecast shows when rain is expected. Even in August the morning can be around 5–10°, so take a warm and a waterproof layer.'],
+        ['How to get there', 'From Sapareva Banya and Panichishte a road leads to the Pionerska hut, and from there a chairlift goes up to the Rila Lakes hut. The lift may stop in strong wind: check with its operator. In winter ask the Bulgarian Mountain Rescue Service about avalanche danger and the trails; this forecast does not assess them.'],
+        ['The seven lakes', 'From top to bottom: the Tear, the Eye, the Kidney, the Twin, the Trefoil, the Fish Lake and the Lower Lake.']
+      ]
+    },
     skiTitle: where => `${where} snow report & weather – ski conditions, 7 days`,
     skiDescription: where => `${where} ski snow report and weather for today and 7 days: snow on the slopes (snow depth and new snow), temperature down in the resort and up on the slopes, wind and precipitation. Climate by month.`,
     snowH: where => `Snow on the slopes in ${where}`,
