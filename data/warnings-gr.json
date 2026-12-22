@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22T13:37Z",
+ "checked": "2026-12-22T14:07Z",
  "regions": {
   "dodekanisa": [
    {
@@ -39,34 +39,6 @@
     "expires": "2026-12-23T22:00:00+00:00",
     "types": [
      "wind"
-    ]
-   }
-  ],
-  "east-makedonia": [
-   {
-    "level": "orange",
-    "type": "thunderstorm",
-    "event": {
-     "el": "Πορτοκαλί Προειδοποίηση",
-     "en": "Orange Warning"
-    },
-    "onset": "2026-12-22T00:00:00+00:00",
-    "expires": "2026-12-22T14:00:00+00:00",
-    "types": [
-     "thunderstorm"
-    ]
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για Βροχές",
-     "en": "Severe Rain warning"
-    },
-    "onset": "2026-12-22T00:00:00+00:00",
-    "expires": "2026-12-22T14:00:00+00:00",
-    "types": [
-     "rain"
     ]
    }
   ],
@@ -224,32 +196,6 @@
    }
   ],
   "thraki": [
-   {
-    "level": "orange",
-    "type": "thunderstorm",
-    "event": {
-     "el": "Πορτοκαλί Προειδοποίηση",
-     "en": "Orange Warning"
-    },
-    "onset": "2026-12-22T00:00:00+00:00",
-    "expires": "2026-12-22T14:00:00+00:00",
-    "types": [
-     "thunderstorm"
-    ]
-   },
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για Βροχές",
-     "en": "Severe Rain warning"
-    },
-    "onset": "2026-12-22T00:00:00+00:00",
-    "expires": "2026-12-22T14:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
    {
     "level": "yellow",
     "type": "rain",
