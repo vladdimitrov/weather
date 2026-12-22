@@ -67,9 +67,9 @@ html.premium .mobile-city-pilot .city-day:focus-visible { outline: 2px solid var
   html.premium .mobile-city-pilot #cityDays h3 { margin: 2px 3px 8px; font-size: 1rem; text-align: left; }
   html.premium .mobile-city-pilot .city-days { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   html.premium .mobile-city-pilot .city-day {
-    display: grid; grid-template-columns: minmax(58px, .9fr) 30px minmax(60px, 1fr) minmax(64px, 1.1fr);
+    display: grid; grid-template-columns: minmax(54px, .8fr) 30px minmax(58px, 1fr) minmax(86px, 1.2fr);
     gap: 3px 5px; align-items: center;
-    padding: 8px; border-radius: 12px !important; text-align: left; min-height: 70px;
+    padding: 7px 8px; border-radius: 12px !important; text-align: left; min-height: 0;
     background: var(--pm-card) !important; border-color: var(--pm-line) !important; box-shadow: none !important;
     transform: none !important;
   }
@@ -80,10 +80,10 @@ html.premium .mobile-city-pilot .city-day:focus-visible { outline: 2px solid var
   html.premium .mobile-city-pilot .city-day-temp { grid-column: 3; grid-row: 1; font-size: 1rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
   html.premium .mobile-city-pilot .city-day .dc-range { display: none; }
   html.premium .mobile-city-pilot .city-day .kp-day-status { grid-column: 3 / -1; grid-row: 2; margin: 0; overflow-wrap: anywhere; }
-  html.premium .mobile-city-pilot .city-day-rain { grid-column: 4; grid-row: 1; text-align: right; white-space: normal; line-height: 1.25; }
-  html.premium .mobile-city-pilot .city-day-wind { grid-column: 1 / -1; grid-row: 3; text-align: left; }
+  html.premium .mobile-city-pilot .city-day-rain { grid-column: 4; grid-row: 1; text-align: right; white-space: nowrap; line-height: 1.25; font-size: .8125rem; }
+  html.premium .mobile-city-pilot .city-day-wind { grid-column: 1 / 4; grid-row: 3; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   html.premium .mobile-city-pilot .city-day-conf,
   html.premium .mobile-city-pilot .city-day-range { grid-column: 1 / -1; overflow-wrap: anywhere; white-space: normal; font-size: .875rem !important; line-height: 1.35; }
-  html.premium .mobile-city-pilot .city-day-hourly { grid-column: 1 / -1; justify-self: end; margin: 0; padding: 0; background: none; border: 0; font-size: .875rem; color: var(--pm-gold) !important; }
+  html.premium .mobile-city-pilot .city-day-hourly { grid-column: 4; grid-row: 3; justify-self: end; white-space: nowrap; margin: 0; padding: 0; background: none; border: 0; font-size: .875rem; color: var(--pm-gold) !important; }
   html.premium .mobile-city-pilot .city-day > span { margin-bottom: 0; }
 }

@@ -6,7 +6,7 @@ const { cityPage, CITIES } = require('./build-pages');
 const fixture = require('./storms-data.json');
 const html = monthPage(fixture, fixture.issued.slice(0,7));
 assert.match(html, /mobile-storm-month/);
-assert.match(html, /mobile-priority\.css\?v=1/);
+assert.match(html, /mobile-priority\.css\?v=\d+/);
 function before(s, a, b) {
   assert.ok(s.includes(a) && s.includes(b) && s.indexOf(a) < s.indexOf(b), a + ' must precede ' + b);
 }
