@@ -490,6 +490,9 @@
   function showAlerts() {
     const nowBox = document.getElementById('cityNow');
     if (!forecast || !nowBox) return;
+    // the page comes with the official warnings of its province already in the box (build-forecast.js):
+    // keep them until the warnings file has answered, so the box does not empty and fill again (layout shift)
+    if ((box.dataset.warn || box.dataset.warnGr) && !warningsDone) return;
     let list = document.getElementById('cityAlerts');
     if (!list) {
       list = el('div', 'city-alerts');
@@ -535,7 +538,11 @@
     list.hidden = !items.length;
   }
   let staleOfficial = null; // { who, checked } when the official warnings are not fresh
+  let warningsDone = false;  // the warnings file has answered (or failed)
   async function loadWarnings() {
+    try { await readWarnings(); } finally { warningsDone = true; showAlerts(); }
+  }
+  async function readWarnings() {
     // Bulgaria: the province (data-warn); Greece: the warning area (data-warn-gr)
     const source = box.dataset.warn ? { file: '/data/warnings-bg.json', key: 'provinces', id: box.dataset.warn, who: officialText().nimh }
       : box.dataset.warnGr ? { file: '/data/warnings-gr.json', key: 'regions', id: box.dataset.warnGr, who: officialText().hnms } : null;
@@ -551,7 +558,6 @@
       } else {
         official = ((data[source.key] || {})[source.id] || []).filter(w => new Date(w.expires).getTime() > now);
       }
-      showAlerts();
     } catch (error) { /* no warnings file: only ours */ }
   }
 

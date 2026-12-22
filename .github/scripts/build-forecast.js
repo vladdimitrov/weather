@@ -190,7 +190,7 @@ async function forecasts(places) {
 
 const whole = value => { const r = Math.round(value); return (r < 0 ? '−' : '') + Math.abs(r) + '°'; };
 
-function snapshot(page, data, today) {
+function snapshot(page, data, today, official = []) {
   const lang = T[page.lang] ? page.lang : 'en';
   const text = T[lang];
   const daily = data.daily;
@@ -256,8 +256,14 @@ function snapshot(page, data, today) {
   const note = Core.note({ models: data.models, elevation: data.elevation });
   // Our warnings for today and tomorrow: gusts, heavy rain or snow, frost, heat (HAZARDS in
   // js/city-forecast.js; the page adds the official warnings of NIMH when it opens)
-  const alerts = HAZARDS.list(daily, lang, [])
+  // and the official ones of NIMH first (Bulgarian pages, WarningsHead.cityWarnings), as the page shows them
+  // when it opens, so the box is not inserted above the forecast a second later (layout shift)
+  const officialItems = official.map(w => `        <p class="city-alert city-alert-${w.level}">${esc(w.text)}</p>\n`).join('');
+  const ours = HAZARDS.list(daily, lang, official)
     .map(h => `        <p class="city-alert city-alert-ours" style="background:#eceff1;font-weight:500;border-left:4px solid #90a4ae">${esc(`${HAZARDS.ours[lang] || HAZARDS.ours.en}: ${h.text}`)}</p>\n`).join('');
+  const all = (officialItems || ours) && page.warn && lang === 'bg'
+    ? '        <a class="city-alerts-all" href="/vremeto/preduprezhdeniya/" style="align-self:flex-end;font-size:0.9rem;color:var(--gold, #ffd700)">Всички предупреждения в България →</a>\n' : '';
+  const alerts = officialItems + ours + all;
   // Deeper than the closing </div> of #cityForecast (4 spaces), which marks the end of the block
   return `${alerts ? `      <div class="city-alerts" id="cityAlerts" role="status">\n${alerts}      </div>\n` : ''}      <div class="kp-forecast city-now" id="cityNow">
         <h2>${esc(date(daily.time[0], { weekday: 'long', day: 'numeric', month: 'long' }))}</h2>
@@ -517,6 +523,9 @@ function fillAbroad(html, name, here, home) {
   return html.replace(ABROAD_TABLE, (m, start) => `${start}<!-- volatile -->${row(name, here)}${row('София', home)}<!-- /volatile -->`);
 }
 
+// The Bulgarian pages under /vremeto/ that carry the codes of NIMH in their HTML (not Pernik)
+const bgCode = page => page.lang === 'bg' && page.url.startsWith('/vremeto/') && !page.url.startsWith('/vremeto/pernik/');
+
 (async function main() {
   const folders = process.argv.slice(2).filter(arg => !arg.startsWith('--'));
   // Bulgarian at the root, the other languages under /en/, /de/ ...
@@ -560,7 +569,7 @@ function fillAbroad(html, name, here, home) {
     let count = 0;
     let html = page.html.replace(/(<div class="city-forecast" id="cityForecast"[^>]*>\n)[\s\S]*?(\n    <\/div>\n)/, (m, open, close) => {
       count++;
-      return open + snapshot(page, data.get(page.key), today) + close;
+      return open + snapshot(page, data.get(page.key), today, bgCode(page) ? WarningsHead.cityWarnings(warnings, page.warn) : []) + close;
     });
     if (count !== 1) throw new Error(`${path.relative(ROOT, page.file)}: the forecast block was not found`);
     if (page.lead && page.days >= 10 && !page.weekend) html = html.replace(LEAD, () => `<!-- volatile --><p class="storm-intro city-lead" id="cityLead" style="font-weight:600">${esc(page.lead)}</p><!-- /volatile -->`);
@@ -572,7 +581,7 @@ function fillAbroad(html, name, here, home) {
     if (SNOW_TABLE.test(html)) html = fillSnow(html, page.snow, measured, page.lang);
     const snowNow = (page.snow || measured) && { measured, fresh: page.snow ? Math.max(...page.snow.map(v => v.fresh)) : 0 };
     // a code of NIMH in the province of the page first (Bulgarian pages under /vremeto/, not Pernik; CLAUDE.md "Official warnings")
-    const code = page.lang === 'bg' && page.url.startsWith('/vremeto/') && !page.url.startsWith('/vremeto/pernik/') ? WarningsHead.cityLead(warnings, page.warn) : '';
+    const code = bgCode(page) ? WarningsHead.cityLead(warnings, page.warn) : '';
     html = describePage(html, code + (inTest(page) ? testWords(data.get(page.key), hourly.get(page.key))
       : isAbroad(page) ? (abroadWords(data.get(page.key), page.days) || forecastWords(page, data.get(page.key), snowNow))
       : forecastWords(page, data.get(page.key), snowNow)));

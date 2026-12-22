@@ -98,6 +98,41 @@ function cityLead(data, province, now = Date.now()) {
   return '';
 }
 
+// The official warnings of a province as the city page shows them when it opens (showAlerts in
+// js/city-forecast.js: same merge of the warnings that follow each other, same words), for the
+// static box above the forecast (build-forecast.js). Written into the page so the box does not
+// appear above the forecast a second after it opens (a layout shift of ~0.12, Lighthouse
+// 22 Dec 2026). [] when the warnings are not fresh or the province has none still running.
+function cityWarnings(data, province, now = Date.now()) {
+  if (!province || isStale(data, now)) return [];
+  const list = (((data && data.provinces) || {})[province] || []).filter(w => Date.parse(w.expires) > now && RANK[w.level]);
+  const kinds = w => (w.types || [w.type]).slice().sort().join(',');
+  const out = [];
+  list.slice().sort((a, b) => Date.parse(a.onset) - Date.parse(b.onset)).forEach(w => {
+    const last = out.find(g => g.level === w.level && g.kinds === kinds(w) && Date.parse(g.expires) >= Date.parse(w.onset));
+    if (!last) { out.push({ ...w, kinds: kinds(w), events: [w.event] }); return; }
+    if (Date.parse(w.expires) > Date.parse(last.expires)) last.expires = w.expires;
+    if (!last.events.some(e => JSON.stringify(e) === JSON.stringify(w.event))) last.events.push(w.event);
+  });
+  // "днес", "утре", "днес и утре" (whole days in Sofia), else "вт, 06:00 – ср, 00:00"
+  const todayKey = sofiaDay(now), tomorrowKey = sofiaDay(dayEnd(now) + 3600e3);
+  const clock = ms => new Date(ms).toLocaleString('bg-BG', { timeZone: 'Europe/Sofia', weekday: 'short', hour: '2-digit', minute: '2-digit' });
+  const atMidnight = ms => /^00:00/.test(new Date(ms).toLocaleTimeString('en-GB', { timeZone: 'Europe/Sofia', hour12: false }));
+  const period = (onset, expires) => {
+    const from = Date.parse(onset), to = Date.parse(expires);
+    if (!atMidnight(from) || !atMidnight(to) || to - from > 7 * 86400e3) return `${clock(from)} – ${clock(to)}`;
+    const days = [];
+    for (let t = from; t < to - 60e3; t = dayEnd(t) + 60e3) {
+      const key = sofiaDay(t);
+      days.push(key === todayKey ? 'днес' : key === tomorrowKey ? 'утре'
+        : new Date(t).toLocaleDateString('bg-BG', { timeZone: 'Europe/Sofia', weekday: 'short', day: 'numeric', month: 'numeric' }));
+    }
+    return days.length === 2 ? `${days[0]} и ${days[1]}` : days.length > 2 ? `${days[0]} – ${days[days.length - 1]}` : days[0];
+  };
+  return out.map(g => ({ level: g.level, types: g.kinds.split(','),
+    text: `Предупреждение на НИМХ (${LEVEL[g.level]} код): ${g.events.map(e => e.bg || e.en).filter(Boolean).join(' ')} – ${period(g.onset, g.expires)}` }));
+}
+
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Puts the title and description of the day (or the usual ones, base) into the HTML of the page
 function apply(html, base, data, now = Date.now()) {
@@ -115,4 +150,4 @@ function apply(html, base, data, now = Date.now()) {
 }
 const read = () => { try { return JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (e) { return null; } };
 
-module.exports = { head, apply, read, cityLead, isStale, CHECK_HOURS, STALE_HOURS };
+module.exports = { head, apply, read, cityLead, cityWarnings, isStale, CHECK_HOURS, STALE_HOURS };
