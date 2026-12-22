@@ -8,6 +8,8 @@
 // Also in the answer:
 //   data.models    the models that had data
 //   data.spread    per number of daily/hourly: { min: [...], max: [...] } over the models
+//   data.current   the weather of the moment, also the median: from the hours before and after it
+// ForecastCore.now(places) gives only the weather of the moment, for one or many places.
 // 15 minute data and anything the models cannot answer is loaded as before.
 (function () {
   const MODELS = ['ecmwf_ifs', 'icon_seamless', 'gfs_seamless'];
@@ -122,6 +124,29 @@
     return out;
   }
 
+  // The numbers of the moment that are made from the hours of the three models. Open-Meteo answers "current"
+  // once, from the first model only: at the Rila Lakes the home page said -6 (ECMWF) and /weather/ -2 (ICON),
+  // 22 Dec 2026. Now it is the median of the hour before and the hour after, in proportion to the minutes.
+  const NOW_BASES = ['temperature_2m', 'apparent_temperature', 'relative_humidity_2m', 'pressure_msl', 'weather_code'];
+
+  function medianNow(json) {
+    const time = json.current && json.current.time, hours = json.hourly && json.hourly.time;
+    if (!time || !hours) return {};
+    const i = hours.findIndex(t => t.slice(0, 13) === time.slice(0, 13));
+    if (i < 0) return {};
+    const part = (Number(time.slice(14, 16)) || 0) / 60;
+    const out = {};
+    NOW_BASES.forEach(base => {
+      if (!(base in json.current)) return;
+      const at = k => pick(base, MODELS.map(model => (json.hourly[base + '_' + model] || [])[k] ?? null));
+      const before = at(i), after = at(i + 1);
+      const value = base === 'weather_code' ? (part >= 0.5 && after !== null ? after : before)
+        : before === null || after === null ? before : Math.round((before + (after - before) * part) * 100) / 100;
+      if (value !== null) out[base] = value;
+    });
+    return out;
+  }
+
   function collapseUnits(units) {
     const out = {};
     Object.keys(units).forEach(key => {
@@ -142,11 +167,12 @@
         if (json[section + '_units']) data[section + '_units'] = collapseUnits(json[section + '_units']);
       }
     });
-    // "current" is answered once by Open-Meteo (it is not split by model): kept as it is
+    // "current" is answered once by Open-Meteo (it is not split by model): see medianNow
     if (json.current && Object.keys(json.current).some(key => MODELS.some(model => key.endsWith('_' + model)))) {
       data.current = collapseCurrent(json.current);
       if (json.current_units) data.current_units = collapseUnits(json.current_units);
     }
+    if (json.current) data.current = Object.assign({}, data.current, medianNow(json));
     // "current" of the models: the wind of the moment is the stronger of it and the hour's wind of the models
     // (current is answered by one model only; a local storm of another one would never show)
     if (json.current && json.hourly && json.current.time) {
@@ -179,15 +205,39 @@
     }
   }
 
+  // The hours needed for the median of the moment, added to an address that asks for "current"
+  function withHours(url) {
+    const list = name => ((url.match(new RegExp('[?&]' + name + '=([^&]*)')) || [])[1] || '').split(',').filter(Boolean);
+    const hourly = list('hourly');
+    const added = list('current').filter(base => (NOW_BASES.includes(base) || /^wind_(speed|gusts)_10m$/.test(base)) && !hourly.includes(base));
+    if (!added.length) return { url, added };
+    return { added, url: hourly.length ? url.replace(/([?&]hourly=)/, '$1' + added.join(',') + ',') : url + '&hourly=' + added.join(',') };
+  }
+
+  // The weather of the moment for places [{ latitude, longitude }]: a list of "current", null where there is none
+  async function now(places, fields = 'temperature_2m') {
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + places.map(p => p.latitude).join(',') +
+      '&longitude=' + places.map(p => p.longitude).join(',') + '&current=' + fields + '&timezone=auto';
+    let data;
+    try {
+      data = await plain(url + '&hourly=' + fields + '&forecast_hours=2&models=' + MODELS.join(','));
+    } catch (error) {
+      data = await plain(url);
+    }
+    return (Array.isArray(data) ? data : [data]).map(item => (item && item.current ? collapse(item).current : null));
+  }
+
   async function load(url) {
     if (/minutely_15|[?&]models=/.test(url)) return plain(url);
     try {
-      const response = await fetch(url + '&models=' + GUST_MODELS.join(','));
+      const asked = withHours(url);
+      const response = await fetch(asked.url + '&models=' + GUST_MODELS.join(','));
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const json = await response.json();
       if (json.error) throw new Error(json.reason || 'API error');
       const data = collapse(json);
       if (data.models.length < 1) throw new Error('no model had data');
+      asked.added.forEach(base => { if (data.hourly) delete data.hourly[base]; });   // the page did not ask for them
       window.ForecastCore.last = { models: data.models, elevation: data.elevation };
       return data;
     } catch (error) {
@@ -217,5 +267,5 @@
     return full ? line : line.replace(/^[^·]*·\s*/, '');
   }
 
-  window.ForecastCore = { MODELS, GUST_MODELS, load, note, median, consensusCode, collapse, last: null };
+  window.ForecastCore = { MODELS, GUST_MODELS, load, now, note, median, consensusCode, collapse, last: null };
 })();

@@ -356,7 +356,7 @@
     if (!corePromise) {
       corePromise = new Promise(resolve => {
         const script = document.createElement('script');
-        script.src = '/js/forecast-core.js?v=6';
+        script.src = '/js/forecast-core.js?v=8';
         script.onload = script.onerror = () => resolve();
         document.head.appendChild(script);
       });
@@ -382,6 +382,19 @@
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       data = await response.json();
     }
+    try { sessionStorage.setItem(key, JSON.stringify({ time: Date.now(), data })); } catch (error) { /* full or blocked */ }
+    return data;
+  }
+
+  // The weather of the moment of many places (median of the models, ForecastCore.now), remembered like getJson
+  async function nowOf(places) {
+    const key = 'wp-now:' + places.map(p => p.latitude + ',' + p.longitude).join(';');
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(key));
+      if (saved && Date.now() - saved.time < CACHE_MS) return saved.data;
+    } catch (error) { /* storage unavailable */ }
+    await loadCore();
+    const data = await ForecastCore.now(places, 'temperature_2m,weather_code');
     try { sessionStorage.setItem(key, JSON.stringify({ time: Date.now(), data })); } catch (error) { /* full or blocked */ }
     return data;
   }
@@ -653,13 +666,10 @@
   // --- All cities on the hub page ---
   async function loadTiles(list) {
     const tiles = [...list.querySelectorAll('.city-tile')];
-    const url = `${API}?latitude=${tiles.map(tile => tile.dataset.lat).join(',')}` +
-      `&longitude=${tiles.map(tile => tile.dataset.lon).join(',')}&current=temperature_2m,weather_code&timezone=auto`;
     try {
-      const data = await getJson(url);
-      const results = Array.isArray(data) ? data : [data];
+      const results = await nowOf(tiles.map(tile => ({ latitude: tile.dataset.lat, longitude: tile.dataset.lon })));
       tiles.forEach((tile, i) => {
-        const current = results[i] && results[i].current;
+        const current = results[i];
         if (!current) return;
         const tileCondition = condition(current.weather_code);
         tile.querySelector('.city-tile-temp').replaceChildren(
@@ -715,13 +725,12 @@
         .slice(0, 6)
         .map(item => item.place);
       if (!places.length) return;
-      const url = `${API}?latitude=${places.map(p => p.latitude).join(',')}&longitude=${places.map(p => p.longitude).join(',')}&current=temperature_2m,weather_code&timezone=auto`;
       let results = [];
-      try { const weather = await getJson(url); results = Array.isArray(weather) ? weather : [weather]; } catch (error) { /* names only */ }
+      try { results = await nowOf(places); } catch (error) { /* names only */ }
       const section = document.createElement('section');
       section.className = 'info-card city-nearby';
       box.insertAdjacentElement('afterend', section);
-      nearby = { cc, section, items: places.map((place, i) => ({ place, current: results[i] && results[i].current })) };
+      nearby = { cc, section, items: places.map((place, i) => ({ place, current: results[i] })) };
       renderNearby();
     } catch (error) {
       console.error('Nearby cities:', error);
