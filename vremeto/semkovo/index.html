@@ -106,6 +106,10 @@
     <p class="storm-intro">Прогноза за времето в Семково за днес, утре и следващите 7 дни: температура, валежи, вятър и вероятност за дъжд. Данните са от Open-Meteo и се обновяват на всеки час.</p>
 
     <div class="city-forecast" id="cityForecast" data-name="Семково" data-lat="42.0439" data-lon="23.5339" data-query="city=%D0%A1%D0%B5%D0%BC%D0%BA%D0%BE%D0%B2%D0%BE&lat=42.0439&lon=23.5339&cc=BG" data-warn="blagoevgrad">
+      <div class="city-alerts" id="cityAlerts" role="status">
+        <p class="city-alert city-alert-orange">Предупреждение на НИМХ (оранжев код): Значителни валежи! – днес</p>
+        <a class="city-alerts-all" href="/vremeto/preduprezhdeniya/" style="align-self:flex-end;font-size:0.9rem;color:var(--gold, #ffd700)">Всички предупреждения в България →</a>
+      </div>
       <div class="kp-forecast city-now" id="cityNow">
         <h2>вторник, 22 декември</h2>
         <span class="storm-now-value" style="font-size: 1.5rem; white-space: nowrap;">0° / 3°</span>
@@ -201,7 +205,7 @@
       <table class="kp-table region-table" data-mode="snow">
         <thead><tr><th>Място</th><th>Покривка по модела</th><th>Нов сняг, следв. 7 дни</th><th>Мин. / макс.</th></tr></thead>
         <!-- volatile --><tbody>
-          <tr data-lat="42.0439" data-lon="23.5339" data-elevation="1650"><td>Семково <span class="storm-updated">1650 м</span></td><td>18 см</td><td>0 см</td><td>−4° / 4°</td></tr>
+          <tr data-lat="42.0439" data-lon="23.5339" data-elevation="1650"><td>Семково <span class="storm-updated">1650 м</span></td><td>19 см</td><td>0 см</td><td>−4° / 4°</td></tr>
         </tbody><tfoot><tr><td colspan="4" class="storm-updated">Колоната „Покривка по модела“ е изчислена за квадрат от около 10 км и често е по-малка от измерения сняг; не е измерване на пистата.</td></tr></tfoot><!-- /volatile -->
       </table>
       <p class="storm-updated region-nojs">Таблицата се попълва, когато страницата се зареди.</p>
