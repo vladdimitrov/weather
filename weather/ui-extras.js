@@ -20,7 +20,7 @@
   const conditionOf = code => conditions.find(c => c.codes.includes(code)) || null;
 
   const T = {
-    now: { en: 'Now in {place}', bg: 'Сега в {place}', de: 'Jetzt in {place}', it: 'Adesso a {place}', es: 'Ahora en {place}' },
+    now: { en: 'Now in {place}', bg: 'Сега {in} {place}', de: 'Jetzt in {place}', it: 'Adesso a {place}', es: 'Ahora en {place}' },
     feels: { en: 'feels like', bg: 'усеща се като', de: 'gefühlt', it: 'percepita', es: 'sensación', fr: 'ressenti', nl: 'voelt als' },
     wind: { en: 'Wind', bg: 'Вятър', de: 'Wind', it: 'Vento', es: 'Viento', fr: 'Vent', nl: 'Wind' },
     humidity: { en: 'Humidity', bg: 'Влажност', de: 'Luftfeuchte', it: 'Umidità', es: 'Humedad', fr: 'Humidité', nl: 'Luchtvochtigheid' },
@@ -128,7 +128,9 @@
     if (clock(current.sunrise)) sun.append(labelled('nm', 'sunrise', clock(current.sunrise), pick(T.sunrise)));
     if (clock(current.sunset)) sun.append(labelled('nm', 'sunset', clock(current.sunset), pick(T.sunset)));
     const nodes = [];
-    if (place) nodes.push(span('now-place', pick(T.now).replace('{place}', place)));
+    if (place) nodes.push(span('now-place', pick(T.now)
+      // the same prepositions as .github/scripts/bg-in.js: "във Варна", "на Рилските езера"
+      .replace('{in}', /^(Алеко(,|$)|Рилските езера)/.test(place) ? 'на' : /^[ВФвф]/.test(place) ? 'във' : 'в').replace('{place}', place)));
     // The "now" values come from the forecast model, not from a measurement: a shower the models
     // missed is only on the radar (Windy, /maps/?layer=radar). The weather icon itself is the link
     // to it (owner's choice, 30 Nov 2026: one block less to read); no 📡 mark on it since 9 Dec 2026 (owner)

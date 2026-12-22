@@ -54,5 +54,7 @@ module.exports = [
   ['semkovo', 'Семково', 42.0439, 23.5339],
   ['tsigov-chark', 'Цигов чарк', 41.9900, 24.2300],
   ['osogovo', 'Осогово', 42.1400, 22.5500],
-  ['samokov', 'Самоков', 42.3369, 23.5560]
+  ['samokov', 'Самоков', 42.3369, 23.5560],
+  // a hiking place, not a resort (HIKE_POINTS in build-pages.js): the middle of the seven lakes, ~2 245 m
+  ['rilski-ezera', 'Рилските езера', 42.2025, 23.3150]
 ].map(([slug, name, lat, lon]) => ({ slug, name, lat, lon }));

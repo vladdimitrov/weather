@@ -312,7 +312,9 @@ function forecastWords(page, data, snow) {
   };
   const cm = UNIT[lang] || 'cm';
   // the snow on the ground only as NIMH measured it (nimh-snow.js; the model depth was far from the real snow), then the new snow of the forecast
-  const snowText = (snow ? NimhSnow.words(snow.measured, lang) : '') + (snow && snow.fresh >= 1 ? `${SHORT[lang].only} ${snow.fresh} ${cm}. ` : '');
+  // a hiking place (hikeSection in build-pages.js) has no slopes
+  const only = page.html.includes('id="hikeSnow"') ? { bg: 'Нов сняг за 7 дни: до', en: 'New snow in 7 days: up to' }[lang] || SHORT[lang].only : SHORT[lang].only;
+  const snowText = (snow ? NimhSnow.words(snow.measured, lang) : '') + (snow && snow.fresh >= 1 ? `${only} ${snow.fresh} ${cm}. ` : '');
   return `${snowText}${day(text.today, 0)}. ${daily.time.length > 1 ? day(text.tomorrow, 1) + '. ' : ''}`;
 }
 const DESCRIPTION = /(<meta name="description" content=")([^"]*)(">)/;
@@ -508,7 +510,7 @@ function fillSnow(html, values, measured, lang) {
     const v = values[n++];
     return `<tr data-lat="${lat}" data-lon="${lon}" data-elevation="${elevation}"><td>${name}</td>` +
       `<td>${v.depth === null ? '—' : `${v.depth} ${cm}`}</td><td>${v.fresh} ${cm}</td><td>${whole(v.min)} / ${whole(v.max)}</td></tr>`;
-  })) + NimhSnow.tfoot(measured, lang) + '<!-- /volatile -->');
+  })) + (html.includes('id="hikeSnow"') ? NimhSnow.tfoot(measured, lang).replace('измерване на пистата', 'измерване на място').replace('measured on the piste', 'measured on the spot') : NimhSnow.tfoot(measured, lang)) + '<!-- /volatile -->');
 }
 
 // "Today here and in Sofia" (Bulgarian pages of cities abroad, build-europe.js): today and tomorrow in the city and

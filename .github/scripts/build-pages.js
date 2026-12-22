@@ -56,6 +56,12 @@ const SKI_POINTS = {
   uzana: [['Узана', 'Uzana', 42.7560, 25.2330, 1300]],
   kartala: [['Бодрост', 'Bodrost', 42.0453, 23.3378, 1450], ['Картала (горе)', 'Kartala (top)', 42.0400, 23.3600, 2250]]
 };
+// Hiking places high in the mountains, not ski resorts: the same live snow table (data-mode="snow") with its own texts
+// (`hike` in text-pages.js), out of the lists of the resorts. 22 Dec 2026, owner: "времето рилски езера" is searched as
+// much as "времето алеко" over the year and peaks in August and September (Google Trends)
+const HIKE_POINTS = {
+  'rilski-ezera': [['Хижа Рилски езера', 'Rila Lakes hut', 42.2130, 23.3190, 2100], ['Бъбрека', 'The Kidney lake', 42.2010, 23.3090, 2280], ['Сълзата', 'The Tear lake', 42.1960, 23.3110, 2535]]
+};
 // Seaside towns: a ski-like title about the sea and a live sea table (data-mode="sea") for a point in the
 // sea off the beach (the same points as /vremeto/morska-voda/, build-extra.js)
 const BG_SEA = {
@@ -82,6 +88,28 @@ ${places.map(([name, lat, lon]) => `          <tr data-lat="${lat}" data-lon="${
       <p class="storm-updated region-nojs">${T.snowNoJs}</p>
       </div>
       <p class="storm-updated">${T.seaNote}</p>
+    </section>
+`;
+}
+function hikeSection(city, lang) {
+  const points = HIKE_POINTS[city.slug];
+  const T = TXT[lang].hike;  // Bulgarian and English, the indexed languages
+  if (!points || !T) return '';
+  return `
+    <section class="info-card" id="hikeSnow">
+      <h2>${T.h}</h2>
+      <p>${T.intro}</p>
+      <div class="table-scroll">
+      <table class="kp-table region-table" data-mode="snow">
+        <thead><tr>${T.head.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+        <tbody>
+${points.map(([bg, latin, lat, lon, elevation]) => `          <tr data-lat="${lat}" data-lon="${lon}" data-elevation="${elevation}"><td>${lang === 'bg' ? bg : latin} <span class="storm-updated">${elevation} ${TXT[lang].m}</span></td></tr>`).join('\n')}
+        </tbody>
+      </table>
+      <p class="storm-updated region-nojs">${TXT[lang].snowNoJs}</p>
+      </div>
+      <p class="storm-updated">${T.note}</p>
+${T.text.map(([h, p]) => `      <h3>${h}</h3>\n      <p>${p}</p>`).join('\n')}
     </section>
 `;
 }
@@ -549,6 +577,8 @@ function cityPage(city, lang) {
   const T = TXT[lang];
   const name = cityName(city, lang);
   const where = cityWhere(city, lang);
+  const hike = HIKE_POINTS[city.slug] && T.hike;
+  const h1 = hike ? hike.h1 : T.cityName(where);
   const hub = lang === 'ro' ? L('ro', '/kurorti/') : L(lang, '/vremeto/');
   const params = new URLSearchParams({ city: name, lat: city.lat.toFixed(4), lon: city.lon.toFixed(4), cc: 'BG' });
   const breadcrumbs = `  <script type="application/ld+json">
@@ -558,7 +588,7 @@ function cityPage(city, lang) {
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Weather Pulse", "item": "https://weatherpulse.eu${L(lang, '/')}" },
       { "@type": "ListItem", "position": 2, "name": "${T.hubName}", "item": "https://weatherpulse.eu${hub}" },
-      { "@type": "ListItem", "position": 3, "name": "${T.cityName(where)}", "item": "https://weatherpulse.eu${L(lang, `/vremeto/${city.slug}/`)}" }
+      { "@type": "ListItem", "position": 3, "name": "${h1}", "item": "https://weatherpulse.eu${L(lang, `/vremeto/${city.slug}/`)}" }
     ]
   }
   </script>
@@ -569,16 +599,16 @@ function cityPage(city, lang) {
     multi: true,
     indexed: PLACES.bgIndexed(city.slug),
     // the ski resorts have the premium look (12 Dec 2026, owner); the other city pages not yet
-    premium: pilot || !!SKI_POINTS[city.slug],
+    premium: pilot || !!SKI_POINTS[city.slug] || !!HIKE_POINTS[city.slug],
     mobilePriority: pilot ? 'mobile-city-pilot' : '',
     // the picture behind the title (css/hero.css): the resort's own photo or the mountain of the weather
-    hero: SKI_POINTS[city.slug] ? heroOf(city.slug) : '',
+    hero: SKI_POINTS[city.slug] || HIKE_POINTS[city.slug] ? heroOf(city.slug) : '',
     // page() adds " | Weather Pulse" (when the title is short enough)
-    title: SKI_POINTS[city.slug] ? T.skiTitle(where) : SEA_RESORT(city.slug) ? T.seaTitle(where) : T.title(where),
-    description: SKI_POINTS[city.slug] ? ((T.skiDescriptionOf || {})[city.slug] || T.skiDescription(where)) : SEA_RESORT(city.slug) ? T.seaDescription(where) : T.description(where),
+    title: hike ? hike.title : SKI_POINTS[city.slug] ? T.skiTitle(where) : SEA_RESORT(city.slug) ? T.seaTitle(where) : T.title(where),
+    description: hike ? hike.description : SKI_POINTS[city.slug] ? ((T.skiDescriptionOf || {})[city.slug] || T.skiDescription(where)) : SEA_RESORT(city.slug) ? T.seaDescription(where) : T.description(where),
     jsonLd: breadcrumbs + placeJson({ title: T.cityName(where), name, country: 'BG', lat: city.lat, lon: city.lon, url: L(lang, `/vremeto/${city.slug}/`), lang }),
     body: `    <p class="breadcrumbs"><a href="${hub}">${T.hubName}</a> › ${name}</p>
-    <h1>${T.cityName(where)}</h1>
+    <h1>${h1}</h1>
 ${pilot ? '' : `    <div data-share></div>
     <p class="storm-intro">${T.intro(where)}</p>
 
@@ -596,7 +626,7 @@ ${pilot ? '' : `    <div data-share></div>
       <a class="btn" href="/vremeto/${city.slug}/10-dni/">Времето ${where} за 10 дни →</a>
       <a class="btn" href="/vremeto/${city.slug}/14-dni/">Времето ${where} за 14 дни →</a>
     </p>` : ''}
-${snowSection(city, lang)}${BG_SEA[city.slug] ? seaSection([[cityName(city, lang), ...BG_SEA[city.slug]]], lang, where) : ''}${LOCAL_WIND[city.slug] ? `
+${snowSection(city, lang)}${hikeSection(city, lang)}${BG_SEA[city.slug] ? seaSection([[cityName(city, lang), ...BG_SEA[city.slug]]], lang, where) : ''}${LOCAL_WIND[city.slug] ? `
     <section class="info-card city-local-wind">
       <p>${LOCAL_WIND[city.slug][lang]}</p>${MOUNTAIN_LINK[city.slug] && MOUNTAIN_LINK[city.slug][lang] ? `
       <p><a href="${L(lang, `/vremeto/${MOUNTAIN_LINK[city.slug].slug}/`)}">${MOUNTAIN_LINK[city.slug][lang]}</a></p>` : ''}
@@ -627,7 +657,7 @@ ${nearbySection({ lat: city.lat, lon: city.lon, url: `/vremeto/${city.slug}/`, c
     </section>`,
     scripts: `<script src="/js/weather-icons.js?v=12" defer></script>
 <script src="/js/moon.js?v=${VERSION.moon}" defer></script>
-<script src="/js/city-forecast.js?v=${VERSION.cityForecast}" defer></script>\n<script src="/js/share.js?v=${VERSION.share}" defer></script>\n${Agro.on(city.slug, lang) ? Agro.script() : ''}${SKI_POINTS[city.slug] || BG_SEA[city.slug] ? `<script src="/js/region-weather.js?v=${VERSION.regionWeather}" defer></script>\n` : ''}`
+<script src="/js/city-forecast.js?v=${VERSION.cityForecast}" defer></script>\n<script src="/js/share.js?v=${VERSION.share}" defer></script>\n${Agro.on(city.slug, lang) ? Agro.script() : ''}${SKI_POINTS[city.slug] || HIKE_POINTS[city.slug] || BG_SEA[city.slug] ? `<script src="/js/region-weather.js?v=${VERSION.regionWeather}" defer></script>\n` : ''}`
   });
 }
 

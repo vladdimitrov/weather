@@ -26,7 +26,7 @@
   <script>
     (function () {
       const texts = {
-        bg: { title: name => 'Времето ' + (/^[ВФвф]/.test(name) ? 'във ' : 'в ') + name, feels: 'усеща се', wind: 'вятър', today: 'Днес', tomorrow: 'Утре', error: 'Няма данни в момента', more: 'Прогноза: WeatherPulse →', locale: 'bg-BG' },
+        bg: { title: name => 'Времето ' + (/^(Алеко(,|$)|Рилските езера)/.test(name) ? 'на ' : /^[ВФвф]/.test(name) ? 'във ' : 'в ') + name, feels: 'усеща се', wind: 'вятър', today: 'Днес', tomorrow: 'Утре', error: 'Няма данни в момента', more: 'Прогноза: WeatherPulse →', locale: 'bg-BG' },
         en: { title: name => 'Weather in ' + name, feels: 'feels like', wind: 'wind', today: 'Today', tomorrow: 'Tomorrow', error: 'Data unavailable', more: 'Forecast: WeatherPulse →', locale: 'en-GB' }
       };
       // WMO weather codes, as on the site (js/city-forecast.js)
