@@ -1,34 +1,6 @@
 {
- "checked": "2026-12-22T11:07Z",
+ "checked": "2026-12-22T12:07Z",
  "regions": {
-  "central-makedonia": [
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για έντονα φαινόμενα βροχής",
-     "en": "Severe Rain warning"
-    },
-    "onset": "2026-12-22T00:00:00+00:00",
-    "expires": "2026-12-22T12:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
-   {
-    "level": "orange",
-    "type": "thunderstorm",
-    "event": {
-     "el": "Προειδοποίηση για καταγίδιες",
-     "en": "Severe Thunderstorm warning"
-    },
-    "onset": "2026-12-22T00:00:00+00:00",
-    "expires": "2026-12-22T12:00:00+00:00",
-    "types": [
-     "thunderstorm"
-    ]
-   }
-  ],
   "dodekanisa": [
    {
     "level": "yellow",
