@@ -1,0 +1,89 @@
+/* Mobile-first reading order for the Bulgarian storm month and three city pilots.
+   Existing Premium/Brand2 variables, navigation, typography and theme choices stay in charge. */
+html.premium .mobile-storm-month .month-forecast-lead {
+  border-color: rgba(255, 213, 79, .37) !important;
+  padding: 14px 18px;
+  margin: 14px auto 16px;
+  text-align: left;
+}
+html.premium .month-forecast-lead h2 { margin: 0 0 6px; }
+html.premium .month-forecast-lead .month-lead-date {
+  color: var(--pm-ink) !important; font-size: clamp(1.3rem, 4vw, 1.8rem);
+  font-weight: 600; margin: 0; line-height: 1.25;
+}
+html.premium .month-lead-reading {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 9px;
+  margin: 8px 0 4px; font-size: .95rem;
+}
+html.premium .month-lead-reading strong {
+  font-size: 1.7rem; font-weight: 500; color: var(--pm-gold); font-variant-numeric: tabular-nums;
+}
+html.premium .month-lead-source { font-size: .875rem; line-height: 1.4; margin: 5px 0 0; }
+html.premium .month-kp-calendar h2 { margin: 12px 0 10px; }
+html.premium .month-kp-calendar .kp-table td { vertical-align: middle; }
+html.premium .mobile-city-pilot #cityNow {
+  min-height: 134px; box-sizing: border-box; padding: 12px 16px; margin: 8px auto;
+}
+html.premium .mobile-city-pilot #cityNowDetails[hidden] { display: none !important; }
+html.premium .mobile-city-pilot #cityNowDetails p { margin: 6px 0; line-height: 1.5; }
+html.premium .mobile-city-pilot #cityDays:not([hidden]) { display: flex; flex-direction: column; }
+html.premium .mobile-city-pilot #cityDays .city-summary { order: 2; }
+html.premium .mobile-city-pilot #cityDays .forecast-note { order: 3; }
+html.premium .mobile-city-pilot .city-day { min-width: 0; }
+html.premium .mobile-city-pilot .city-day:focus-visible { outline: 2px solid var(--pm-gold); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  html.premium .mobile-storm-month .month-forecast-lead { margin: 10px auto 12px; padding: 12px 14px; }
+  html.premium .mobile-storm-month .month-kp-calendar { padding: 4px 8px 10px; }
+  html.premium .mobile-storm-month .month-kp-calendar .kp-table {
+    table-layout: auto; width: 100%; min-width: 0;
+  }
+  /* Weekday repeats the date on mobile. Keep the date, numeric Kp, level text and source visible. */
+  html.premium .mobile-storm-month .month-kp-calendar .kp-table :is(th,td):nth-child(2) { display: none; }
+  html.premium .mobile-storm-month .month-kp-calendar .kp-table td:nth-child(3) > span[aria-hidden="true"] { display: none !important; }
+  html.premium .mobile-storm-month .month-kp-calendar .kp-table :is(th,td) {
+    padding: 7px 4px !important; line-height: 1.3; font-size: .875rem !important;
+    overflow-wrap: normal;
+  }
+  html.premium .mobile-storm-month .month-kp-calendar .kp-table td:nth-child(4) { text-align: left; }
+  html.premium .mobile-storm-month .month-kp-calendar .kp-table td:nth-child(5) { color: var(--pm-soft); }
+
+  html.premium .mobile-city-pilot #cityNow {
+    display: grid; grid-template-columns: auto 1fr; align-items: center;
+    column-gap: 12px; row-gap: 3px; text-align: left; padding: 10px 12px;
+    min-height: 132px;
+  }
+  html.premium .mobile-city-pilot #cityNow h2 { grid-column: 1 / -1; margin: 0; text-align: left; }
+  html.premium .mobile-city-pilot #cityNow .now-icon { grid-column: 1; grid-row: 2; font-size: 2rem; }
+  html.premium .mobile-city-pilot #cityNow .storm-now-value { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: 2rem !important; text-align: left; }
+  html.premium .mobile-city-pilot #cityNow .now-icon + .storm-now-value { grid-column: 2; }
+  html.premium .mobile-city-pilot #cityNow .storm-now-status,
+  html.premium .mobile-city-pilot #cityNow .storm-updated,
+  html.premium .mobile-city-pilot #cityNow .storm-loading { grid-column: 1 / -1; margin: 0; line-height: 1.35; }
+  html.premium .mobile-city-pilot #cityNow .storm-now-status { font-size: .95rem; }
+  html.premium .mobile-city-pilot .city-alerts { margin-top: 6px; gap: 4px; }
+  html.premium .mobile-city-pilot .city-alert { padding: 7px 9px; font-size: .875rem; line-height: 1.35; }
+  html.premium .mobile-city-pilot #cityDays { padding: 8px 8px 12px; margin-top: 8px; }
+  html.premium .mobile-city-pilot #cityDays h3 { margin: 2px 3px 8px; font-size: 1rem; text-align: left; }
+  html.premium .mobile-city-pilot .city-days { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  html.premium .mobile-city-pilot .city-day {
+    display: grid; grid-template-columns: minmax(58px, .9fr) 30px minmax(60px, 1fr) minmax(64px, 1.1fr);
+    gap: 3px 5px; align-items: center;
+    padding: 8px; border-radius: 12px !important; text-align: left; min-height: 70px;
+    background: var(--pm-card) !important; border-color: var(--pm-line) !important; box-shadow: none !important;
+    transform: none !important;
+  }
+  html.premium .mobile-city-pilot .city-day .kp-day-name { grid-column: 1; grid-row: 1; font-size: .875rem; margin: 0; }
+  html.premium .mobile-city-pilot .city-day-icon { grid-column: 2; grid-row: 1 / 3; justify-self: center; font-size: 1.45rem; }
+  html.premium .mobile-city-pilot .city-day-icon svg { width: 27px; height: 27px; }
+  html.premium .mobile-city-pilot .city-day-date { grid-column: 1; grid-row: 2; margin: 0; }
+  html.premium .mobile-city-pilot .city-day-temp { grid-column: 3; grid-row: 1; font-size: 1rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  html.premium .mobile-city-pilot .city-day .dc-range { display: none; }
+  html.premium .mobile-city-pilot .city-day .kp-day-status { grid-column: 3 / -1; grid-row: 2; margin: 0; overflow-wrap: anywhere; }
+  html.premium .mobile-city-pilot .city-day-rain { grid-column: 4; grid-row: 1; text-align: right; white-space: normal; line-height: 1.25; }
+  html.premium .mobile-city-pilot .city-day-wind { grid-column: 1 / -1; grid-row: 3; text-align: left; }
+  html.premium .mobile-city-pilot .city-day-conf,
+  html.premium .mobile-city-pilot .city-day-range { grid-column: 1 / -1; overflow-wrap: anywhere; white-space: normal; font-size: .875rem !important; line-height: 1.35; }
+  html.premium .mobile-city-pilot .city-day-hourly { grid-column: 1 / -1; justify-self: end; margin: 0; padding: 0; background: none; border: 0; font-size: .875rem; color: var(--pm-gold) !important; }
+  html.premium .mobile-city-pilot .city-day > span { margin-bottom: 0; }
+}

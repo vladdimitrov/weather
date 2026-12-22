@@ -4,6 +4,8 @@ weatherpulse.eu: a static weather site on GitHub Pages, part of the VYZYA brand 
 
 - **International holidays (17 Dec 2026, owner):** keep the Bulgarian SEO pages at /praznici/ and /praznici/2027/, the international calendar at /praznici/darzhavi/ and its six translations. The Premium/Brand2 upgrade and new country selector were rolled back at the owner's request after a display problem; the previous calendar and city/location/date lookup are restored. The direct link in the Bulgarian home menu complements the existing link from /praznici/. No new SEO URLs.
 
+- **Mobile-first UX pilot (22 Dec 2026, owner):** preserve Premium/Brand2; current/future Bulgarian storm-month pages lead with the next forecast event (or explicitly limited quiet forecast), then calendar, then details and TodayPanel. Sofia, Plovdiv and Pernik only: enable existing Premium theme and prioritize current conditions and the seven-day list; warnings stay visible. The Pernik SEO description/control remains unchanged. Keep forecast/SEO regeneration in the generators, existing URLs and metadata; do not extend rollout before checking devices and measuring engagement. Review on iPhone Safari and Samsung Internet as well as Chrome before merging.
+
 ## Audience and goals
 
 - Bulgarians in Bulgaria, Bulgarians abroad and foreign tourists in Bulgaria and Greece.

@@ -9,7 +9,7 @@ const path = require('path');
 const I18N = require('./i18n.js');
 
 const ROOT = process.cwd();
-const VERSION = { theme: 72, premium: 8, brand2: 7, brandHeader: 5, mobileNav: 34, languageSelector: 12, cityForecast: 32, moon: 7, lunaToday: 10, lunaLocal: 7, auroraKp: 3, placeContext: 5, skyLocal: 3, homeCities: 7, regionWeather: 9, passes: 4, share: 14, hero: 3, heroFit: 1 };
+const VERSION = { theme: 72, premium: 8, brand2: 7, brandHeader: 5, mobileNav: 34, languageSelector: 12, cityForecast: 33, moon: 7, lunaToday: 10, lunaLocal: 7, auroraKp: 3, placeContext: 5, skyLocal: 3, homeCities: 7, regionWeather: 9, passes: 4, share: 14, hero: 3, heroFit: 1 };
 
 const CITIES = require('./bg-cities.js');
 
@@ -340,7 +340,7 @@ const heroOf = slug => (HERO_PHOTOS.includes(slug) ? slug : 'mountain');
 // (not the weather of now): hero = 'tile-ski', 'tile-peak', 'tile-sea' or 'tile-holidays' (images/home/)
 const isTile = hero => hero.startsWith('tile-');
 
-function page({ url, title, description, body, scripts = '', jsonLd = '', head = '', image = '/images/og-image.png?v=3', lang = 'bg', multi = false, base = 'bg', langs = I18N.langsFor(url), indexed = langs, premium = false, hero = '' }) {
+function page({ url, title, description, body, scripts = '', jsonLd = '', head = '', image = '/images/og-image.png?v=3', lang = 'bg', multi = false, base = 'bg', langs = I18N.langsFor(url), indexed = langs, premium = false, hero = '', mobilePriority = '' }) {
   const fixed = multi || lang === 'en';
   const NAV = I18N.NAV[lang];
   const nav = key => NAV[key];
@@ -408,7 +408,7 @@ ${languageScript}
   <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png?v=4">
   <link rel="stylesheet" href="/css/theme.css?v=${VERSION.theme}">
   <link rel="stylesheet" href="/css/mobile.css?v=11">
-${head}${premium ? `  <link rel="stylesheet" href="/css/premium.css?v=${VERSION.premium}">\n  <link rel="stylesheet" href="/css/brand2.css?v=${VERSION.brand2}">\n` : ''}${hero ? `  <link rel="stylesheet" href="/css/hero.css?v=${VERSION.hero}">\n` : ''}</head>
+${head}${premium ? `  <link rel="stylesheet" href="/css/premium.css?v=${VERSION.premium}">\n  <link rel="stylesheet" href="/css/brand2.css?v=${VERSION.brand2}">\n` : ''}${hero ? `  <link rel="stylesheet" href="/css/hero.css?v=${VERSION.hero}">\n` : ''}${mobilePriority ? '  <link rel="stylesheet" href="/css/mobile-priority.css?v=1">\n' : ''}</head>
 <body style="font-family: 'Exo 2', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
   <div class="nav-header" tabindex="-1" id="header">
@@ -426,7 +426,7 @@ ${head}${premium ? `  <link rel="stylesheet" href="/css/premium.css?v=${VERSION.
     </div>
   </div>
 
-  <div id="main-content" role="main" class="container info-page" style="margin-top: calc(var(--header-height) + 20px);">
+  <div id="main-content" role="main" class="container info-page${mobilePriority ? ` ${mobilePriority}` : ''}" style="margin-top: calc(var(--header-height) + 20px);">
 ${body}
 ${languageLinks}  </div>
 
@@ -543,7 +543,9 @@ function placeJson({ title, name, country, lat, lon, url, lang }) {
 
 // Pernik keeps the links of its page as they were (its 10-day page has a 28 % CTR: CLAUDE.md)
 const KEEP_OLD_LINKS = ['pernik'];
+const MOBILE_CITY_PILOT = new Set(['sofia', 'plovdiv', 'pernik']);
 function cityPage(city, lang) {
+  const pilot = lang === 'bg' && MOBILE_CITY_PILOT.has(city.slug);
   const T = TXT[lang];
   const name = cityName(city, lang);
   const where = cityWhere(city, lang);
@@ -567,7 +569,8 @@ function cityPage(city, lang) {
     multi: true,
     indexed: PLACES.bgIndexed(city.slug),
     // the ski resorts have the premium look (12 Dec 2026, owner); the other city pages not yet
-    premium: !!SKI_POINTS[city.slug],
+    premium: pilot || !!SKI_POINTS[city.slug],
+    mobilePriority: pilot ? 'mobile-city-pilot' : '',
     // the picture behind the title (css/hero.css): the resort's own photo or the mountain of the weather
     hero: SKI_POINTS[city.slug] ? heroOf(city.slug) : '',
     // page() adds " | Weather Pulse" (when the title is short enough)
@@ -576,13 +579,19 @@ function cityPage(city, lang) {
     jsonLd: breadcrumbs + placeJson({ title: T.cityName(where), name, country: 'BG', lat: city.lat, lon: city.lon, url: L(lang, `/vremeto/${city.slug}/`), lang }),
     body: `    <p class="breadcrumbs"><a href="${hub}">${T.hubName}</a> › ${name}</p>
     <h1>${T.cityName(where)}</h1>
-    <div data-share></div>
+${pilot ? '' : `    <div data-share></div>
     <p class="storm-intro">${T.intro(where)}</p>
 
-    <div class="city-forecast" id="cityForecast" data-name="${name}" data-lat="${city.lat}" data-lon="${city.lon}" data-query="${params}" data-warn="${provinceOf(city.slug)}">
+`}    <div class="city-forecast" id="cityForecast" data-name="${name}" data-lat="${city.lat}" data-lon="${city.lon}" data-query="${params}" data-warn="${provinceOf(city.slug)}">
       <div class="kp-forecast city-now" id="cityNow"><p class="storm-loading">${T.loading}</p></div>
       <div class="kp-forecast" id="cityDays" hidden></div>
-    </div>${lang === 'bg' && !KEEP_OLD_LINKS.includes(city.slug) ? `
+    </div>${pilot ? `
+    <section class="info-card city-now-details" id="cityNowDetails" hidden aria-labelledby="cityNowDetailsTitle">
+      <h2 id="cityNowDetailsTitle">Допълнителни условия в момента</h2>
+      <div id="cityNowDetailsBody"></div>
+    </section>
+    <p class="storm-intro">${T.intro(where)}</p>
+    <div data-share></div>` : ''}${lang === 'bg' && !KEEP_OLD_LINKS.includes(city.slug) ? `
     <p class="city-actions city-more">
       <a class="btn" href="/vremeto/${city.slug}/10-dni/">Времето ${where} за 10 дни →</a>
       <a class="btn" href="/vremeto/${city.slug}/14-dni/">Времето ${where} за 14 дни →</a>
@@ -851,7 +860,7 @@ ${tables}
 }
 
 // Used by build-climate.js (the city list); the pages are built only when run directly
-module.exports = { CITIES, FIXED, heroOf, daysOff, page, write, redirect, VERSION, placeJson, climateSection, sunSection, bestTimeSection, nearbySection, joinList, seaSection };
+module.exports = { CITIES, cityPage, FIXED, heroOf, daysOff, page, write, redirect, VERSION, placeJson, climateSection, sunSection, bestTimeSection, nearbySection, joinList, seaSection };
 if (require.main === module) (async function main() {
   const firstYear = Number(process.argv[2]) || new Date().getFullYear();
   const years = [firstYear, firstYear + 1];

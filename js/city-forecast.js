@@ -388,6 +388,7 @@
 
   // --- One city ---
   const box = document.getElementById('cityForecast');
+  const mobilePilot = document.getElementById('main-content')?.classList.contains('mobile-city-pilot');
   let forecast = null;
 
   function renderCity() {
@@ -398,14 +399,22 @@
     const now = forecast.current;
     const current = sunnyCondition(now.weather_code, sunNow(), 3600);
 
+    const nowDetails = [
+      el('p', 'storm-updated', `${text.wind}: ${Math.round(now.wind_speed_10m)} km/h${typeof now.wind_gusts_10m === 'number' ? `, ${wind().gusts} ${Math.round(now.wind_gusts_10m)} km/h` : ''} · ${text.humidity}: ${now.relative_humidity_2m}%`),
+      ...sunLines()
+    ];
+    const details = mobilePilot && document.getElementById('cityNowDetailsBody');
     nowBox.replaceChildren(
       el('h2', '', text.now),
       WeatherIcons.node('now-icon', current.key, pickText(current.text)),
       el('span', 'storm-now-value', `${Math.round(now.temperature_2m)}°`),
       el('p', 'storm-now-status', `${pickText(current.text)} · ${text.feels} ${Math.round(now.apparent_temperature)}°`),
-      el('p', 'storm-updated', `${text.wind}: ${Math.round(now.wind_speed_10m)} km/h${typeof now.wind_gusts_10m === 'number' ? `, ${wind().gusts} ${Math.round(now.wind_gusts_10m)} km/h` : ''} · ${text.humidity}: ${now.relative_humidity_2m}%`),
-      ...sunLines()
+      ...(details ? [] : nowDetails)
     );
+    if (details) {
+      details.replaceChildren(...nowDetails);
+      details.parentElement.hidden = false;
+    }
     showAlerts();
 
     const lows = forecast.daily.temperature_2m_min, highs = forecast.daily.temperature_2m_max;
@@ -480,7 +489,8 @@
     const dayLong = i => (i < 2 ? [text.today, text.tomorrow][i].toLowerCase()
       : new Date(forecast.daily.time[i] + 'T12:00:00').toLocaleDateString(text.locale, { weekday: 'long', day: 'numeric', month: 'long' }));
     const sureText = CONFIDENCE.summary(forecast.spread, shown, document.documentElement.lang, dayLong);
-    daysBox.replaceChildren(el('h3', '', heading), ...(sureText ? [el('p', 'city-summary', sureText)] : []), grid, ...(note ? [el('p', 'forecast-note', note)] : []));
+    const summary = sureText ? [el('p', 'city-summary', sureText)] : [];
+    daysBox.replaceChildren(el('h3', '', heading), ...(mobilePilot ? [] : summary), grid, ...(mobilePilot ? summary : []), ...(note ? [el('p', 'forecast-note', note)] : []));
     daysBox.hidden = false;
   }
 
@@ -634,7 +644,9 @@
         link.href = '/vremeto/kachestvo-na-vazduha/';
         line.append(link);
       }
-      nowBox.appendChild(line);
+      const details = mobilePilot && document.getElementById('cityNowDetailsBody');
+      (details || nowBox).appendChild(line);
+      if (details) details.parentElement.hidden = false;
     } catch (e) { /* the forecast is still shown */ }
   }
 
