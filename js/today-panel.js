@@ -88,7 +88,7 @@
     [[95, 96, 99], { en: 'Thunderstorm', bg: 'Гръмотевична буря', de: 'Gewitter', it: 'Temporale', es: 'Tormenta', fr: 'Orage', ro: 'Furtună', nl: 'Onweer', pl: 'Burza', cs: 'Bouřka', el: 'Καταιγίδα' }]
   ];
   if (box('weather')) {
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude.toFixed(4)}&longitude=${place.longitude.toFixed(4)}&current=temperature_2m,weather_code,is_day&daily=weather_code&forecast_days=1&timezone=auto`;   // (daily: ForecastCore wants a model in it)
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude.toFixed(4)}&longitude=${place.longitude.toFixed(4)}&current=temperature_2m,weather_code,is_day&daily=weather_code&forecast_days=2&timezone=auto`;   // (daily: ForecastCore wants a model in it)
     json(url, window.ForecastCore ? window.ForecastCore.load : null).then(data => {
       const now = data.current;
       if (!now || typeof now.temperature_2m !== 'number') return done('weather', '');

@@ -25,6 +25,7 @@ jobs:
       - run: node .github/scripts/check-site.js
       - run: node .github/scripts/test-moon.js
       - run: node .github/scripts/test-sun.js
+      - run: node --test .github/scripts/test-forecast-now.js
       - name: The places of the search are those of bg-cities.js
         run: |
           node .github/scripts/build-site-places.js

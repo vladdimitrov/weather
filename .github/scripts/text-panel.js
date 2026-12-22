@@ -80,8 +80,8 @@ function panel({ lang, topic }) {
 
 // the scripts the numbers need (moon.js for the Moon, forecast-core.js for the median of the three models; the Moon
 // pages have moon.js already: withMoon false)
-const scripts = (version = {}, withMoon = true) => `<script src="/js/forecast-core.js?v=6" defer></script>
-${withMoon ? `<script src="/js/moon.js?v=${version.moon || 7}" defer></script>\n` : ''}<script src="/js/today-panel.js?v=9" defer></script>\n`;
+const scripts = (version = {}, withMoon = true) => `<script src="/js/forecast-core.js?v=8" defer></script>
+${withMoon ? `<script src="/js/moon.js?v=${version.moon || 7}" defer></script>\n` : ''}<script src="/js/today-panel.js?v=10" defer></script>\n`;
 
 const MARKS = /<!-- today-panel:start -->[\s\S]*?<!-- today-panel:end -->/;
 module.exports = { panel, scripts, MARKS, TEXT };

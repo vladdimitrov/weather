@@ -488,15 +488,11 @@
   async function loadFavoriteTemperatures(favorites, links) {
     const shown = favorites.slice(0, links.length);
     if (!shown.length) return;
-    const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + shown.map(p => Number(p.latitude).toFixed(3)).join(',') +
-      '&longitude=' + shown.map(p => Number(p.longitude).toFixed(3)).join(',') + '&current=temperature_2m&timezone=auto';
+    if (!window.ForecastCore) return;
     try {
-      const response = await fetch(url);
-      if (!response.ok) return;
-      const data = await response.json();
-      const results = Array.isArray(data) ? data : [data];
+      const results = await ForecastCore.now(shown);
       links.forEach((link, i) => {
-        const current = results[i] && results[i].current;
+        const current = results[i];
         if (current && !link.querySelector('.fav-temp')) {
           const badge = document.createElement('span');
           badge.className = 'fav-temp';
@@ -512,17 +508,11 @@
   async function loadPlaceTemperatures() {
     const links = [...document.querySelectorAll('[data-temp-now] a[data-lat][data-lon]')];
     if (!links.length) return;
-    const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + links.map(a => a.dataset.lat).join(',') +
-      '&longitude=' + links.map(a => a.dataset.lon).join(',') + '&current=temperature_2m&timezone=auto';
-    const core = window.ForecastCore;
+    if (!window.ForecastCore) return;
     try {
-      const response = await fetch(core ? url + '&models=' + core.MODELS.join(',') : url);
-      if (!response.ok) return;
-      const data = await response.json();
-      const results = Array.isArray(data) ? data : [data];
+      const results = await ForecastCore.now(links.map(a => ({ latitude: a.dataset.lat, longitude: a.dataset.lon })));
       links.forEach((link, i) => {
-        const result = results[i] && (core ? core.collapse(results[i]) : results[i]);
-        const value = result && result.current && result.current.temperature_2m;
+        const value = results[i] && results[i].temperature_2m;
         if (typeof value !== 'number' || link.querySelector('.fav-temp')) return;
         link.appendChild(element('fav-temp', ` ${Math.round(value)}°`));
       });

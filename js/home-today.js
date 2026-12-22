@@ -45,8 +45,8 @@
     const chosen = window.CitySearch && CitySearch.startPlace ? CitySearch.startPlace() : null;
     const place = chosen && (chosen.countryCode || '').toUpperCase() === 'BG' && chosen.name && isFinite(chosen.latitude) && isFinite(chosen.longitude)
       ? chosen : { name: 'София', latitude: 42.6977, longitude: 23.3219 };
-    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude.toFixed(4)}&longitude=${place.longitude.toFixed(4)}&daily=temperature_2m_max,temperature_2m_min,uv_index_max&timezone=Europe%2FSofia&forecast_days=2`)
-      .then(r => (r.ok ? r.json() : Promise.reject()))
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude.toFixed(4)}&longitude=${place.longitude.toFixed(4)}&daily=temperature_2m_max,temperature_2m_min,uv_index_max&timezone=Europe%2FSofia&forecast_days=2`;
+    (window.ForecastCore ? ForecastCore.load(url) : fetch(url).then(r => (r.ok ? r.json() : Promise.reject())))
       .then(data => {
         const d = data.daily;
         set('tomorrow', `${place.name} ${deg(d.temperature_2m_min[1])} / ${deg(d.temperature_2m_max[1])}`);

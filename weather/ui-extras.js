@@ -155,11 +155,10 @@
   async function loadNow(lat, lon) {
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
       '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,relative_humidity_2m,pressure_msl' +
-      '&daily=sunrise,sunset&forecast_days=1&timezone=auto';
+      '&daily=sunrise,sunset&forecast_days=2&timezone=auto';
     try {
-      const response = await fetch(url);
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const data = await response.json();
+      // the same median of three models as the day cards and the home page
+      const data = window.ForecastCore ? await ForecastCore.load(url) : await (await fetch(url)).json();
       current = data.current || null;
       // today's sunrise and sunset of the place (local time of the place, timezone=auto)
       if (current && data.daily) {
