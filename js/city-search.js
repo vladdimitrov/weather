@@ -39,6 +39,54 @@
     return data.results || [];
   }
 
+  // ---- The Bulgarian places with a page on this site (/js/site-places.json, built by
+  // .github/scripts/build-site-places.js): the geocoder misses many mountain places ----
+  let sitePlacesData = null;
+  function loadSitePlaces() {
+    if (!sitePlacesData) {
+      sitePlacesData = fetch('/js/site-places.json')
+        .then(response => (response.ok ? response.json() : []))
+        .catch(() => { sitePlacesData = null; return []; });
+    }
+    return sitePlacesData;
+  }
+
+  const wordsOf = text => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+
+  // Every typed word starts a word of the name: "рилски ез" finds "Рилските езера".
+  // exact: the whole name was typed.
+  function matchSitePlaces(all, query, language) {
+    const typed = wordsOf(query);
+    if (!typed.length) return [];
+    return all.map(place => {
+      const names = [...Object.values(place.names), ...(place.also || [])].map(wordsOf);
+      const found = names.some(words => typed.every(word => words.some(other => other.startsWith(word))));
+      return found && {
+        name: place.names[language] || place.names.en,
+        latitude: place.latitude,
+        longitude: place.longitude,
+        exact: names.some(words => words.join(' ') === typed.join(' '))
+      };
+    }).filter(Boolean).sort((a, b) => b.exact - a.exact);
+  }
+
+  // Our places and the geocoder's: the same place (same name within 6 km) once. Ours first on the Bulgarian
+  // pages, for a Cyrillic query or when the whole name was typed; elsewhere after the others ("Bu" is Budapest before Burgas)
+  function mergeSitePlaces(own, found, ownFirst) {
+    const same = (a, b) => distanceKm(a.latitude, a.longitude, b.latitude, b.longitude) < 6 &&
+      transliterate(a.name) === transliterate(b.name);
+    const entry = place => {
+      const twin = found.find(other => same(place, other));
+      return twin || {
+        name: place.name, country: countryName('BG'), countryCode: 'BG', region: '',
+        latitude: place.latitude, longitude: place.longitude
+      };
+    };
+    const first = own.filter(place => ownFirst || place.exact).map(entry);
+    const last = own.filter(place => !(ownFirst || place.exact)).map(entry);
+    return [...new Set([...first, ...found, ...last])];
+  }
+
   // Names come back in the site language where available. The API only
   // matches names in the requested language plus some common ones: Cyrillic
   // works only with "bg", and a Latin query on a non-English page can miss
@@ -52,7 +100,8 @@
 
     const cyrillic = /[Ѐ-ӿ]/.test(name);
     const extraLanguage = cyrillic ? (language !== 'bg' ? 'bg' : null) : (language !== 'en' ? 'en' : null);
-    const [primary, extra] = await Promise.all([
+    const [sitePlaces, primary, extra] = await Promise.all([
+      loadSitePlaces(),
       fetchPlaces(name, language, count, signal),
       extraLanguage ? fetchPlaces(name, extraLanguage, count, signal) : []
     ]);
@@ -63,11 +112,12 @@
       .sort((a, b) => (b.population || 0) - (a.population || 0))
       .slice(0, count);
 
-    if (results.length === 0 && cyrillic) {
+    const own = matchSitePlaces(sitePlaces, name, language);
+    if (results.length === 0 && cyrillic && own.length === 0) {
       results = await fetchPlaces(transliterate(name), language, count, signal);
     }
 
-    const places = results.map(place => ({
+    const found = results.map(place => ({
       name: place.name,
       country: place.country || '',
       countryCode: (place.country_code || '').toUpperCase(),
@@ -75,6 +125,7 @@
       latitude: place.latitude,
       longitude: place.longitude
     }));
+    const places = mergeSitePlaces(own, found, language === 'bg' || cyrillic).slice(0, count);
     cache.set(key, places);
     return places;
   }
@@ -92,7 +143,8 @@
     const style = document.createElement('style');
     style.id = 'city-search-styles';
     style.textContent = `
-      #citySuggestions {
+      #citySuggestions,
+      #homeCitySuggestions {
         font-family: 'Exo 2', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         max-height: 250px;
         overflow-y: auto;
@@ -129,7 +181,7 @@
         font-style: italic;
       }
       @media (max-width: 768px) {
-        #citySuggestions { max-height: 200px; }
+        #citySuggestions, #homeCitySuggestions { max-height: 200px; }
         .city-suggestion { padding: 14px 15px; font-size: 16px; }
       }
     `;
