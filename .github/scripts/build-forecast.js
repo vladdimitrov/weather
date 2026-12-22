@@ -210,12 +210,14 @@ function snapshot(page, data, today, official = []) {
   };
   const days = shown.map(i => {
     const iso = daily.time[i];
+    const pilot = page.html.includes('class="container info-page mobile-city-pilot"');
+    const label = pilot && i < 2 ? [text.today, text.tomorrow][i] : date(iso, { weekday: 'short', day: 'numeric' });
     const rain = chance(i);
     const amount = daily.precipitation_sum ? daily.precipitation_sum[i] : null;
     const wind = daily.wind_speed_10m_max ? daily.wind_speed_10m_max[i] : null;
     const gust = daily.wind_gusts_10m_max ? daily.wind_gusts_10m_max[i] : null;
     return `          <a class="kp-day city-day" href="${lang === 'ro' ? '/en' : ''}/weather/?${page.query}&date=${iso}" title="${esc(text.hourly)}">
-            <span class="kp-day-name">${esc(date(iso, { weekday: 'short', day: 'numeric' }))}</span>
+            <span class="kp-day-name">${esc(label)}</span>
             <span class="city-day-icon" aria-hidden="true">${condition(daily.weather_code[i]).icon}</span>
             <span class="city-day-date">${iso.slice(5).split('-').reverse().join('.')}</span>
             <span class="city-day-temp">${range(i)}</span>

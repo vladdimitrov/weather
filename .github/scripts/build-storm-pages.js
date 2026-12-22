@@ -528,6 +528,31 @@ ${storms.map(item).join('\n')}
     </section>`;
 }
 
+// Lead with the next forecast event, never a historical storm or an assumed forecast for missing days.
+function monthForecastLead(data, days) {
+  const today = data.issued.slice(0, 10);
+  const ahead = days.filter(d => !d.observed && d.day >= today);
+  if (!ahead.length) return '';
+  const next = ahead.find(d => Math.round(d.kp) >= 5);
+  if (!next) return `
+    <section class="info-card month-forecast-lead">
+      <h2>Прогноза за магнитни бури</h2>
+      <p class="month-lead-date">Няма прогнозирана магнитна буря</p>
+      <p class="month-lead-source">По наличната прогноза на NOAA до ${date(ahead[ahead.length - 1].day, { day: 'numeric', month: 'long' })}.</p>
+    </section>`;
+  const [, name, g] = level(next.kp);
+  const longRange = 'ap' in next;
+  const forecast = longRange ? null : data.days.find(d => d.day === next.day);
+  const top = peak(forecast);
+  return `
+    <section class="info-card month-forecast-lead">
+      <h2>${longRange ? 'Следваща възможна магнитна буря' : 'Следваща очаквана магнитна буря'}</h2>
+      <p class="month-lead-date"><time datetime="${next.day}">${date(next.day, { day: 'numeric', month: 'long' })}</time></p>
+      <p class="month-lead-reading"><strong>Kp ${kpText(next.kp)}</strong><span style="color:${levelColor(next.kp)}">●</span> <span>${name}${g ? ` (${g})` : ''}</span></p>
+      <p class="month-lead-source">${longRange ? 'Ориентировъчна 27-дневна прогноза на NOAA.' : '3-дневна прогноза на NOAA.'}${top ? ` Пик: ${top[0]}–${top[1]} ч. (българско време).` : ''} <a href="#${stormAnchor(next.day)}">Подробности →</a></p>
+    </section>`;
+}
+
 // ---- A month ----
 function monthPage(data, month) {
   const url = monthUrl(month + '-01');
@@ -579,6 +604,7 @@ function monthPage(data, month) {
     multi: true,
     langs: MONTH_LANGS,
     url,
+    mobilePriority: month >= thisMonth ? 'mobile-storm-month' : '',
     // the storm days in the title and first in the description (Nov 2026: "магнитни бури ноември 2026" had 614
     // impressions at position 8 and a CTR of 2 %); they change only when the data does, not every day
     // "година": Dec 2026, "магнитни бури декември 2026 година" was searched too and Google wrote "Missing: година"
@@ -599,21 +625,24 @@ function monthPage(data, month) {
     <section class="info-card">
       <p><strong>Това е архив за ${name}.</strong> Какво е сега: <a href="${monthUrl(thisMonth + '-01')}">магнитни бури през ${monthTitle(thisMonth + '-01')}</a> · <a href="/magnitni-buri/dnes/">магнитни бури днес</a> · <a href="/magnitni-buri/">Kp индекс в момента</a>.</p>
     </section>` : ''}
-    <p class="storm-intro">${intro}</p>${nextMonthNote(data, month, 'bg')}
-    ${TodayPanel.panel({ lang: 'bg', topic: 'storm-month' })}${moonNote(data, month)}${month < thisMonth ? '' : stormDaysSection(data, days, name)}
+${month >= thisMonth ? monthForecastLead(data, days) : `
+    <p class="storm-intro">${intro}</p>
+    ${TodayPanel.panel({ lang: 'bg', topic: 'storm-month' })}`}${nextMonthNote(data, month, 'bg')}
 ${nothing ? '' : `
-    <section class="info-card">
+    <section class="info-card${month >= thisMonth ? ' month-kp-calendar' : ''}">
       <h2>Kp индекс по дни – ${name}</h2>
       <div class="table-scroll">
       <table class="kp-table">
-        <thead><tr><th>Дата</th><th>Ден</th><th>Kp</th><th>Ниво</th><th></th></tr></thead>
+        <thead><tr><th>Дата</th><th>Ден</th><th>Kp</th><th>Ниво</th><th>${month >= thisMonth ? 'Данни' : ''}</th></tr></thead>
         <tbody>
 ${days.map(d => `          <tr${Math.round(d.kp) >= 5 ? ' class="weekend"' : ''}><td>${date(d.day, { day: 'numeric', month: 'long' })}</td><td>${date(d.day, { weekday: 'long' })}</td><td style="white-space:nowrap">${kpCell(d.kp, kpText(d.kp))}</td><td><span style="color:${levelColor(d.kp)}">●</span> ${level(d.kp)[1]}</td><td>${d.observed ? 'измерено' : 'прогноза'}</td></tr>`).join('\n')}
         </tbody>
       </table>
       </div>
       <p class="storm-updated">Измерено: най-високият 3-часов Kp за деня (оценка на NOAA). Прогноза: 3-дневната и 27-дневната прогноза на NOAA SWPC от ${date(data.issued, { day: 'numeric', month: 'long', year: 'numeric' })} г. Прогнозата за повече от 3 дни напред се основава на въртенето на Слънцето (27 дни) и е ориентировъчна.</p>
-    </section>`}
+    </section>`}${month >= thisMonth ? `
+    <p class="storm-intro">${intro}</p>${stormDaysSection(data, days, name)}
+    ${TodayPanel.panel({ lang: 'bg', topic: 'storm-month' })}${moonNote(data, month)}` : ''}
     <p class="city-actions">${monthsOf(data).includes(prev.slice(0, 7)) ? `<a class="btn" href="${monthUrl(prev)}">← ${monthTitle(prev)}</a> ` : ''}${monthsOf(data).includes(next) ? `<a class="btn" href="${monthUrl(next + '-01')}">${monthTitle(next + '-01')} →</a>` : ''}</p>
 ${month < thisMonth ? '' : '    ' + Photos.figure('aurora') + '\n'}${KP_WIDGET}
 ${links(url, data)}`,
@@ -1014,7 +1043,7 @@ function moonNote(data, month) {
   return `\n    <!-- volatile --><p class="storm-updated">${superMoon ? 'Суперлуна' : 'Пълнолуние'} на ${date(day, { day: 'numeric', month: 'long' })} в ${parts.hour}:${parts.minute} ч. – <a href="/luna/pylnolunie/${superMoon ? '#superluna' : ''}">кога да я гледаме от България →</a> Луната не предизвиква магнитни бури: те идват от Слънцето.</p><!-- /volatile -->`;
 }
 
-module.exports = { build, monthUrl, monthTitle, monthTitleEn, monthTitleIn, daysIn };
+module.exports = { build, monthPage, monthUrl, monthTitle, monthTitleEn, monthTitleIn, daysIn };
 if (require.main === module) {
   const { months } = build();
   console.log(`Wrote /magnitni-buri/dnes/, /utre/, /vchera/, /tazi-sedmitsa/, /kp-indeks/, /zdrave/ and ${months.length} month page(s).`);

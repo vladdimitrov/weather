@@ -222,6 +222,10 @@
   // rises into the first screen above the cookie banner (owner, 10 Dec 2026: 7 of 10 visitors come to the
   // storm month page, read the Kp in 20 s and leave; the panel is meant to keep them)
   const panel = document.getElementById('todayPanel');
+  // the mobile city pilot (CLAUDE.md, 22 Dec 2026) puts the button under the forecast on purpose: leave it there
+  if (document.querySelector('.mobile-city-pilot [data-share]')) {
+    /* keep it where the page put it */
+  } else
   if (panel && boxes.length === 1 && window.matchMedia && matchMedia('(max-width: 600px)').matches) {
     panel.insertAdjacentElement('afterend', boxes[0]);
     boxes[0].classList.add('share-after-panel');
