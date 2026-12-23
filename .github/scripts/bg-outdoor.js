@@ -1,5 +1,5 @@
 'use strict';
-// Peaks and huts of Bulgaria for the place search only (no pages of their own; owner, 23 Dec 2026: "хижа Ехо, връх Пирин
+// Peaks, huts and points on the ski slopes of Bulgaria for the place search only (no pages of their own; owner, 23 Dec 2026: "хижа Ехо, връх Пирин
 // and other known peaks"). Written into js/site-places.json by build-site-places.js.
 // Coordinates and heights: OpenStreetMap (ODbL), 23 Dec 2026. The order inside a mountain is the order in the search:
 // a mountain name gives its peaks, the known ones first ("връх Пирин": the peak Pirin, 2593 m, then Vihren).
@@ -193,12 +193,33 @@ const HUTS = {
     ['Здравец', 'Zdravets', 42.0044, 24.6934, 1205], ['Академик', 'Akademik', 42.0302, 24.6198, 595]
   ]
 };
-const SHELTERS = { 'Пирин': [['Тевно езеро', 'Tevno Ezero', 41.6989, 23.4828, 2512], ['Спано поле', 'Spano Pole', 41.7114, 23.4015, null]] };
+const SHELTERS = { 'Пирин': [['Тевно езеро', 'Tevno Ezero', 41.6989, 23.4828, 2512], ['Кончето', 'Koncheto', 41.7875, 23.3825, 2760], ['Спано поле', 'Spano Pole', 41.7114, 23.4015, null]] };
+
+// Points on the ski slopes (23 Dec 2026, owner): the stations of the lifts and the meadows skiers call by name.
+// Snezhanka, Mechi Chal, Bezbog and Todorka are peaks or huts above. By resort, not by mountain
+const SKI = {
+  'Банско': [
+    ['Бъндеришка поляна', 'Banderishka Polyana', 41.7801, 23.4379, 1600], ['Шилигарника', 'Shiligarnika', 41.7796, 23.4487, 1725, ['Шилигарник']],
+    ['Чалин валог', 'Chalin Valog', 41.7995, 23.4657, 1460], ['Платото', 'Platoto', 41.7618, 23.4481, 2177, ['Плато Банско']],
+    ['Църна могила', 'Tsarna Mogila', 41.7884, 23.414, 2459]
+  ],
+  'Боровец': [
+    ['Ястребец, горна станция', 'Yastrebets, top station', 42.227, 23.5809, 2342, ['лифт Ястребец', 'кабинка Ястребец', 'писта Ястребец', 'Боровец Ястребец']],
+    ['Ситняково', 'Sitnyakovo', 42.2484, 23.6099, 1759], ['Маркуджик', 'Markudzhik', 42.2127, 23.577, 2471],
+    ['Мартинови бараки', 'Martinovi Baraki', 42.264, 23.6068, 1339]
+  ],
+  'Пампорово': [['Студенец', 'Studenets', 41.6433, 24.6917, 1671], ['Малина', 'Malina', 41.6558, 24.6789, 1466]],
+  'Витоша': [['Лалето', 'Laleto', 42.5669, 23.2884, 2231], ['Конярника', 'Konyarnika', 42.5792, 23.2484, 1948]],
+  'Мальовица': [['Меча поляна', 'Mecha Polyana', 42.2089, 23.3887, 1720]],
+  'Картала': [['Картала, горна станция', 'Kartala, top station', 42.0193, 23.3552, 2237, ['лифт Картала']]]
+};
+Object.assign(AREAS, { 'Банско': 'Bansko', 'Боровец': 'Borovets', 'Пампорово': 'Pamporovo', 'Мальовица': 'Malyovitsa', 'Картала': 'Kartala' });
 
 const KINDS = {
   peak: { list: PEAKS, bg: name => (/връх$/.test(name) ? name : `Връх ${name}`), en: name => (/(Vrah|Peak)$/.test(name) ? name : `${name} Peak`) },
   hut: { list: HUTS, bg: name => `Хижа ${name}`, en: name => `${name} Hut` },
-  shelter: { list: SHELTERS, bg: name => `Заслон ${name}`, en: name => `${name} Shelter` }
+  shelter: { list: SHELTERS, bg: name => `Заслон ${name}`, en: name => `${name} Shelter` },
+  ski: { list: SKI, bg: name => name, en: name => name }
 };
 module.exports = Object.entries(KINDS).flatMap(([kind, k]) => Object.entries(k.list).flatMap(([area, items]) => items.map(([name, en, latitude, longitude, height, also]) => ({
   names: { bg: k.bg(name), en: k.en(en) }, ...(also ? { also } : {}), latitude, longitude, kind, ...(height ? { height } : {}), area: { bg: area, en: AREAS[area] }

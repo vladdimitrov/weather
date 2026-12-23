@@ -297,5 +297,21 @@
 {"names":{"bg":"Хижа Здравец","en":"Zdravets Hut"},"latitude":42.0044,"longitude":24.6934,"kind":"hut","height":1205,"area":{"bg":"Родопи","en":"Rhodopes"}},
 {"names":{"bg":"Хижа Академик","en":"Akademik Hut"},"latitude":42.0302,"longitude":24.6198,"kind":"hut","height":595,"area":{"bg":"Родопи","en":"Rhodopes"}},
 {"names":{"bg":"Заслон Тевно езеро","en":"Tevno Ezero Shelter"},"latitude":41.6989,"longitude":23.4828,"kind":"shelter","height":2512,"area":{"bg":"Пирин","en":"Pirin"}},
-{"names":{"bg":"Заслон Спано поле","en":"Spano Pole Shelter"},"latitude":41.7114,"longitude":23.4015,"kind":"shelter","area":{"bg":"Пирин","en":"Pirin"}}
+{"names":{"bg":"Заслон Кончето","en":"Koncheto Shelter"},"latitude":41.7875,"longitude":23.3825,"kind":"shelter","height":2760,"area":{"bg":"Пирин","en":"Pirin"}},
+{"names":{"bg":"Заслон Спано поле","en":"Spano Pole Shelter"},"latitude":41.7114,"longitude":23.4015,"kind":"shelter","area":{"bg":"Пирин","en":"Pirin"}},
+{"names":{"bg":"Бъндеришка поляна","en":"Banderishka Polyana"},"latitude":41.7801,"longitude":23.4379,"kind":"ski","height":1600,"area":{"bg":"Банско","en":"Bansko"}},
+{"names":{"bg":"Шилигарника","en":"Shiligarnika"},"also":["Шилигарник"],"latitude":41.7796,"longitude":23.4487,"kind":"ski","height":1725,"area":{"bg":"Банско","en":"Bansko"}},
+{"names":{"bg":"Чалин валог","en":"Chalin Valog"},"latitude":41.7995,"longitude":23.4657,"kind":"ski","height":1460,"area":{"bg":"Банско","en":"Bansko"}},
+{"names":{"bg":"Платото","en":"Platoto"},"also":["Плато Банско"],"latitude":41.7618,"longitude":23.4481,"kind":"ski","height":2177,"area":{"bg":"Банско","en":"Bansko"}},
+{"names":{"bg":"Църна могила","en":"Tsarna Mogila"},"latitude":41.7884,"longitude":23.414,"kind":"ski","height":2459,"area":{"bg":"Банско","en":"Bansko"}},
+{"names":{"bg":"Ястребец, горна станция","en":"Yastrebets, top station"},"also":["лифт Ястребец","кабинка Ястребец","писта Ястребец","Боровец Ястребец"],"latitude":42.227,"longitude":23.5809,"kind":"ski","height":2342,"area":{"bg":"Боровец","en":"Borovets"}},
+{"names":{"bg":"Ситняково","en":"Sitnyakovo"},"latitude":42.2484,"longitude":23.6099,"kind":"ski","height":1759,"area":{"bg":"Боровец","en":"Borovets"}},
+{"names":{"bg":"Маркуджик","en":"Markudzhik"},"latitude":42.2127,"longitude":23.577,"kind":"ski","height":2471,"area":{"bg":"Боровец","en":"Borovets"}},
+{"names":{"bg":"Мартинови бараки","en":"Martinovi Baraki"},"latitude":42.264,"longitude":23.6068,"kind":"ski","height":1339,"area":{"bg":"Боровец","en":"Borovets"}},
+{"names":{"bg":"Студенец","en":"Studenets"},"latitude":41.6433,"longitude":24.6917,"kind":"ski","height":1671,"area":{"bg":"Пампорово","en":"Pamporovo"}},
+{"names":{"bg":"Малина","en":"Malina"},"latitude":41.6558,"longitude":24.6789,"kind":"ski","height":1466,"area":{"bg":"Пампорово","en":"Pamporovo"}},
+{"names":{"bg":"Лалето","en":"Laleto"},"latitude":42.5669,"longitude":23.2884,"kind":"ski","height":2231,"area":{"bg":"Витоша","en":"Vitosha"}},
+{"names":{"bg":"Конярника","en":"Konyarnika"},"latitude":42.5792,"longitude":23.2484,"kind":"ski","height":1948,"area":{"bg":"Витоша","en":"Vitosha"}},
+{"names":{"bg":"Меча поляна","en":"Mecha Polyana"},"latitude":42.2089,"longitude":23.3887,"kind":"ski","height":1720,"area":{"bg":"Мальовица","en":"Malyovitsa"}},
+{"names":{"bg":"Картала, горна станция","en":"Kartala, top station"},"also":["лифт Картала"],"latitude":42.0193,"longitude":23.3552,"kind":"ski","height":2237,"area":{"bg":"Картала","en":"Kartala"}}
 ]
