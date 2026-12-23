@@ -878,11 +878,9 @@ function stormNote(now) {
 
 // 23 Dec 2026 (owner, after "пълнолуние декември 2026" fell from 1.9 to 3.5 behind fresh articles): the H1 and the first
 // sentence of /luna/pylnolunie/ are the answer, and a short section gives what the articles have and we did not: the
-// popular name, the sign of the zodiac, the perigee. Facts only, no horoscope
+// popular name and the perigee. Facts only; no signs of the zodiac (owner, the same day)
 // (names of the full moons in the North American almanacs, by month)
 const MOON_NAMES = ['Вълчата луна', 'Снежната луна', 'Червеевата луна', 'Розовата луна', 'Цветната луна', 'Ягодовата луна', 'Еленовата луна', 'Есетровата луна', 'Царевичната луна', 'Ловната луна', 'Бобровата луна', 'Студената луна'];
-const SIGNS = ['Овен', 'Телец', 'Близнаци', 'Рак', 'Лъв', 'Дева', 'Везни', 'Скорпион', 'Стрелец', 'Козирог', 'Водолей', 'Риби'];
-const signOf = date => SIGNS[Math.floor(Moon.position(date).lambda / 30) % 12];
 // The second full moon of a month is a blue moon and has no name of its own
 function fullOfMonth(event) {
   const s = sofia(event.time);
@@ -903,7 +901,6 @@ function answerBg(event) {
 }
 function factsBlock(event) {
   const { s, name } = fullOfMonth(event);
-  const sign = signOf(event.time);
   // the perigee within a day and a half of the full moon. The short series is right within about 45 minutes, so
   // the text gives the part of the day, not the hour
   let near = null;
@@ -918,10 +915,9 @@ function factsBlock(event) {
   const part = p.hour < 5 ? 'през нощта' : p.hour < 12 ? 'сутринта' : p.hour < 18 ? 'следобед' : 'вечерта';
   return `
     <section class="info-card" id="ime">
-      <h2>${name ? `${name}: ` : ''}${name ? 'име, зодия и разстояние' : 'Зодия и разстояние'}</h2>
+      <h2>${name ? `${name}: име и разстояние` : 'Разстояние до Земята'}</h2>
       <ul>${name ? `
         <li><strong>Името.</strong> „${name}“ идва от северноамериканските алманаси, в които пълнолунието на всеки месец има име. Цветът на Луната не се променя.</li>` : ''}
-        <li><strong>Зодията.</strong> В момента на пълнолунието Луната е в знака ${sign}, а Слънцето – в срещуположния, ${SIGNS[(SIGNS.indexOf(sign) + 6) % 12]}.</li>
         <li><strong>Разстоянието.</strong> ${inside
     ? `Луната е най-близо до Земята (в перигей) ${midnight ? `около полунощ срещу ${dmBg(p.hour === 23 ? addDays(p, 1) : p)}` : `${part} на ${dmBg(p)}`}: на около ${(Math.round(near.km / 100) * 100).toLocaleString('bg-BG')} км.`
     : `При пълнолунието Луната е на около ${(Math.round(MoonView.distance(event.time) / 100) * 100).toLocaleString('bg-BG')} км от Земята.`}</li>
