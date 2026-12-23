@@ -101,7 +101,8 @@ function dayPhase(year, month, day, events) {
   const state = Moon.state(noon(year, month, day));
   if (exact) return { index: exact.type * 2, state, exact };
   let index = state.index;
-  if (index % 2 === 0) index = (index + (state.angle > index * 45 ? 1 : 7)) % 8;
+  // before or after that exact phase, also across 0°/360° (344° is before the new Moon: still waning)
+  if (index % 2 === 0) index = (index + ((state.angle - index * 45 + 360) % 360 < 180 ? 1 : 7)) % 8;
   return { index, state, exact: null };
 }
 
@@ -803,7 +804,7 @@ ${rows}
     </section>
     <section class="info-card">
       <h2>${F.watchH}</h2>
-      <p>${F.watch(c)}</p>
+      <p>${F.watchOn({ ...c, on: dayMonth(lang, s.year, s.month, s.day) })}</p>
     </section>
     <section class="info-card moon-faq">
       <h2>${F.faqH}</h2>
@@ -1052,6 +1053,11 @@ function fullMoonsPageIntl(lang, years, now, afterLast) {
   const localDay = date => { const s = sofia(date); return s.year * 10000 + (s.month + 1) * 100 + s.day; };
   const next = all.find(event => localDay(event.time) >= localDay(now)) || afterLast;
   const nf = facts(next);
+  // the evening to watch, as on the Bulgarian page: before noon the full moon belongs to the night after the evening before
+  const watchDay = nf.s.hour < 12 ? addDays(nf.s, -1) : nf.s;
+  const watchSun = sunTimes(watchDay.year, watchDay.month, watchDay.day, lat, lon);
+  const watchSky = Moon.riseSet(noon(watchDay.year, watchDay.month, watchDay.day), lat, lon);
+  const clock = time => (time ? hhmm(time) : '–');
   const isSuper = isSuperMoon(next);
   const nextDate = `${dayMonth(lang, nf.s.year, nf.s.month, nf.s.day)}${nf.s.year !== sofia(now).year ? `${X.yearSep}${nf.s.year}` : ''}`;
   const weekday = weekdayOf(lang, nf.s.year, nf.s.month, nf.s.day);
@@ -1075,7 +1081,7 @@ function fullMoonsPageIntl(lang, years, now, afterLast) {
       <div class="moon-hero-text">
       <h2>${X.nextH}</h2>
       <p>${X.nextLine(c)}</p>
-      <p>${F.watch({ rise: nf.rise, sunset: nf.sunset, set: nf.set })}</p>
+      <p>${F.watchOn({ on: dayMonth(lang, watchDay.year, watchDay.month, watchDay.day), rise: clock(watchSky.rise), sunset: clock(watchSun.sunset), set: clock(watchSky.set) })}</p>
       <p><a href="${L(lang, monthUrl(nf.s.year, nf.s.month))}">${X.monthLink(c)}</a></p>
       </div></div>
     </section>${isSuper ? `

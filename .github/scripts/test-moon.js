@@ -65,6 +65,18 @@ computed.filter(event => event.type === 0 || event.type === 2).slice(0, 24).forE
   if (type === 0 && !(near(moon.rise, sun.sunrise) || near(moon.set, sun.sunset))) problems.push(`${time.toISOString()}: new moon rise/set far from sunrise/sunset`);
 });
 
+// The calendar pages: the days before a new moon are never "waxing" (31 days of 2026-2027 were, until 23 Dec 2026)
+const fs = require('fs');
+[2026, 2027].forEach(year => fs.readdirSync(`luna/${year}`).forEach(name => {
+  const file = `luna/${year}/${name}/index.html`;
+  if (!fs.existsSync(file)) return;
+  const rows = [...fs.readFileSync(file, 'utf8').matchAll(/<tr[^>]*>(?:(?!<\/tr>)[\s\S])*?(Растящ сърп|Намаляващ сърп|Новолуние)(?:(?!<\/tr>)[\s\S])*?(\d+) ?%[\s\S]*?<\/tr>/g)].map(m => [m[1], Number(m[2])]);
+  rows.slice(1).forEach(([phase, percent], i) => {
+    if (phase === 'Новолуние' && rows[i][0] === 'Растящ сърп') problems.push(`${file}: waxing crescent on the day before the new moon`);
+    if (phase === 'Растящ сърп' && rows[i][0] === phase && percent < rows[i][1]) problems.push(`${file}: waxing crescent while the lit part gets smaller`);
+  });
+}));
+
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);

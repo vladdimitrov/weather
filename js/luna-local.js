@@ -65,7 +65,8 @@
     const state = Moon.state(noon(zone, year, month, day));
     if (exact) return { index: exact.type * 2, state, exact };
     let index = state.index;
-    if (index % 2 === 0) index = (index + (state.angle > index * 45 ? 1 : 7)) % 8;
+    // before or after that exact phase, also across 0°/360° (344° is before the new Moon: still waning)
+    if (index % 2 === 0) index = (index + ((state.angle - index * 45 + 360) % 360 < 180 ? 1 : 7)) % 8;
     return { index, state, exact: null };
   }
 
