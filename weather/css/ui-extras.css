@@ -69,6 +69,12 @@
 .now-block .now-desc { opacity: 0.95; }
 .now-block .now-meta { flex: 1 0 100%; text-align: center; font-size: 0.85rem; opacity: 0.85; }
 
+/* "from models, not measured" under the numbers of now; the note for peaks and huts */
+.now-block .now-model { order: 6; flex: 1 0 100%; text-align: center; font-size: 0.8rem; opacity: 0.8; margin-top: 4px; }
+.mountain-note { max-width: 720px; margin: 12px auto; padding: 12px 16px; border: 1px solid rgba(234, 199, 107, 0.7); border-radius: 14px; background: rgba(60, 44, 8, 0.55); color: #fff; font-size: 0.95rem; line-height: 1.5; }
+.mountain-note a { color: #f3d68a; text-decoration: underline; }
+.mountain-note[hidden] { display: none; }
+
 /* Loading skeleton for the day cards */
 .day-skel {
   display: flex;

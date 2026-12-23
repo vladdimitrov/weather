@@ -15,7 +15,7 @@
     if (widgetTheme === 'light' || widgetTheme === 'auto') document.documentElement.classList.add(widgetTheme);
   </script>
   <script src="/widget/theme.js?v=1" defer></script>
-  <script src="/js/forecast-core.js?v=8"></script>
+  <script src="/js/forecast-core.js?v=9"></script>
 </head>
 <body>
   <div class="card" id="card">
@@ -27,7 +27,7 @@
   <script>
     (function () {
       const texts = {
-        bg: { title: name => 'Времето ' + (/^(Алеко(,|$)|Рилските езера)/.test(name) ? 'на ' : /^[ВФвф]/.test(name) ? 'във ' : 'в ') + name, feels: 'усеща се', wind: 'вятър', today: 'Днес', tomorrow: 'Утре', error: 'Няма данни в момента', more: 'Прогноза: WeatherPulse →', locale: 'bg-BG' },
+        bg: { title: name => 'Времето ' + (/^(Алеко(,|$)|Рилските езера|връх |хижа |заслон )|връх$/i.test(name) ? 'на ' : /^[ВФвф]/.test(name) ? 'във ' : 'в ') + name, feels: 'усеща се', wind: 'вятър', today: 'Днес', tomorrow: 'Утре', error: 'Няма данни в момента', more: 'Прогноза: WeatherPulse →', locale: 'bg-BG' },
         en: { title: name => 'Weather in ' + name, feels: 'feels like', wind: 'wind', today: 'Today', tomorrow: 'Tomorrow', error: 'Data unavailable', more: 'Forecast: WeatherPulse →', locale: 'en-GB' }
       };
       // WMO weather codes, as on the site (js/city-forecast.js)

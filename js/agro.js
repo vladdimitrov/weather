@@ -34,7 +34,7 @@
     if (window.ForecastCore) return Promise.resolve();
     return new Promise(resolve => {
       const script = document.createElement('script');
-      script.src = '/js/forecast-core.js?v=8';
+      script.src = '/js/forecast-core.js?v=9';
       script.onload = resolve;
       script.onerror = resolve;
       document.head.appendChild(script);

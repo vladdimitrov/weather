@@ -346,7 +346,7 @@ ${links}
 ${body.html}
 ${teaser}
 ${featured}`,
-    scripts: `<script src="/js/forecast-core.js?v=8" defer></script>
+    scripts: `<script src="/js/forecast-core.js?v=9" defer></script>
 <script src="/js/holiday-weather.js?v=1" defer></script>\n`
   });
 }
