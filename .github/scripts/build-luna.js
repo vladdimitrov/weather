@@ -1014,7 +1014,7 @@ ${rows}
     description: esc(`${isSuperMoon(next) ? 'Суперлуна: следващото' : 'Следващото'} пълнолуние е ${weekdayOf(lang, nf.s.year, nf.s.month, nf.s.day)}, ${fullDate(lang, next.time, true)}, в ${hhmm(next.time)} ч. българско време${isSuperMoon(next) && !cloudLine(visibility, next, now) ? ', най-добре се гледа вечерта преди това' : ''}. ${cloudLine(visibility, next, now) ? `${cloudLine(visibility, next, now)} Изгрев на Луната по градове и всички ${all.length} пълнолуния през ${y1} и ${y2} г.` : `Ще се вижда ли, изгрев на Луната по градове и всички ${all.length} пълнолуния през ${y1} и ${y2} г.`}`),
     jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], ['Пълнолуние', FULL_URL]]) + Photos.webPageJson('moon', FULL_URL, `Пълнолуние – дати и часове през ${y1} и ${y2} г.`),
     body: `    <p class="breadcrumbs"><a href="/luna/">${T.cal}</a> › Пълнолуние</p>
-    <!-- volatile --><h1>Пълнолуние ${I18N.monthName(lang, nf.s.month)} ${nf.s.year} г. – ${dayMonth(lang, nf.s.year, nf.s.month, nf.s.day)}, ${hhmm(next.time)} ч.</h1>
+    <!-- volatile --><h1>Пълнолуние ${I18N.monthName(lang, nf.s.month)} ${nf.s.year} – ${dayMonth(lang, nf.s.year, nf.s.month, nf.s.day)}, ${hhmm(next.time)} ч.</h1>
     <p class="storm-intro">${answerBg(next)}</p><!-- /volatile -->
     ${PANEL('bg')}
     ${nextBlock}
