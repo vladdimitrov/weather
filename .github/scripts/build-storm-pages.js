@@ -639,7 +639,7 @@ ${days.map(d => `          <tr${Math.round(d.kp) >= 5 ? ' class="weekend"' : ''}
         </tbody>
       </table>
       </div>
-      <p class="storm-updated">Измерено: най-високият 3-часов Kp за деня (оценка на NOAA). Прогноза: 3-дневната и 27-дневната прогноза на NOAA SWPC от ${date(data.issued, { day: 'numeric', month: 'long', year: 'numeric' })} г. Прогнозата за повече от 3 дни напред се основава на въртенето на Слънцето (27 дни) и е ориентировъчна.</p>
+      <p class="storm-updated">Измерено: най-високият 3-часов Kp за деня (оценка на NOAA). Прогноза: 3-дневната и 27-дневната прогноза на NOAA SWPC от ${date(data.issued, { day: 'numeric', month: 'long', year: 'numeric' })} Прогнозата за повече от 3 дни напред се основава на въртенето на Слънцето (27 дни) и е ориентировъчна.</p>
     </section>`}${month >= thisMonth ? `
     <p class="storm-intro">${intro}</p>${stormDaysSection(data, days, name)}
     ${TodayPanel.panel({ lang: 'bg', topic: 'storm-month' })}${moonNote(data, month)}` : ''}
@@ -971,7 +971,7 @@ function weekPage(data) {
     </section>
     <section class="info-card">
       <h2>Kp индекс по дни</h2>${dayTable(week)}
-      <p class="storm-updated">Прогноза на NOAA SWPC от ${date(data.issued, { day: 'numeric', month: 'long', year: 'numeric' })} г. Подробности по часове: <a href="/magnitni-buri/dnes/">днес</a> и <a href="/magnitni-buri/utre/">утре</a>.</p>
+      <p class="storm-updated">Прогноза на NOAA SWPC от ${date(data.issued, { day: 'numeric', month: 'long', year: 'numeric' })} Подробности по часове: <a href="/magnitni-buri/dnes/">днес</a> и <a href="/magnitni-buri/utre/">утре</a>.</p>
     </section>
 ${KP_WIDGET}
 ${links(url, data)}`
