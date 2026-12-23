@@ -24,4 +24,4 @@ const places = CITIES.map(({ slug, name, lat, lon }) => {
   return { names, ...(ALIASES[slug] ? { also: ALIASES[slug] } : {}), latitude: lat, longitude: lon, ...(MOUNTAIN.has(slug) ? { mountain: true } : {}) };
 });
 fs.writeFileSync(path.resolve(__dirname, '..', '..', 'js', 'site-places.json'), '[\n' + [...places, ...OUTDOOR].map(p => JSON.stringify(p)).join(',\n') + '\n]\n');
-console.log(`Wrote js/site-places.json: ${places.length} places, ${OUTDOOR.length} peaks and huts.`);
+console.log(`Wrote js/site-places.json: ${places.length} places, ${OUTDOOR.length} peaks, huts and points on the slopes.`);
