@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23T19:07Z",
+ "checked": "2026-12-23T20:07Z",
  "regions": {
   "attiki": [
    {
@@ -277,34 +277,6 @@
     },
     "onset": "2026-12-23T22:00:00+00:00",
     "expires": "2026-12-24T21:59:00+00:00",
-    "types": [
-     "thunderstorm"
-    ]
-   }
-  ],
-  "west-peloponnisos": [
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για Βροχές",
-     "en": "Moderate Rain warning"
-    },
-    "onset": "2026-12-23T09:00:00+00:00",
-    "expires": "2026-12-23T20:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "thunderstorm",
-    "event": {
-     "el": "Προειδοποίηση για Καταιγίδες",
-     "en": "Moderate Thunderstorm warning"
-    },
-    "onset": "2026-12-23T09:00:00+00:00",
-    "expires": "2026-12-23T20:00:00+00:00",
     "types": [
      "thunderstorm"
     ]
