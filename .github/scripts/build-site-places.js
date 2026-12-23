@@ -6,12 +6,13 @@
 const fs = require('fs');
 const path = require('path');
 const CITIES = require('./bg-cities.js');
+const OUTDOOR = require('./bg-outdoor.js');   // peaks and huts: only for the search
 const I18N = require('./i18n.js');
 
 // Other names people type
 const ALIASES = {
   'rilski-ezera': ['Седемте рилски езера', '7 рилски езера', 'хижа Рилски езера', 'Rila Lakes', '7 Rila Lakes', 'Rilski ezera'],
-  aleko: ['хижа Алеко', 'Aleko Vitosha'], kartala: ['Бодрост', 'Bodrost'], malyovitsa: ['Malyovitza', 'Maliovitsa'],
+  uzana: ['хижа Узана'], aleko: ['хижа Алеко', 'Aleko Vitosha'], kartala: ['Бодрост', 'Bodrost'], malyovitsa: ['Malyovitza', 'Maliovitsa'],
   'slanchev-bryag': ['Slanchev bryag'], 'zlatni-pyasatsi': ['Zlatni pyasatsi']
 };
 const places = CITIES.map(({ slug, name, lat, lon }) => {
@@ -20,5 +21,5 @@ const places = CITIES.map(({ slug, name, lat, lon }) => {
   I18N.LANGS.forEach(lang => { if (lang !== 'bg' && I18N.latinName(lang, slug) !== en) names[lang] = I18N.latinName(lang, slug); });
   return { names, ...(ALIASES[slug] ? { also: ALIASES[slug] } : {}), latitude: lat, longitude: lon };
 });
-fs.writeFileSync(path.resolve(__dirname, '..', '..', 'js', 'site-places.json'), '[\n' + places.map(p => JSON.stringify(p)).join(',\n') + '\n]\n');
-console.log(`Wrote js/site-places.json: ${places.length} places.`);
+fs.writeFileSync(path.resolve(__dirname, '..', '..', 'js', 'site-places.json'), '[\n' + [...places, ...OUTDOOR].map(p => JSON.stringify(p)).join(',\n') + '\n]\n');
+console.log(`Wrote js/site-places.json: ${places.length} places, ${OUTDOOR.length} peaks and huts.`);

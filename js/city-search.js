@@ -58,7 +58,7 @@
   function matchSitePlaces(all, query, language) {
     const typed = wordsOf(query);
     if (!typed.length) return [];
-    return all.map(place => {
+    return all.filter(place => !place.kind).map(place => {
       const names = [...Object.values(place.names), ...(place.also || [])].map(wordsOf);
       const found = names.some(words => typed.every(word => words.some(other => other.startsWith(word))));
       return found && {
@@ -77,14 +77,64 @@
       transliterate(a.name) === transliterate(b.name);
     const entry = place => {
       const twin = found.find(other => same(place, other));
-      return twin || {
-        name: place.name, country: countryName('BG'), countryCode: 'BG', region: '',
+      return twin ? Object.assign(twin, { own: true }) : {
+        own: true, name: place.name, country: countryName('BG'), countryCode: 'BG', region: '',
         latitude: place.latitude, longitude: place.longitude
       };
     };
     const first = own.filter(place => ownFirst || place.exact).map(entry);
     const last = own.filter(place => !(ownFirst || place.exact)).map(entry);
     return [...new Set([...first, ...found, ...last])];
+  }
+
+  // ---- Peaks and huts (in the same file, .github/scripts/bg-outdoor.js): no pages, only the forecast ----
+  // The words for the kind are not part of the name: "вр. Ботев", "връх Ботев" and "Ботев" are one search
+  const KIND_WORDS = {
+    'връх': 'peak', 'вр': 'peak', peak: 'peak', vrah: 'peak', mount: 'peak', mt: 'peak',
+    'хижа': 'hut', 'х': 'hut', hut: 'hut', hizha: 'hut', 'заслон': 'shelter', shelter: 'shelter'
+  };
+  const bare = words => words.filter(word => !Object.hasOwn(KIND_WORDS, word));
+
+  // tier 0: the whole name; 1: the beginning of it; 2: only the mountain ("връх Пирин": the peaks of Pirin)
+  function matchOutdoor(all, query, language) {
+    const words = wordsOf(query), typed = bare(words);
+    const kind = words.map(word => (Object.hasOwn(KIND_WORDS, word) ? KIND_WORDS[word] : null)).find(Boolean);
+    if (typed.join('').length < 2) return [];
+    const starts = (list, word) => list.some(other => other.startsWith(word));
+    return all.filter(place => place.kind && (!kind || place.kind === kind)).map(place => {
+      const names = [...Object.values(place.names), ...(place.also || [])].map(name => bare(wordsOf(name)));
+      const area = Object.values(place.area).map(wordsOf);
+      const tier = names.some(list => list.join(' ') === typed.join(' ')) ? 0
+        : names.some(list => typed.every(word => starts(list, word))) ? 1
+        : area.some(list => typed.join('').length > 3 && typed.every(word => starts(list, word))) ? 2 : -1;
+      const pick = texts => texts[language] || texts.en;
+      return {
+        tier, kind, typed: typed.join(' '), bareName: names[0].join(' '),
+        place: {
+          name: pick(place.names), country: countryName('BG'), countryCode: 'BG',
+          region: pick(place.area) + (place.height ? `, ${place.height} ${language === 'bg' ? 'м' : 'm'}` : ''),
+          latitude: place.latitude, longitude: place.longitude
+        }
+      };
+    }).filter(item => item.tier >= 0).sort((a, b) => a.tier - b.tier);
+  }
+
+  // The places and the peaks and huts in one list. First what was named whole or with "връх" / "хижа"; a town of
+  // the same name (a page of ours or 3000 people) stays before them: "Плевен", but not the village Вихрен, and so do all places when only the beginning was typed
+  function mergeOutdoor(outdoor, places) {
+    const nameOf = place => transliterate(bare(wordsOf(place.name)).join(' '));
+    const near = (a, b) => distanceKm(a.latitude, a.longitude, b.latitude, b.longitude) < 6;
+    // the geocoder's own point of the same peak (it has no page and no height)
+    const rest = places.filter(place => place.own || !outdoor.some(item =>
+      item.tier < 2 && nameOf(place) === transliterate(item.bareName) && near(place, item.place)));
+    const namesake = item => rest.some(place => place.countryCode === 'BG' && (place.own || place.population >= 3000) &&
+      nameOf(place) === transliterate(item.typed));
+    const isFirst = item => item.tier < 2 && (item.kind || (item.tier === 0 && !namesake(item)));
+    return [
+      ...outdoor.filter(isFirst).map(item => item.place),
+      ...rest,
+      ...outdoor.filter(item => !isFirst(item)).map(item => item.place)
+    ];
   }
 
   // Names come back in the site language where available. The API only
@@ -113,7 +163,8 @@
       .slice(0, count);
 
     const own = matchSitePlaces(sitePlaces, name, language);
-    if (results.length === 0 && cyrillic && own.length === 0) {
+    const outdoor = matchOutdoor(sitePlaces, name, language);
+    if (results.length === 0 && cyrillic && own.length === 0 && outdoor.length === 0) {
       results = await fetchPlaces(transliterate(name), language, count, signal);
     }
 
@@ -123,9 +174,11 @@
       countryCode: (place.country_code || '').toUpperCase(),
       region: place.admin1 && place.admin1 !== place.name ? place.admin1 : '',
       latitude: place.latitude,
-      longitude: place.longitude
+      longitude: place.longitude,
+      population: place.population || 0
     }));
-    const places = mergeSitePlaces(own, found, language === 'bg' || cyrillic).slice(0, count);
+    const places = mergeOutdoor(outdoor, mergeSitePlaces(own, found, language === 'bg' || cyrillic))
+      .slice(0, count).map(({ own: ours, population, ...place }) => place);
     cache.set(key, places);
     return places;
   }

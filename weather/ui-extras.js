@@ -130,7 +130,7 @@
     const nodes = [];
     if (place) nodes.push(span('now-place', pick(T.now)
       // the same prepositions as .github/scripts/bg-in.js: "във Варна", "на Рилските езера"
-      .replace('{in}', /^(Алеко(,|$)|Рилските езера)/.test(place) ? 'на' : /^[ВФвф]/.test(place) ? 'във' : 'в').replace('{place}', place)));
+      .replace('{in}', /^(Алеко(,|$)|Рилските езера|връх |хижа |заслон )|връх$/i.test(place) ? 'на' : /^[ВФвф]/.test(place) ? 'във' : 'в').replace('{place}', place.replace(/^(Връх|Хижа|Заслон) /, word => word.toLowerCase()))));
     // The "now" values come from the forecast model, not from a measurement: a shower the models
     // missed is only on the radar (Windy, /maps/?layer=radar). The weather icon itself is the link
     // to it (owner's choice, 30 Nov 2026: one block less to read); no 📡 mark on it since 9 Dec 2026 (owner)
