@@ -58,6 +58,7 @@ jobs:
           forecast-daily.yml|Прогнозата в градските страници|14
           warnings.yml|Предупрежденията на НИМХ|14
           social.yml|Публикациите във Facebook/Instagram|26
+          storm-watch.yml|Проверката на магнитните бури (NOAA)|6
           LIST
 
           # the live site: answers, and the forecast written into /vremeto/sofia/ is of today or yesterday
