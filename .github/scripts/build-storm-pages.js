@@ -553,6 +553,30 @@ function monthForecastLead(data, days) {
     </section>`;
 }
 
+// When NOAA's numbers last changed (`updated` in storms-data.json, written by build-storms.js), in Sofia time: the
+// visible line and the dateModified of the Bulgarian month page (23 Dec 2026, owner: news sites above us carried
+// "9 hours ago", our result had no age). null until build-storms.js has written it: then only the date, never a made-up hour.
+function updatedAt(data) {
+  const time = new Date(data.updated || NaN);
+  if (isNaN(time)) return null;
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Sofia', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'longOffset' }).formatToParts(time).map(x => [x.type, x.value]));
+  const day = `${p.year}-${p.month}-${p.day}`;
+  return { iso: `${day}T${p.hour}:${p.minute}:00${p.timeZoneName.replace('GMT', '') || '+00:00'}`, text: `${date(day, { day: 'numeric', month: 'long' })}, ${p.hour}:${p.minute} ч.` };
+}
+
+// The next storm of the 3-day forecast in the description of the month page: its peak hours and the day after it.
+// `single`: it is the only storm day named before it, so its date is not repeated.
+function stormDetail(data, single) {
+  const today = data.issued.slice(0, 10);
+  const next = data.days.findIndex(d => d.day >= today && Math.round(d.kp) >= 5);
+  if (next < 0) return '';
+  const long = iso => date(iso, { day: 'numeric', month: 'long' });
+  const top = peak(data.days[next]);
+  const hour = text => Number(text.slice(0, 2));
+  const after = data.days.slice(next + 1).find(d => Math.round(d.kp) < 5);
+  return `${top ? `, пик ${single ? '' : `на ${long(data.days[next].day)} `}${hour(top[0])}–${hour(top[1])} ч.` : ''}${after ? `; ${long(after.day)} – ${Math.round(after.kp) === 4 ? 'повишена активност, ' : ''}без буря` : ''}`;
+}
+
 // ---- A month ----
 function monthPage(data, month) {
   const url = monthUrl(month + '-01');
@@ -594,12 +618,14 @@ function monthPage(data, month) {
   const nothing = !days.length;
   const thisMonth = data.issued.slice(0, 7);
   const prev = addDays(month + '-01', -1), next = addDays(month + '-28', 5).slice(0, 7);
+  const updated = month >= thisMonth ? updatedAt(data) : null;
+  const detail = month >= thisMonth && sure.some(d => !d.observed) ? stormDetail(data, sure.length === 1) : '';
   const parts = [past.length && 'за изминалите дни – измереният най-висок Kp индекс по данни на NOAA', future.length && 'за предстоящите – прогнозата на NOAA'].filter(Boolean);
   // The first sentence answers the search (Google showed it as the snippet, Dec 2026): sure storms and the
   // 27-day outlook kept apart, as in the title and description, and the date of the data
   const issuedText = date(data.issued, { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s*г\.$/, '');
   const intro = nothing ? `Магнитни бури през ${name} г.: прогнозата на NOAA за този месец още не стига дотук. Тя се обновява всяка седмица и дните с буря (Kp 5 и повече) се отбелязват тук автоматично; Kp индексът за днес и утре е на <a href="/magnitni-buri/dnes/">страницата за днес</a>.` : `Магнитни бури през ${name} г. по дни: ${sure.length ? `магнитна буря (Kp 5 и повече) на ${stormDays}, Kp до ${kpText(maxKp)}.` : 'засега няма измерена буря и няма буря в 3-дневната прогноза.'}${maybe.length ? ` Възможна буря по 27-дневната прогноза на NOAA: ${dayList(maybe)}.` : ''}${!sure.length && outlookText ? ` ${outlookText.charAt(0).toUpperCase()}${outlookText.slice(1)}.` : ''} За изминалите дни – измереният Kp индекс, за предстоящите – прогнозата на NOAA (обновено на ${issuedText} г.).${month < thisMonth ? '' : ' Kp по часове: <a href="/magnitni-buri/dnes/">магнитни бури днес</a> и <a href="/magnitni-buri/utre/">утре</a>.'} „Опасни дни“ наричат дните с магнитна буря (Kp 5 и повече); изследванията за здравето показват слаба връзка – <a href="/magnitni-buri/zdrave/">какво е известно</a>.`;
-  return page({
+  const html = page({
     lang: 'bg',
     multi: true,
     langs: MONTH_LANGS,
@@ -615,17 +641,18 @@ function monthPage(data, month) {
     // while news sites above us led with the next active day and the possible storm; so without a storm the
     // description starts with the active days (Kp 4) of the 3-day forecast and the possible storm of the outlook
     description: nothing ? `Магнитни бури през ${name}: Kp индекс за всеки ден и дните с буря по прогнозата на NOAA за 27 дни. Страницата се обновява всяка седмица.`
-      : sure.length ? `Опасни дни (магнитни бури) през ${name}: ${stormDays} (Kp до ${kpText(maxKp)}).${maybeText} Kp индекс за всеки ден по данни и прогноза на NOAA.`
+      : sure.length ? `Опасни дни (магнитни бури) през ${name}: ${stormDays} (Kp до ${kpText(maxKp)})${detail ? `${detail}${detail.endsWith('.') ? '' : '.'}${maybeText} Kp индекс по дни от NOAA.` : `.${maybeText} Kp индекс за всеки ден по данни и прогноза на NOAA.`}`
       : quietDescription(),
     // the date of the data, so search results can show how fresh the page is (between volatile marks below)
     jsonLd: breadcrumbs([['Weather Pulse', '/'], ['Магнитни бури', '/magnitni-buri/'], [`Магнитни бури ${name}`, url]]) +
-      `  <!-- volatile --><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: `Магнитни бури през ${name}`, url: `https://weatherpulse.eu${url}`, inLanguage: 'bg', dateModified: data.issued.slice(0, 10), ...(month < thisMonth ? {} : { primaryImageOfPage: Photos.imageObject('aurora') }) })}</script><!-- /volatile -->\n`,
+      `  <!-- volatile --><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: `Магнитни бури през ${name}`, url: `https://weatherpulse.eu${url}`, inLanguage: 'bg', dateModified: updated ? updated.iso : data.issued.slice(0, 10), ...(month < thisMonth ? {} : { primaryImageOfPage: Photos.imageObject('aurora') }) })}</script><!-- /volatile -->\n`,
     body: `    <p class="breadcrumbs"><a href="/magnitni-buri/">Магнитни бури</a> › ${name}</p>
     <h1>Магнитни бури през ${name}</h1>${month < thisMonth ? `
     <section class="info-card">
       <p><strong>Това е архив за ${name}.</strong> Какво е сега: <a href="${monthUrl(thisMonth + '-01')}">магнитни бури през ${monthTitle(thisMonth + '-01')}</a> · <a href="/magnitni-buri/dnes/">магнитни бури днес</a> · <a href="/magnitni-buri/">Kp индекс в момента</a>.</p>
     </section>` : ''}
-${month >= thisMonth ? monthForecastLead(data, days) : `
+${month >= thisMonth ? monthForecastLead(data, days) + (updated ? `
+    <!-- volatile --><p class="storm-updated" style="text-align:center;margin:0 12px 14px">Обновено: <time datetime="${updated.iso}">${updated.text}</time> по данни на NOAA</p><!-- /volatile -->` : '') : `
     <p class="storm-intro">${intro}</p>
     ${TodayPanel.panel({ lang: 'bg', topic: 'storm-month' })}`}${nextMonthNote(data, month, 'bg')}
 ${nothing ? '' : `
@@ -648,6 +675,8 @@ ${month < thisMonth ? '' : '    ' + Photos.figure('aurora') + '\n'}${KP_WIDGET}
 ${links(url, data)}`,
     scripts: TodayPanel.scripts(VERSION)
   });
+  // the peak and the day after move with NOAA's updates: not new content for the sitemap (the title carries the storm days)
+  return detail ? volatile(volatile(html, /<meta name="description" content="[^"]*">/), /<meta property="og:description" content="[^"]*">/) : html;
 }
 
 
