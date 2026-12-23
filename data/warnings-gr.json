@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23T21:07Z",
+ "checked": "2026-12-23T22:07Z",
  "regions": {
   "attiki": [
    {
@@ -52,19 +52,6 @@
      "el": "Προειδοποίηση για Άνεμος",
      "en": "Moderate Wind warning"
     },
-    "onset": "2026-12-23T12:00:00+00:00",
-    "expires": "2026-12-23T22:00:00+00:00",
-    "types": [
-     "wind"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "wind",
-    "event": {
-     "el": "Προειδοποίηση για Άνεμος",
-     "en": "Moderate Wind warning"
-    },
     "onset": "2026-12-23T22:00:00+00:00",
     "expires": "2026-12-24T21:59:00+00:00",
     "types": [
@@ -88,32 +75,6 @@
    }
   ],
   "east-peloponnisos": [
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για Βροχές",
-     "en": "Moderate Rain warning"
-    },
-    "onset": "2026-12-23T12:00:00+00:00",
-    "expires": "2026-12-23T22:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "thunderstorm",
-    "event": {
-     "el": "Προειδοποίηση για Καταιγίδες",
-     "en": "Moderate Thunderstorm warning"
-    },
-    "onset": "2026-12-23T12:00:00+00:00",
-    "expires": "2026-12-23T22:00:00+00:00",
-    "types": [
-     "thunderstorm"
-    ]
-   },
    {
     "level": "yellow",
     "type": "rain",
@@ -180,32 +141,6 @@
      "el": "Προειδοποίηση για Βροχές",
      "en": "Moderate Rain warning"
     },
-    "onset": "2026-12-23T12:00:00+00:00",
-    "expires": "2026-12-23T22:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "thunderstorm",
-    "event": {
-     "el": "Προειδοποίηση για Καταιγίδες",
-     "en": "Moderate Thunderstorm warning"
-    },
-    "onset": "2026-12-23T12:00:00+00:00",
-    "expires": "2026-12-23T22:00:00+00:00",
-    "types": [
-     "thunderstorm"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για Βροχές",
-     "en": "Moderate Rain warning"
-    },
     "onset": "2026-12-23T22:00:00+00:00",
     "expires": "2026-12-24T21:59:00+00:00",
     "types": [
@@ -242,19 +177,6 @@
    }
   ],
   "thraki": [
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για Βροχές",
-     "en": "Moderate Rain warning"
-    },
-    "onset": "2026-12-23T18:00:00+00:00",
-    "expires": "2026-12-23T22:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
    {
     "level": "yellow",
     "type": "rain",
