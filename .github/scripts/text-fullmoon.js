@@ -15,7 +15,6 @@ module.exports = {
       labels: { time: 'Точен час', distance: 'Разстояние до Луната', lit: 'Осветеност', rise: 'Изгрев на Луната', sunset: 'Залез на Слънцето', set: 'Залез на Луната (на следващата сутрин)' },
       km: 'км',
       watchH: 'Кога и къде да гледаме',
-      watch: c => `Пълнолунието изгрява около залеза на Слънцето: тази вечер в ${c.rise} ч. над източния хоризонт, докато Слънцето залязва в ${c.sunset} ч. Най-красива е Луната, когато е ниско над хоризонта, затова гледайте от открито място с чист изглед на изток. Луната залязва на другата сутрин в ${c.set} ч. Часовете са за София; в други градове се различават с минути.`,
       // the same sentence with the date of the evening, for /luna/pylnolunie/ (Bulgarian), which is read days before
       watchOn: c => `Пълнолунието изгрява около залеза на Слънцето: вечерта на ${c.on} в ${c.rise} ч. над източния хоризонт, докато Слънцето залязва в ${c.sunset} ч. Най-красива е Луната, когато е ниско над хоризонта, затова гледайте от открито място с чист изглед на изток. Луната залязва на другата сутрин в ${c.set} ч. Часовете са за София; в други градове се различават с минути.`,
       faqH: 'Често задавани въпроси',
@@ -37,7 +36,7 @@ module.exports = {
       labels: { time: 'Exact time', distance: 'Distance to the Moon', lit: 'Illumination', rise: 'Moonrise', sunset: 'Sunset', set: 'Moonset (next morning)' },
       km: 'km',
       watchH: 'When and where to watch',
-      watch: c => `The full moon rises around sunset: this evening at ${c.rise} over the eastern horizon, while the Sun sets at ${c.sunset}. The Moon looks best low over the horizon, so watch from an open place with a clear view east. It sets the next morning at ${c.set}. Times are for Sofia; other cities differ by a few minutes.`,
+      watchOn: c => `The full moon rises around sunset: on ${c.on} at ${c.rise} over the eastern horizon, while the Sun sets at ${c.sunset}. The Moon looks best low over the horizon, so watch from an open place with a clear view east. It sets the next morning at ${c.set}. Times are for Sofia; other cities differ by a few minutes.`,
       faqH: 'Frequently asked questions',
       faq: c => [
         [`When is the full moon on ${c.date}?`, `Exactly at ${c.time} Sofia time on ${c.weekday}, ${c.date} (${c.utc} UTC).`],
@@ -57,7 +56,7 @@ module.exports = {
       labels: { time: 'Genaue Zeit', distance: 'Entfernung zum Mond', lit: 'Beleuchtung', rise: 'Mondaufgang', sunset: 'Sonnenuntergang', set: 'Monduntergang (am nächsten Morgen)' },
       km: 'km',
       watchH: 'Wann und wo beobachten',
-      watch: c => `Der Vollmond geht etwa bei Sonnenuntergang auf: heute Abend um ${c.rise} Uhr über dem östlichen Horizont, während die Sonne um ${c.sunset} Uhr untergeht. Tief am Horizont wirkt der Mond am schönsten, am besten also von einem offenen Ort mit freier Sicht nach Osten. Er geht am nächsten Morgen um ${c.set} Uhr unter. Die Zeiten gelten für Berlin, andere Städte weichen um wenige Minuten ab.`,
+      watchOn: c => `Der Vollmond geht etwa bei Sonnenuntergang auf: am ${c.on} um ${c.rise} Uhr über dem östlichen Horizont, während die Sonne um ${c.sunset} Uhr untergeht. Tief am Horizont wirkt der Mond am schönsten, am besten also von einem offenen Ort mit freier Sicht nach Osten. Er geht am nächsten Morgen um ${c.set} Uhr unter. Die Zeiten gelten für Berlin, andere Städte weichen um wenige Minuten ab.`,
       faqH: 'Häufige Fragen',
       faq: c => [
         [`Wann ist der Vollmond am ${c.date}?`, `Genau um ${c.time} Uhr MEZ, ${c.weekday}, ${c.date} (${c.utc} UTC).`],
@@ -77,7 +76,7 @@ module.exports = {
       labels: { time: 'Orario esatto', distance: 'Distanza dalla Luna', lit: 'Illuminazione', rise: 'Sorgere della Luna', sunset: 'Tramonto del Sole', set: 'Tramonto della Luna (mattina dopo)' },
       km: 'km',
       watchH: 'Quando e dove guardarla',
-      watch: c => `La luna piena sorge intorno al tramonto: stasera alle ${c.rise} sull’orizzonte orientale, mentre il Sole tramonta alle ${c.sunset}. Dà il meglio vicino all’orizzonte: guardatela da un luogo aperto con vista libera a est. Tramonta la mattina dopo alle ${c.set}. Gli orari valgono per Roma; altre città differiscono di qualche minuto.`,
+      watchOn: c => `La luna piena sorge intorno al tramonto: il ${c.on} alle ${c.rise} sull’orizzonte orientale, mentre il Sole tramonta alle ${c.sunset}. Dà il meglio vicino all’orizzonte: guardatela da un luogo aperto con vista libera a est. Tramonta la mattina dopo alle ${c.set}. Gli orari valgono per Roma; altre città differiscono di qualche minuto.`,
       faqH: 'Domande frequenti',
       faq: c => [
         [`Quando è la luna piena del ${c.date}?`, `Esattamente alle ${c.time}, ora italiana, ${c.weekday} ${c.date} (${c.utc} UTC).`],
@@ -97,7 +96,7 @@ module.exports = {
       labels: { time: 'Hora exacta', distance: 'Distancia a la Luna', lit: 'Iluminación', rise: 'Salida de la Luna', sunset: 'Puesta del Sol', set: 'Puesta de la Luna (a la mañana siguiente)' },
       km: 'km',
       watchH: 'Cuándo y dónde verla',
-      watch: c => `La luna llena sale hacia la puesta del Sol: esta tarde a las ${c.rise} por el horizonte este, mientras el Sol se pone a las ${c.sunset}. Luce mejor cerca del horizonte: obsérvela desde un lugar abierto con vista despejada al este. Se pone a la mañana siguiente a las ${c.set}. Las horas son para Madrid; en otras ciudades varían unos minutos.`,
+      watchOn: c => `La luna llena sale hacia la puesta del Sol: el ${c.on} a las ${c.rise} por el horizonte este, mientras el Sol se pone a las ${c.sunset}. Luce mejor cerca del horizonte: obsérvela desde un lugar abierto con vista despejada al este. Se pone a la mañana siguiente a las ${c.set}. Las horas son para Madrid; en otras ciudades varían unos minutos.`,
       faqH: 'Preguntas frecuentes',
       faq: c => [
         [`¿Cuándo es la luna llena del ${c.date}?`, `Exactamente a las ${c.time}, hora peninsular española, el ${c.weekday} ${c.date} (${c.utc} UTC).`],
@@ -117,7 +116,7 @@ module.exports = {
       labels: { time: 'Heure exacte', distance: 'Distance à la Lune', lit: 'Illumination', rise: 'Lever de la Lune', sunset: 'Coucher du Soleil', set: 'Coucher de la Lune (le lendemain matin)' },
       km: 'km',
       watchH: 'Quand et où l’observer',
-      watch: c => `La pleine lune se lève vers le coucher du Soleil : ce soir à ${c.rise} à l’horizon est, tandis que le Soleil se couche à ${c.sunset}. Elle est plus belle près de l’horizon : observez-la depuis un lieu dégagé avec vue vers l’est. Elle se couche le lendemain matin à ${c.set}. Les heures valent pour Paris ; ailleurs, elles varient de quelques minutes.`,
+      watchOn: c => `La pleine lune se lève vers le coucher du Soleil : le ${c.on} à ${c.rise} à l’horizon est, tandis que le Soleil se couche à ${c.sunset}. Elle est plus belle près de l’horizon : observez-la depuis un lieu dégagé avec vue vers l’est. Elle se couche le lendemain matin à ${c.set}. Les heures valent pour Paris ; ailleurs, elles varient de quelques minutes.`,
       faqH: 'Questions fréquentes',
       faq: c => [
         [`Quand est la pleine lune du ${c.date} ?`, `Exactement à ${c.time}, heure de Paris, le ${c.weekday} ${c.date} (${c.utc} UTC).`],
@@ -137,7 +136,7 @@ module.exports = {
       labels: { time: 'Exacte tijd', distance: 'Afstand tot de maan', lit: 'Verlichting', rise: 'Maanopkomst', sunset: 'Zonsondergang', set: 'Maanondergang (de volgende ochtend)' },
       km: 'km',
       watchH: 'Wanneer en waar kijken',
-      watch: c => `De volle maan komt rond zonsondergang op: vanavond om ${c.rise} boven de oostelijke horizon, terwijl de zon om ${c.sunset} ondergaat. Ze oogt het mooist laag boven de horizon, dus kijk vanaf een open plek met vrij uitzicht op het oosten. De maan gaat de volgende ochtend om ${c.set} onder. De tijden gelden voor Amsterdam; andere steden verschillen enkele minuten.`,
+      watchOn: c => `De volle maan komt rond zonsondergang op: op ${c.on} om ${c.rise} boven de oostelijke horizon, terwijl de zon om ${c.sunset} ondergaat. Ze oogt het mooist laag boven de horizon, dus kijk vanaf een open plek met vrij uitzicht op het oosten. De maan gaat de volgende ochtend om ${c.set} onder. De tijden gelden voor Amsterdam; andere steden verschillen enkele minuten.`,
       faqH: 'Veelgestelde vragen',
       faq: c => [
         [`Wanneer is de volle maan op ${c.date}?`, `Precies om ${c.time}, Nederlandse tijd, op ${c.weekday} ${c.date} (${c.utc} UTC).`],
@@ -148,16 +147,16 @@ module.exports = {
     },
     // Polish and Romanian (17 Dec 2026): only the sentence of /<lang>/luna/pylnolunie/ (no pages of single full moons)
     pl: {
-      watch: c => `Pełnia wschodzi mniej więcej o zachodzie Słońca: dziś wieczorem o ${c.rise} nad wschodnim horyzontem, gdy Słońce zachodzi o ${c.sunset}. Najpiękniej wygląda nisko nad horyzontem, najlepiej z otwartego miejsca z widokiem na wschód. Zachodzi następnego ranka o ${c.set}. Godziny podano dla Warszawy; w innych miastach różnią się o kilka minut.`
+      watchOn: c => `Pełnia wschodzi mniej więcej o zachodzie Słońca: ${c.on} o ${c.rise} nad wschodnim horyzontem, gdy Słońce zachodzi o ${c.sunset}. Najpiękniej wygląda nisko nad horyzontem, najlepiej z otwartego miejsca z widokiem na wschód. Zachodzi następnego ranka o ${c.set}. Godziny podano dla Warszawy; w innych miastach różnią się o kilka minut.`
     },
     ro: {
-      watch: c => `Luna plină răsare cam odată cu apusul Soarelui: în seara aceasta la ${c.rise}, deasupra orizontului de est, în timp ce Soarele apune la ${c.sunset}. Arată cel mai frumos jos, deasupra orizontului, așa că alegeți un loc deschis, cu vedere spre est. Apune a doua zi dimineață la ${c.set}. Orele sunt pentru București; în alte orașe diferă cu câteva minute.`
+      watchOn: c => `Luna plină răsare cam odată cu apusul Soarelui: pe ${c.on} la ${c.rise}, deasupra orizontului de est, în timp ce Soarele apune la ${c.sunset}. Arată cel mai frumos jos, deasupra orizontului, așa că alegeți un loc deschis, cu vedere spre est. Apune a doua zi dimineață la ${c.set}. Orele sunt pentru București; în alte orașe diferă cu câteva minute.`
     },
     cs: {
-      watch: c => `Úplněk vychází zhruba při západu Slunce: dnes večer v ${c.rise} nad východním obzorem, zatímco Slunce zapadá v ${c.sunset}. Nejkrásnější je nízko nad obzorem, nejlépe z otevřeného místa s výhledem na východ. Zapadá druhý den ráno v ${c.set}. Časy platí pro Prahu; v jiných městech se liší o několik minut.`
+      watchOn: c => `Úplněk vychází zhruba při západu Slunce: ${c.on} v ${c.rise} nad východním obzorem, zatímco Slunce zapadá v ${c.sunset}. Nejkrásnější je nízko nad obzorem, nejlépe z otevřeného místa s výhledem na východ. Zapadá druhý den ráno v ${c.set}. Časy platí pro Prahu; v jiných městech se liší o několik minut.`
     },
     el: {
-      watch: c => `Η πανσέληνος ανατέλλει περίπου με τη δύση του Ήλιου: απόψε στις ${c.rise} πάνω από τον ανατολικό ορίζοντα, ενώ ο Ήλιος δύει στις ${c.sunset}. Φαίνεται πιο όμορφη χαμηλά στον ορίζοντα, γι’ αυτό διαλέξτε ένα ανοιχτό σημείο με θέα προς την ανατολή. Δύει το επόμενο πρωί στις ${c.set}. Οι ώρες αφορούν την Αθήνα· σε άλλες πόλεις διαφέρουν κατά λίγα λεπτά.`
+      watchOn: c => `Η πανσέληνος ανατέλλει περίπου με τη δύση του Ήλιου: στις ${c.on}, ώρα ${c.rise}, πάνω από τον ανατολικό ορίζοντα, ενώ ο Ήλιος δύει στις ${c.sunset}. Φαίνεται πιο όμορφη χαμηλά στον ορίζοντα, γι’ αυτό διαλέξτε ένα ανοιχτό σημείο με θέα προς την ανατολή. Δύει το επόμενο πρωί στις ${c.set}. Οι ώρες αφορούν την Αθήνα· σε άλλες πόλεις διαφέρουν κατά λίγα λεπτά.`
     }
   }
 };

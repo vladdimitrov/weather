@@ -15,7 +15,7 @@
 
   const icon = code => (code === 0 ? '☀️' : code <= 2 ? '⛅' : code === 3 ? '☁️' : code <= 48 ? '🌫️' : code <= 57 ? '🌦️' : code <= 67 || (code >= 80 && code <= 82) ? '🌧️' : code <= 77 || code === 85 || code === 86 ? '❄️' : '⛈️');
   const label = code => (code === 0 ? 'ясно' : code <= 2 ? 'променлива облачност' : code === 3 ? 'облачно' : code <= 48 ? 'мъгла' : code <= 57 ? 'ръмеж' : code <= 67 || (code >= 80 && code <= 82) ? 'дъжд' : code <= 77 || code === 85 || code === 86 ? 'сняг' : 'гръмотевична буря');
-  const degrees = value => `${value < 0 ? '−' : ''}${Math.abs(Math.round(value))}°`;
+  const degrees = value => { const r = Math.round(value); return `${r < 0 ? '−' : ''}${Math.abs(r)}°`; };
 
   const cache = new Map();
   function forecast(place) {

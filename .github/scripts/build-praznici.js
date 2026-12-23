@@ -347,7 +347,7 @@ ${body.html}
 ${teaser}
 ${featured}`,
     scripts: `<script src="/js/forecast-core.js?v=9" defer></script>
-<script src="/js/holiday-weather.js?v=1" defer></script>\n`
+<script src="/js/holiday-weather.js?v=2" defer></script>\n`
   });
 }
 
@@ -403,7 +403,7 @@ vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'js/forecast-core.js'), 'utf8
 const Core = browser.window.ForecastCore;
 const sofiaToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Sofia' }).format(new Date());
 const addDays = (iso, n) => { const d = parse(iso); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-const degrees = v => `${v < 0 ? '−' : ''}${Math.abs(Math.round(v))}°`;
+const degrees = v => { const r = Math.round(v); return `${r < 0 ? '−' : ''}${Math.abs(r)}°`; };
 const occasion = reasons => (/Рождество|Бъдни/.test(reasons) ? 'Коледа' : /Нова година/.test(reasons) ? 'Нова година' : /Великден/.test(reasons) ? 'Великден' : 'дългия уикенд');
 
 function nextLongWeekend(today) {
@@ -429,9 +429,20 @@ async function upcomingBlock(today) {
   let answers;
   try {
     const json = await OmCache.json(url, async () => {
-      const response = await fetch(url);
-      if (!response.ok) throw new Error(`Open-Meteo answered ${response.status}`);
-      return response.json();
+      // tried again like the city pages: on 23 Dec 2026 one failed request at 04:47 left this table to a later run,
+      // whose newer forecast differed from the city pages by up to 2°
+      const WAITS = [20000, 65000, 65000];
+      for (let attempt = 0; ; attempt++) {
+        let problem;
+        try {
+          const response = await fetch(url);
+          if (response.ok) return await response.json();
+          problem = new Error(`Open-Meteo answered ${response.status}`);
+          if (response.status !== 429 && response.status < 500) attempt = WAITS.length;
+        } catch (error) { problem = error; }
+        if (attempt >= WAITS.length) throw problem;
+        await new Promise(resolve => setTimeout(resolve, WAITS[attempt]));
+      }
     });
     answers = (Array.isArray(json) ? json : [json]).map(answer => Core.collapse(answer).daily);
     if (answers.length !== places.length) throw new Error(`${answers.length} answers for ${places.length} places`);
