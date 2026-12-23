@@ -895,13 +895,17 @@ function fullMoonsPage(years, now, afterLast, visibility) {
   const sofiaDay = date => { const s = sofia(date); return s.year * 10000 + (s.month + 1) * 100 + s.day; };
   const next = all.find(event => sofiaDay(event.time) >= sofiaDay(now)) || afterLast;
   const nf = facts(next);
+  // the evening to watch, as in the supermoon section: before noon the full moon belongs to the night after
+  // the evening before ("тази вечер в 17:15" on 23 Dec gave the moonrise of the 24th; it rose at 16:00 that day)
+  const ofDay = d => { const sun = sunTimes(d.year, d.month, d.day, 42.6977, 23.3219); const sky = Moon.riseSet(noon(d.year, d.month, d.day), 42.6977, 23.3219); return { s: d, rise: sky.rise ? hhmm(sky.rise) : '–', set: sky.set ? hhmm(sky.set) : '–', sunset: sun.sunset ? hhmm(sun.sunset) : '–' }; };
+  const ne = nf.s.hour < 12 ? ofDay(addDays(nf.s, -1)) : nf;
   const nextBlock = `<!-- volatile -->
     <section class="info-card moon-full-hero">
       <div class="moon-hero"><div class="moon-hero-disc">${MoonView.svg(180, 200, Moon.NAMES[lang][4])}</div>
       <div class="moon-hero-text">
       <h2>Следващото пълнолуние</h2>
       <p><strong>${weekdayOf(lang, nf.s.year, nf.s.month, nf.s.day)}, ${fullDate(lang, next.time, true)}, ${hhmm(next.time)} ч.</strong>${isSuperMoon(next) ? ' Суперлуна.' : ''}</p>
-      <p>${F.watch({ rise: nf.rise, sunset: nf.sunset, set: nf.set })}</p>
+      <p>${F.watchOn({ on: dayMonth(lang, ne.s.year, ne.s.month, ne.s.day), rise: ne.rise, sunset: ne.sunset, set: ne.set })}</p>
       <p><a href="${monthUrl(nf.s.year, nf.s.month)}">Лунен календар за ${I18N.monthName(lang, nf.s.month)} ${nf.s.year} →</a></p>
       </div></div>
     </section>
