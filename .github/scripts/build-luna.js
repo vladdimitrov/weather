@@ -876,6 +876,59 @@ function stormNote(now) {
     <p class="storm-updated">${isSure ? 'Магнитна буря' : 'Възможна магнитна буря'} на ${dayMonth('bg', y, m - 1, d)} ${isSure ? 'по 3-дневната прогноза на NOAA' : 'по 27-дневната прогноза на NOAA'} – <a href="${monthUrl(first.day)}">Kp индексът по дни →</a> Бурите идват от Слънцето, не от Луната.</p>`;
 }
 
+// 23 Dec 2026 (owner, after "пълнолуние декември 2026" fell from 1.9 to 3.5 behind fresh articles): the H1 and the first
+// sentence of /luna/pylnolunie/ are the answer, and a short section gives what the articles have and we did not: the
+// popular name, the sign of the zodiac, the perigee. Facts only, no horoscope
+// (names of the full moons in the North American almanacs, by month)
+const MOON_NAMES = ['Вълчата луна', 'Снежната луна', 'Червеевата луна', 'Розовата луна', 'Цветната луна', 'Ягодовата луна', 'Еленовата луна', 'Есетровата луна', 'Царевичната луна', 'Ловната луна', 'Бобровата луна', 'Студената луна'];
+const SIGNS = ['Овен', 'Телец', 'Близнаци', 'Рак', 'Лъв', 'Дева', 'Везни', 'Скорпион', 'Стрелец', 'Козирог', 'Водолей', 'Риби'];
+const signOf = date => SIGNS[Math.floor(Moon.position(date).lambda / 30) % 12];
+// The second full moon of a month is a blue moon and has no name of its own
+function fullOfMonth(event) {
+  const s = sofia(event.time);
+  const list = yearEvents(s.year).filter(e => e.type === 2 && sofia(e.time).month === s.month);
+  const i = list.findIndex(e => Math.abs(e.time - event.time) < 3600000);
+  return { s, word: list.length < 2 ? 'Пълнолунието' : i ? 'Второто пълнолуние' : 'Първото пълнолуние', name: i > 0 ? '' : MOON_NAMES[s.month] };
+}
+function answerBg(event) {
+  const { s, word, name } = fullOfMonth(event);
+  const rise = d => { const sky = Moon.riseSet(noon(d.year, d.month, d.day), 42.6977, 23.3219); return sky.rise ? hhmm(sky.rise) : '–'; };
+  const eve = addDays(s, -1);
+  const isSuper = isSuperMoon(event);
+  const what = [isSuper ? 'Това е суперлуна' : '', name ? `${isSuper ? 'наричана още' : 'Наричат го още'} ${name}` : ''].filter(Boolean).join(', ');
+  const watch = s.hour < 12
+    ? `Гледайте Луната вечерта на ${dmBg(eve)} (изгрев в София в ${rise(eve)} ч.) или вечерта на ${dmBg(s)} (в ${rise(s)} ч.).`
+    : `Гледайте Луната вечерта на ${dmBg(s)}: в София изгрява в ${rise(s)} ч.`;
+  return `<strong>${word} през ${I18N.monthName('bg', s.month)} ${s.year} г. е на ${dmBg(s)} (${weekdayOf('bg', s.year, s.month, s.day)}) в ${hhmm(event.time)} ч. българско време.</strong>${what ? ` ${what}.` : ''} ${watch}`;
+}
+function factsBlock(event) {
+  const { s, name } = fullOfMonth(event);
+  const sign = signOf(event.time);
+  // the perigee within a day and a half of the full moon. The short series is right within about 45 minutes, so
+  // the text gives the part of the day, not the hour
+  let near = null;
+  for (let t = event.time.getTime() - 36 * 3600000; t <= event.time.getTime() + 36 * 3600000; t += 600000) {
+    const km = MoonView.distance(new Date(t));
+    if (!near || km < near.km) near = { t, km };
+  }
+  const inside = Math.abs(near.t - event.time.getTime()) < 36 * 3600000 - 600000;
+  const p = sofia(new Date(near.t));
+  // within an hour of midnight even the date is not sure: "около полунощ срещу 22 януари"
+  const midnight = p.hour === 23 || p.hour === 0;
+  const part = p.hour < 5 ? 'през нощта' : p.hour < 12 ? 'сутринта' : p.hour < 18 ? 'следобед' : 'вечерта';
+  return `
+    <section class="info-card" id="ime">
+      <h2>${name ? `${name}: ` : ''}${name ? 'име, зодия и разстояние' : 'Зодия и разстояние'}</h2>
+      <ul>${name ? `
+        <li><strong>Името.</strong> „${name}“ идва от северноамериканските алманаси, в които пълнолунието на всеки месец има име. Цветът на Луната не се променя.</li>` : ''}
+        <li><strong>Зодията.</strong> В момента на пълнолунието Луната е в знака ${sign}, а Слънцето – в срещуположния, ${SIGNS[(SIGNS.indexOf(sign) + 6) % 12]}.</li>
+        <li><strong>Разстоянието.</strong> ${inside
+    ? `Луната е най-близо до Земята (в перигей) ${midnight ? `около полунощ срещу ${dmBg(p.hour === 23 ? addDays(p, 1) : p)}` : `${part} на ${dmBg(p)}`}: на около ${(Math.round(near.km / 100) * 100).toLocaleString('bg-BG')} км.`
+    : `При пълнолунието Луната е на около ${(Math.round(MoonView.distance(event.time) / 100) * 100).toLocaleString('bg-BG')} км от Земята.`}</li>
+      </ul>
+    </section>`;
+}
+
 function fullMoonsPage(years, now, afterLast, visibility) {
   const lang = 'bg';
   const T = LUNA[lang];
@@ -903,7 +956,7 @@ function fullMoonsPage(years, now, afterLast, visibility) {
     <section class="info-card moon-full-hero">
       <div class="moon-hero"><div class="moon-hero-disc">${MoonView.svg(180, 200, Moon.NAMES[lang][4])}</div>
       <div class="moon-hero-text">
-      <h2>Следващото пълнолуние</h2>
+      <h2>Кога да гледаме</h2>
       <p><strong>${weekdayOf(lang, nf.s.year, nf.s.month, nf.s.day)}, ${fullDate(lang, next.time, true)}, ${hhmm(next.time)} ч.</strong>${isSuperMoon(next) ? ' Суперлуна.' : ''}</p>
       <p>${F.watchOn({ on: dayMonth(lang, ne.s.year, ne.s.month, ne.s.day), rise: ne.rise, sunset: ne.sunset, set: ne.set })}</p>
       <p><a href="${monthUrl(nf.s.year, nf.s.month)}">Лунен календар за ${I18N.monthName(lang, nf.s.month)} ${nf.s.year} →</a></p>
@@ -912,6 +965,7 @@ function fullMoonsPage(years, now, afterLast, visibility) {
 ${superMoonBlock(next, all, afterLast)}${stormNote(now)}
 ${visibility}
 ${moonriseTable(next)}
+${factsBlock(next)}
 <!-- /volatile -->`;
   const yearSection = year => {
     const events = yearEvents(year).filter(event => event.type === 2);
@@ -960,11 +1014,12 @@ ${rows}
     description: esc(`${isSuperMoon(next) ? 'Суперлуна: следващото' : 'Следващото'} пълнолуние е ${weekdayOf(lang, nf.s.year, nf.s.month, nf.s.day)}, ${fullDate(lang, next.time, true)}, в ${hhmm(next.time)} ч. българско време${isSuperMoon(next) && !cloudLine(visibility, next, now) ? ', най-добре се гледа вечерта преди това' : ''}. ${cloudLine(visibility, next, now) ? `${cloudLine(visibility, next, now)} Изгрев на Луната по градове и всички ${all.length} пълнолуния през ${y1} и ${y2} г.` : `Ще се вижда ли, изгрев на Луната по градове и всички ${all.length} пълнолуния през ${y1} и ${y2} г.`}`),
     jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], ['Пълнолуние', FULL_URL]]) + Photos.webPageJson('moon', FULL_URL, `Пълнолуние – дати и часове през ${y1} и ${y2} г.`),
     body: `    <p class="breadcrumbs"><a href="/luna/">${T.cal}</a> › Пълнолуние</p>
-    <h1>Пълнолуние – дати и часове през ${y1} и ${y2} г.</h1>
-    <p class="storm-intro">Всички пълнолуния през ${y1} и ${y2} г. с точния момент на фазата по българско време, часа на изгрев на Луната в София и разстоянието до Земята. Отбелязани са суперлуните и синята луна.</p>
+    <!-- volatile --><h1>Пълнолуние ${I18N.monthName(lang, nf.s.month)} ${nf.s.year} – ${dayMonth(lang, nf.s.year, nf.s.month, nf.s.day)}, ${hhmm(next.time)} ч.</h1>
+    <p class="storm-intro">${answerBg(next)}</p><!-- /volatile -->
     ${PANEL('bg')}
     ${nextBlock}
     ${Photos.figure('moon')}
+    <p>Следват всички пълнолуния през ${y1} и ${y2} г. с точния момент по българско време, изгрева на Луната в София и разстоянието до Земята. Отбелязани са суперлуните и синята луна.</p>
 ${years.map(yearSection).join('\n')}
     <p class="storm-updated">${P.listNote} Изгревът на Луната е за София в деня на пълнолунието; в другите градове се различава с минути.</p>
 
