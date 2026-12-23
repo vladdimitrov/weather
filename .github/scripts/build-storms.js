@@ -22,10 +22,10 @@ const URL = 'https://services.swpc.noaa.gov/products/noaa-planetary-k-index-fore
 const OUTLOOK = 'https://services.swpc.noaa.gov/text/27-day-outlook.txt';
 const DATA_FILE = path.join(__dirname, 'storms-data.json');
 const StormPages = require('./build-storm-pages.js');
+const { kpDays } = require('./kp-days.js');
 const START = '<!-- kp-forecast:start -->';
 const END = '<!-- kp-forecast:end -->';
 const EMPTY = '<div class="kp-forecast" id="stormForecast" hidden></div>';
-const ZONE = 'Europe/Sofia';
 
 // Words that are not on the page yet
 const TEXT = {
@@ -58,33 +58,10 @@ const word = (group, key, lang) => {
 // Kp comes in thirds (4.67 = "5-"): the level of the rounded value, as NOAA and build-storm-pages.js
 const levelKey = kp => (kp = Math.round(kp), kp >= 9 ? 'extreme' : kp >= 8 ? 'severe' : kp >= 7 ? 'strong' : kp >= 6 ? 'moderate' : kp >= 5 ? 'minor' : kp >= 4 ? 'active' : 'calm');
 
-const dayOf = date => new Intl.DateTimeFormat('en-CA', { timeZone: ZONE, year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
-const hourOf = date => new Intl.DateTimeFormat('en-GB', { timeZone: ZONE, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(date);
-
 async function forecast() {
   const response = await fetch(URL);
   if (!response.ok) throw new Error(`NOAA answered ${response.status}`);
-  const list = await response.json();
-  const today = dayOf(new Date());
-  const days = new Map(); // Sofia calendar day -> highest Kp
-  const slots = new Map(); // Sofia calendar day -> [from, to, Kp] every 3 hours
-  const past = new Map(); // days before today: highest Kp observed (or estimated) by NOAA
-  list.forEach(entry => {
-    const kp = parseFloat(entry.kp);
-    const time = new Date(String(entry.time_tag) + 'Z');
-    if (isNaN(kp) || isNaN(time)) return;
-    const day = dayOf(time);
-    if (day < today) {
-      if (entry.observed !== 'predicted') past.set(day, Math.max(past.get(day) || 0, kp));
-      return;
-    }
-    days.set(day, Math.max(days.get(day) || 0, kp));
-    if (!slots.has(day)) slots.set(day, []);
-    slots.get(day).push([hourOf(time), hourOf(new Date(time.getTime() + 3 * 3600 * 1000)), Math.round(kp * 100) / 100]);
-  });
-  const result = [...days.entries()].sort().slice(0, 3).map(([day, kp]) => ({ day, kp, slots: slots.get(day) }));
-  if (result.length < 2 || result[0].day !== today) throw new Error('NOAA: the forecast does not start today');
-  return { days: result, past };
+  return kpDays(await response.json());
 }
 
 // NOAA's 27-day outlook: one line a day, "2026 Nov 12     145          12          4"
