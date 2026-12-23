@@ -61,3 +61,11 @@ test('load: the wind of the moment also asks for the hours, on every page', asyn
   assert.strictEqual(data.current.wind_speed_10m, 10);
   assert.strictEqual(data.current.wind_gusts_10m, 45);
 });
+
+test('load: the humidity of the moment is a whole percent', async () => {
+  const damp = JSON.parse(JSON.stringify(ANSWER));
+  damp.current.relative_humidity_2m = 95;
+  Object.assign(damp.hourly, { relative_humidity_2m_ecmwf_ifs: [95, 96], relative_humidity_2m_icon_seamless: [92, 93], relative_humidity_2m_gfs_seamless: [80, 81] });
+  const data = await core([], damp).load('https://x/v1/forecast?current=relative_humidity_2m&daily=sunrise');
+  assert.strictEqual(data.current.relative_humidity_2m, 93);
+});

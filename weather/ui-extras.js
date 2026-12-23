@@ -21,6 +21,19 @@
 
   const T = {
     now: { en: 'Now in {place}', bg: 'Сега {in} {place}', de: 'Jetzt in {place}', it: 'Adesso a {place}', es: 'Ahora en {place}' },
+    model: { en: 'From forecast models, not measured on site', bg: 'По прогнозни модели, не е измерено на място', de: 'Aus Vorhersagemodellen, nicht vor Ort gemessen', it: 'Da modelli di previsione, non misurato sul posto', es: 'Según modelos de predicción, no medido en el lugar', fr: 'D’après des modèles de prévision, non mesuré sur place', nl: 'Uit weermodellen, niet ter plaatse gemeten' },
+    // {w}: the official warnings, {r}: the mountain rescue service
+    mountain: {
+      en: 'This is a forecast from models. In the mountains the weather changes fast, and the wind and visibility can be much worse. Before you set out, check the {w} and the {r}.',
+      bg: 'Това е прогноза от модели. В планината времето се сменя бързо, а вятърът и видимостта може да са много по-лоши. Преди тръгване проверете {w} и информацията на {r}.',
+      de: 'Das ist eine Vorhersage aus Modellen. In den Bergen ändert sich das Wetter schnell, Wind und Sicht können viel schlechter sein. Vor dem Aufbruch prüfen: {w} und {r}.',
+      it: 'Questa è una previsione da modelli. In montagna il tempo cambia in fretta e vento e visibilità possono essere molto peggiori. Prima di partire controlla: {w} e {r}.',
+      es: 'Es una predicción de modelos. En la montaña el tiempo cambia rápido y el viento y la visibilidad pueden ser mucho peores. Antes de salir, consulta: {w} y {r}.',
+      fr: 'Il s’agit d’une prévision de modèles. En montagne, le temps change vite ; le vent et la visibilité peuvent être bien pires. Avant de partir, consultez : {w} et {r}.',
+      nl: 'Dit is een verwachting uit modellen. In de bergen verandert het weer snel; wind en zicht kunnen veel slechter zijn. Controleer voor vertrek: {w} en {r}.'
+    },
+    nimh: { en: 'warnings of NIMH', bg: 'предупрежденията на НИМХ', de: 'Warnungen des NIMH', it: 'avvisi del NIMH', es: 'avisos del NIMH', fr: 'alertes du NIMH', nl: 'waarschuwingen van NIMH' },
+    rescue: { en: 'Mountain Rescue Service', bg: 'Планинската спасителна служба', de: 'Bergrettungsdienst', it: 'Soccorso alpino bulgaro', es: 'Servicio de Rescate de Montaña', fr: 'Secours en montagne bulgare', nl: 'Bulgaarse bergreddingsdienst' },
     feels: { en: 'feels like', bg: 'усеща се като', de: 'gefühlt', it: 'percepita', es: 'sensación', fr: 'ressenti', nl: 'voelt als' },
     wind: { en: 'Wind', bg: 'Вятър', de: 'Wind', it: 'Vento', es: 'Viento', fr: 'Vent', nl: 'Wind' },
     humidity: { en: 'Humidity', bg: 'Влажност', de: 'Luftfeuchte', it: 'Umidità', es: 'Humedad', fr: 'Humidité', nl: 'Luchtvochtigheid' },
@@ -148,11 +161,48 @@
       meta
     );
     if (sun.children.length) nodes.push(sun);
+    nodes.push(span('now-model', pick(T.model)));
     block.replaceChildren(...nodes);
     block.hidden = false;
   }
 
+  // Peaks, huts and the Rila Lakes (kind or mountain in js/site-places.json): a clear note under "now", because
+  // people decide by this number whether to go up (owner, 23 Dec 2026)
+  let mountainPlaces = null;
+  async function renderMountain(lat, lon) {
+    let note = el('mountainNote');
+    if (note) note.hidden = true;
+    if (!mountainPlaces) {
+      mountainPlaces = fetch('/js/site-places.json').then(r => (r.ok ? r.json() : [])).catch(() => { mountainPlaces = null; return []; });
+    }
+    const places = await mountainPlaces;
+    if (shown.lat !== lat || shown.lon !== lon) return;   // another place was chosen meanwhile
+    const near = place => Math.abs(place.latitude - lat) < 0.002 && Math.abs(place.longitude - lon) < 0.002;
+    if (!places.some(place => (place.kind || place.mountain) && near(place))) return;
+    note = note || document.createElement('p');
+    note.id = 'mountainNote';
+    note.className = 'mountain-note';
+    note.setAttribute('role', 'note');
+    const link = (text, href) => {
+      const a = document.createElement('a');
+      a.href = href;
+      a.textContent = text;
+      if (/^https/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
+      return a;
+    };
+    const links = {
+      '{w}': link(pick(T.nimh), document.documentElement.lang === 'bg' ? '/vremeto/preduprezhdeniya/' : 'https://weather.bg/'),
+      '{r}': link(pick(T.rescue), 'https://www.pss-bg.bg/')
+    };
+    note.replaceChildren(...pick(T.mountain).split(/(\{[wr]\})/).map(part => links[part] || document.createTextNode(part)));
+    nowBlock().insertAdjacentElement('afterend', note);
+    note.hidden = false;
+  }
+
+  const shown = {};
   async function loadNow(lat, lon) {
+    Object.assign(shown, { lat: Number(lat), lon: Number(lon) });
+    renderMountain(shown.lat, shown.lon);
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
       '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,relative_humidity_2m,pressure_msl' +
       '&daily=sunrise,sunset&forecast_days=2&timezone=auto';

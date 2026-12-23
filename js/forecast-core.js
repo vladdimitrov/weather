@@ -142,7 +142,8 @@
       const before = at(i), after = at(i + 1);
       const value = base === 'weather_code' ? (part >= 0.5 && after !== null ? after : before)
         : before === null || after === null ? before : Math.round((before + (after - before) * part) * 100) / 100;
-      if (value !== null) out[base] = value;
+      // whole percents, as Open-Meteo gives them (the pages print the number as it is)
+      if (value !== null) out[base] = base === 'relative_humidity_2m' ? Math.round(value) : value;
     });
     return out;
   }
