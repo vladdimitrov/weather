@@ -33,3 +33,4 @@ jobs:
       - run: node .github/scripts/test-mobile-priority.js
       - run: node --test .github/scripts/test-kp-current.js
       - run: node --test .github/scripts/test-kp-days.js
+      - run: node --test .github/scripts/test-storm-month.js

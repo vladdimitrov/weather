@@ -221,6 +221,9 @@ function hubHead(html, days) {
   const oldest = new Date(Date.now() - 400 * 86400000).toISOString().slice(0, 10);
   Object.keys(history).forEach(day => { if (day < oldest) delete history[day]; });
   const data = { issued: today, days, outlook: longRange && longRange.filter(d => d.day >= today), history };
+  // when these numbers last changed ("Обновено" on the month page): a run that finds the same numbers keeps the time
+  const same = ['days', 'outlook', 'history'].every(key => JSON.stringify(data[key]) === JSON.stringify(saved[key]));
+  data.updated = same && saved.updated ? saved.updated : new Date().toISOString();
   fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 1) + '\n');
   const { months } = StormPages.build();
   console.log(`Wrote /magnitni-buri/dnes/, /utre/ and ${months.length} month page(s).`);
