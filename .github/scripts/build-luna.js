@@ -1192,6 +1192,13 @@ MOON_LANGS.forEach(lang => {
     else if (!FEW.includes(lang)) write(dir(lang, `/luna/${year}/pylnolunie/`), listPage(lang, year, 'full', years));
     write(dir(lang, `/luna/${year}/novolunie/`), listPage(lang, year, 'new', years));
   });
+  // the months of last year, where they exist: they are over, so they get the archive line to the current month and
+  // noindex (23 Dec 2026: only this year and the next were rebuilt, so December never became an archive)
+  const lastYear = firstYear - 1;
+  for (let month = 0; month < 12; month++) {
+    const target = dir(lang, monthUrl(lastYear, month));
+    if (fs.existsSync(path.join(ROOT, target, 'index.html'))) write(target, monthPage(lang, lastYear, month, [lastYear, ...years]));
+  }
   allFull.forEach(event => {
     const i = chain.indexOf(event);
     if (lang === 'bg') redirect(fullMoonUrl(event).slice(1, -1), FULL_URL);

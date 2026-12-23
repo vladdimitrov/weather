@@ -30,7 +30,10 @@ const HOLIDAYS = JSON.parse(fs.readFileSync(path.join(__dirname, 'holidays-BG.js
 const esc = I18N.esc;
 const YEARS = Object.keys(HOLIDAYS).map(Number).sort();
 const NOW = new Date();
-const CURRENT = Math.max(YEARS[0], Math.min(NOW.getFullYear(), YEARS[YEARS.length - 1] - 1));
+// /praznici/ is always the year we are in, also when holidays-BG.json has no next year yet (23 Dec 2026: it asked for
+// one, so with 2026 and 2027 in the file /praznici/ would have stayed on 2026 after New Year; only the link to the
+// next year waits for its data)
+const CURRENT = Math.max(YEARS[0], Math.min(NOW.getFullYear(), YEARS[YEARS.length - 1]));
 
 // Days off added by decisions of the Council of Ministers (bridge days, worked off on a Saturday):
 //   undefined: not mentioned; null: the decision is still awaited; { off: [...], work: [...] }: published (not supported yet)
@@ -507,7 +510,9 @@ years.forEach(year => {
   fs.writeFileSync(path.join(ROOT, 'praznici', `prazdnici-${year}.ics`), ics(datas[year]));
 });
 // the old addresses
-YEARS.forEach(year => moved(`praznici/pochivni-dni-${year}`, year === CURRENT ? '/praznici/' : `/praznici/${year}/`));
+YEARS.forEach(year => moved(`praznici/pochivni-dni-${year}`, year <= CURRENT ? '/praznici/' : `/praznici/${year}/`));
+// the page of a year that has become the current one (or is over) moved to /praznici/
+YEARS.filter(year => year <= CURRENT && fs.existsSync(path.join(ROOT, 'praznici', String(year)))).forEach(year => moved(`praznici/${year}`, '/praznici/'));
 // /holliday_calendar/: a visitor who chose another language goes to the translation of the tool, as before
 moved('holliday_calendar', '/praznici/', `  <script>
     try {
@@ -516,5 +521,5 @@ moved('holliday_calendar', '/praznici/', `  <script>
     } catch (e) { /* storage blocked */ }
   </script>
 `);
-console.log(`Wrote /praznici/ (${CURRENT}), ${years.slice(1).map(y => `/praznici/${y}/`).join(', ')}, the calendar files and the pages of the old addresses${UPCOMING ? ', with the forecast of the next long weekend' : ''}.`);
+console.log(`Wrote /praznici/ (${CURRENT}), ${years.slice(1).map(y => `/praznici/${y}/, `).join('')}the calendar files and the pages of the old addresses${UPCOMING ? ', with the forecast of the next long weekend' : ''}.`);
 })();
