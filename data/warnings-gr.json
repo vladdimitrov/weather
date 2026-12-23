@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23T17:37Z",
+ "checked": "2026-12-23T18:07Z",
  "regions": {
   "attiki": [
    {
@@ -153,34 +153,6 @@
     "expires": "2026-12-24T21:59:00+00:00",
     "types": [
      "rain",
-     "thunderstorm"
-    ]
-   }
-  ],
-  "ionian-islands": [
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για Βροχές",
-     "en": "Moderate Rain warning"
-    },
-    "onset": "2026-12-23T06:00:00+00:00",
-    "expires": "2026-12-23T18:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "thunderstorm",
-    "event": {
-     "el": "Προειδοποίηση για Καταιγίδες",
-     "en": "Moderate Thunderstorm warning"
-    },
-    "onset": "2026-12-23T06:00:00+00:00",
-    "expires": "2026-12-23T18:00:00+00:00",
-    "types": [
      "thunderstorm"
     ]
    }
