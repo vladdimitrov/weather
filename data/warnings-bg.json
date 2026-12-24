@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24T21:07Z",
+ "checked": "2026-12-24T22:07Z",
  "provinces": {
   "dobrich": [
    {
@@ -39,19 +39,6 @@
      "bg": "Значителни валежи!",
      "en": "Heavy precipitation!"
     },
-    "onset": "2026-12-24T07:00:01+02:00",
-    "expires": "2026-12-25T00:00:00+02:00",
-    "types": [
-     "rain"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи!",
-     "en": "Heavy precipitation!"
-    },
     "onset": "2026-12-25T00:00:01+02:00",
     "expires": "2026-12-26T00:00:00+02:00",
     "types": [
@@ -60,19 +47,6 @@
    }
   ],
   "kardzhali": [
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи!",
-     "en": "Heavy precipitation!"
-    },
-    "onset": "2026-12-24T07:00:01+02:00",
-    "expires": "2026-12-25T00:00:00+02:00",
-    "types": [
-     "rain"
-    ]
-   },
    {
     "level": "yellow",
     "type": "rain",
@@ -155,32 +129,6 @@
      "bg": "Значителни валежи!",
      "en": "Heavy precipitation!"
     },
-    "onset": "2026-12-24T07:00:01+02:00",
-    "expires": "2026-12-25T00:00:00+02:00",
-    "types": [
-     "rain"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "snow-ice",
-    "event": {
-     "bg": "Значителни валежи!",
-     "en": "Heavy precipitation!"
-    },
-    "onset": "2026-12-24T08:00:01+02:00",
-    "expires": "2026-12-25T00:00:00+02:00",
-    "types": [
-     "snow-ice"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи!",
-     "en": "Heavy precipitation!"
-    },
     "onset": "2026-12-25T00:00:01+02:00",
     "expires": "2026-12-26T00:00:00+02:00",
     "types": [
@@ -228,21 +176,6 @@
     },
     "onset": "2026-12-25T00:00:01+02:00",
     "expires": "2026-12-26T00:00:00+02:00",
-    "types": [
-     "rain"
-    ]
-   }
-  ],
-  "yambol": [
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи!",
-     "en": "Heavy precipitation!"
-    },
-    "onset": "2026-12-24T07:00:01+02:00",
-    "expires": "2026-12-25T00:00:00+02:00",
     "types": [
      "rain"
     ]
