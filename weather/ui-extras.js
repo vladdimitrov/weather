@@ -404,7 +404,23 @@
     share.className = 'qd-share';
     share.addEventListener('click', async () => {
       const url = location.href;
-      if (navigator.share) {
+      // on a computer: the menu with the social networks (js/share-menu.js); phones have their own share sheet
+      if (!navigator.share || matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        try {
+          if (!window.ShareMenu) await new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = '/js/share-menu.js?v=1';
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.appendChild(script);
+          });
+          const place = document.querySelector('#nowBlock .now-place');
+          const temp = document.querySelector('#nowBlock .now-temp');
+          const now = place && temp ? `${place.textContent}: ${temp.textContent}` : '';
+          ShareMenu.open(share, { title: document.title, text: now ? `${document.title}\n${now}` : '', url });
+          return;
+        } catch (e) { /* the menu did not load: copy the address as before */ }
+      } else if (navigator.share) {
         try { await navigator.share({ title: document.title, url }); } catch (e) { /* cancelled */ }
         return;
       }
