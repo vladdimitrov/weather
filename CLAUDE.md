@@ -102,6 +102,8 @@ weatherpulse.eu: a static weather site on GitHub Pages, part of the VYZYA brand 
 - **Dropped for now:** software for guest houses (separate business), YouTube channel.
 - **Not worth it:** FAQPage/HowTo schema for CTR (Google limits FAQ rich results to government/health sites and removed HowTo).
 
+- **Farmers' numbers in the HTML (prepared 24 Dec 2026):** `build-agro.js` (after `build-forecast.js` in the daily workflow) writes frost, spraying windows, soil and rain into the 31 Bulgarian city pages with the same view as the browser (`js/agro.js`, `view`); `build-pages.js` keeps them. One request for all cities.
+
 ## Suggested next (not decided yet, ask first)
 
 - Context for the city descriptions (25 Nov 2026): for "времето" / "времето утре" Google shows a different city page by the searcher's location, 98 % on phones, under Google's own weather box, so 0.1–0.2 % CTR at position 8–9 is normal; the clicks come from precise queries ("10 дни", "14 дни"). Not "кога спира дъждът" (would need hourly data and is not true every day).

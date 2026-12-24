@@ -490,6 +490,10 @@ function keepForecast(file, html) {
   if (!fs.existsSync(file)) return html;
   const old = fs.readFileSync(file, 'utf8');
   html = keepSnowTable(old, html);
+  // the farmers' numbers of the morning (build-agro.js)
+  const agro = /<div id="agroData">[\s\S]*?<\/div>(?=\s*<p class="storm-updated">Ориентировъчна)/;
+  const numbers = old.match(agro);
+  if (numbers && numbers[0].includes('<!-- volatile -->')) html = html.replace(agro, () => numbers[0]);
   const before = old.match(FORECAST_BLOCK);
   const after = html.match(FORECAST_BLOCK);
   const language = text => (text.match(/<html lang="(\w+)"/) || [])[1];

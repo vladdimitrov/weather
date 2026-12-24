@@ -7,14 +7,12 @@
 //              5–25 °C; consecutive hours joined, windows of at least 2 hours
 //   soil       temperature at 6 cm and moisture 3–9 cm now (and 7 days ago); a model that lacks them is left out
 //   rain       the last 7 days (model) and the next 7 days
+// The same numbers are written into the HTML every morning by .github/scripts/build-agro.js, which uses AgroView below, so
+// Google and a visitor without the request see them too; the browser then replaces them with the current ones.
 // No data: the part is left out; nothing at all: one line that the data cannot be loaded. Never a guessed number.
 (function () {
-  const box = document.getElementById('agroData');
-  const section = document.getElementById('agro');
-  if (!box || !section) return;
-  const lat = section.dataset.lat, lon = section.dataset.lon;
   const HOURLY = 'temperature_2m,precipitation,wind_speed_10m,cloud_cover,is_day,soil_temperature_6cm,soil_moisture_3_to_9cm';
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=${HOURLY}&past_days=7&forecast_days=8&timezone=Europe%2FSofia`;
+  const urlOf = (lat, lon) => `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=${HOURLY}&past_days=7&forecast_days=8&timezone=Europe%2FSofia`;
 
   const num = v => typeof v === 'number' && !isNaN(v);
   const deg = v => `${Math.round(v) < 0 ? '−' : ''}${Math.abs(Math.round(v))}°`;
@@ -29,25 +27,11 @@
   const dayName = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('bg-BG', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' });
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  // ForecastCore is loaded by js/city-forecast.js; on its own: load it
-  function core() {
-    if (window.ForecastCore) return Promise.resolve();
-    return new Promise(resolve => {
-      const script = document.createElement('script');
-      script.src = '/js/forecast-core.js?v=9';
-      script.onload = resolve;
-      script.onerror = resolve;
-      document.head.appendChild(script);
-    });
-  }
-  const load = () => core().then(() => (window.ForecastCore ? window.ForecastCore.load(url)
-    : fetch(url).then(r => (r.ok ? r.json() : Promise.reject(new Error(r.status))))));
-
-  function render(data) {
+  // the inner HTML of the section; nowKey "2026-12-24T09" is the hour in Sofia
+  function view(data, nowKey) {
     const h = data.hourly || {};
     const time = h.time || [];
     if (!time.length) throw new Error('no hourly data');
-    const nowKey = new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Sofia' }).slice(0, 13).replace(' ', 'T');
     let now = time.findIndex(t => t.slice(0, 13) === nowKey);
     if (now < 0) now = time.findIndex(t => t.slice(0, 10) === nowKey.slice(0, 10));
     if (now < 0) throw new Error('no current hour');
@@ -120,11 +104,35 @@
     if (past !== null || next !== null) {
       parts.push(`<h3>Валежи</h3><p>${past !== null ? `През последните 7 дни: <b>${mm(past)}</b> (по модела)` : ''}${past !== null && next !== null ? '; ' : ''}${next !== null ? `през следващите 7 дни: <b>${mm(next)}</b>` : ''}.</p>`);
     }
-    box.innerHTML = parts.join('\n');
+    return parts.join('\n');
   }
+  const hourKey = date => date.toLocaleString('sv-SE', { timeZone: 'Europe/Sofia' }).slice(0, 13).replace(' ', 'T');
+  if (typeof module === 'object' && module.exports) { module.exports = { urlOf, view, hourKey }; return; }
 
-  load().then(render).catch(error => {
+  const box = document.getElementById('agroData');
+  const section = document.getElementById('agro');
+  if (!box || !section) return;
+  const url = urlOf(section.dataset.lat, section.dataset.lon);
+
+  // ForecastCore is loaded by js/city-forecast.js; on its own: load it
+  function core() {
+    if (window.ForecastCore) return Promise.resolve();
+    return new Promise(resolve => {
+      const script = document.createElement('script');
+      script.src = '/js/forecast-core.js?v=9';
+      script.onload = resolve;
+      script.onerror = resolve;
+      document.head.appendChild(script);
+    });
+  }
+  const load = () => core().then(() => (window.ForecastCore ? window.ForecastCore.load(url)
+    : fetch(url).then(r => (r.ok ? r.json() : Promise.reject(new Error(r.status))))));
+
+
+  load().then(data => { box.innerHTML = view(data, hourKey(new Date())); }).catch(error => {
     console.warn('Agro forecast:', error && error.message);
+    // the numbers of the morning stay, with their date
+    if (box.querySelector('table')) return;
     box.innerHTML = `<p>${esc('Данните не могат да се заредят в момента. Опитайте отново по-късно.')}</p>`;
   });
 })();
