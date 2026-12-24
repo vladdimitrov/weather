@@ -1,6 +1,36 @@
 {
- "checked": "2026-12-24T09:07Z",
+ "checked": "2026-12-24T10:07Z",
  "provinces": {
+  "dobrich": [
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "bg": "Значителни валежи!",
+     "en": "Heavy precipitation!"
+    },
+    "onset": "2026-12-25T00:00:01+02:00",
+    "expires": "2026-12-26T00:00:00+02:00",
+    "types": [
+     "rain"
+    ]
+   }
+  ],
+  "gabrovo": [
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "bg": "Значителни валежи!",
+     "en": "Heavy precipitation!"
+    },
+    "onset": "2026-12-25T00:00:01+02:00",
+    "expires": "2026-12-26T00:00:00+02:00",
+    "types": [
+     "rain"
+    ]
+   }
+  ],
   "haskovo": [
    {
     "level": "yellow",
@@ -11,6 +41,19 @@
     },
     "onset": "2026-12-24T07:00:01+02:00",
     "expires": "2026-12-25T00:00:00+02:00",
+    "types": [
+     "rain"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "bg": "Значителни валежи!",
+     "en": "Heavy precipitation!"
+    },
+    "onset": "2026-12-25T00:00:01+02:00",
+    "expires": "2026-12-26T00:00:00+02:00",
     "types": [
      "rain"
     ]
@@ -26,6 +69,79 @@
     },
     "onset": "2026-12-24T07:00:01+02:00",
     "expires": "2026-12-25T00:00:00+02:00",
+    "types": [
+     "rain"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "bg": "Значителни валежи!",
+     "en": "Heavy precipitation!"
+    },
+    "onset": "2026-12-25T00:00:01+02:00",
+    "expires": "2026-12-26T00:00:00+02:00",
+    "types": [
+     "rain"
+    ]
+   }
+  ],
+  "razgrad": [
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "bg": "Значителни валежи!",
+     "en": "Heavy precipitation!"
+    },
+    "onset": "2026-12-25T00:00:01+02:00",
+    "expires": "2026-12-26T00:00:00+02:00",
+    "types": [
+     "rain"
+    ]
+   }
+  ],
+  "ruse": [
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "bg": "Значителни валежи!",
+     "en": "Heavy precipitation!"
+    },
+    "onset": "2026-12-25T00:00:01+02:00",
+    "expires": "2026-12-26T00:00:00+02:00",
+    "types": [
+     "rain"
+    ]
+   }
+  ],
+  "shumen": [
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "bg": "Значителни валежи!",
+     "en": "Heavy precipitation!"
+    },
+    "onset": "2026-12-25T00:00:01+02:00",
+    "expires": "2026-12-26T00:00:00+02:00",
+    "types": [
+     "rain"
+    ]
+   }
+  ],
+  "silistra": [
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "bg": "Значителни валежи!",
+     "en": "Heavy precipitation!"
+    },
+    "onset": "2026-12-25T00:00:01+02:00",
+    "expires": "2026-12-26T00:00:00+02:00",
     "types": [
      "rain"
     ]
@@ -56,6 +172,64 @@
     "expires": "2026-12-25T00:00:00+02:00",
     "types": [
      "snow-ice"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "bg": "Значителни валежи!",
+     "en": "Heavy precipitation!"
+    },
+    "onset": "2026-12-25T00:00:01+02:00",
+    "expires": "2026-12-26T00:00:00+02:00",
+    "types": [
+     "rain"
+    ]
+   }
+  ],
+  "targovishte": [
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "bg": "Значителни валежи!",
+     "en": "Heavy precipitation!"
+    },
+    "onset": "2026-12-25T00:00:01+02:00",
+    "expires": "2026-12-26T00:00:00+02:00",
+    "types": [
+     "rain"
+    ]
+   }
+  ],
+  "varna": [
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "bg": "Значителни валежи!",
+     "en": "Heavy precipitation!"
+    },
+    "onset": "2026-12-25T00:00:01+02:00",
+    "expires": "2026-12-26T00:00:00+02:00",
+    "types": [
+     "rain"
+    ]
+   }
+  ],
+  "veliko-tarnovo": [
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "bg": "Значителни валежи!",
+     "en": "Heavy precipitation!"
+    },
+    "onset": "2026-12-25T00:00:01+02:00",
+    "expires": "2026-12-26T00:00:00+02:00",
+    "types": [
+     "rain"
     ]
    }
   ],
