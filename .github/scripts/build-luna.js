@@ -649,7 +649,7 @@ ${dayRows}
       ${prev ? `<a class="btn" href="${L(lang, monthUrl(...prev))}">← ${monthName(lang, prev[1])} ${prev[0]}</a>` : ''}
       ${next ? `<a class="btn" href="${L(lang, monthUrl(...next))}">${monthName(lang, next[1])} ${next[0]} →</a>` : ''}
       <a class="btn" href="${L(lang, `/luna/${year}/`)}">${T.wholeYear(year)}</a>${A ? `
-      <a class="btn" href="${L(lang, FULL_URL)}">${A.next}</a>
+      <a class="btn" href="${L(lang, FULL_URL)}">${A.next(year)}</a>
       <a class="btn" href="${L(lang, `/luna/${year}/novolunie/`)}">${A.newMoons(year)}</a>` : ''}
     </p>
 
@@ -1207,13 +1207,13 @@ ${rows}
     scripts: SCRIPTS + PANEL_SCRIPTS,
     image: ogImage(lang),
     // the searches are "<full moon> <month> <year>", as in Bulgarian
-    // (not in the languages of text-moon-answers.js: there the month page has it and this one is the next full moon)
+    // (not in the languages of text-moon-answers.js: there the month page has it and this one is all full moons of the year)
     title: esc(A ? A.pageTitle(af) : isSuper ? X.titleSuper(c) : X.title(c)),
     description: esc(X.description(c)),
     jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], [X.crumb, FULL_URL]]) + Photos.webPageJson('moon', url, X.h1(c), lang),
     body: `    <p class="breadcrumbs"><a href="${L(lang, '/luna/')}">${T.cal}</a> › ${X.crumb}</p>
     <h1>${A ? `<!-- volatile -->${A.pageH1(af)}<!-- /volatile -->` : X.h1(c)}</h1>
-    <p class="storm-intro"><!-- volatile -->${X.answer(c)}${A ? ` ${A.left(af)}${af.name ? A.called(af) : ''}` : ''}<!-- /volatile --> ${X.intro(c)}</p>
+    <p class="storm-intro"><!-- volatile -->${A ? `<strong>${A.ask}</strong> ` : ''}${X.answer(c)}${A ? ` ${A.left(af)}${af.name ? A.called(af) : ''}` : ''}<!-- /volatile --> ${X.intro(c)}</p>
     ${PANEL(lang)}
     ${nextBlock}
     ${Photos.figure('moon', lang)}
