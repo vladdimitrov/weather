@@ -247,7 +247,12 @@
         color: var(--gold, #FFD700);
         cursor: pointer;
       }
-      .fav-star svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+      .fav-star svg { box-sizing: border-box; width: 36px; height: 36px; padding: 6px; border: 1px solid currentColor; border-radius: 50%; background: rgba(234, 199, 107, 0.14); fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; }
+      .fav-hint { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 12px; font-size: 0.88rem; color: var(--gold, #FFD700); border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+      .fav-hint svg { flex: none; width: 16px; height: 16px; fill: currentColor; }
+      .now-fav { order: 1; flex: 1 0 100%; width: 100%; margin-top: 6px; text-align: center; }
+      .fav-star.fav-labelled { width: auto; min-height: 44px; gap: 8px; padding: 0 18px 0 14px; border: 1px solid currentColor; border-radius: 999px; background: rgba(234, 199, 107, 0.12); font: inherit; font-size: 0.98rem; font-weight: 500; }
+      .fav-star.fav-labelled svg { width: 22px; height: 22px; padding: 0; border: 0; border-radius: 0; background: none; }
       .fav-star[aria-pressed="true"] svg { fill: currentColor; }
       .city-suggestion-empty {
         padding: 12px 15px;
@@ -469,6 +474,14 @@
         empty.className = 'city-suggestion-empty';
         empty.textContent = noResultsText[currentLanguage()] || noResultsText.en;
         list.appendChild(empty);
+      }
+      // what the stars are for: until the visitor has marked a first place
+      if (places.length && !favoritePlaces().length) {
+        const hint = document.createElement('div');
+        hint.className = 'fav-hint';
+        hint.innerHTML = STAR;
+        hint.appendChild(document.createTextNode(favoriteHints[currentLanguage()] || favoriteHints.en));
+        list.appendChild(hint);
       }
       places.forEach((place, index) => {
         const item = document.createElement('div');
@@ -759,17 +772,21 @@
 
   // The star that marks a place (every suggestion of the search, the "now" block of /weather/):
   // since the search line of 10 Dec 2026 the old "Add to favorites" link sits in the folded form
-  function favoriteStar(getPlace) {
+  // `labelled`: a button with the words "Add to favorites" / "Favorite" beside the star
+  const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg>';
+  function favoriteStar(getPlace, labelled) {
     const star = document.createElement('button');
     star.type = 'button';
-    star.className = 'fav-star';
-    star.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg>';
+    star.className = labelled ? 'fav-star fav-labelled' : 'fav-star';
+    star.innerHTML = STAR;
+    const words = labelled && star.appendChild(document.createElement('span'));
     star.updateStar = () => {
       const place = getPlace();
       const active = isFavorite(place);
       const t = favoriteTexts[currentLanguage()] || favoriteTexts.en;
       const label = active ? t.remove : t.off.replace('☆ ', '');
       star.title = label;
+      if (words) words.textContent = (active ? t.on : t.off).replace(/^[☆★] /, '');
       star.setAttribute('aria-label', place && place.name ? `${label}: ${place.name}` : label);
       star.setAttribute('aria-pressed', String(active));
     };
@@ -860,6 +877,16 @@
     return { name, country, countryCode: 'BG', latitude: 42.6977, longitude: 23.3219 };
   }
 
+  const favoriteHints = {
+    en: 'Tap the star to save a place to favorites',
+    bg: 'Натисни звездата за любимо място',
+    de: 'Stern antippen, um einen Ort als Favorit zu speichern',
+    it: 'Tocca la stella per salvare un luogo nei preferiti',
+    es: 'Toca la estrella para guardar un lugar en favoritos',
+    fr: 'Touchez l’étoile pour ajouter un lieu aux favoris',
+    ro: 'Atinge steaua ca să salvezi un loc la favorite',
+    nl: 'Tik op de ster om een plaats als favoriet te bewaren'
+  };
   const favoriteTexts = {
     en: { off: '☆ Add to favorites', on: '★ Favorite', remove: 'Remove from favorites', full: 'You can keep up to 10 favorite places. Remove one first.', title: 'Favorite places' },
     bg: { off: '☆ Добави в любими', on: '★ Любимо', remove: 'Премахни от любими', full: 'Може да имате до 10 любими места. Първо премахнете едно.', title: 'Любими места' },
