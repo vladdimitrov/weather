@@ -1,4 +1,78 @@
 {
- "checked": "2026-12-24T07:07Z",
- "provinces": {}
+ "checked": "2026-12-24T08:07Z",
+ "provinces": {
+  "haskovo": [
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "bg": "Значителни валежи!",
+     "en": "Heavy precipitation!"
+    },
+    "onset": "2026-12-24T07:00:01+02:00",
+    "expires": "2026-12-25T00:00:00+02:00",
+    "types": [
+     "rain"
+    ]
+   }
+  ],
+  "kardzhali": [
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "bg": "Значителни валежи!",
+     "en": "Heavy precipitation!"
+    },
+    "onset": "2026-12-24T07:00:01+02:00",
+    "expires": "2026-12-25T00:00:00+02:00",
+    "types": [
+     "rain"
+    ]
+   }
+  ],
+  "smolyan": [
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "bg": "Значителни валежи!",
+     "en": "Heavy precipitation!"
+    },
+    "onset": "2026-12-24T07:00:01+02:00",
+    "expires": "2026-12-25T00:00:00+02:00",
+    "types": [
+     "rain"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "snow-ice",
+    "event": {
+     "bg": "Значителни валежи!",
+     "en": "Heavy precipitation!"
+    },
+    "onset": "2026-12-24T08:00:01+02:00",
+    "expires": "2026-12-25T00:00:00+02:00",
+    "types": [
+     "snow-ice"
+    ]
+   }
+  ],
+  "yambol": [
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "bg": "Значителни валежи!",
+     "en": "Heavy precipitation!"
+    },
+    "onset": "2026-12-24T07:00:01+02:00",
+    "expires": "2026-12-25T00:00:00+02:00",
+    "types": [
+     "rain"
+    ]
+   }
+  ]
+ }
 }
