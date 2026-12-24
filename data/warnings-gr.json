@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24T13:07Z",
+ "checked": "2026-12-24T13:37Z",
  "regions": {
   "attiki": [
    {
@@ -26,6 +26,19 @@
     "expires": "2026-12-24T21:59:00+00:00",
     "types": [
      "rain"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "thunderstorm",
+    "event": {
+     "el": "Κίτρινη Προειδοποίηση",
+     "en": "Yellow Warning"
+    },
+    "onset": "2026-12-25T16:00:00+00:00",
+    "expires": "2026-12-25T22:00:00+00:00",
+    "types": [
+     "thunderstorm"
     ]
    }
   ],
@@ -68,7 +81,8 @@
     "onset": "2026-12-25T00:00:00+00:00",
     "expires": "2026-12-25T22:00:00+00:00",
     "types": [
-     "thunderstorm"
+     "thunderstorm",
+     "rain"
     ]
    }
   ],
@@ -113,6 +127,19 @@
     "types": [
      "rain"
     ]
+   },
+   {
+    "level": "yellow",
+    "type": "thunderstorm",
+    "event": {
+     "el": "Κίτρινη Προειδοποίηση",
+     "en": "Yellow Warning"
+    },
+    "onset": "2026-12-25T15:00:00+00:00",
+    "expires": "2026-12-25T22:00:00+00:00",
+    "types": [
+     "thunderstorm"
+    ]
    }
   ],
   "east-sterea": [
@@ -140,6 +167,19 @@
     "expires": "2026-12-24T21:59:00+00:00",
     "types": [
      "rain"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "thunderstorm",
+    "event": {
+     "el": "Κίτρινη Προειδοποίηση",
+     "en": "Yellow Warning"
+    },
+    "onset": "2026-12-25T16:00:00+00:00",
+    "expires": "2026-12-25T22:00:00+00:00",
+    "types": [
+     "thunderstorm"
     ]
    }
   ],
@@ -196,6 +236,19 @@
     "expires": "2026-12-24T21:59:00+00:00",
     "types": [
      "rain"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "thunderstorm",
+    "event": {
+     "el": "Κίτρινη Προειδοποίηση",
+     "en": "Yellow Warning"
+    },
+    "onset": "2026-12-25T00:00:00+00:00",
+    "expires": "2026-12-25T22:00:00+00:00",
+    "types": [
+     "thunderstorm"
     ]
    }
   ],
@@ -262,6 +315,20 @@
     "onset": "2026-12-25T00:00:00+00:00",
     "expires": "2026-12-25T09:00:00+00:00",
     "types": [
+     "thunderstorm",
+     "rain"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "thunderstorm",
+    "event": {
+     "el": "Κίτρινη Προειδοποίηση",
+     "en": "Yellow Warning"
+    },
+    "onset": "2026-12-25T09:00:00+00:00",
+    "expires": "2026-12-25T17:00:00+00:00",
+    "types": [
      "thunderstorm"
     ]
    }
@@ -278,6 +345,19 @@
     "expires": "2026-12-24T21:59:00+00:00",
     "types": [
      "rain"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "thunderstorm",
+    "event": {
+     "el": "Κίτρινη Προειδοποίηση",
+     "en": "Yellow Warning"
+    },
+    "onset": "2026-12-25T00:00:00+00:00",
+    "expires": "2026-12-25T22:00:00+00:00",
+    "types": [
+     "thunderstorm"
     ]
    }
   ],
@@ -345,6 +425,19 @@
     "expires": "2026-12-25T07:00:00+00:00",
     "types": [
      "thunderstorm"
+    ]
+   },
+   {
+    "level": "orange",
+    "type": "rain",
+    "event": {
+     "el": "Προειδοποίηση για Βροχές",
+     "en": "Severe Rain warning"
+    },
+    "onset": "2026-12-25T00:00:00+00:00",
+    "expires": "2026-12-25T07:00:00+00:00",
+    "types": [
+     "rain"
     ]
    }
   ],
