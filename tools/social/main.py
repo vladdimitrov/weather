@@ -4,6 +4,7 @@
   python main.py forecast [--dry-run] [--sample] [--tomorrow]   # daily forecast image -> FB + IG
   python main.py queue    [--dry-run]                            # post next photo/video from queue/
   python main.py alerts   [--dry-run] [--sample] [--today]               # magnetic storm / phase of the Moon tomorrow
+  python main.py sky      [--dry-run] [--sample] [--force]       # "Небето днес": the Moon and the Kp of today
   python main.py cards    [--sample] [--static] [--force]         # share cards (og:image) of passes, storms, air
   python main.py warnings [--dry-run] [--sample] [--notify]       # DRAFTS for orange/red warnings of NIMH (nothing is posted)
   python main.py channels --test                                 # a test message to every Telegram/Viber channel with a token
@@ -22,6 +23,7 @@ from wp_social.config import ROOT, load_config
 from wp_social.alerts import run_alerts
 from wp_social.cards import run_cards
 from wp_social.jobs import make_client, run_forecast, run_queue
+from wp_social.sky import run_sky
 from wp_social.warnings import notify, run_warnings
 
 log = logging.getLogger("weatherpulse")
@@ -82,6 +84,10 @@ def main():
     al.add_argument("--sample", action="store_true", help="sample storm and the four Moon phases (no internet)")
     al.add_argument("--force", action="store_true")
     al.add_argument("--today", action="store_true", help="morning run: a magnetic storm expected today (skipped if the evening run already posted it)")
+    sk = sub.add_parser("sky", help="daily card: the Moon and the Kp of today")
+    sk.add_argument("--dry-run", action="store_true")
+    sk.add_argument("--sample", action="store_true", help="invented Kp (no internet)")
+    sk.add_argument("--force", action="store_true", help="post even if today's card is already published")
     cd = sub.add_parser("cards", help="share cards for passes, storms and air (images/cards/)")
     cd.add_argument("--sample", action="store_true", help="invented data (no internet)")
     cd.add_argument("--static", action="store_true", help="neutral cards without numbers")
@@ -104,6 +110,8 @@ def main():
         run_queue(cfg, dry_run=a.dry_run, force=a.force)
     elif a.cmd == "alerts":
         run_alerts(cfg, make_client, dry_run=a.dry_run, sample=a.sample, force=a.force, today=a.today)
+    elif a.cmd == "sky":
+        run_sky(cfg, make_client, dry_run=a.dry_run, sample=a.sample, force=a.force)
     elif a.cmd == "cards":
         run_cards("sample" if a.sample else "static" if a.static else "live", force=a.force)
     elif a.cmd == "warnings":

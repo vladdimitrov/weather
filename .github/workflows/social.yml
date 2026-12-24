@@ -15,16 +15,18 @@ on:
     - cron: "29 5 * * *"        # 07:29 зимно време -> прогноза
     - cron: "53 5 * * *"        # 07:53 зимно време -> прогноза (запас)
     - cron: "37 6 * * *"        # 08:37 зимно време -> прогноза (запас)
+    - cron: "29 6 * * *"        # 08:29 зимно време -> „Небето днес“ (Луната и Kp)
+    - cron: "17 7 * * *"        # 09:17 зимно време -> „Небето днес“ (запас)
     - cron: "29 10,16 * * *"    # 12:29 и 18:29 зимно време -> следващ файл от queue/ (вечерният и във Viber/Telegram)
     - cron: "47 17 * * *"       # 19:47 зимно време -> известия за утре (магнитна буря, фаза на Луната)
   workflow_dispatch:            # ръчно пускане от таб Actions
     inputs:
       job:
-        description: "forecast, queue, alerts или channels-test (проба на каналите)"
+        description: "forecast, sky, queue, alerts или channels-test (проба на каналите)"
         required: true
         default: queue
         type: choice
-        options: [forecast, queue, alerts, channels-test]
+        options: [forecast, sky, queue, alerts, channels-test]
 
 permissions:
   contents: write               # качва картинките в social/ и мести публикуваните файлове
@@ -58,6 +60,7 @@ jobs:
           else
             case "${{ github.event.schedule }}" in
               "11 4 * * *"|"29 5 * * *"|"53 5 * * *"|"37 6 * * *") echo "job=forecast" >> "$GITHUB_OUTPUT" ;;
+              "29 6 * * *"|"17 7 * * *") echo "job=sky" >> "$GITHUB_OUTPUT" ;;
               "47 17 * * *") echo "job=alerts" >> "$GITHUB_OUTPUT" ;;
               *) echo "job=queue" >> "$GITHUB_OUTPUT" ;;
             esac
