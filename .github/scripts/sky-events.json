@@ -3,7 +3,7 @@
   "updated": "2026-11-08",
   "meteors": [
     {
-      "name": { "bg": "Леониди", "en": "Leonids", "de": "Leoniden", "it": "Leonidi", "es": "Leónidas", "fr": "Léonides", "nl": "Leoniden" },
+      "name": { "bg": "Леониди", "en": "Leonids", "de": "Leoniden", "it": "Leonidi", "es": "Leónidas", "fr": "Léonides", "nl": "Leoniden", "hu": "Leonidák", "pt": "Leónidas" },
       "max": "2026-11-17T23:45:00Z",
       "active": ["11-06", "11-30"],
       "zhr": { "prefix": "about", "value": "15" },
@@ -20,7 +20,7 @@
       "url": "https://www.imo.net/files/meteor-shower/cal2026.pdf"
     },
     {
-      "name": { "bg": "Геминиди", "en": "Geminids", "de": "Geminiden", "it": "Geminidi", "es": "Gemínidas", "fr": "Géminides", "nl": "Geminiden" },
+      "name": { "bg": "Геминиди", "en": "Geminids", "de": "Geminiden", "it": "Geminidi", "es": "Gemínidas", "fr": "Géminides", "nl": "Geminiden", "hu": "Geminidák", "pt": "Gemínidas" },
       "max": "2026-12-14T14:00:00Z",
       "active": ["12-04", "12-20"],
       "zhr": { "prefix": "", "value": "150" },
@@ -37,7 +37,7 @@
       "url": "https://www.imo.net/files/meteor-shower/cal2026.pdf"
     },
     {
-      "name": { "bg": "Урсиди", "en": "Ursids", "de": "Ursiden", "it": "Ursidi", "es": "Úrsidas", "fr": "Ursides", "nl": "Ursiden" },
+      "name": { "bg": "Урсиди", "en": "Ursids", "de": "Ursiden", "it": "Ursidi", "es": "Úrsidas", "fr": "Ursides", "nl": "Ursiden", "hu": "Ursidák", "pt": "Úrsidas" },
       "max": "2026-12-22T12:00:00Z",
       "dateOnly": true,
       "active": ["12-17", "12-26"],
@@ -55,7 +55,7 @@
       "url": "https://www.imo.net/files/meteor-shower/cal2026.pdf"
     },
     {
-      "name": { "bg": "Квадрантиди", "en": "Quadrantids", "de": "Quadrantiden", "it": "Quadrantidi", "es": "Cuadrántidas", "fr": "Quadrantides", "nl": "Quadrantiden" },
+      "name": { "bg": "Квадрантиди", "en": "Quadrantids", "de": "Quadrantiden", "it": "Quadrantidi", "es": "Cuadrántidas", "fr": "Quadrantides", "nl": "Quadrantiden", "hu": "Quadrantidák", "pt": "Quadrântidas" },
       "max": "2027-01-04T03:25:00Z",
       "active": ["12-28", "01-12"],
       "zhr": { "prefix": "about", "value": "80", "range": "60–200" },
@@ -72,7 +72,7 @@
       "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf"
     },
     {
-      "name": { "bg": "Лириди", "en": "Lyrids", "de": "Lyriden", "it": "Liridi", "es": "Líridas", "fr": "Lyrides", "nl": "Lyriden" },
+      "name": { "bg": "Лириди", "en": "Lyrids", "de": "Lyriden", "it": "Liridi", "es": "Líridas", "fr": "Lyrides", "nl": "Lyriden", "hu": "Lyridák", "pt": "Líridas" },
       "max": "2027-04-23T01:40:00Z",
       "active": ["04-14", "04-30"],
       "zhr": { "prefix": "about", "value": "18" },
@@ -89,7 +89,7 @@
       "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf"
     },
     {
-      "name": { "bg": "Ета-Аквариди", "en": "Eta Aquariids", "de": "Eta-Aquariden", "it": "Eta Aquaridi", "es": "Eta Acuáridas", "fr": "Êta Aquarides", "nl": "Eta Aquariiden" },
+      "name": { "bg": "Ета-Аквариди", "en": "Eta Aquariids", "de": "Eta-Aquariden", "it": "Eta Aquaridi", "es": "Eta Acuáridas", "fr": "Êta Aquarides", "nl": "Eta Aquariiden", "hu": "Éta Aquaridák", "pt": "Eta Aquáridas" },
       "max": "2027-05-06T09:00:00Z",
       "active": ["04-19", "05-28"],
       "zhr": { "prefix": "about", "value": "50", "range": "40–80" },
@@ -106,7 +106,7 @@
       "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf"
     },
     {
-      "name": { "bg": "Персеиди", "en": "Perseids", "de": "Perseiden", "it": "Perseidi", "es": "Perseidas", "fr": "Perséides", "nl": "Perseïden" },
+      "name": { "bg": "Персеиди", "en": "Perseids", "de": "Perseiden", "it": "Perseidi", "es": "Perseidas", "fr": "Perséides", "nl": "Perseïden", "hu": "Perseidák", "pt": "Perseidas" },
       "max": "2027-08-13T09:00:00Z",
       "active": ["07-17", "08-24"],
       "zhr": { "prefix": "over", "value": "110" },
@@ -123,7 +123,7 @@
       "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf"
     },
     {
-      "name": { "bg": "Ориониди", "en": "Orionids", "de": "Orioniden", "it": "Orionidi", "es": "Oriónidas", "fr": "Orionides", "nl": "Orioniden" },
+      "name": { "bg": "Ориониди", "en": "Orionids", "de": "Orioniden", "it": "Orionidi", "es": "Oriónidas", "fr": "Orionides", "nl": "Orioniden", "hu": "Orionidák", "pt": "Oriónidas" },
       "max": "2027-10-22T12:00:00Z",
       "dateOnly": true,
       "active": ["10-02", "11-07"],
@@ -141,7 +141,7 @@
       "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf"
     },
     {
-      "name": { "bg": "Леониди", "en": "Leonids", "de": "Leoniden", "it": "Leonidi", "es": "Leónidas", "fr": "Léonides", "nl": "Leoniden" },
+      "name": { "bg": "Леониди", "en": "Leonids", "de": "Leoniden", "it": "Leonidi", "es": "Leónidas", "fr": "Léonides", "nl": "Leoniden", "hu": "Leonidák", "pt": "Leónidas" },
       "max": "2027-11-18T06:00:00Z",
       "active": ["11-06", "11-30"],
       "zhr": { "prefix": "over", "value": "15" },
@@ -158,7 +158,7 @@
       "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf"
     },
     {
-      "name": { "bg": "Геминиди", "en": "Geminids", "de": "Geminiden", "it": "Geminidi", "es": "Gemínidas", "fr": "Géminides", "nl": "Geminiden" },
+      "name": { "bg": "Геминиди", "en": "Geminids", "de": "Geminiden", "it": "Geminidi", "es": "Gemínidas", "fr": "Géminides", "nl": "Geminiden", "hu": "Geminidák", "pt": "Gemínidas" },
       "max": "2027-12-14T20:00:00Z",
       "active": ["12-04", "12-20"],
       "zhr": { "prefix": "", "value": "150" },
@@ -175,7 +175,7 @@
       "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf"
     },
     {
-      "name": { "bg": "Урсиди", "en": "Ursids", "de": "Ursiden", "it": "Ursidi", "es": "Úrsidas", "fr": "Ursides", "nl": "Ursiden" },
+      "name": { "bg": "Урсиди", "en": "Ursids", "de": "Ursiden", "it": "Ursidi", "es": "Úrsidas", "fr": "Ursides", "nl": "Ursiden", "hu": "Ursidák", "pt": "Úrsidas" },
       "max": "2027-12-23T04:00:00Z",
       "active": ["12-17", "12-26"],
       "zhr": { "prefix": "about", "value": "10" },
@@ -194,7 +194,7 @@
   ],
   "eclipses": [
     {
-      "name": { "bg": "Частично слънчево затъмнение", "en": "Partial solar eclipse", "de": "Partielle Sonnenfinsternis", "it": "Eclissi solare parziale", "es": "Eclipse solar parcial", "fr": "Éclipse partielle de Soleil", "nl": "Gedeeltelijke zonsverduistering" },
+      "name": { "bg": "Частично слънчево затъмнение", "en": "Partial solar eclipse", "de": "Partielle Sonnenfinsternis", "it": "Eclissi solare parziale", "es": "Eclipse solar parcial", "fr": "Éclipse partielle de Soleil", "nl": "Gedeeltelijke zonsverduistering", "hu": "Részleges napfogyatkozás", "pt": "Eclipse solar parcial" },
       "max": "2027-08-02T09:25:00Z",
       "visible": { "bg": "от цяла България", "en": "from all of Bulgaria", "de": "aus ganz Bulgarien", "it": "da tutta la Bulgaria", "es": "desde toda Bulgaria", "fr": "depuis toute la Bulgarie", "nl": "vanuit heel Bulgarije" },
       "text": {

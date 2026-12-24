@@ -19,7 +19,7 @@
   }
   const L = {
     bg: ['Сподели', 'Връзката е копирана'], en: ['Share', 'Link copied'], de: ['Teilen', 'Link kopiert'],
-    it: ['Condividi', 'Link copiato'], es: ['Compartir', 'Enlace copiado'], fr: ['Partager', 'Lien copié'], ro: ['Distribuie', 'Link copiat'], nl: ['Delen', 'Link gekopieerd'], pl: ['Udostępnij', 'Link skopiowany']
+    it: ['Condividi', 'Link copiato'], es: ['Compartir', 'Enlace copiado'], fr: ['Partager', 'Lien copié'], ro: ['Distribuie', 'Link copiat'], nl: ['Delen', 'Link gekopieerd'], pl: ['Udostępnij', 'Link skopiowany'], hu: ['Megosztás', 'A hivatkozás a vágólapra került'], pt: ['Partilhar', 'Ligação copiada']
   };
   const [label, copied] = L[document.documentElement.lang] || L.en;
   let boxes = document.querySelectorAll('[data-share]');

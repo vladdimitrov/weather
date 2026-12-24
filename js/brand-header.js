@@ -3,7 +3,8 @@
 (function () {
   var TAGS = { bg: 'Метео · Небе · Земя', en: 'Weather · Sky · Earth', de: 'Wetter · Himmel · Erde', it: 'Meteo · Cielo · Terra',
     es: 'Tiempo · Cielo · Tierra', fr: 'Météo · Ciel · Terre', nl: 'Weer · Hemel · Aarde', ro: 'Vreme · Cer · Pământ', pl: 'Pogoda · Niebo · Ziemia',
-    cs: 'Počasí · Obloha · Země', el: 'Καιρός · Ουρανός · Γη' };
+    cs: 'Počasí · Obloha · Země', el: 'Καιρός · Ουρανός · Γη',
+    hu: 'Időjárás · Égbolt · Föld', pt: 'Tempo · Céu · Terra' };
   function dress() {
     var header = document.querySelector('.nav-header');
     var brand = header && header.querySelector('.nav-brand');

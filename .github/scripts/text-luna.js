@@ -421,6 +421,82 @@ const LUNA = {
       'Ο πλήρης κύκλος από νέα σελήνη σε νέα σελήνη (συνοδικός μήνας) διαρκεί κατά μέσο όρο 29 ημέρες, 12 ώρες και 44 λεπτά. Μετά τη νέα σελήνη η Σελήνη αυξάνεται: ένα λεπτό δρεπάνι το βράδυ στη δύση, το πρώτο τέταρτο μετά από περίπου μία εβδομάδα και η πανσέληνος μετά από περίπου δύο. Έπειτα μειώνεται, περνώντας από το τελευταίο τέταρτο, ως την επόμενη νέα σελήνη. Από το βόρειο ημισφαίριο η αύξουσα Σελήνη φωτίζεται δεξιά και η φθίνουσα αριστερά.',
       'Αλλάζει και η απόσταση της Σελήνης, γιατί η τροχιά της είναι έλλειψη: από περίπου 356.000 χλμ. στο περίγειο ως περίπου 406.000 χλμ. στο απόγειο. Όταν η πανσέληνος συμπίπτει με το περίγειο, η Σελήνη φαίνεται λίγο μεγαλύτερη και φωτεινότερη – τη λέμε τότε «υπερπανσέληνο».'
     ]
+  },
+  // Hungarian: no case endings on dates; build-luna.js writes "2026. december" (year first)
+  hu: {
+    cal: 'Holdnaptár', today: 'A Hold ma', thisMonth: 'Ez a hónap', wholeYear: y => `A teljes ${y}. év`, joiner: ' és ',
+    when: (d, t) => (d ? `${d}, ${t}` : t), clock: t => t, on: d => d,
+    lit: 'megvilágítva', waxing: 'növekvő Hold', waning: 'fogyó Hold', nextFull: 'Következő telihold', nextNew: 'Következő újhold',
+    monthTitle: (n, y, full, when, fresh) => (full ? `Telihold ${n} ${y} – ${when || 'dátum és időpont'}${fresh ? `, újhold ${fresh}` : ''}` : `Holdnaptár ${n} ${y} – holdfázisok`),
+    superTitle: (n, y, when, fresh) => `Telihold ${n} ${y} – szuperhold ${when}${fresh ? `, újhold ${fresh}` : ''}`,
+    superDescription: (d, t) => `Szuperhold: ${d}, ${t}. `,
+    monthH1: (n, y) => `Holdnaptár – ${n} ${y}`,
+    monthIntro: c => `${c.name} ${c.year}: ${c.full ? `telihold ${c.full}${c.blue ? ' („kék hold” – a naptári hónap második teliholdja)' : ''}` : 'ebben a hónapban nincs telihold'}; ${c.fresh ? `újhold ${c.fresh}` : 'nincs újhold'}. Minden időpont magyar idő szerint értendő. Az alábbi táblázat minden napra megmutatja a Hold fázisát és megvilágított részét.`,
+    monthDescription: c => `Holdnaptár ${c.name} ${c.year}: ${c.full ? `telihold ${c.fullDates}` : 'nincs telihold'}; ${c.fresh ? `újhold ${c.freshDates}` : 'nincs újhold'}. A Hold fázisa és megvilágítása minden napra, magyar idő szerint.`,
+    phasesH: (n, y) => `Holdfázisok – ${n} ${y}`,
+    phasesHead: ['Fázis', 'Dátum', 'Nap', 'Időpont'],
+    daysH: (n, y) => `Holdfázisok napról napra – ${n} ${y}`,
+    daysHead: ['Dátum', 'Nap', 'Fázis', 'Megvilágítás'],
+    daysNote: 'A megvilágítás magyar idő szerint 12:00-ra vonatkozik. Számítva Jean Meeus algoritmusával („Astronomical Algorithms”); a fázisok időpontjait az USA Haditengerészeti Obszervatóriumának (USNO) adataival ellenőriztük.',
+    otherMonths: y => `További hónapok – ${y}`,
+    more: 'Továbbiak a Weather Pulse oldalán', weather: 'Időjárás Bulgáriában', storms: 'Mágneses viharok ma', skyLink: 'Az égbolt: meteorok, fogyatkozások, szuperholdak', holidays: 'Ünnepek',
+    yearTitle: y => `Holdnaptár ${y} – telihold és újhold dátumok`,
+    yearDescription: (y, n) => `Holdnaptár ${y}: az összes telihold (${n}), újhold és negyed dátuma hónapok szerint, magyar idő szerint.`,
+    yearH1: y => `Holdnaptár ${y}: telihold és újhold`,
+    yearIntro: c => `A teliholdak száma a ${c.year}. évben: ${c.n}.${c.blue ? ` Kék hold: ${c.blue}.` : ''} Az első telihold: ${c.first}, az utolsó: ${c.last}. Válasszon hónapot a napi holdfázisokhoz. Az időpontok magyar idő szerintiek.`,
+    yearH2: y => `Holdfázisok hónapok szerint – ${y}`,
+    month: 'Hónap',
+    yearNote: 'Számítva Jean Meeus algoritmusával; ellenőrizve az USNO adataival.',
+    hubTitle: 'Holdnaptár – holdfázis ma',
+    hubDescription: years => `A mai holdfázis, a Hold megvilágított része, a következő telihold és újhold időpontja. Holdnaptár hónapok szerint: ${years}, magyar idő szerint.`,
+    hubH1: 'Holdnaptár: holdfázis ma',
+    hubIntro: 'Milyen a Hold ma, mekkora része van megvilágítva, és mikor lesz a következő telihold. A havi naptárak minden napra megmutatják a fázist; minden adat számított, horoszkóp és asztrológia nélkül.',
+    hubYearH: y => `Holdnaptár hónapok szerint – ${y}`,
+    sky: {"h":"Az égbolt","intro":"Közelgő égi események: meteorrajok, fogyatkozások és szuperholdak.","btn":"Minden az égboltról →","meteor":"Meteorraj","eclipse":"Fogyatkozás","supermoon":"Szuperhold","peak":"maximum","km":"km"},
+    aboutH: 'Hogyan keletkeznek a holdfázisok',
+    about: [
+      'A Holdnak nincs saját fénye: azt a részét látjuk, amelyet a Nap megvilágít. Miközben a Hold a Föld körül kering, változik a Nap, a Föld és a Hold által bezárt szög, és a Földről a megvilágított félgömb más-más része látszik. Ezek a holdfázisok.',
+      'Az újholdtól újholdig tartó teljes ciklus (szinodikus hónap) átlagosan 29 nap, 12 óra és 44 perc. Újhold után a Hold növekszik: este nyugaton keskeny sarló, körülbelül egy hét múlva első negyed, két hét múlva telihold. Ezután fogyni kezd, az utolsó negyeden át a következő újholdig. Az északi féltekéről nézve a növekvő Hold jobb, a fogyó Hold bal oldala világos.',
+      'A Hold távolsága is változik, mert pályája ellipszis: körülbelül 356 000 km földközelben és 406 000 km földtávolban. Ha a telihold földközelbe esik, a Hold kissé nagyobbnak és fényesebbnek látszik – ezt nevezik „szuperholdnak”.'
+    ]
+  },
+  // Portuguese of Portugal, in the time of Lisbon
+  pt: {
+    cal: 'Calendário lunar', today: 'A Lua hoje', thisMonth: 'Este mês', wholeYear: y => `Todo o ano de ${y}`, joiner: ' e ',
+    when: (d, t) => `${d} às ${t}`, clock: t => t, on: d => d,
+    lit: 'iluminada', waxing: 'a Lua está a crescer', waning: 'a Lua está a minguar', nextFull: 'Próxima lua cheia', nextNew: 'Próxima lua nova',
+    monthTitle: (n, y, full, when, fresh) => (full ? `Lua cheia ${n} ${y} – ${when || 'data e hora'}${fresh ? `, lua nova ${fresh}` : ''}` : `Calendário lunar ${n} ${y} – fases da Lua`),
+    superTitle: (n, y, when, fresh) => `Lua cheia ${n} ${y} – superlua ${when}${fresh ? `, lua nova ${fresh}` : ''}`,
+    superDescription: (d, t) => `Superlua a ${d}, às ${t}. `,
+    monthH1: (n, y) => `Calendário lunar de ${n} de ${y}`,
+    monthIntro: c => `Em ${c.name} de ${c.year}, ${c.full ? `a lua cheia é a ${c.full}${c.blue ? ' («lua azul» – a segunda lua cheia do mês)' : ''}` : 'não há lua cheia'} e ${c.fresh ? `a lua nova é a ${c.fresh}` : 'não há lua nova'}. Todas as horas são de Portugal continental. A tabela abaixo mostra a fase da Lua e a parte iluminada em cada dia.`,
+    monthDescription: c => `Calendário lunar de ${c.name} de ${c.year}: ${c.full ? `lua cheia a ${c.fullDates}` : 'sem lua cheia'}, ${c.fresh ? `lua nova a ${c.freshDates}` : 'sem lua nova'}. Fase e iluminação da Lua em cada dia, na hora de Portugal.`,
+    phasesH: (n, y) => `Fases da Lua em ${n} de ${y}`,
+    phasesHead: ['Fase', 'Data', 'Dia', 'Hora'],
+    daysH: (n, y) => `Fase da Lua dia a dia – ${n} de ${y}`,
+    daysHead: ['Data', 'Dia', 'Fase', 'Iluminação'],
+    daysNote: 'A iluminação é às 12:00, hora de Portugal continental. Calculado com o algoritmo de Jean Meeus («Astronomical Algorithms»); as horas das fases foram verificadas com os dados do Observatório Naval dos EUA (USNO).',
+    otherMonths: y => `Outros meses de ${y}`,
+    more: 'Mais no Weather Pulse', weather: 'O tempo na Bulgária', storms: 'Tempestades magnéticas hoje', skyLink: 'O céu: meteoros, eclipses, superluas', holidays: 'Feriados',
+    yearTitle: y => `Calendário lunar ${y} – luas cheias e luas novas`,
+    yearDescription: (y, n) => `Calendário lunar ${y}: as datas de todas as luas cheias (${n}), luas novas e quartos, mês a mês, na hora de Portugal.`,
+    yearH1: y => `Calendário lunar ${y}: luas cheias e luas novas`,
+    yearIntro: c => `Em ${c.year} há ${c.n} luas cheias${c.blue ? `, e a de ${c.blue} é uma «lua azul»` : ''}. A primeira é a ${c.first} e a última a ${c.last}. Escolha um mês para ver as fases dia a dia. As horas são de Portugal continental.`,
+    yearH2: y => `Fases da Lua em ${y}, mês a mês`,
+    month: 'Mês',
+    yearNote: 'Calculado com o algoritmo de Jean Meeus; verificado com os dados do USNO.',
+    hubTitle: 'Calendário lunar – fase da Lua hoje',
+    hubDescription: years => `A fase da Lua hoje, a parte iluminada e a data da próxima lua cheia e da próxima lua nova. Calendário lunar por meses para ${years}, na hora de Portugal.`,
+    hubH1: 'Calendário lunar: fase da Lua hoje',
+    hubIntro: 'Em que fase está a Lua hoje, que parte está iluminada e quando é a próxima lua cheia. Os calendários mensais mostram a fase de cada dia; todos os dados são calculados, sem horóscopos nem astrologia.',
+    hubYearH: y => `Calendário lunar ${y} por meses`,
+    sky: {"h":"O céu","intro":"Próximos acontecimentos no céu: chuvas de meteoros, eclipses e superluas.","btn":"Tudo sobre o céu →","meteor":"Chuva de meteoros","eclipse":"Eclipse","supermoon":"Superlua","peak":"máximo","km":"km"},
+    aboutH: 'Como se formam as fases da Lua',
+    about: [
+      'A Lua não tem luz própria: vemos a parte que o Sol ilumina. À medida que a Lua gira à volta da Terra, muda o ângulo entre o Sol, a Terra e a Lua, e da Terra vê-se uma parte diferente da metade iluminada. São as fases da Lua.',
+      'O ciclo completo, de lua nova a lua nova (mês sinódico), dura em média 29 dias, 12 horas e 44 minutos. Depois da lua nova, a Lua cresce: um fino crescente ao anoitecer, a oeste, o quarto crescente cerca de uma semana depois e a lua cheia ao fim de duas semanas. Depois míngua, passando pelo quarto minguante, até à lua nova seguinte. No hemisfério norte, a Lua crescente está iluminada à direita e a minguante à esquerda.',
+      'A distância da Lua também muda, porque a sua órbita é uma elipse: de cerca de 356 000 km no perigeu a cerca de 406 000 km no apogeu. Quando a lua cheia coincide com o perigeu, a Lua parece um pouco maior e mais brilhante – é a chamada «superlua».'
+    ]
   }
 
 };

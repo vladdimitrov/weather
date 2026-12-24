@@ -201,6 +201,51 @@ const FULLMOON_INTL = {
     intro: c => `Όλες οι πανσέληνοι του ${c.y1} και του ${c.y2} με την ακριβή ώρα Ελλάδας, την ανατολή της Σελήνης στην Αθήνα και την απόσταση από τη Γη. Σημειώνονται οι υπερπανσέληνοι και το μπλε φεγγάρι.`,
     note: 'Η ανατολή της Σελήνης αφορά την Αθήνα την ημέρα της πανσελήνου· σε άλλες πόλεις διαφέρει κατά λίγα λεπτά.',
     yearSep: ' '
+  },
+  // Hungarian: no case endings on dates ("Időpont: december 24., 02:28"); build-luna.js puts the year before the month
+  hu: {
+    cities: [['Budapest', 47.4979, 19.0402], ['Debrecen', 47.5316, 21.6273], ['Szeged', 46.253, 20.1414], ['Miskolc', 48.1035, 20.7784],
+      ['Pécs', 46.0727, 18.2323], ['Győr', 47.6875, 17.6504], ['Nyíregyháza', 47.9554, 21.7167], ['Szombathely', 47.2307, 16.6218]],
+    answer: c => `A következő telihold időpontja: ${c.date} (${c.weekday}), ${c.time}, magyar idő szerint${c.isSuper ? ' – szuperhold' : ''}. Frissítve: ${c.today}`,
+    nextH: 'A következő telihold',
+    nextLine: c => `<strong>${c.date}, ${c.weekday}, ${c.time}</strong>${c.isSuper ? ' Szuperhold.' : ''}`,
+    monthLink: c => `Holdnaptár: ${c.monthWord} →`,
+    superH: c => `Szuperhold: ${c.nextDate} – mikor érdemes nézni`,
+    superP: c => `A telihold két estén a legszebb (${c.eve} és ${c.day}), röviddel holdkelte után, alacsonyan a keleti látóhatár fölött. A Hold ekkor körülbelül ${c.km} km-re lesz a Földtől, közelebb a szokásosnál; szabad szemmel azonban a különbség alig észrevehető.`,
+    superNote: c => `Szuperholdnak a ${c.limit} km-nél közelebbi teliholdat nevezzük (egységes meghatározás nincs).${c.laterDate ? ` A következő szuperhold: ${c.laterDate}` : ''}`,
+    riseH: 'Holdkelte Magyarországon',
+    riseP: 'A telihold nagyjából napnyugtakor kel, és egész éjszaka látható. Magyar idő szerint.',
+    city: 'Város', riseCol: 'Holdkelte',
+    titleSuper: c => `Telihold ${c.monthWord} – szuperhold ${c.nextDate}, ${c.time}`,
+    title: c => `Telihold ${c.monthWord} – ${c.nextDate}, ${c.time} | mikor lesz telihold`,
+    description: c => `Mikor lesz telihold? ${c.date} (${c.weekday}), ${c.time}, magyar idő szerint${c.isSuper ? ', szuperhold' : ''}. Holdkelte Magyarország városaiban és mind a ${c.n} telihold: ${c.y1} és ${c.y2}.`,
+    crumb: 'Telihold',
+    h1: c => `Telihold ${c.y1} és ${c.y2} – dátumok és időpontok`,
+    intro: c => `Az összes telihold a két évben (${c.y1}, ${c.y2}) pontos magyar idővel, a budapesti holdkeltével és a Földtől mért távolsággal. A szuperholdakat és a kék holdat külön jelöljük.`,
+    note: 'A holdkelte Budapestre vonatkozik a telihold napján; más városokban néhány perc az eltérés.',
+    yearSep: ' '
+  },
+  pt: {
+    cities: [['Lisboa', 38.7223, -9.1393], ['Porto', 41.1579, -8.6291], ['Braga', 41.5454, -8.4265], ['Coimbra', 40.2033, -8.4103],
+      ['Aveiro', 40.6405, -8.6538], ['Évora', 38.5714, -7.9135], ['Faro', 37.0194, -7.9304], ['Viseu', 40.6566, -7.9125]],
+    answer: c => `A próxima lua cheia é a ${c.date} (${c.weekday}), às ${c.time}, hora de Portugal continental${c.isSuper ? ' – uma superlua' : ''}. Atualizado a ${c.today}.`,
+    nextH: 'A próxima lua cheia',
+    nextLine: c => `<strong>${c.weekday}, ${c.date}, ${c.time}</strong>${c.isSuper ? ' Superlua.' : ''}`,
+    monthLink: c => `Calendário lunar de ${c.monthWord} →`,
+    superH: c => `Superlua a ${c.nextDate} – quando a ver`,
+    superP: c => `A lua cheia é mais bonita nas noites de ${c.eve} e de ${c.day}, pouco depois de nascer, baixa sobre o horizonte leste. A Lua estará a cerca de ${c.km} km da Terra, mais perto do que é habitual; a olho nu, porém, a diferença mal se nota.`,
+    superNote: c => `Chamamos superlua a uma lua cheia a menos de ${c.limit} km (não existe uma definição única).${c.laterDate ? ` A superlua seguinte é a ${c.laterDate}.` : ''}`,
+    riseH: 'Nascer da Lua em Portugal',
+    riseP: 'A lua cheia nasce mais ou menos ao pôr do sol e fica no céu toda a noite. Horas de Portugal continental.',
+    city: 'Cidade', riseCol: 'Nascer da Lua',
+    titleSuper: c => `Lua cheia ${c.monthWord} – superlua a ${c.nextDate}, ${c.time}`,
+    title: c => `Lua cheia ${c.monthWord} – ${c.nextDate}, ${c.time} | quando é a próxima`,
+    description: c => `${c.isSuper ? 'Superlua! A próxima' : 'A próxima'} lua cheia é a ${c.date} (${c.weekday}), às ${c.time}, hora de Portugal continental. Nascer da Lua nas cidades de Portugal e as ${c.n} luas cheias de ${c.y1} e ${c.y2}.`,
+    crumb: 'Lua cheia',
+    h1: c => `Lua cheia – datas e horas em ${c.y1} e ${c.y2}`,
+    intro: c => `Todas as luas cheias de ${c.y1} e ${c.y2}, com a hora exata de Portugal continental, o nascer da Lua em Lisboa e a distância à Terra. As superluas e a lua azul estão assinaladas.`,
+    note: 'O nascer da Lua é para Lisboa, no dia da lua cheia; noutras cidades difere alguns minutos.',
+    yearSep: ' de '
   }
 };
 
