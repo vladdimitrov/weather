@@ -1,4 +1,4 @@
-// The Moon pages that answer first, in German, Dutch, French and Polish (24 Dec 2026, owner; Dutch and French also for
+// The Moon pages that answer first, in German, Dutch, French, Polish, Italian and Romanian (24 Dec 2026, owner; Dutch and French also for
 // Belgium), after a look at google.de: the pages above ours name the full moon (Wolfsmond), the evening to watch and the days
 // left, and our month page and /luna/pylnolunie/ had the same title and competed. Now: the month page is about "Vollmond
 // Januar 2027", /luna/pylnolunie/ about "Vollmond 2027" with the
@@ -10,11 +10,18 @@ const NAMES = {
   de: ['Wolfsmond', 'Schneemond', 'Wurmmond', 'Rosa Mond', 'Blumenmond', 'Erdbeermond', 'Hirschmond', 'Störmond', 'Maismond', 'Jägermond', 'Bibermond', 'Kalter Mond', 'Erntemond'],
   nl: ['Wolfmaan', 'Sneeuwmaan', 'Wormmaan', 'Roze Maan', 'Bloemenmaan', 'Aardbeienmaan', 'Hertenmaan', 'Steurmaan', 'Maïsmaan', 'Jagersmaan', 'Bevermaan', 'Koude Maan', 'Oogstmaan'],
   fr: ['Lune du loup', 'Lune des neiges', 'Lune des vers', 'Lune rose', 'Lune des fleurs', 'Lune des fraises', 'Lune du cerf', 'Lune de l’esturgeon', 'Lune du maïs', 'Lune du chasseur', 'Lune du castor', 'Lune froide', 'Lune des moissons'],
-  pl: ['Wilczy Księżyc', 'Śnieżny Księżyc', 'Robaczy Księżyc', 'Różowy Księżyc', 'Kwiatowy Księżyc', 'Truskawkowy Księżyc', 'Jeleni Księżyc', 'Księżyc Jesiotrów', 'Kukurydziany Księżyc', 'Księżyc Myśliwych', 'Bobrzy Księżyc', 'Zimny Księżyc', 'Żniwny Księżyc']
+  pl: ['Wilczy Księżyc', 'Śnieżny Księżyc', 'Robaczy Księżyc', 'Różowy Księżyc', 'Kwiatowy Księżyc', 'Truskawkowy Księżyc', 'Jeleni Księżyc', 'Księżyc Jesiotrów', 'Kukurydziany Księżyc', 'Księżyc Myśliwych', 'Bobrzy Księżyc', 'Zimny Księżyc', 'Żniwny Księżyc'],
+  it: ['Luna del Lupo', 'Luna della Neve', 'Luna del Verme', 'Luna Rosa', 'Luna dei Fiori', 'Luna delle Fragole', 'Luna del Cervo', 'Luna dello Storione', 'Luna del Mais', 'Luna del Cacciatore', 'Luna del Castoro', 'Luna Fredda', 'Luna del Raccolto'],
+  ro: ['Luna Lupului', 'Luna Zăpezii', 'Luna Viermelui', 'Luna Roz', 'Luna Florilor', 'Luna Căpșunilor', 'Luna Cerbului', 'Luna Sturionului', 'Luna Porumbului', 'Luna Vânătorului', 'Luna Castorului', 'Luna Rece', 'Luna Recoltei']
 };
 // month 0–11, day of the full moon
 const moonName = (lang, month, day) => NAMES[lang][(month === 8 && day >= 8) || (month === 9 && day <= 7) ? 12 : month];
 const PL_IN = ['w styczniu', 'w lutym', 'w marcu', 'w kwietniu', 'w maju', 'w czerwcu', 'w lipcu', 'w sierpniu', 'we wrześniu', 'w październiku', 'w listopadzie', 'w grudniu'];
+
+// Italian: "il 22 gennaio", but "l’8", "l’11"; Romanian: "17 zile", but "29 de zile"
+const itIl = d => (/^(8|11) /.test(d) ? `l’${d}` : `il ${d}`);
+const itDel = d => (/^(8|11) /.test(d) ? `dell’${d}` : `del ${d}`);
+const roDays = n => (n % 100 === 0 || n % 100 > 19 ? `${n} de zile` : `${n} zile`);
 
 const ANSWERS = {
   de: {
@@ -88,6 +95,42 @@ const ANSWERS = {
     called: c => ` Znana jest też jako „${c.name}”.`,
     newTitle: c => `Nów ${c.month} ${c.y} – ${c.date}, ${c.time} | wszystkie daty ${c.y}`,
     newLead: c => `<strong>Najbliższy nów przypada ${c.dateY} (${c.weekday}) o ${c.time} czasu polskiego.</strong>`
+  },
+  it: {
+    h1: c => `Luna piena ${c.month} ${c.y} – ${c.isSuper ? `superluna ${itIl(c.date)}` : c.date}, ${c.time}`,
+    lead: c => `<strong>La luna piena di ${c.month} ${c.y} è ${c.weekday} ${c.date} alle ore ${c.time} (ora italiana).</strong>${c.isSuper || c.name ? ` ${c.isSuper ? 'È una superluna' : 'È chiamata anche'}${c.name ? `${c.isSuper ? ', chiamata anche' : ''} «${c.name}»` : ''}.` : ''}${c.blue ? ` La seconda luna piena del mese è ${itIl(c.blue)} (una «luna blu»).` : ''}${c.newDate ? ` La luna nuova è ${itIl(c.newDate)} alle ore ${c.newTime}.` : ''}`,
+    zone: 'Tutti gli orari sono in ora italiana.',
+    watchH: 'Quando vedere la luna piena?',
+    watch: c => (c.early ? `La sera ${itDel(c.eve)} (a Roma la Luna sorge alle ore ${c.riseEve}) e la sera ${itDel(c.day)} (alle ore ${c.riseDay}).` : `La sera ${itDel(c.day)}: a Roma la Luna sorge alle ore ${c.riseDay}.`) + ' Poco dopo il sorgere è bassa a est e sembra particolarmente grande.',
+    nameLi: c => `<strong>Il nome.</strong> «${c.name}» viene dagli almanacchi nordamericani, che danno un nome alla luna piena di ogni mese. Il colore della Luna non cambia.`,
+    kmLi: c => `<strong>La distanza.</strong> Al momento della luna piena la Luna è a circa ${c.km} km dalla Terra.${c.isSuper ? ` Sotto i ${c.limit} km parliamo di superluna; a occhio nudo la differenza si nota appena.` : ''}`,
+    tableH: 'Sorgere della Luna nelle città', city: 'Città',
+    next: y => `Luna piena ${y} – tutte le date`, newMoons: y => `Luna nuova ${y}`,
+    pageTitle: c => `Luna piena ${c.y}: tutte le date – la prossima ${itIl(c.date)}, ${c.time}`,
+    pageH1: c => `Luna piena ${c.y} – la prossima ${c.weekday} ${c.date}`,
+    ask: 'Quando è la luna piena?',
+    left: c => (c.days === 0 ? 'È oggi.' : c.days === 1 ? 'È domani.' : `Mancano ${c.days} giorni.`),
+    called: c => ` È chiamata anche «${c.name}».`,
+    newTitle: c => `Luna nuova ${c.month} ${c.y} – ${c.date}, ${c.time} | tutte le date ${c.y}`,
+    newLead: c => `<strong>La prossima luna nuova è ${c.weekday} ${c.dateY} alle ore ${c.time}.</strong>`
+  },
+  ro: {
+    h1: c => `Lună plină ${c.month} ${c.y} – ${c.isSuper ? 'superlună pe ' : ''}${c.date}, ${c.time}`,
+    lead: c => `<strong>Luna plină din ${c.month} ${c.y} este ${c.weekday}, ${c.date}, la ora ${c.time} (ora României).</strong>${c.isSuper || c.name ? ` ${c.isSuper ? 'Este o superlună' : 'Mai este numită'}${c.name ? `${c.isSuper ? ', numită și' : ''} „${c.name}”` : ''}.` : ''}${c.blue ? ` A doua lună plină a lunii este pe ${c.blue} (o „lună albastră”).` : ''}${c.newDate ? ` Luna nouă este pe ${c.newDate}, la ora ${c.newTime}.` : ''}`,
+    zone: 'Toate orele sunt valabile pentru România și Republica Moldova.',
+    watchH: 'Când se vede cel mai bine luna plină?',
+    watch: c => (c.early ? `În seara de ${c.eve} (la București Luna răsare la ora ${c.riseEve}) și în seara de ${c.day} (la ora ${c.riseDay}).` : `În seara de ${c.day}: la București Luna răsare la ora ${c.riseDay}.`) + ' La scurt timp după răsărit este jos, spre est, și pare deosebit de mare.',
+    nameLi: c => `<strong>Numele.</strong> „${c.name}” vine din almanahurile nord-americane, care dau un nume lunii pline din fiecare lună. Culoarea Lunii nu se schimbă.`,
+    kmLi: c => `<strong>Distanța.</strong> În momentul lunii pline, Luna este la circa ${c.km} km de Pământ.${c.isSuper ? ` Sub ${c.limit} km vorbim de superlună; cu ochiul liber, diferența abia se observă.` : ''}`,
+    tableH: 'Răsăritul Lunii pe orașe', city: 'Oraș',
+    next: y => `Lună plină ${y} – toate datele`, newMoons: y => `Lună nouă ${y}`,
+    pageTitle: c => `Lună plină ${c.y}: toate datele – următoarea pe ${c.date}, ${c.time}`,
+    pageH1: c => `Lună plină ${c.y} – următoarea este ${c.weekday}, ${c.date}`,
+    ask: 'Când este lună plină?',
+    left: c => (c.days === 0 ? 'Este astăzi.' : c.days === 1 ? 'Este mâine.' : `Mai sunt ${roDays(c.days)}.`),
+    called: c => ` Mai este numită „${c.name}”.`,
+    newTitle: c => `Lună nouă ${c.month} ${c.y} – ${c.date}, ${c.time} | toate datele ${c.y}`,
+    newLead: c => `<strong>Următoarea lună nouă este ${c.weekday}, ${c.dateY}, la ora ${c.time}.</strong>`
   }
 };
 module.exports = { ANSWERS, moonName };
