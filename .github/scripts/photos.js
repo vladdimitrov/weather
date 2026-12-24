@@ -5,7 +5,8 @@
 // Moon calendar (14 Dec 2026) and, since 15 Dec 2026, the translated storm pages: the texts of a language under its code.
 const SITE = 'https://weatherpulse.eu';
 const PHOTOS = {
-  moon: { src: '/images/photo/moon-full.webp', width: 540, height: 540, position: '41% 30%', alt: 'Пълна Луна в звездното небе над облаците', caption: 'Пълнолуние (илюстрация)', de: { alt: 'Voller Mond am Sternenhimmel über den Wolken', caption: 'Vollmond (Illustration)' },
+  moon: { src: '/images/photo/moon-full.webp', width: 540, height: 540, position: '41% 30%', alt: 'Пълна Луна в звездното небе над облаците', caption: 'Пълнолуние (илюстрация)', en: { alt: 'Full moon in the starry sky above the clouds', caption: 'Full moon (illustration)' },
+    de: { alt: 'Voller Mond am Sternenhimmel über den Wolken', caption: 'Vollmond (Illustration)' },
     fr: { alt: 'Pleine lune dans le ciel étoilé au-dessus des nuages', caption: 'Pleine lune (illustration)' },
     es: { alt: 'Luna llena en el cielo estrellado sobre las nubes', caption: 'Luna llena (ilustración)' },
     it: { alt: 'Luna piena nel cielo stellato sopra le nuvole', caption: 'Luna piena (illustrazione)' },
@@ -15,7 +16,8 @@ const PHOTOS = {
     cs: { alt: 'Úplněk na hvězdné obloze nad mraky', caption: 'Úplněk (ilustrace)' },
     el: { alt: 'Πανσέληνος στον έναστρο ουρανό πάνω από τα σύννεφα', caption: 'Πανσέληνος (εικονογράφηση)' } },
   // the same picture for the year pages and the lists of new moons, where "full moon" would be wrong
-  moonCal: { src: '/images/photo/moon-full.webp', width: 540, height: 540, position: '41% 30%', alt: 'Луната в звездното небе над облаците', caption: 'Луната (илюстрация)', de: { alt: 'Der Mond am Sternenhimmel über den Wolken', caption: 'Der Mond (Illustration)' },
+  moonCal: { src: '/images/photo/moon-full.webp', width: 540, height: 540, position: '41% 30%', alt: 'Луната в звездното небе над облаците', caption: 'Луната (илюстрация)', en: { alt: 'The Moon in the starry sky above the clouds', caption: 'The Moon (illustration)' },
+    de: { alt: 'Der Mond am Sternenhimmel über den Wolken', caption: 'Der Mond (Illustration)' },
     fr: { alt: 'La Lune dans le ciel étoilé au-dessus des nuages', caption: 'La Lune (illustration)' },
     es: { alt: 'La Luna en el cielo estrellado sobre las nubes', caption: 'La Luna (ilustración)' },
     it: { alt: 'La Luna nel cielo stellato sopra le nuvole', caption: 'La Luna (illustrazione)' },

@@ -40,7 +40,11 @@ const bgIndexed = slug => { const base = TOURIST_BG.includes(slug) ? ALL : BASIC
 // for visitors and the language switcher. Bulgarian stays everywhere (Bulgarians abroad). Exception: the Spanish
 // page of Dublin, which has the impressions of "clima" (Search Console, Nov 2026).
 const FOREIGN_COUNTRIES = ['GR'];
-const KEEP_FOREIGN = { 'IE/dublin': ['es'], 'ES/malaga': ['nl'] };
+// Dutch, 24 Dec 2026 (owner): Google keeps showing the noindex Dutch pages of these places at position 11–18 ("weer faro",
+// "weer oslo", "weer madrid", "weer tromso", "weer rovaniemi", "weer rome": ~6 100 impressions in 28 days)
+const KEEP_FOREIGN = {
+  'IE/dublin': ['es'], 'ES/malaga': ['nl'], 'NO/oslo': ['nl'], 'NO/tromso': ['nl'], 'PT/faro': ['nl'], 'ES/madrid': ['nl'], 'FI/rovaniemi': ['nl'], 'IT/rome': ['nl']
+};
 const europeIndexed = (code, slug) => (!FOREIGN_COUNTRIES.includes(code) ? ['bg', ...(KEEP_FOREIGN[`${code}/${slug}`] || [])]
   : TOURIST_EUROPE.includes(slug) ? ALL
   : [...new Set([...BASIC, ...(SPEAKERS[code] || []), ...(GERMAN_TOURIST.includes(slug) ? ['de'] : [])])].sort((a, b) => ALL.indexOf(a) - ALL.indexOf(b)));

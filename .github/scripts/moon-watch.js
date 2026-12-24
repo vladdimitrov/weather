@@ -70,7 +70,7 @@ const month = `/luna/${fullDay.slice(0, 4)}/${SLUGS[Number(fullDay.slice(5, 7)) 
 // the indexed calendars in other languages (German since 14 Dec, French, Spanish, Italian, Dutch since 17 Dec 2026)
 // get the same <lastmod>; the issue below still lists only the first addresses (the daily quota of Search Console)
 const I18N = require('./i18n.js');
-const urls = ['/luna/pylnolunie/', month, ...['de', 'fr', 'es', 'it', 'nl', 'pl', 'ro', 'cs', 'el'].flatMap(lang => [I18N.localUrl(lang, '/luna/pylnolunie/'), I18N.localUrl(lang, month)])];
+const urls = ['/luna/pylnolunie/', month, ...['en', 'de', 'fr', 'es', 'it', 'nl', 'pl', 'ro', 'cs', 'el'].flatMap(lang => [I18N.localUrl(lang, '/luna/pylnolunie/'), I18N.localUrl(lang, month)])];
 const start = addDays(fullDay, -WINDOW);
 let sitemap = fs.readFileSync(SITEMAP, 'utf8');
 let touched = 0;

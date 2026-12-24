@@ -12,6 +12,7 @@
   // 24 Dec 03:28 as "23 Dec 17:28" (15 Dec 2026).
   // German, French, Spanish, Italian and Dutch pages: the capital (as the HTML, HOMES in build-luna.js), else Sofia
   const HOMES = {
+    en: { latitude: 51.5074, longitude: -0.1278, name: 'London', zone: 'Europe/London' },
     de: { latitude: 52.52, longitude: 13.405, name: 'Berlin', zone: 'Europe/Berlin' },
     fr: { latitude: 48.8566, longitude: 2.3522, name: 'Paris', zone: 'Europe/Paris' },
     es: { latitude: 40.4168, longitude: -3.7038, name: 'Madrid', zone: 'Europe/Madrid' },

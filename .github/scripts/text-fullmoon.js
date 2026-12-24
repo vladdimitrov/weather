@@ -28,18 +28,18 @@ module.exports = {
     en: {
       title: c => `Full moon on ${c.date}${c.super ? ' (supermoon)' : ''}: time, moonrise and where to watch`,
       h1: c => `Full moon on ${c.date}`,
-      description: c => `The full moon is on ${c.date} at ${c.time} Sofia time (${c.utc} UTC). Moonrise ${c.rise}, distance ${c.km} km${c.super ? ', a supermoon' : ''}.`,
-      intro: c => `The full moon falls on ${c.weekday}, ${c.date}, at ${c.time} Sofia time (${c.utc} UTC). At that moment the Moon is exactly opposite the Sun and almost 100% lit. It is ${c.km} km from Earth.`,
+      description: c => `The full moon is on ${c.date} at ${c.time} UK time (${c.utc} UTC). Moonrise ${c.rise}, distance ${c.km} km${c.super ? ', a supermoon' : ''}.`,
+      intro: c => `The full moon falls on ${c.weekday}, ${c.date}, at ${c.time} UK time (${c.utc} UTC). At that moment the Moon is exactly opposite the Sun and almost 100% lit. It is ${c.km} km from Earth.`,
       superText: 'This is a supermoon: a full moon when the Moon is among its closest to Earth. The disc looks slightly bigger and brighter, though the difference is hard to notice by eye.',
       blueText: 'This is a blue moon: the second full moon in one calendar month. The Moon does not turn blue.',
-      timesH: 'Times for Sofia',
+      timesH: 'Times for London',
       labels: { time: 'Exact time', distance: 'Distance to the Moon', lit: 'Illumination', rise: 'Moonrise', sunset: 'Sunset', set: 'Moonset (next morning)' },
       km: 'km',
       watchH: 'When and where to watch',
-      watchOn: c => `The full moon rises around sunset: on ${c.on} at ${c.rise} over the eastern horizon, while the Sun sets at ${c.sunset}. The Moon looks best low over the horizon, so watch from an open place with a clear view east. It sets the next morning at ${c.set}. Times are for Sofia; other cities differ by a few minutes.`,
+      watchOn: c => `The full moon rises around sunset: on ${c.on} at ${c.rise} over the eastern horizon, while the Sun sets at ${c.sunset}. The Moon looks best low over the horizon, so watch from an open place with a clear view east. It sets the next morning at ${c.set}. Times are for London; other cities differ by a few minutes.`,
       faqH: 'Frequently asked questions',
       faq: c => [
-        [`When is the full moon on ${c.date}?`, `Exactly at ${c.time} Sofia time on ${c.weekday}, ${c.date} (${c.utc} UTC).`],
+        [`When is the full moon on ${c.date}?`, `Exactly at ${c.time} UK time on ${c.weekday}, ${c.date} (${c.utc} UTC).`],
         [`Is the full moon on ${c.date} a supermoon?`, c.super ? 'Yes, the Moon is among its closest to Earth.' : 'No, it is an ordinary full moon.'],
         ['When is the next full moon?', c.next ? `The next full moon is on ${c.next}.` : 'See the list of full moons.']
       ],

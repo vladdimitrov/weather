@@ -12,7 +12,8 @@
 
   // the time zone the static HTML of a language is written in, and the countries that use it
   // French, Spanish, Italian and Dutch pages since 17 Dec 2026, in the time of their capital (all Central European time)
-  const HOME = { de: { zone: 'Europe/Berlin', codes: ['DE', 'AT', 'CH'] }, fr: { zone: 'Europe/Paris', codes: ['FR', 'BE', 'CH', 'LU', 'MC'] },
+  const HOME = { en: { zone: 'Europe/London', codes: ['GB', 'IE', 'GG', 'JE', 'IM'] },
+    de: { zone: 'Europe/Berlin', codes: ['DE', 'AT', 'CH'] }, fr: { zone: 'Europe/Paris', codes: ['FR', 'BE', 'CH', 'LU', 'MC'] },
     es: { zone: 'Europe/Madrid', codes: ['ES', 'AD'] }, it: { zone: 'Europe/Rome', codes: ['IT', 'SM', 'VA', 'CH'] }, nl: { zone: 'Europe/Amsterdam', codes: ['NL', 'BE'] },
     pl: { zone: 'Europe/Warsaw', codes: ['PL'] }, ro: { zone: 'Europe/Bucharest', codes: ['RO', 'MD'] },
     cs: { zone: 'Europe/Prague', codes: ['CZ', 'SK'] }, el: { zone: 'Europe/Athens', codes: ['GR', 'CY'] } };

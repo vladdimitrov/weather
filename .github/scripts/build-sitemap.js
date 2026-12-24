@@ -62,6 +62,9 @@ function content(html) {
     .replace(/[ \t]*<link rel="preconnect" href="https:\/\/fonts\.(?:googleapis|gstatic)\.com"(?: crossorigin)?>\n?/g, '')
     .replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2[^"]*" rel="stylesheet" media="print" onload="this\.media='all'"><noscript><link href="https:\/\/fonts\.googleapis\.com\/css2[^"]*" rel="stylesheet"><\/noscript>|<link rel="stylesheet" href="\/css\/fonts\.css(?:\?v=\d+)?">/, '<!-- fonts -->')
     // a new version of a script or a stylesheet (?v=N) is not new content
+    // the links to the other language versions: a new translation of a page is not new content of the page (24 Dec 2026)
+    .replace(/[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*" ?\/?>\n?/g, '')
+    .replace(/[ \t]*<!-- lang-links:start -->[\s\S]*?<!-- lang-links:end -->\n?/g, '')
     .replace(/(\.(?:js|css|json|ico|png|webp|svg|jpg))\?v=\d+/g, '$1');
 }
 
