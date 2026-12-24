@@ -434,7 +434,7 @@
   const load = () => {
     if (window.__wpShareLoaded || document.querySelector('script[src*="/js/share.js"]')) return;
     const script = document.createElement('script');
-    script.src = '/js/share.js?v=11';
+    script.src = '/js/share.js?v=17';
     document.head.appendChild(script);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();

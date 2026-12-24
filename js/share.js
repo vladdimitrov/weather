@@ -8,6 +8,26 @@
   if (window.__wpShareLoaded) return;
   window.__wpShareLoaded = true;
 
+  // On a computer: our own menu with the social networks (js/share-menu.js, loaded on the first click). False on phones
+  // and tablets, which have their own share sheet
+  const onComputer = !navigator.share || (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
+  const openMenu = (anchor, data) => new Promise((resolve, reject) => {
+    if (window.ShareMenu) return resolve();
+    const script = document.createElement('script');
+    script.src = '/js/share-menu.js?v=1';
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.appendChild(script);
+  }).then(() => window.ShareMenu.open(anchor, data));
+  // the Moon hub has a share button of its own (js/luna-today.js): the same menu for it
+  if (onComputer) document.addEventListener('click', event => {
+    const moon = event.target.closest && event.target.closest('#moonShare');
+    if (!moon) return;
+    event.preventDefault();
+    event.stopPropagation();
+    openMenu(moon, { title: document.title, url: location.href.split('#')[0] }).catch(() => {});
+  }, true);
+
   // The last crumb of the breadcrumbs is the page itself and repeats the big heading: leave it out
   const crumbs = document.querySelector('p.breadcrumbs');
   const h1 = document.querySelector('h1');
@@ -27,7 +47,7 @@
     // a page without a [data-share] box (and without its own share button): the button goes right after the main heading
     const heading = document.querySelector('main h1, h1');
     // /weather/ has its own share button in the row of the periods
-    if (!heading || /^\/weather\//.test(location.pathname) || document.getElementById('moonShare') || document.querySelector('.share-btn')) return;
+    if (!heading || document.getElementById('dayCards') || document.getElementById('moonShare') || document.querySelector('.share-btn')) return;
     const box = document.createElement('div');
     box.setAttribute('data-share', '');
     heading.insertAdjacentElement('afterend', box);
@@ -247,6 +267,10 @@
     button.addEventListener('click', () => {
       const data = { title: document.title, text: message(), url };
       const line = `${data.text}\n${url}`;
+      if (onComputer) {
+        openMenu(button, data).catch(() => copyLine(line));
+        return;
+      }
       if (navigator.share && cardFile) {
         // the forecast as the visitor sees it, as a picture, with the address in the text
         navigator.share({ files: [cardFile], title: data.title, text: line }).catch(() => { /* closed by the visitor */ });
@@ -257,6 +281,9 @@
         navigator.share({ title: data.title, text: line }).catch(() => { /* closed by the visitor */ });
         return;
       }
+      copyLine(line);
+    });
+    function copyLine(line) {
       const done = () => { text.textContent = copied; setTimeout(() => { text.textContent = label; }, 2500); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(line).then(done, () => {});
       else {
@@ -267,7 +294,7 @@
         try { document.execCommand('copy'); done(); } catch (e) { /* nothing to do */ }
         area.remove();
       }
-    });
+    }
     box.appendChild(button);
   });
 })();
