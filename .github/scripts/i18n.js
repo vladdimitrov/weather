@@ -134,8 +134,8 @@ const latinName = (lang, slug) => {
   // French spellings of the Bulgarian names (the ones French maps and guides use)
   if (lang === 'fr' && FRENCH_NAMES[slug]) return FRENCH_NAMES[slug];
   // the resorts known abroad by a translated name
-  if (slug === 'slanchev-bryag') return { de: 'Sonnenstrand' }[lang] || 'Sunny Beach';
-  if (slug === 'zlatni-pyasatsi') return { de: 'Goldstrand', it: 'Sabbie d’Oro', es: 'Arenas Doradas', fr: 'Sables d’Or', nl: 'Gouden Zanden' }[lang] || 'Golden Sands';
+  if (slug === 'slanchev-bryag') return { de: 'Sonnenstrand', ro: 'Sunny Beach' }[lang] || 'Sunny Beach';
+  if (slug === 'zlatni-pyasatsi') return { de: 'Goldstrand', it: 'Sabbie d’Oro', es: 'Arenas Doradas', fr: 'Sables d’Or', nl: 'Gouden Zanden', ro: 'Nisipurile de Aur' }[lang] || 'Golden Sands';
   if (slug === 'rilski-ezera') return { de: 'Sieben Rila-Seen', it: 'Sette laghi di Rila', es: 'Siete lagos de Rila', fr: 'Sept lacs de Rila', nl: 'Zeven Rila-meren' }[lang] || 'Seven Rila Lakes';
   return slug.split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' ');
 };

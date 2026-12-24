@@ -37,7 +37,7 @@ const HOME_TARGETS = [...TARGETS, 'ro'];
 // Pages this script writes; links to them (and to every page that already has a translation) follow the language
 const OWN = ['/', '/magnitni-buri/', '/weather/', '/maps/', '/holliday_calendar/'];
 
-const RO_RESORTS = require('./text-ro.js').RESORTS;
+const { RESORTS: RO_RESORTS, SEA: RO_SEA } = require('./text-ro.js');
 // The Bulgarian menu, home page and tool page lead to /praznici/ (holidays of Bulgaria) and /praznici/darzhavi/
 // (the calendar of other countries). The translations keep /<lang>/holliday_calendar/ as before: their
 // templates get the old link back, and the tool template is the Bulgarian page at its new address.
@@ -165,6 +165,10 @@ function home() {
       <div class="city-links">
 ${RO_RESORTS.map(slug => `        <a href="/vremeto/${slug}/" class="recent-place">${I18N.latinName('ro', slug)}</a>`).join('\n')}
         <a href="/kurorti/" class="recent-place">Toate stațiunile →</a>
+      </div>
+      <h2>Stațiuni la Marea Neagră</h2>
+      <div class="city-links">
+${RO_SEA.map(slug => `        <a href="/vremeto/${slug}/" class="recent-place">${I18N.latinName('ro', slug)}</a>`).join('\n')}
       </div>
     </section>
 `, 'Romanian ski block');

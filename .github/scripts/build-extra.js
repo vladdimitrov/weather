@@ -89,7 +89,7 @@ function resortsPage(lang) {
     body: `    <h1>${esc(T.h1)}</h1>
     <p class="storm-intro">${esc(T.intro)}</p>
 ${group(T.ski, RESORTS.ski, [['/vremeto/snyag-kurorti/', RESORTS_PAGE.bg.skiMore]])}
-${lang === 'ro' ? '' : group(T.sea, RESORTS.sea, [['/vremeto/chernomorie/', RESORTS_PAGE.bg.seaMore[0]], ['/vremeto/morska-voda/', RESORTS_PAGE.bg.seaMore[1]]])}
+${lang === 'ro' ? group(T.sea, require('./text-ro.js').SEA.map(slug => `/vremeto/${slug}/`)) : group(T.sea, RESORTS.sea, [['/vremeto/chernomorie/', RESORTS_PAGE.bg.seaMore[0]], ['/vremeto/morska-voda/', RESORTS_PAGE.bg.seaMore[1]]])}
 ${lang === 'ro' ? '' : group(T.greece, RESORTS.greece, [['/europe/greece/belomorie/', RESORTS_PAGE.bg.greeceMore[0]], ['/europe/greece/halkidiki/', RESORTS_PAGE.bg.greeceMore[1]], ['/europe/greece/more/', RESORTS_PAGE.bg.greeceMore[2]]])}`
   });
 }
