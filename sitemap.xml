@@ -4845,7 +4845,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/en/magnitni-buri/yanuari-2027/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -4863,7 +4863,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/de/magnitni-buri/yanuari-2027/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -5031,7 +5031,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/pl/burze-magnetyczne/styczen-2027/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -6086,55 +6086,7 @@
   </url>
 
   <url>
-    <loc>https://weatherpulse.eu/it/magnitni-buri/dekemvri-2026/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://weatherpulse.eu/it/magnitni-buri/dnes/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://weatherpulse.eu/it/magnitni-buri/utre/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://weatherpulse.eu/it/magnitni-buri/yanuari-2027/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://weatherpulse.eu/nl/europa/finland/rovaniemi/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.5</priority>
-  </url>
-
-  <url>
     <loc>https://weatherpulse.eu/nl/europa/italy/rome/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.5</priority>
-  </url>
-
-  <url>
-    <loc>https://weatherpulse.eu/nl/europa/norway/oslo/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.5</priority>
-  </url>
-
-  <url>
-    <loc>https://weatherpulse.eu/nl/europa/norway/tromso/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.5</priority>
-  </url>
-
-  <url>
-    <loc>https://weatherpulse.eu/nl/europa/portugal/faro/</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.5</priority>
   </url>
@@ -6143,42 +6095,6 @@
     <loc>https://weatherpulse.eu/nl/europa/spain/madrid/</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.5</priority>
-  </url>
-
-  <url>
-    <loc>https://weatherpulse.eu/nl/magnetische-stormen/december-2026/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://weatherpulse.eu/nl/magnetische-stormen/januari-2027/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://weatherpulse.eu/nl/magnetische-stormen/morgen/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://weatherpulse.eu/nl/magnetische-stormen/vandaag/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://weatherpulse.eu/ro/furtuni-magnetice/decembrie-2026/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://weatherpulse.eu/ro/furtuni-magnetice/ianuarie-2027/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
   </url>
 
 </urlset>

@@ -63,14 +63,14 @@ execFileSync('node', [path.join(__dirname, 'build-sitemap.js')], { stdio: 'inher
 const changedDays = [...new Set(Object.keys(after).flatMap(key =>
   [...after[key].filter(d => !before[key].includes(d)), ...before[key].filter(d => !after[key].includes(d))]).map(dayOf))];
 const months = [...new Set(changedDays.map(monthUrl))];
-const hubOrDay = /\/(magnitni-buri|furtuni-magnetice|magnetische-stormen|tempetes-magnetiques|burze-magnetyczne)\/((dnes|utre|azi|maine|dzis|jutro|vandaag|morgen)\/)?$/;
-// the Polish, Dutch and Romanian month pages have their own words (/pl/burze-magnetyczne/grudzien-2026/)
-const ownMonths = ['pl', 'nl', 'ro'].flatMap(lang => months.map(month => require('./i18n.js').localUrl(lang, month)));
+const hubOrDay = /\/(magnitni-buri|furtuni-magnetice|magnetische-stormen|tempetes-magnetiques|burze-magnetyczne)\/((dnes|utre|azi|maine|dzis|jutro)\/)?$/;
+// the Polish month pages have their own words (/pl/burze-magnetyczne/grudzien-2026/)
+const plMonths = months.map(month => require('./i18n.js').localUrl('pl', month));
 let sitemap = fs.readFileSync(SITEMAP, 'utf8');
 let touched = 0;
 sitemap = sitemap.replace(/<loc>([^<]+)<\/loc>(\s*)<lastmod>[^<]*<\/lastmod>/g, (all, loc, space) => {
   const url = loc.replace(SITE, '');
-  if (!hubOrDay.test(url) && !months.some(month => url.endsWith(month)) && !ownMonths.includes(url)) return all;
+  if (!hubOrDay.test(url) && !months.some(month => url.endsWith(month)) && !plMonths.includes(url)) return all;
   touched++;
   return `<loc>${loc}</loc>${space}<lastmod>${today}</lastmod>`;
 });
