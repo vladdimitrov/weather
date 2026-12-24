@@ -4575,7 +4575,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/luna/pylnolunie/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -4965,7 +4965,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/de/luna/pylnolunie/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -4983,7 +4983,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/nl/europa/spain/malaga/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.5</priority>
   </url>
 
@@ -5145,7 +5145,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/es/luna/pylnolunie/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -5259,7 +5259,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/fr/lune/pleine-lune/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -5373,7 +5373,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/it/luna/pylnolunie/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -5487,7 +5487,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/nl/maan/volle-maan/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -5601,7 +5601,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/pl/ksiezyc/pelnia/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -5715,7 +5715,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/ro/luna/luna-plina/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -5829,7 +5829,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/cs/mesic/uplnek/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.5</priority>
   </url>
 
@@ -5943,7 +5943,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/el/selini/panselinos/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.5</priority>
   </url>
 
@@ -5968,6 +5968,132 @@
   <url>
     <loc>https://weatherpulse.eu/vremeto/rilski-ezera/14-dni/</loc>
     <lastmod>2026-12-22</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/en/luna/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/en/luna/2026/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/en/luna/2026/dekemvri/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/en/luna/2026/novolunie/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/en/luna/2027/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/en/luna/2027/april/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/en/luna/2027/avgust/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/en/luna/2027/dekemvri/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/en/luna/2027/fevruari/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/en/luna/2027/mart/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/en/luna/2027/may/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/en/luna/2027/noemvri/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/en/luna/2027/novolunie/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/en/luna/2027/oktomvri/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/en/luna/2027/septemvri/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/en/luna/2027/yanuari/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/en/luna/2027/yuli/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/en/luna/2027/yuni/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/en/luna/pylnolunie/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/nl/europa/italy/rome/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/nl/europa/spain/madrid/</loc>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.5</priority>
   </url>
 

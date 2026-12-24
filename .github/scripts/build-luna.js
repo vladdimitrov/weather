@@ -34,6 +34,8 @@ const ROOT = process.cwd();
 // way, each in the time of its capital (all Central European time). The capital is also the place of the
 // moonrise/sunset sentences.
 const HOMES = {
+  // English since 24 Dec 2026 (prepared): the time of the United Kingdom and Ireland
+  en: { zone: 'Europe/London', at: [51.5074, -0.1278], city: 'London' },
   de: { zone: 'Europe/Berlin', at: [52.52, 13.405], city: 'Berlin' },
   fr: { zone: 'Europe/Paris', at: [48.8566, 2.3522], city: 'Paris' },
   es: { zone: 'Europe/Madrid', at: [40.4168, -3.7038], city: 'Madrid' },
@@ -139,7 +141,8 @@ const INDEXED = ['bg'];
 // single full moons stay Bulgarian only, except the yearly lists of new moons (14 Dec 2026, owner: /luna/2026/ and
 // /2027/novolunie/ brought 35 clicks in 3 months).
 // French, Spanish, Italian and Dutch since 17 Dec 2026 (owner, see HOMES)
-const INDEXED_CAL = ['bg', 'de', 'fr', 'es', 'it', 'nl', 'pl', 'ro', 'cs', 'el'];
+// English prepared on 24 Dec 2026: the only language of the calendar that was not indexed
+const INDEXED_CAL = ['bg', 'en', 'de', 'fr', 'es', 'it', 'nl', 'pl', 'ro', 'cs', 'el'];
 // In Bulgarian all full moons are on one page with an address without the year (/luna/pylnolunie/, a row per
 // full moon with an anchor); the yearly lists and the pages of single full moons redirect to it. The
 // translations keep their lists and single pages.
@@ -147,7 +150,7 @@ const FULL_URL = '/luna/pylnolunie/';
 const fullAnchor = event => { const s = sofia(event.time); return `p-${s.year}-${String(s.month + 1).padStart(2, '0')}-${String(s.day).padStart(2, '0')}`; };
 // German has the same page since 14 Dec 2026 (owner), in Central European time; French, Spanish, Italian and
 // Dutch since 17 Dec 2026 (fullMoonsPageIntl, texts in text-fullmoon-intl.js)
-const FULL_LANGS = ['bg', 'de', 'fr', 'es', 'it', 'nl', 'pl', 'ro', 'cs', 'el'];
+const FULL_LANGS = ['bg', 'en', 'de', 'fr', 'es', 'it', 'nl', 'pl', 'ro', 'cs', 'el'];
 // the languages of the calendar: the seven of the site, Polish and Romanian (only the calendar: hub, years, months,
 // lists of new moons, /luna/pylnolunie/; MOON_PAGE in i18n.js)
 const MOON_LANGS = [...I18N.LANGS, 'pl', 'ro', ...I18N.MOON_ONLY];

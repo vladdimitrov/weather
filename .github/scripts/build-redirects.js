@@ -14,6 +14,8 @@ const COUNTRIES = require('./europe-data.js');
 const MOVED = [
   ['bg', '/'],
   ['contacts', '/iztochnici/'],
+  // the English pages of full moons whose UK date is a day before the Bulgarian one (24 Dec 2026: UK time)
+  ...['2026-02-02', '2027-02-21', '2027-04-21'].map(day => [`en/luna/pylnolunie/${day}`, '/en/luna/pylnolunie/']),
   // (only while bg-passes.js has no passes: with passes these are pages again)
   ...(require('./bg-passes.js').length ? [] : [['prohodi', '/vremeto/'], ...Object.entries({ petrohan: 'montana', shipka: 'gabrovo', beklemeto: 'lovech', vitinya: 'sofia', predela: 'bansko', yundola: 'pazardzhik',
     rozhen: 'pamporovo', republikata: 'veliko-tarnovo', kotlenski: 'sliven', varbishki: 'shumen', rishki: 'shumen' })

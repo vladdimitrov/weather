@@ -47,15 +47,15 @@ module.exports = {
       listFull: {
         title: y => `Full moons ${y} – dates and times`,
         h1: y => `Full moons in ${y}`,
-        description: (y, n, first) => `All full moons in ${y}: ${n} dates with the exact time in Bulgarian time, supermoons and the blue moon. The first is on ${first}.`,
-        intro: c => `There are ${c.n} full moons in ${c.year}. The first is on ${c.first} and the last on ${c.last}.${c.blue ? ` The second full moon on ${c.blue} is a "blue moon".` : ''}${c.super ? ` Supermoons: ${c.super}.` : ''} Times are Bulgarian time.`,
+        description: (y, n, first) => `All full moons in ${y}: ${n} dates with the exact time in UK time, supermoons and the blue moon. The first is on ${first}.`,
+        intro: c => `There are ${c.n} full moons in ${c.year}. The first is on ${c.first} and the last on ${c.last}.${c.blue ? ` The second full moon on ${c.blue} is a "blue moon".` : ''}${c.super ? ` Supermoons: ${c.super}.` : ''} Times are UK time.`,
         sub: 'Full moon'
       },
       listNew: {
         title: y => `New moons ${y} – dates and times`,
         h1: y => `New moons in ${y}`,
-        description: (y, n, first) => `All new moons in ${y}: ${n} dates with the exact time in Bulgarian time. The first is on ${first}.`,
-        intro: c => `There are ${c.n} new moons in ${c.year}. The first is on ${c.first} and the last on ${c.last}. The new moon is the darkest night of the month and the best for watching stars and nebulae. Times are Bulgarian time.`,
+        description: (y, n, first) => `All new moons in ${y}: ${n} dates with the exact time in UK time. The first is on ${first}.`,
+        intro: c => `There are ${c.n} new moons in ${c.year}. The first is on ${c.first} and the last on ${c.last}. The new moon is the darkest night of the month and the best for watching stars and nebulae. Times are UK time.`,
         sub: 'New moon'
       },
       cols: { n: '#', date: 'Date', day: 'Day', time: 'Time', distance: 'Distance', note: 'Note' },
@@ -64,7 +64,7 @@ module.exports = {
       listNote: 'The distance is from the centre of the Earth to the centre of the Moon at the moment of the phase. Calculated with the algorithm of Jean Meeus; the times are checked against USNO data.',
       faqH: 'Frequently asked questions about the Moon',
       faq: c => [
-        ['When is the next full moon and new moon?', `The next full moon is on ${c.full} and the next new moon on ${c.fresh} (Bulgarian time).`],
+        ['When is the next full moon and new moon?', `The next full moon is on ${c.full} and the next new moon on ${c.fresh} (UK time).`],
         ['How long is the lunar cycle?', 'From one new moon to the next takes 29 days, 12 hours and 44 minutes on average. This is called the synodic month. The time between two new moons can be a few hours shorter or longer, because the Moon\'s orbit is an ellipse.'],
         ['Why does the Moon have phases?', 'The Moon does not shine by itself, it reflects sunlight. As it goes around the Earth, a different part of its lit half is seen from here: from a thin crescent through the first quarter and the full moon to the last quarter and the new moon again.'],
         ['What is a supermoon?', 'A supermoon is a full moon that coincides with perigee, the closest point of the Moon\'s orbit (about 356,000 km, against 406,000 km at apogee). It looks up to about 14% larger and 30% brighter than the farthest full moon.'],

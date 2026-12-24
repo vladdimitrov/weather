@@ -4,6 +4,29 @@
 // (HOMES in build-luna.js, Central European time). The first sentence is the answer (Google quotes it).
 // c: { weekday, date, time, today, isSuper, nextDate, eve, day, km, limit, laterDate, monthWord, n, y1, y2 }
 const FULLMOON_INTL = {
+  // English (24 Dec 2026): UK time, cities of the United Kingdom and Ireland
+  en: {
+    cities: [['London', 51.5074, -0.1278], ['Birmingham', 52.4862, -1.8904], ['Manchester', 53.4808, -2.2426], ['Bristol', 51.4545, -2.5879],
+      ['Edinburgh', 55.9533, -3.1883], ['Cardiff', 51.4816, -3.1791], ['Belfast', 54.5973, -5.9301], ['Dublin', 53.3498, -6.2603]],
+    answer: c => `The next full moon is on ${c.weekday}, ${c.date}, at ${c.time} UK time${c.isSuper ? ' – a supermoon' : ''}. Updated on ${c.today}.`,
+    nextH: 'The next full moon',
+    nextLine: c => `<strong>${c.weekday}, ${c.date}, ${c.time}</strong>${c.isSuper ? ' Supermoon.' : ''}`,
+    monthLink: c => `Moon calendar for ${c.monthWord} →`,
+    superH: c => `Supermoon on ${c.nextDate} – when to see it`,
+    superP: c => `The full moon looks best on the evening of ${c.eve} and the evening of ${c.day}, shortly after moonrise, low above the eastern horizon. The Moon is then about ${c.km} km from the Earth, closer than usual; the difference is hard to notice with the naked eye.`,
+    superNote: c => `We call a full moon closer than ${c.limit} km a supermoon (there is no single definition).${c.laterDate ? ` The next supermoon is on ${c.laterDate}.` : ''}`,
+    riseH: 'Moonrise in the United Kingdom and Ireland',
+    riseP: 'The full moon rises around sunset and stays in the sky all night. Times are UK time.',
+    city: 'City', riseCol: 'Moonrise',
+    titleSuper: c => `Full Moon ${c.monthWord} – supermoon on ${c.nextDate}, ${c.time}`,
+    title: c => `Full Moon ${c.monthWord} – ${c.nextDate}, ${c.time} | when is the next full moon`,
+    description: c => `${c.isSuper ? 'Supermoon: the next' : 'The next'} full moon is on ${c.weekday}, ${c.date}, at ${c.time} UK time. Moonrise in the United Kingdom and Ireland and all ${c.n} full moons of ${c.y1} and ${c.y2}.`,
+    crumb: 'Full moon',
+    h1: c => `Full moon – dates and times ${c.y1} and ${c.y2}`,
+    intro: c => `All full moons of ${c.y1} and ${c.y2} with the exact UK time, the moonrise in London and the distance to the Earth. Supermoons and the blue moon are marked.`,
+    note: 'The moonrise is for London on the day of the full moon; in other cities it differs by a few minutes.',
+    yearSep: ' '
+  },
   de: {
     cities: [['Berlin', 52.52, 13.405], ['Hamburg', 53.551, 9.994], ['München', 48.137, 11.575], ['Köln', 50.938, 6.96],
       ['Frankfurt am Main', 50.11, 8.682], ['Stuttgart', 48.776, 9.183], ['Wien', 48.208, 16.373], ['Zürich', 47.377, 8.541]],
