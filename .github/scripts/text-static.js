@@ -256,7 +256,6 @@ const PRIVACY = {
       `${x('https://date.nager.at/', 'Nager.Date')} — официални празници;`,
       `${x('https://nominatim.openstreetmap.org/', 'OpenStreetMap Nominatim')} — име на мястото по координати;`,
       `${x('https://www.windy.com/', 'Windy')} — картата на страница „Карти за времето“;`,
-      'Google Fonts — шрифтовете на сайта;',
       'GitHub Pages — хостинг на сайта (записва технически логове с IP адреси за сигурност).'
     ],
     hLoc: 'Местоположение',
@@ -287,7 +286,6 @@ const PRIVACY = {
       `${x('https://date.nager.at/', 'Nager.Date')} — public holidays;`,
       `${x('https://nominatim.openstreetmap.org/', 'OpenStreetMap Nominatim')} — the name of a place from its coordinates;`,
       `${x('https://www.windy.com/', 'Windy')} — the map on the Weather Maps page;`,
-      'Google Fonts — the fonts of the site;',
       'GitHub Pages — hosting of the site (keeps technical logs with IP addresses for security).'
     ],
     hLoc: 'Location',
@@ -318,7 +316,6 @@ const PRIVACY = {
       `${x('https://date.nager.at/', 'Nager.Date')} — gesetzliche Feiertage;`,
       `${x('https://nominatim.openstreetmap.org/', 'OpenStreetMap Nominatim')} — Name eines Ortes anhand der Koordinaten;`,
       `${x('https://www.windy.com/', 'Windy')} — die Karte auf der Seite „Wetterkarten“;`,
-      'Google Fonts — die Schriftarten der Seite;',
       'GitHub Pages — Hosting der Seite (speichert aus Sicherheitsgründen technische Logs mit IP-Adressen).'
     ],
     hLoc: 'Standort',
@@ -349,7 +346,6 @@ const PRIVACY = {
       `${x('https://date.nager.at/', 'Nager.Date')} — festività;`,
       `${x('https://nominatim.openstreetmap.org/', 'OpenStreetMap Nominatim')} — nome di un luogo dalle coordinate;`,
       `${x('https://www.windy.com/', 'Windy')} — la mappa nella pagina «Mappe meteorologiche»;`,
-      'Google Fonts — i caratteri del sito;',
       'GitHub Pages — hosting del sito (registra log tecnici con indirizzi IP per sicurezza).'
     ],
     hLoc: 'Posizione',
@@ -380,7 +376,6 @@ const PRIVACY = {
       `${x('https://date.nager.at/', 'Nager.Date')} — festivos;`,
       `${x('https://nominatim.openstreetmap.org/', 'OpenStreetMap Nominatim')} — nombre de un lugar a partir de sus coordenadas;`,
       `${x('https://www.windy.com/', 'Windy')} — el mapa de la página «Mapas del tiempo»;`,
-      'Google Fonts — las fuentes del sitio;',
       'GitHub Pages — alojamiento del sitio (guarda registros técnicos con direcciones IP por seguridad).'
     ],
     hLoc: 'Ubicación',
@@ -411,7 +406,6 @@ const PRIVACY = {
       `${x('https://date.nager.at/', 'Nager.Date')} — les jours fériés ;`,
       `${x('https://nominatim.openstreetmap.org/', 'OpenStreetMap Nominatim')} — le nom d’un lieu à partir de ses coordonnées ;`,
       `${x('https://www.windy.com/', 'Windy')} — la carte de la page Cartes météo ;`,
-      'Google Fonts — les polices du site ;',
       'GitHub Pages — l’hébergement du site (conserve des journaux techniques avec les adresses IP pour la sécurité).'
     ],
     hLoc: 'Localisation',
@@ -442,7 +436,6 @@ const PRIVACY = {
       `${x('https://date.nager.at/', 'Nager.Date')} — officiële feestdagen;`,
       `${x('https://nominatim.openstreetmap.org/', 'OpenStreetMap Nominatim')} — de naam van een plaats op basis van de coördinaten;`,
       `${x('https://www.windy.com/', 'Windy')} — de kaart op de pagina Weerkaarten;`,
-      'Google Fonts — de lettertypen van de site;',
       'GitHub Pages — hosting van de site (bewaart technische logboeken met IP-adressen voor de beveiliging).'
     ],
     hLoc: 'Locatie',

@@ -58,6 +58,9 @@ function content(html) {
     .replace(/<span class="current-year">\d+<\/span>/g, '')
     // a hint for Google's image previews (14 Dec 2026) is not new content
     .replace(/[ \t]*<meta name="robots" content="max-image-preview:large">\n?/, '')
+    // how the fonts are loaded is not content (24 Dec 2026: Google Fonts -> /css/fonts.css)
+    .replace(/[ \t]*<link rel="preconnect" href="https:\/\/fonts\.(?:googleapis|gstatic)\.com"(?: crossorigin)?>\n?/g, '')
+    .replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2[^"]*" rel="stylesheet" media="print" onload="this\.media='all'"><noscript><link href="https:\/\/fonts\.googleapis\.com\/css2[^"]*" rel="stylesheet"><\/noscript>|<link rel="stylesheet" href="\/css\/fonts\.css(?:\?v=\d+)?">/, '<!-- fonts -->')
     // a new version of a script or a stylesheet (?v=N) is not new content
     .replace(/(\.(?:js|css|json|ico|png|webp|svg|jpg))\?v=\d+/g, '$1');
 }

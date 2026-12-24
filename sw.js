@@ -42,8 +42,8 @@ function offlineKey(url) {
   return `${url.origin}${url.pathname}`;
 }
 
-// A script or stylesheet of the site with ?v=<number> in its address
-const isVersioned = url => url.origin === self.location.origin && /^\d+$/.test(url.searchParams.get('v') || '') && /\.(js|css)$/.test(url.pathname);
+// A script, stylesheet or font of the site with ?v=<number> in its address (fonts: css/fonts.css)
+const isVersioned = url => url.origin === self.location.origin && /^\d+$/.test(url.searchParams.get('v') || '') && /\.(js|css|woff2)$/.test(url.pathname);
 
 // Of the same file only the newest version is kept
 async function dropOldVersions(cache, url) {
