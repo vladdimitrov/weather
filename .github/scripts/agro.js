@@ -11,7 +11,7 @@ const ENABLED = true;
 const CITIES = ['sofia', 'plovdiv', 'varna', 'burgas', 'ruse', 'stara-zagora', 'pleven', 'sliven', 'dobrich', 'shumen', 'pernik',
   'haskovo', 'yambol', 'pazardzhik', 'blagoevgrad', 'veliko-tarnovo', 'vratsa', 'gabrovo', 'asenovgrad', 'vidin', 'kazanlak',
   'kardzhali', 'kyustendil', 'montana', 'dimitrovgrad', 'lovech', 'silistra', 'targovishte', 'razgrad', 'smolyan', 'samokov'];
-const VERSION = 1;
+const VERSION = 3;
 
 const on = (slug, lang) => ENABLED && lang === 'bg' && CITIES.includes(slug);
 

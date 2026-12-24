@@ -545,8 +545,9 @@ function redirect(relativeDir, to, lang = 'bg') {
 `);
 }
 
+// (without the Seven Rila Lakes on the Bulgarian page of Pernik, which stays as it is: KEEP_OLD_LINKS)
 const cityLinks = (current, lang) => CITIES
-  .filter(city => city !== current && (lang !== 'ro' || RO.RESORTS.includes(city.slug)))
+  .filter(city => city !== current && !(lang === 'bg' && city.slug === 'rilski-ezera' && KEEP_OLD_LINKS.includes(current.slug)) && (lang !== 'ro' || RO.RESORTS.includes(city.slug)))
   .map(city => `<a href="${L(lang, `/vremeto/${city.slug}/`)}" class="recent-place">${cityName(city, lang)}</a>`)
   .join('\n        ');
 
@@ -837,6 +838,7 @@ function holidayRows(holidays, year, lang) {
 
 // The answers of Nager.Date are kept in holidays-BG.json, so the pages can be built without it
 const HOLIDAY_FILE = path.join(__dirname, 'holidays-BG.json');
+let holidaysChanged = false;
 async function fetchHolidays(years) {
   const saved = fs.existsSync(HOLIDAY_FILE) ? JSON.parse(fs.readFileSync(HOLIDAY_FILE, 'utf8')) : {};
   const result = await Promise.all(years.map(year =>
@@ -848,6 +850,7 @@ async function fetchHolidays(years) {
       console.warn(`${error.message}; using holidays-BG.json for ${year}`);
       return saved[year];
     })));
+  holidaysChanged = years.some((year, i) => JSON.stringify(saved[year]) !== JSON.stringify(result[i]));
   years.forEach((year, i) => { saved[year] = result[i]; });
   fs.writeFileSync(HOLIDAY_FILE, JSON.stringify(saved, null, 1) + '\n');
   return result;
@@ -866,6 +869,10 @@ ${holidayRows(daysOff(data[i], year), year, lang)}
       </table>
     </section>`).join('\n');
   const checked = localDate(lang, new Date().toISOString().slice(0, 10), { day: 'numeric', month: 'long', year: 'numeric' });
+  // The date of the check moves only with new data: not on a run without Nager.Date or with the same holidays
+  const published = path.join(ROOT, L(lang, '/praznici/').slice(1), 'index.html');
+  const oldSource = !holidaysChanged && fs.existsSync(published)
+    && (fs.readFileSync(published, 'utf8').match(/<p class="storm-updated">[^\n]*Nager\.Date[^\n]*<\/p>/) || [])[0];
   // Dec 2026: foreigners search the date of Easter in Bulgaria ("pasqua 2027 bulgaria", "feestdagen bulgarije");
   // the Orthodox Easter differs from theirs, so its dates lead the title (the next one) and the description (both)
   const easter = data.map(list => (list.find(h => h.name === 'Easter Sunday') || {}).date).filter(Boolean);
@@ -884,7 +891,7 @@ ${holidayRows(daysOff(data[i], year), year, lang)}
     <p class="storm-intro">${T.holidaysIntro}</p>
     <p class="city-actions">${years.map(year => `<a class="btn" href="#y${year}">${year}</a>`).join(' ')} <a class="btn" href="${lang === 'bg' ? '/praznici/darzhavi/' : '/holliday_calendar/'}">${T.holidaysOther}</a>${lang === 'bg' ? years.map(year => ` <a class="btn" href="/praznici/pochivni-dni-${year}/">Почивни дни ${year}</a>`).join('') : ''}</p>
 ${tables}
-    <p class="storm-updated">${T.holidaysSource(text => `<a href="https://date.nager.at/" target="_blank" rel="noopener">${text}</a>`, checked)}</p>`
+    ${oldSource || `<p class="storm-updated">${T.holidaysSource(text => `<a href="https://date.nager.at/" target="_blank" rel="noopener">${text}</a>`, checked)}</p>`}`
   });
 }
 
