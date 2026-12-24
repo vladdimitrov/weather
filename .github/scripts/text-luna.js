@@ -6,6 +6,8 @@ const EL_GEN = { 'Ιανουάριος': 'Ιανουαρίου', 'Φεβρουά
   'Ιούλιος': 'Ιουλίου', 'Αύγουστος': 'Αυγούστου', 'Σεπτέμβριος': 'Σεπτεμβρίου', 'Οκτώβριος': 'Οκτωβρίου', 'Νοέμβριος': 'Νοεμβρίου', 'Δεκέμβριος': 'Δεκεμβρίου' };
 const elGen = month => EL_GEN[month] || month;
 
+// "de janvier", but "d’avril", "d’août", "d’octobre"
+const frDe = n => (/^[ao]/i.test(n) ? `d’${n}` : `de ${n}`);
 const LUNA = {
   bg: {
     cal: 'Лунен календар', today: 'Луната днес', thisMonth: 'Този месец', wholeYear: y => `Цялата ${y} г.`, joiner: ' и ',
@@ -205,9 +207,9 @@ const LUNA = {
     monthTitle: (n, y, full, when, fresh) => (full ? `Pleine lune ${n} ${y} – ${when || 'date et heure'}${fresh ? `, nouvelle lune ${fresh}` : ''}` : `Calendrier lunaire ${n} ${y} – phases de la Lune`),
     superTitle: (n, y, when, fresh) => `Pleine lune ${n} ${y} – super-lune le ${when}${fresh ? `, nouvelle lune ${fresh}` : ''}`,
     superDescription: (d, t) => `Super-lune le ${d} à ${t}. `,
-    monthH1: (n, y) => `Calendrier lunaire de ${n} ${y}`,
+    monthH1: (n, y) => `Calendrier lunaire ${frDe(n)} ${y}`,
     monthIntro: c => `En ${c.name} ${c.year}, ${c.full ? `la pleine lune est ${c.full}${c.blue ? ' (une « lune bleue » : la deuxième pleine lune du mois)' : ''}` : 'il n’y a pas de pleine lune'}, et ${c.fresh ? `la nouvelle lune est ${c.fresh}` : 'il n’y a pas de nouvelle lune'}. Toutes les heures sont à l’heure de Paris. Le tableau ci-dessous indique la phase de la Lune et sa partie éclairée pour chaque jour.`,
-    monthDescription: c => `Calendrier lunaire de ${c.name} ${c.year} : ${c.full ? `pleine lune ${c.fullDates}` : 'pas de pleine lune'}, ${c.fresh ? `nouvelle lune ${c.freshDates}` : 'pas de nouvelle lune'}. Phase et illumination de la Lune pour chaque jour, à l’heure de Paris.`,
+    monthDescription: c => `Calendrier lunaire ${frDe(c.name)} ${c.year} : ${c.full ? `pleine lune ${c.fullDates}` : 'pas de pleine lune'}, ${c.fresh ? `nouvelle lune ${c.freshDates}` : 'pas de nouvelle lune'}. Phase et illumination de la Lune pour chaque jour, à l’heure de Paris.`,
     phasesH: (n, y) => `Phases de la Lune en ${n} ${y}`,
     phasesHead: ['Phase', 'Date', 'Jour', 'Heure'],
     daysH: (n, y) => `Phase de la Lune jour par jour – ${n} ${y}`,
@@ -278,8 +280,8 @@ const LUNA = {
     cal: 'Kalendarz księżycowy', today: 'Księżyc dziś', thisMonth: 'Ten miesiąc', wholeYear: y => `Cały rok ${y}`, joiner: ' i ',
     when: (d, t) => `${d} o ${t}`, clock: t => t, on: d => d,
     lit: 'oświetlenie', waxing: 'Księżyc przybywa', waning: 'Księżyc ubywa', nextFull: 'Następna pełnia', nextNew: 'Następny nów',
-    monthTitle: (n, y, full, when, fresh) => (full ? `Pełnia ${n} ${y} – ${when || 'data i godzina'}${fresh ? `, nów ${fresh}` : ''}` : `Kalendarz księżycowy ${n} ${y} – fazy Księżyca`),
-    superTitle: (n, y, when, fresh) => `Pełnia ${n} ${y} – superksiężyc ${when}${fresh ? `, nów ${fresh}` : ''}`,
+    monthTitle: (n, y, full, when, fresh) => (full ? `Pełnia księżyca ${n} ${y} – ${when || 'data i godzina'}${fresh ? `, nów ${fresh}` : ''}` : `Kalendarz księżycowy ${n} ${y} – fazy Księżyca`),
+    superTitle: (n, y, when, fresh) => `Pełnia księżyca ${n} ${y} – superksiężyc ${when}${fresh ? `, nów ${fresh}` : ''}`,
     superDescription: (d, t) => `Superksiężyc ${d} o ${t}. `,
     monthH1: (n, y) => `Kalendarz księżycowy – ${n} ${y}`,
     monthIntro: c => `${c.name.charAt(0).toUpperCase() + c.name.slice(1)} ${c.year}: ${c.full ? `pełnia jest ${c.full}${c.blue ? ' („niebieski księżyc” – druga pełnia w miesiącu)' : ''}` : 'w tym miesiącu nie ma pełni'}, ${c.fresh ? `a nów ${c.fresh}` : 'nie ma nowiu'}. Wszystkie godziny podano w czasie polskim. Tabela poniżej pokazuje fazę Księżyca i oświetloną część tarczy na każdy dzień.`,
