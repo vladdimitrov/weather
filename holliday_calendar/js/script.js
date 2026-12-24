@@ -508,7 +508,7 @@ document.addEventListener('DOMContentLoaded', function() {
           }
         }
       } else if (!isWeekend) {
-        // If it's not a holiday and not a weekend, mark it with yellow grid
+        // If it's not a holiday and not a weekend, mark it with the gold grid
         calendarCell.classList.add('working-day-grid');
       } else if (isWeekend) {
         calendarCell.classList.add('weekend-aura');

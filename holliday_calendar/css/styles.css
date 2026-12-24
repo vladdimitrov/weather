@@ -291,15 +291,15 @@ header a:hover {
 }
 
 .calendar-cell.working-day-grid {
-  background: rgba(255, 255, 0, 0.1); /* Light yellow background */
-  border: 1px solid rgba(255, 255, 0, 0.3); /* Yellow border for grid effect */
+  background: rgba(234, 199, 107, 0.1); /* light champagne background */
+  border: 1px solid rgba(234, 199, 107, 0.3); /* champagne border for grid effect */
   box-shadow: none; /* Remove aura effect */
 }
 
 .calendar-cell.working-day-grid:hover {
-  background: rgba(255, 255, 0, 0.2); /* Slightly darker yellow on hover */
+  background: rgba(234, 199, 107, 0.2); /* slightly darker champagne on hover */
   transform: scale(1.02); /* Slight scale on hover */
-  box-shadow: 0 0 10px rgba(255, 255, 0, 0.5); /* Subtle yellow glow on hover */
+  box-shadow: 0 0 10px rgba(234, 199, 107, 0.5); /* subtle champagne glow on hover */
 }
 
 @media print {

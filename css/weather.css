@@ -75,8 +75,8 @@ main {
   text-align: center;
 }
 table {
-  border: 2px solid #FFFF00;
-  box-shadow: 0 0 15px #FFFF00;
+  border: 2px solid #EAC76B;
+  box-shadow: 0 0 15px #EAC76B;
   width: 100%;
   max-width: 1000px;
   margin: 20px auto;
@@ -85,8 +85,8 @@ table {
   border-radius: 8px;
 }
 th, td {
-  border: 1px solid #FFFF00;
-  box-shadow: 0 0 5px #FFFF00;
+  border: 1px solid #EAC76B;
+  box-shadow: 0 0 5px #EAC76B;
   padding: 12px;
   text-align: center;
 }
@@ -108,7 +108,7 @@ button:hover {
   transform: scale(1.05);
   background-color: #EAC76B;
   color: #0b0f2a;
-  box-shadow: 0 0 10px #FFFF00;
+  box-shadow: 0 0 10px #EAC76B;
 }
 
 #kp-summary a:hover .kp-icon {
