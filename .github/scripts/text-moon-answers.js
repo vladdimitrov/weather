@@ -1,0 +1,88 @@
+// The Moon pages that answer first, in German, Dutch, French and Polish (24 Dec 2026, owner; Dutch and French also for
+// Belgium), after a look at google.de: the pages above ours name the full moon (Wolfsmond), the evening to watch and the days
+// left, and our month page and /luna/pylnolunie/ had the same title and competed. Now: the month page is about "Vollmond
+// Januar 2027", /luna/pylnolunie/ about "nächster Vollmond", the list of new moons starts with the next one.
+// Facts only, no zodiac, gardening or haircuts. Names: the North American almanacs, by month (harvest moon: the full moon
+// closest to the September equinox).
+// c: { month, y, date, dateY, weekday, time, tz, isSuper, name, eve, day, early, riseEve, riseDay, km, limit, days, newDate, newTime, blue }
+const NAMES = {
+  de: ['Wolfsmond', 'Schneemond', 'Wurmmond', 'Rosa Mond', 'Blumenmond', 'Erdbeermond', 'Hirschmond', 'Störmond', 'Maismond', 'Jägermond', 'Bibermond', 'Kalter Mond', 'Erntemond'],
+  nl: ['Wolfsmaan', 'Sneeuwmaan', 'Wormmaan', 'Roze Maan', 'Bloemenmaan', 'Aardbeienmaan', 'Hertenmaan', 'Steurmaan', 'Maïsmaan', 'Jagersmaan', 'Bevermaan', 'Koude Maan', 'Oogstmaan'],
+  fr: ['Lune du loup', 'Lune des neiges', 'Lune des vers', 'Lune rose', 'Lune des fleurs', 'Lune des fraises', 'Lune du cerf', 'Lune de l’esturgeon', 'Lune du maïs', 'Lune du chasseur', 'Lune du castor', 'Lune froide', 'Lune des moissons'],
+  pl: ['Wilczy Księżyc', 'Śnieżny Księżyc', 'Robaczy Księżyc', 'Różowy Księżyc', 'Kwiatowy Księżyc', 'Truskawkowy Księżyc', 'Jeleni Księżyc', 'Księżyc Jesiotrów', 'Kukurydziany Księżyc', 'Księżyc Myśliwych', 'Bobrzy Księżyc', 'Zimny Księżyc', 'Żniwny Księżyc']
+};
+// month 0–11, day of the full moon
+const moonName = (lang, month, day) => NAMES[lang][(month === 8 && day >= 8) || (month === 9 && day <= 7) ? 12 : month];
+const PL_IN = ['w styczniu', 'w lutym', 'w marcu', 'w kwietniu', 'w maju', 'w czerwcu', 'w lipcu', 'w sierpniu', 'we wrześniu', 'w październiku', 'w listopadzie', 'w grudniu'];
+
+const ANSWERS = {
+  de: {
+    h1: c => `Vollmond ${c.month} ${c.y} – ${c.isSuper ? 'Supermond am ' : ''}${c.date}, ${c.time} Uhr`,
+    lead: c => `<strong>Der Vollmond im ${c.month} ${c.y} ist am ${c.weekday}, ${c.date}, um ${c.time} Uhr (${c.tz}).</strong>${c.isSuper || c.name ? ` ${c.isSuper ? 'Es ist ein Supermond' : 'Er'}${c.name ? `${c.isSuper ? ', auch' : ' wird auch'} ${c.name} genannt` : ''}.` : ''}${c.blue ? ` Der zweite Vollmond des Monats ist am ${c.blue} („Blauer Mond“).` : ''}${c.newDate ? ` Neumond ist am ${c.newDate} um ${c.newTime} Uhr.` : ''}`,
+    zone: 'Alle Zeiten gelten für Deutschland, Österreich und die Schweiz.',
+    watchH: 'Wann ist der Vollmond am besten zu sehen?',
+    watch: c => (c.early ? `Am Abend des ${c.eve} (Mondaufgang in Berlin um ${c.riseEve} Uhr) und am Abend des ${c.day} (um ${c.riseDay} Uhr).` : `Am Abend des ${c.day}: In Berlin geht der Mond um ${c.riseDay} Uhr auf.`) + ' Kurz nach dem Aufgang steht er tief im Osten und wirkt besonders groß.',
+    nameLi: c => `<strong>Der Name.</strong> „${c.name}“ stammt aus nordamerikanischen Almanachen, die dem Vollmond jedes Monats einen Namen geben. Die Farbe des Mondes ändert sich nicht.`,
+    kmLi: c => `<strong>Die Entfernung.</strong> Bei Vollmond ist der Mond rund ${c.km} km von der Erde entfernt.${c.isSuper ? ` Unter ${c.limit} km sprechen wir von einem Supermond; mit bloßem Auge ist der Unterschied kaum zu sehen.` : ''}`,
+    tableH: 'Mondaufgang nach Städten', city: 'Stadt',
+    next: 'Nächster Vollmond', newMoons: y => `Neumond ${y}`,
+    pageTitle: c => `Nächster Vollmond: ${c.dateY}, ${c.time} Uhr${c.isSuper ? ' – Supermond' : ''}`,
+    pageH1: c => `Nächster Vollmond: ${c.weekday}, ${c.dateY}`,
+    left: c => (c.days === 0 ? 'Das ist heute.' : c.days === 1 ? 'Das ist morgen.' : `Das ist in ${c.days} Tagen.`),
+    called: c => ` Er wird auch ${c.name} genannt.`,
+    newTitle: c => `Neumond ${c.month} ${c.y} – ${c.date}, ${c.time} Uhr | alle Termine ${c.y}`,
+    newLead: c => `<strong>Der nächste Neumond ist am ${c.weekday}, ${c.dateY}, um ${c.time} Uhr (${c.tz}).</strong>`
+  },
+  nl: {
+    h1: c => `Volle maan ${c.month} ${c.y} – ${c.isSuper ? 'supermaan op ' : ''}${c.date}, ${c.time}`,
+    lead: c => `<strong>De volle maan in ${c.month} ${c.y} is op ${c.weekday} ${c.date} om ${c.time} (Nederlandse en Belgische tijd).</strong>${c.isSuper || c.name ? ` ${c.isSuper ? 'Het is een supermaan' : 'Deze volle maan'}${c.name ? `${c.isSuper ? ', ook wel' : ' heet ook wel'} ${c.name}${c.isSuper ? ' genoemd' : ''}` : ''}.` : ''}${c.blue ? ` De tweede volle maan van de maand is op ${c.blue} (een "blauwe maan").` : ''}${c.newDate ? ` Nieuwe maan is op ${c.newDate} om ${c.newTime}.` : ''}`,
+    zone: 'Alle tijden gelden voor Nederland en België.',
+    watchH: 'Wanneer is de volle maan het best te zien?',
+    watch: c => (c.early ? `Op de avond van ${c.eve} (maanopkomst in Amsterdam om ${c.riseEve}) en op de avond van ${c.day} (om ${c.riseDay}).` : `Op de avond van ${c.day}: in Amsterdam komt de maan om ${c.riseDay} op.`) + ' Kort na maanopkomst staat hij laag in het oosten en lijkt hij extra groot.',
+    nameLi: c => `<strong>De naam.</strong> ‘${c.name}’ komt uit Noord-Amerikaanse almanakken, die de volle maan van elke maand een naam geven. De kleur van de maan verandert niet.`,
+    kmLi: c => `<strong>De afstand.</strong> Bij volle maan staat de maan op ongeveer ${c.km} km van de aarde.${c.isSuper ? ` Onder ${c.limit} km noemen we het een supermaan; met het blote oog is het verschil nauwelijks te zien.` : ''}`,
+    tableH: 'Maanopkomst per stad', city: 'Stad',
+    next: 'Volgende volle maan', newMoons: y => `Nieuwe maan ${y}`,
+    pageTitle: c => `Volgende volle maan: ${c.dateY}, ${c.time}${c.isSuper ? ' – supermaan' : ''}`,
+    pageH1: c => `Volgende volle maan: ${c.weekday} ${c.dateY}`,
+    left: c => (c.days === 0 ? 'Dat is vandaag.' : c.days === 1 ? 'Dat is morgen.' : `Dat is over ${c.days} dagen.`),
+    called: c => ` Deze volle maan heet ook wel ${c.name}.`,
+    newTitle: c => `Nieuwe maan ${c.month} ${c.y} – ${c.date}, ${c.time} | alle data ${c.y}`,
+    newLead: c => `<strong>De volgende nieuwe maan is op ${c.weekday} ${c.dateY} om ${c.time}.</strong>`
+  },
+  fr: {
+    h1: c => `Pleine lune ${c.month} ${c.y} – ${c.isSuper ? 'super-lune le ' : ''}${c.date}, ${c.time}`,
+    lead: c => `<strong>La pleine lune ${/^[ao]/.test(c.month) ? 'd’' : 'de '}${c.month} ${c.y} a lieu le ${c.weekday} ${c.date} à ${c.time} (heure de Paris et de Bruxelles).</strong>${c.isSuper || c.name ? ` ${c.isSuper ? 'C’est une super-lune' : 'On l’appelle aussi'}${c.name ? `${c.isSuper ? ', appelée aussi' : ''} « ${c.name} »` : ''}.` : ''}${c.blue ? ` La deuxième pleine lune du mois a lieu le ${c.blue} (une « lune bleue »).` : ''}${c.newDate ? ` La nouvelle lune est le ${c.newDate} à ${c.newTime}.` : ''}`,
+    zone: 'Toutes les heures sont valables pour la France, la Belgique et la Suisse.',
+    watchH: 'Quand voir la pleine lune ?',
+    watch: c => (c.early ? `Le soir du ${c.eve} (lever de la Lune à Paris à ${c.riseEve}) et le soir du ${c.day} (à ${c.riseDay}).` : `Le soir du ${c.day} : à Paris, la Lune se lève à ${c.riseDay}.`) + ' Peu après son lever, elle est basse à l’est et paraît particulièrement grande.',
+    nameLi: c => `<strong>Le nom.</strong> « ${c.name} » vient des almanachs nord-américains, qui donnent un nom à la pleine lune de chaque mois. La couleur de la Lune ne change pas.`,
+    kmLi: c => `<strong>La distance.</strong> Au moment de la pleine lune, la Lune est à environ ${c.km} km de la Terre.${c.isSuper ? ` En dessous de ${c.limit} km, nous parlons de super-lune ; à l’œil nu, la différence est à peine visible.` : ''}`,
+    tableH: 'Lever de la Lune par ville', city: 'Ville',
+    next: 'Prochaine pleine lune', newMoons: y => `Nouvelle lune ${y}`,
+    pageTitle: c => `Prochaine pleine lune : ${c.dateY}, ${c.time}${c.isSuper ? ' – super-lune' : ''}`,
+    pageH1: c => `Prochaine pleine lune : ${c.weekday} ${c.dateY}`,
+    left: c => (c.days === 0 ? 'C’est aujourd’hui.' : c.days === 1 ? 'C’est demain.' : `C’est dans ${c.days} jours.`),
+    called: c => ` On l’appelle aussi « ${c.name} ».`,
+    newTitle: c => `Nouvelle lune ${c.month} ${c.y} – ${c.date}, ${c.time} | dates ${c.y}`,
+    newLead: c => `<strong>La prochaine nouvelle lune a lieu le ${c.weekday} ${c.dateY} à ${c.time}.</strong>`
+  },
+  pl: {
+    h1: c => `Pełnia ${c.month} ${c.y} – ${c.isSuper ? 'superksiężyc ' : ''}${c.date}, ${c.time}`,
+    lead: c => `<strong>Pełnia Księżyca ${PL_IN[c.m]} ${c.y} przypada ${c.date} (${c.weekday}) o ${c.time} czasu polskiego.</strong>${c.isSuper || c.name ? ` ${c.isSuper ? 'To superksiężyc' : 'Znana jest też jako'}${c.name ? `${c.isSuper ? ', znany też jako' : ''} „${c.name}”` : ''}.` : ''}${c.blue ? ` Druga pełnia w tym miesiącu wypada ${c.blue} („niebieski księżyc”).` : ''}${c.newDate ? ` Nów jest ${c.newDate} o ${c.newTime}.` : ''}`,
+    zone: 'Wszystkie godziny podano w czasie polskim.',
+    watchH: 'Kiedy najlepiej oglądać pełnię?',
+    watch: c => (c.early ? `Wieczorem ${c.eve} (wschód Księżyca w Warszawie o ${c.riseEve}) i wieczorem ${c.day} (o ${c.riseDay}).` : `Wieczorem ${c.day}: w Warszawie Księżyc wschodzi o ${c.riseDay}.`) + ' Tuż po wschodzie jest nisko na wschodzie i wydaje się szczególnie duży.',
+    nameLi: c => `<strong>Nazwa.</strong> „${c.name}” pochodzi z północnoamerykańskich almanachów, w których pełnia każdego miesiąca ma swoją nazwę. Kolor Księżyca się nie zmienia.`,
+    kmLi: c => `<strong>Odległość.</strong> W czasie pełni Księżyc jest około ${c.km} km od Ziemi.${c.isSuper ? ` Poniżej ${c.limit} km mówimy o superksiężycu; gołym okiem różnicę trudno zauważyć.` : ''}`,
+    tableH: 'Wschód Księżyca w miastach', city: 'Miasto',
+    next: 'Następna pełnia', newMoons: y => `Nów ${y}`,
+    pageTitle: c => `Następna pełnia: ${c.dateY}, ${c.time}${c.isSuper ? ' – superksiężyc' : ''}`,
+    pageH1: c => `Następna pełnia: ${c.dateY} (${c.weekday})`,
+    left: c => (c.days === 0 ? 'To dziś.' : c.days === 1 ? 'To jutro.' : `Zostało dni: ${c.days}.`),
+    called: c => ` Znana jest też jako „${c.name}”.`,
+    newTitle: c => `Nów ${c.month} ${c.y} – ${c.date}, ${c.time} | wszystkie daty ${c.y}`,
+    newLead: c => `<strong>Najbliższy nów przypada ${c.dateY} (${c.weekday}) o ${c.time} czasu polskiego.</strong>`
+  }
+};
+module.exports = { ANSWERS, moonName };
