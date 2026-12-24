@@ -18,7 +18,8 @@ const CITY_TEXT = require('./text-cities.js');
 // Romanian (ski resorts first): texts in text-ro.js
 const RO = require('./text-ro.js');
 TXT.ro = RO.TXT;
-RO.RESORTS.forEach(slug => { CITY_TEXT[slug].ro = RO.CITY[slug]; });
+const RO_PLACES = [...RO.RESORTS, ...RO.SEA];
+RO_PLACES.forEach(slug => { CITY_TEXT[slug].ro = RO.CITY[slug]; });
 const BG_ONLY = require('./text-extra.js').BG;
 const Agro = require('./agro.js');
 const { provinceOf } = require('./bg-provinces.js');
@@ -252,7 +253,7 @@ function nearbySection({ lat, lon, url, country }, lang) {
   // an indexed page links only to pages indexed in its language; a noindex page keeps the nearest ones for its visitors
   // Romanian: only the places that have a Romanian page, the nearest of them
   let { home, abroad } = PLACES.nearby(lat, lon, url, country, lang !== 'ro' && PLACES.isIndexed(url, lang) ? lang : null,
-    lang === 'ro' ? place => I18N.RO_URLS.includes(place.url) : null);
+    lang === 'ro' ? place => (RO.SEA.includes(url.split('/')[2]) ? RO.SEA : RO.RESORTS).includes(place.url.split('/')[2]) : null);
   if (lang === 'ro') {
     if (!home.length) return '';
     return `
@@ -548,7 +549,7 @@ function redirect(relativeDir, to, lang = 'bg') {
 }
 
 const cityLinks = (current, lang) => CITIES
-  .filter(city => city !== current && (lang !== 'ro' || RO.RESORTS.includes(city.slug)))
+  .filter(city => city !== current && (lang !== 'ro' || (RO.SEA.includes(current.slug) ? RO_PLACES : RO.RESORTS).includes(city.slug)))
   .map(city => `<a href="${L(lang, `/vremeto/${city.slug}/`)}" class="recent-place">${cityName(city, lang)}</a>`)
   .join('\n        ');
 
@@ -575,7 +576,7 @@ const KEEP_OLD_LINKS = ['pernik'];
 const MOBILE_CITY_PILOT = new Set(['sofia', 'plovdiv', 'pernik']);
 function cityPage(city, lang) {
   const pilot = lang === 'bg' && MOBILE_CITY_PILOT.has(city.slug);
-  const T = TXT[lang];
+  const T = lang === 'ro' && RO.SEA.includes(city.slug) ? { ...TXT.ro, hubName: TXT.ro.seaHubName, others: TXT.ro.seaOthers } : TXT[lang];
   const name = cityName(city, lang);
   const where = cityWhere(city, lang);
   const hike = HIKE_POINTS[city.slug] && T.hike;
@@ -904,8 +905,11 @@ if (require.main === module) (async function main() {
     if (lang !== 'bg') write(dir('/praznici/'), holidaysPage(years, data, lang));
     write(dir('/iztochnici/'), sourcesPage(lang));
   });
-  // Romanian: the ski resorts only
-  RO.RESORTS.forEach(slug => write(I18N.localUrl('ro', `/vremeto/${slug}/`).slice(1, -1), cityPage(CITIES.find(city => city.slug === slug), 'ro')));
+  // Romanian: the ski resorts and two seaside resorts ("la Nisipurile de Aur", not "în")
+  RO_PLACES.forEach(slug => {
+    const html = cityPage(CITIES.find(city => city.slug === slug), 'ro');
+    write(I18N.localUrl('ro', `/vremeto/${slug}/`).slice(1, -1), RO.SEA.includes(slug) ? html.replace(/([îÎ])n (?=(?:Nisipurile de Aur|Sunny Beach)(?! \())/g, (m, i) => (i === 'Î' ? 'La ' : 'la ')) : html);
+  });
   console.log(`Wrote ${CITIES.length} city pages, /vremeto/ and /praznici/ (${years.join('–')}) in ${I18N.LANGS.length} languages.`);
 
   // The sitemap: node .github/scripts/build-sitemap.js
