@@ -467,6 +467,12 @@ ${photo ? '    ' + Photos.figure('moonCal', lang) + '\n' : ''}
 }
 
 // --- Pages --------------------------------------------------------------------
+// the first full moon of the month is the next one or has passed
+function calendarFirst(events) {
+  const first = events.find(event => event.type === 2);
+  return Boolean(first && nextFull && first.time <= nextFull.time);
+}
+
 function monthPage(lang, year, month, years) {
   const T = LUNA[lang];
   const names = Moon.NAMES[lang];
@@ -539,7 +545,10 @@ function monthPage(lang, year, month, years) {
     ...(past ? { indexed: [] } : {}),
     scripts: SCRIPTS + `<script src="/js/moon-grid.js?v=6" defer></script>
 ` + PANEL_SCRIPTS,
-    title: esc(superFull
+    // (Bulgarian) /luna/pylnolunie/ has the title "Пълнолуние <month> <year>" of the next full moon, so the page of that
+    // month leads with the calendar: two pages of ours competed for one search. Once passed, the month keeps it
+    title: esc(lang === 'bg' && calendarFirst(events) ? `Лунен календар ${name} ${year} – пълнолуние ${firstFull}${firstNew ? `, новолуние ${firstNew}` : ''}`
+      : superFull
       ? (T.superTitle ? T.superTitle(name, year, firstFull, firstNew)
         : `Пълнолуние ${name} ${year} – суперлуна на ${firstFull}${firstNew ? `, новолуние ${firstNew}` : ''}`)
       : T.monthTitle(name, year, Boolean(full), firstFull, firstNew)),
@@ -1168,9 +1177,10 @@ const allFull = years.flatMap(year => yearEvents(year).filter(event => event.typ
 const after = Moon.phaseEvents(new Date(allFull[allFull.length - 1].time.getTime() + 86400000), new Date(allFull[allFull.length - 1].time.getTime() + 40 * 86400000)).find(event => event.type === 2);
 const chain = allFull;
 
+const nextFull = allFull.find(event => { const a = sofia(event.time), b = sofia(now); return Date.UTC(a.year, a.month, a.day) >= Date.UTC(b.year, b.month, b.day); }) || after;
+
 (async function run() {
 // the cloud block of the next full moon (kept from the page when Open-Meteo does not answer)
-const nextFull = allFull.find(event => { const a = sofia(event.time), b = sofia(now); return Date.UTC(a.year, a.month, a.day) >= Date.UTC(b.year, b.month, b.day); }) || after;
 let visibility = await visibilityBlock(nextFull, now);
 if (visibility === null) {
   const old = fs.existsSync(path.join(ROOT, 'luna/pylnolunie/index.html')) ? fs.readFileSync(path.join(ROOT, 'luna/pylnolunie/index.html'), 'utf8') : '';
