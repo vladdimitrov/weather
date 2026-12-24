@@ -579,5 +579,7 @@
   load();
   loadPlaceTemperatures();
   renderFavorites();
+  // a star in the suggestions of the search marks or unmarks a place on this very page
+  document.addEventListener('favoriteschange', renderFavorites);
   renderCountryCities();
 })();

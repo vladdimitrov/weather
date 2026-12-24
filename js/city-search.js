@@ -228,6 +228,27 @@
         font-size: 0.9em;
         margin-left: 5px;
       }
+      .city-suggestion { position: relative; padding-right: 56px; }
+      .city-suggestion .fav-star { position: absolute; top: 0; right: 0; bottom: 0; width: 48px; height: auto; }
+      .fav-star {
+        display: inline-flex;
+        vertical-align: middle;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        min-width: 0;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        box-shadow: none;
+        color: var(--gold, #FFD700);
+        cursor: pointer;
+      }
+      .fav-star svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+      .fav-star[aria-pressed="true"] svg { fill: currentColor; }
       .city-suggestion-empty {
         padding: 12px 15px;
         color: rgba(255, 255, 255, 0.7);
@@ -235,7 +256,7 @@
       }
       @media (max-width: 768px) {
         #citySuggestions, #homeCitySuggestions { max-height: 200px; }
-        .city-suggestion { padding: 14px 15px; font-size: 16px; }
+        .city-suggestion { padding: 14px 56px 14px 15px; font-size: 16px; }
       }
     `;
     document.head.appendChild(style);
@@ -471,6 +492,7 @@
           distance.textContent = `${place.distance.toFixed(1)} km`;
           item.appendChild(distance);
         }
+        item.appendChild(favoriteStar(() => place));
         list.appendChild(item);
       });
       list.style.display = 'block';
@@ -527,6 +549,7 @@
       const item = event.target.closest('.city-suggestion');
       if (!item) return;
       event.preventDefault();
+      if (event.target.closest('.fav-star')) return;   // the star keeps the list open
       select(Number(item.dataset.index));
     });
 
@@ -733,6 +756,35 @@
     saveFavorites(list);
     return true;
   }
+
+  // The star that marks a place (every suggestion of the search, the "now" block of /weather/):
+  // since the search line of 10 Dec 2026 the old "Add to favorites" link sits in the folded form
+  function favoriteStar(getPlace) {
+    const star = document.createElement('button');
+    star.type = 'button';
+    star.className = 'fav-star';
+    star.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg>';
+    star.updateStar = () => {
+      const place = getPlace();
+      const active = isFavorite(place);
+      const t = favoriteTexts[currentLanguage()] || favoriteTexts.en;
+      const label = active ? t.remove : t.off.replace('☆ ', '');
+      star.title = label;
+      star.setAttribute('aria-label', place && place.name ? `${label}: ${place.name}` : label);
+      star.setAttribute('aria-pressed', String(active));
+    };
+    star.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const place = getPlace();
+      if (place && !toggleFavorite(place)) window.alert((favoriteTexts[currentLanguage()] || favoriteTexts.en).full);
+    });
+    star.updateStar();
+    return star;
+  }
+  const updateStars = () => document.querySelectorAll('.fav-star').forEach(star => star.updateStar && star.updateStar());
+  document.addEventListener('favoriteschange', updateStars);
+  window.addEventListener('storage', event => { if (event.key === FAVORITES_KEY) updateStars(); });
 
   // ---- Links to a place: ?city=Пловдив, optionally with &lat=..&lon=.. ----
   // The page address follows the picked place, so it can be shared or bookmarked
@@ -990,5 +1042,5 @@
     rememberFields();
   }
 
-  window.CitySearch = { search, attach, isAt, startPlace, openingPlace, setUrlPlace, saveLastPlace, popularPlaces, countryName, favoritePlaces, favoriteTitle: () => (favoriteTexts[currentLanguage()] || favoriteTexts.en).title };
+  window.CitySearch = { search, attach, isAt, startPlace, openingPlace, setUrlPlace, saveLastPlace, popularPlaces, countryName, favoritePlaces, favoriteStar, favoriteTitle: () => (favoriteTexts[currentLanguage()] || favoriteTexts.en).title };
 })();

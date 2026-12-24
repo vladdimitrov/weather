@@ -144,6 +144,15 @@
     if (place) nodes.push(span('now-place', pick(T.now)
       // the same prepositions as .github/scripts/bg-in.js: "във Варна", "на Рилските езера"
       .replace('{in}', /^(Алеко(,|$)|Рилските езера|връх |хижа |заслон |Шилигарника|Платото|Чалин валог|Църна могила|Ситняково|Маркуджик|Мартинови бараки|Лалето|Конярника|Ястребец|Картала)|връх$|поляна$/i.test(place) ? 'на' : /^[ВФвф]/.test(place) ? 'във' : 'в').replace('{place}', place.replace(/^(Връх|Хижа|Заслон) /, word => word.toLowerCase()))));
+    // the star beside the name marks the shown place as a favorite (24 Dec 2026: the old link is in the folded form)
+    if (place && window.CitySearch && CitySearch.favoriteStar) {
+      const at = { lat: shown.lat, lon: shown.lon };
+      nodes[0].appendChild(CitySearch.favoriteStar(() => {
+        const start = CitySearch.startPlace();
+        const same = start && Math.abs(start.latitude - at.lat) < 0.01 && Math.abs(start.longitude - at.lon) < 0.01;
+        return same ? start : { name: place, latitude: at.lat, longitude: at.lon };
+      }));
+    }
     // The "now" values come from the forecast model, not from a measurement: a shower the models
     // missed is only on the radar (Windy, /maps/?layer=radar). The weather icon itself is the link
     // to it (owner's choice, 30 Nov 2026: one block less to read); no 📡 mark on it since 9 Dec 2026 (owner)
