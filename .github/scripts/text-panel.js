@@ -69,7 +69,7 @@ function panel({ lang, topic }) {
         <span class="tp-hint">${T[name][1]}</span>
       </a>`).join('');
   return `<!-- today-panel:start -->
-    <link rel="stylesheet" href="/css/today-panel.css?v=3">
+    <link rel="stylesheet" href="/css/today-panel.css?v=4">
     <section class="today-panel" id="todayPanel" aria-labelledby="todayPanelTitle" data-tiles="${tiles.length}">
       <h2 id="todayPanelTitle">${T.title}</h2>
       <div class="today-tiles">${html}

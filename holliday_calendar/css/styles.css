@@ -1,11 +1,11 @@
 :root {
-  --primary-color: #FFD700;
+  --primary-color: #EAC76B;
   --secondary-color: #1c2e4a;
   --accent-color: #00c6ff;
   --text-light: #ffffff;
   --card-bg: rgba(28, 46, 74, 0.8);
-  --card-border: rgba(255, 215, 0, 0.3);
-  --shadow-glow: 0 0 15px rgba(255, 215, 0, 0.5);
+  --card-border: rgba(234, 199, 107, 0.3);
+  --shadow-glow: 0 0 15px rgba(234, 199, 107, 0.5);
 }
 
 /* Calendar specific styles */
@@ -29,7 +29,7 @@
   text-transform: uppercase;
   font-size: 0.9em;
   border-radius: 5px;
-  text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+  text-shadow: 0 0 5px rgba(234, 199, 107, 0.3);
 }
 
 .calendar-cell {
@@ -44,17 +44,17 @@
 }
 
 .calendar-cell.holiday {
-  background: rgba(255, 215, 0, 0.15);
+  background: rgba(234, 199, 107, 0.15);
   color: var(--primary-color);
   font-weight: bold;
   cursor: pointer;
-  box-shadow: inset 0 0 10px rgba(255, 215, 0, 0.2);
+  box-shadow: inset 0 0 10px rgba(234, 199, 107, 0.2);
 }
 
 .calendar-cell.holiday:hover {
-  background: rgba(255, 215, 0, 0.25);
+  background: rgba(234, 199, 107, 0.25);
   transform: scale(1.05);
-  box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+  box-shadow: 0 0 15px rgba(234, 199, 107, 0.4);
   z-index: 1;
 }
 
@@ -99,7 +99,7 @@
 #holidayDetails h3 {
   color: var(--primary-color);
   margin-bottom: 15px;
-  text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+  text-shadow: 0 0 5px rgba(234, 199, 107, 0.3);
 }
 
 #holidayDetails p {
@@ -377,7 +377,7 @@ header a:hover {
 }
 
 .holiday-list h3 {
-  color: #FFD700;
+  color: #EAC76B;
   text-align: center;
   margin-bottom: 10px;
 }
@@ -398,17 +398,17 @@ header a:hover {
   gap: 12px;
   align-items: baseline;
   padding: 10px 12px;
-  border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+  border-bottom: 1px solid rgba(234, 199, 107, 0.2);
   cursor: pointer;
 }
 
 .holiday-list li:hover {
-  background: rgba(255, 215, 0, 0.1);
+  background: rgba(234, 199, 107, 0.1);
 }
 
 .holiday-list .holiday-date {
   flex: 0 0 9.5em;
-  color: #FFD700;
+  color: #EAC76B;
   font-size: 0.9em;
 }
 

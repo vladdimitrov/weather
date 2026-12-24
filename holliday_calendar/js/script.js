@@ -411,7 +411,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const countryHeader = document.createElement('h2');
       countryHeader.textContent = countryName;
       countryHeader.style.textAlign = 'center';
-      countryHeader.style.color = '#FFD700';
+      countryHeader.style.color = '#EAC76B';
       countryHeader.style.marginBottom = '15px';
       calendarDiv.appendChild(countryHeader);
     }

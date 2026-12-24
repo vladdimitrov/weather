@@ -1,7 +1,7 @@
 /* Mobile-first reading order for the Bulgarian storm month and three city pilots.
    Existing Premium/Brand2 variables, navigation, typography and theme choices stay in charge. */
 html.premium .mobile-storm-month .month-forecast-lead {
-  border-color: rgba(255, 213, 79, .37) !important;
+  border-color: rgba(234, 199, 107, .37) !important;
   padding: 14px 18px;
   margin: 14px auto 16px;
   text-align: left;

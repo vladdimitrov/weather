@@ -48,7 +48,7 @@
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(255, 215, 0, 0.55), var(--gold));
+  background: linear-gradient(90deg, rgba(234, 199, 107, 0.55), var(--gold));
 }
 .moon-cycle-ends {
   display: flex;
@@ -103,7 +103,7 @@
 }
 .moon-strip-day strong { font-size: 0.9rem; color: var(--ink); }
 .moon-strip-day em { font-style: normal; }
-.moon-strip-day.is-today { border-color: rgba(255, 215, 0, 0.55); background: rgba(255, 215, 0, 0.08); }
+.moon-strip-day.is-today { border-color: rgba(234, 199, 107, 0.55); background: rgba(234, 199, 107, 0.08); }
 
 /* ---- the month grid with drawn Moons ---- */
 .mg-icon .moon-svg { width: 30px; height: 30px; }
@@ -138,7 +138,7 @@
   text-decoration: none;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
-.sky-card:hover { border-color: rgba(255, 215, 0, 0.55); transform: translateY(-2px); }
+.sky-card:hover { border-color: rgba(234, 199, 107, 0.55); transform: translateY(-2px); }
 .sky-card-icon { font-size: 1.7rem; line-height: 1.1; }
 .sky-card strong { font-size: 1rem; }
 .sky-card span:last-child { font-size: 0.84rem; color: var(--ink-soft); }
