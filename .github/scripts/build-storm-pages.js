@@ -40,7 +40,7 @@ const level = kp => LEVELS.find(([min]) => Math.round(kp) >= min) || LEVELS[LEVE
 // Polish since 16 Dec 2026 (owner: does the model of the Bulgarian month pages work in Eastern Europe?), Central European time
 const DAY_LANGS = ['bg', 'en', 'ro', 'de', 'pl'];
 // The languages of the month pages (English since 7 Dec 2026, German since 14 Dec 2026, owner)
-const MONTH_LANGS = ['bg', 'en', 'de', 'pl'];
+const MONTH_LANGS = ['bg', 'en', 'de', 'pl', 'ro'];
 const LEVEL_EN = { 9: 'Extreme geomagnetic storm', 8: 'Severe geomagnetic storm', 7: 'Strong geomagnetic storm', 6: 'Moderate geomagnetic storm', 5: 'Minor geomagnetic storm', 4: 'Active', 0: 'Quiet' };
 // the name of the level in a language (the Bulgarian one is the second item of LEVELS)
 const LEVEL_RO = { 9: 'Furtună geomagnetică extremă', 8: 'Furtună geomagnetică foarte puternică', 7: 'Furtună geomagnetică puternică', 6: 'Furtună geomagnetică moderată', 5: 'Furtună geomagnetică slabă', 4: 'Activitate crescută', 0: 'Calm' };
@@ -121,7 +121,7 @@ function links(current, data, lang = 'bg') {
       ? [['/magnitni-buri/', 'Indeks Kp teraz'], ['/magnitni-buri/dnes/', 'Burza magnetyczna dziś'], ['/magnitni-buri/utre/', 'Burza magnetyczna jutro'], ...monthsOf(data).map(month => [monthUrl(month + '-01'), `Burze magnetyczne ${monthTitleIn('pl', month + '-01')}`])]
       : lang === 'de'
       ? [['/magnitni-buri/', 'Kp-Index jetzt'], ['/magnitni-buri/dnes/', 'Magnetsturm heute'], ['/magnitni-buri/utre/', 'Magnetsturm morgen'], ...monthsOf(data).map(month => [monthUrl(month + '-01'), `Magnetstürme im ${monthTitleIn('de', month + '-01')}`])]
-      : [['/magnitni-buri/', 'Indicele Kp acum'], ['/magnitni-buri/dnes/', 'Furtuni magnetice azi'], ['/magnitni-buri/utre/', 'Furtuni magnetice mâine']])
+      : [['/magnitni-buri/', 'Indicele Kp acum'], ['/magnitni-buri/dnes/', 'Furtuni magnetice azi'], ['/magnitni-buri/utre/', 'Furtuni magnetice mâine'], ...monthsOf(data).map(month => [monthUrl(month + '-01'), `Furtuni magnetice ${monthTitleIn('ro', month + '-01')}`])])
       .filter(([url]) => L(lang, url) !== current);
     return `
     <section class="info-card">
@@ -744,6 +744,24 @@ const MONTH_TEXT = {
     nowLink: (url, n) => `<a href="${url}">burze magnetyczne ${n}</a>`,
     tableH: n => `Indeks Kp dzień po dniu – ${n}`, th: ['Data', 'Dzień', 'Kp', 'Poziom', ''], measured: 'zmierzony', forecast: 'prognoza',
     note: issued => `Zmierzony: najwyższy 3-godzinny Kp dnia (szacunek NOAA). Prognoza: 3-dniowa i 27-dniowa prognoza NOAA SWPC z ${issued}. Powyżej 3 dni prognoza opiera się na 27-dniowym obrocie Słońca i jest tylko orientacyjna. Burza zaczyna się od Kp 5 (G1 w skali NOAA).`
+  },
+  // Romanian (prepared 24 Dec 2026): people search "furtuni magnetice decembrie 2026"; Bucharest and Sofia share the time
+  ro: {
+    locale: 'ro-RO', storms: 'Furtuni magnetice', and: 'și',
+    title: { none: n => `Furtuni magnetice ${n} – prognoza pe zile`, few: (n, d) => `Furtuni magnetice ${n} – ${/,| și /.test(d) ? 'furtuni' : 'furtună'} pe ${d}`, many: (n, c, kp) => `Furtuni magnetice ${n} – ${c} zile cu furtună (Kp până la ${kp})`, quiet: n => `Furtuni magnetice ${n} – calendar Kp pe zile` },
+    descNone: n => `Furtuni magnetice în ${n}: indicele Kp pentru fiecare zi și zilele cu furtună din prognoza NOAA pe 27 de zile. Actualizare săptămânală.`,
+    descSure: (n, d, kp) => `Zile cu furtună magnetică în ${n}: ${d} (Kp până la ${kp}).`, descQuiet: n => `Deocamdată nicio furtună magnetică în ${n}.`,
+    descTail: ' Indicele Kp pentru fiecare zi, după datele și prognoza NOAA.',
+    descMaybeFirst: (n, d) => `Posibilă furtună magnetică pe ${d}, conform prognozei NOAA pe 27 de zile. Indicele Kp pentru fiecare zi din ${n}, deocamdată fără furtună măsurată.`,
+    maybe: d => ` Posibilă furtună conform prognozei pe 27 de zile: ${d}.`,
+    h1: n => `Furtuni magnetice în ${n}`,
+    introNone: (n, today) => `Furtuni magnetice în ${n}: prognoza NOAA nu ajunge încă la această lună. Se actualizează în fiecare săptămână, iar zilele cu furtună (Kp 5 sau mai mult) apar aici automat; indicele Kp pentru azi și mâine este pe <a href="${today}">pagina de azi</a>.`,
+    introNoneHub: (n, hub) => `Furtuni magnetice în ${n}: prognoza NOAA nu ajunge încă la această lună. Se actualizează în fiecare săptămână, iar zilele cu furtună (Kp 5 sau mai mult) apar aici automat; indicele Kp de acum este pe <a href="${hub}">pagina despre furtuni magnetice</a>.`,
+    intro: (n, sure, d, kp, maybe, issued) => `Furtuni magnetice în ${n}, zi cu zi: ${sure ? `furtună geomagnetică (Kp 5 sau mai mult) pe ${d}, Kp până la ${kp}.` : 'deocamdată nicio furtună măsurată și niciuna în prognoza pe 3 zile.'}${maybe} Pentru zilele trecute este indicele Kp măsurat, pentru cele următoare prognoza NOAA (actualizată la ${issued}).`,
+    archive: (n, nowLink, todayLink, hub) => `<strong>Aceasta este arhiva pentru ${n}.</strong> Acum: ${nowLink}${todayLink ? ` · <a href="${todayLink}">furtuni magnetice azi</a>` : ''} · <a href="${hub}">indicele Kp acum</a>.`,
+    nowLink: (url, n) => `<a href="${url}">furtuni magnetice în ${n}</a>`,
+    tableH: n => `Indicele Kp pe zile – ${n}`, th: ['Data', 'Ziua', 'Kp', 'Nivel', ''], measured: 'măsurat', forecast: 'prognoză',
+    note: issued => `Măsurat: cel mai mare Kp pe 3 ore al zilei (estimare NOAA). Prognoză: prognozele NOAA SWPC pe 3 și pe 27 de zile din ${issued}. Peste 3 zile, prognoza se bazează pe rotația Soarelui (27 de zile) și este doar orientativă. Furtuna începe de la Kp 5 (G1 pe scara NOAA).`
   }
 };
 const monthTitleIn = (lang, iso) => new Date(iso.slice(0, 7) + '-15T12:00:00Z').toLocaleDateString(MONTH_TEXT[lang].locale, { timeZone: 'UTC', month: 'long', year: 'numeric' });
@@ -1042,7 +1060,7 @@ function build() {
 // The change of month (15 Dec 2026, owner): the month page brings half of the storm clicks and its searches stop
 // with the month, so in its last 5 days it points to the page of the next month, high on the page (between
 // volatile marks: it comes and goes with the date). The month after links back through its archive card.
-const NEXT_MONTH = { bg: 'прогнозата за новия месец', en: 'the forecast for the new month', de: 'die Vorhersage für den neuen Monat', pl: 'prognoza na nowy miesiąc' };
+const NEXT_MONTH = { bg: 'прогнозата за новия месец', en: 'the forecast for the new month', de: 'die Vorhersage für den neuen Monat', pl: 'prognoza na nowy miesiąc', ro: 'prognoza pentru luna nouă' };
 function nextMonthNote(data, month, lang) {
   const today = data.issued.slice(0, 10);
   const next = addDays(month + '-28', 5).slice(0, 7);

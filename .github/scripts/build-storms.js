@@ -106,7 +106,7 @@ ${rows}
       <p class="storm-updated">${days.some(d => Math.round(d.kp) >= 5) ? 'Буря и възможни сияния: ' : ''}Облачно ли ще е тази нощ? <a href="/weather/">Почасова прогноза за вашия град →</a></p>` : lang === 'en' ? `
       <p class="city-actions"><a class="btn" href="/en/magnitni-buri/dnes/">Today by the hour →</a> <a class="btn" href="/en/magnitni-buri/utre/">Tomorrow →</a> <a class="btn" href="/en${StormPages.monthUrl(today)}">In ${StormPages.monthTitleEn(today)} →</a></p>` : lang === 'de' ? `
       <p class="city-actions"><a class="btn" href="/de/magnitni-buri/dnes/">Heute nach Stunden →</a> <a class="btn" href="/de/magnitni-buri/utre/">Morgen →</a> <a class="btn" href="/de${StormPages.monthUrl(today)}">Im ${StormPages.monthTitleIn('de', today)} →</a></p>` : lang === 'ro' ? `
-      <p class="city-actions"><a class="btn" href="/ro/furtuni-magnetice/azi/">Azi pe ore →</a> <a class="btn" href="/ro/furtuni-magnetice/maine/">Mâine →</a></p>` : lang === 'pl' ? `
+      <p class="city-actions"><a class="btn" href="/ro/furtuni-magnetice/azi/">Azi pe ore →</a> <a class="btn" href="/ro/furtuni-magnetice/maine/">Mâine →</a> <a class="btn" href="${I18N.localUrl('ro', StormPages.monthUrl(today))}">${StormPages.monthTitleIn('ro', today).replace(/^./, c => c.toUpperCase())} →</a></p>` : lang === 'pl' ? `
       <p class="city-actions"><a class="btn" href="/pl/burze-magnetyczne/dzis/">Dziś godzina po godzinie →</a> <a class="btn" href="/pl/burze-magnetyczne/jutro/">Jutro →</a> <a class="btn" href="${I18N.localUrl('pl', StormPages.monthUrl(today))}">${StormPages.monthTitleIn('pl', today).replace(/^./, c => c.toUpperCase())} →</a></p>` : ''}
     ${END}`;
 }

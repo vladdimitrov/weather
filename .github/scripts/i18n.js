@@ -14,7 +14,8 @@ const PL_PAGE = /^\/magnitni-buri\/((dnes|utre)\/|[a-z]+-\d{4}\/)?$/;
 // pages of single full moons and the yearly lists of full moons (one page with all of them, as in Bulgarian)
 const MOON_PAGE = /^\/luna\/(\d{4}\/((?!pylnolunie\/)[a-z]+\/)?|pylnolunie\/|moon-phases\.ics)?$/;
 const hasPl = url => PL_PAGE.test(url) || MOON_PAGE.test(url);
-const hasRo = url => RO_URLS.includes(url) || MOON_PAGE.test(url);
+// Romanian storm month pages (/ro/furtuni-magnetice/decembrie-2026/)
+const hasRo = url => RO_URLS.includes(url) || MOON_PAGE.test(url) || /^\/magnitni-buri\/[a-z]+-\d{4}\/$/.test(url);
 // Czech and Greek (17 Dec 2026, owner): the Moon calendar only (MOON_PAGE); every other link of their pages goes to English
 const MOON_ONLY = ['cs', 'el'];
 const ALL = [...LANGS, 'ro', 'pl', ...MOON_ONLY];
@@ -68,13 +69,13 @@ const SLUGS = {
     ...monthWords('ianouarios fevrouarios martios aprilios maios iounios ioulios avgoustos septemvrios oktovrios noemvrios dekemvrios')
   }
 };
-// "dekemvri-2026" -> "grudzien-2026" (Polish only: the other languages have no storm month pages of their own words)
+// "dekemvri-2026" -> "grudzien-2026" (Polish and Romanian: the other languages have no storm month pages of their own words)
 const monthYear = (words, segment) => { const m = segment.match(/^([a-z]+)-(\d{4})$/); return m && words[m[1]] ? `${words[m[1]]}-${m[2]}` : null; };
 // "/vremeto/sofia/" -> "/meteo/sofia/" (fr); every other language keeps the Bulgarian words
-const localPath = (lang, url) => (SLUGS[lang] ? url.replace(/[^/?#]+/g, (segment, at) => (url.slice(0, at).match(/[?#]/) ? segment : SLUGS[lang][segment] || (lang === 'pl' && monthYear(SLUGS.pl, segment)) || segment)) : url);
+const localPath = (lang, url) => (SLUGS[lang] ? url.replace(/[^/?#]+/g, (segment, at) => (url.slice(0, at).match(/[?#]/) ? segment : SLUGS[lang][segment] || (['pl', 'ro'].includes(lang) && monthYear(SLUGS[lang], segment)) || segment)) : url);
 // The other way: the Bulgarian address of a path in this language
 const REVERSE = Object.fromEntries(Object.entries(SLUGS).map(([lang, words]) => [lang, Object.fromEntries(Object.entries(words).map(([bg, word]) => [word, bg]))]));
-const bgPath = (lang, url) => (REVERSE[lang] ? url.replace(/[^/?#]+/g, segment => REVERSE[lang][segment] || (lang === 'pl' && monthYear(REVERSE.pl, segment)) || segment) : url);
+const bgPath = (lang, url) => (REVERSE[lang] ? url.replace(/[^/?#]+/g, segment => REVERSE[lang][segment] || (['pl', 'ro'].includes(lang) && monthYear(REVERSE[lang], segment)) || segment) : url);
 const localUrl = (lang, url, base = 'bg') => ((lang === 'ro' && !hasRo(url)) || (lang === 'pl' && !hasPl(url)) || (MOON_ONLY.includes(lang) && !MOON_PAGE.test(url)) ? '/en' + url : prefix(lang, base) + localPath(lang, url));
 
 // Plain links to the other language versions of a page, above the footer. The language switcher
