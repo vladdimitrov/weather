@@ -528,6 +528,33 @@ ${storms.map(item).join('\n')}
     </section>`;
 }
 
+// A quiet month (24 Dec 2026, owner: "prepare the January page"): without a storm the page said only "Няма прогнозирана
+// магнитна буря" and the most active days were lost in the table. The days with Kp 4 (rounded) from today on, 3-day
+// forecast or 27-day outlook, always "без буря". Current and next month only; volatile: they come and go with the forecast.
+const activeAhead = (data, days) => days.filter(d => !d.observed && d.day >= data.issued.slice(0, 10) && Math.round(d.kp) === 4);
+function activeDaysSection(data, days, name) {
+  const active = activeAhead(data, days);
+  if (!active.length || days.some(d => Math.round(d.kp) >= 5)) return '';
+  const long = iso => date(iso, { day: 'numeric', month: 'long', year: 'numeric' });
+  const item = d => `      <h3 id="aktiven-${Number(d.day.slice(8))}-${MONTH_SLUG_BG[Number(d.day.slice(5, 7)) - 1]}">${long(d.day)} – Kp 4, повишена активност, без буря</h3>
+      <p>${'ap' in d ? 'По ориентировъчната 27-дневна прогноза' : 'По 3-дневната прогноза'} на NOAA за ${long(d.day)} (${date(d.day, { weekday: 'long' })}) се очаква Kp ${kpText(d.kp)}. Магнитна буря има от Kp 5.${'ap' in d ? ' Дали ще се усили, става ясно 1–3 дни преди деня.' : ''}</p>`;
+  return `
+    <!-- volatile --><section class="info-card storm-days">
+      <h2>Най-активни дни през ${name}</h2>
+${active.map(item).join('\n')}
+    </section><!-- /volatile -->`;
+}
+
+// The end of the month the forecast does not reach yet: said plainly instead of a table that just stops
+function notYet(data, month, days) {
+  const last = days.length ? days[days.length - 1].day : '';
+  const end = addDays(addDays(month + '-28', 5).slice(0, 7) + '-01', -1);
+  if (!last || last >= end || month < data.issued.slice(0, 7)) return '';
+  const from = addDays(last, 1);
+  const span = from === end ? date(end, { day: 'numeric', month: 'long' }) : `${Number(from.slice(8))}–${date(end, { day: 'numeric', month: 'long' })}`;
+  return `<!-- volatile --> За ${span} прогнозата още не стига; дните се добавят тук, щом NOAA я обнови (всяка седмица).<!-- /volatile -->`;
+}
+
 // Lead with the next forecast event, never a historical storm or an assumed forecast for missing days.
 function monthForecastLead(data, days) {
   const today = data.issued.slice(0, 10);
@@ -537,7 +564,8 @@ function monthForecastLead(data, days) {
   if (!next) return `
     <section class="info-card month-forecast-lead">
       <h2>Прогноза за магнитни бури</h2>
-      <p class="month-lead-date">Няма прогнозирана магнитна буря</p>
+      <p class="month-lead-date">Няма прогнозирана магнитна буря</p>${((active) => active.length && active.length <= 3 ? `
+      <!-- volatile --><p class="month-lead-reading">Най-активни дни: <strong>${active.map(d => Number(d.day.slice(8))).join(', ').replace(/, (\d+)$/, ' и $1')} ${date(active[0].day, { month: 'long' })}</strong> (Kp 4, без буря)</p><!-- /volatile -->` : '')(activeAhead(data, days))}
       <p class="month-lead-source">По наличната прогноза на NOAA до ${date(ahead[ahead.length - 1].day, { day: 'numeric', month: 'long' })}.</p>
     </section>`;
   const [, name, g] = level(next.kp);
@@ -666,9 +694,9 @@ ${days.map(d => `          <tr${Math.round(d.kp) >= 5 ? ' class="weekend"' : ''}
         </tbody>
       </table>
       </div>
-      <p class="storm-updated">Измерено: най-високият 3-часов Kp за деня (оценка на NOAA). Прогноза: 3-дневната и 27-дневната прогноза на NOAA SWPC от ${date(data.issued, { day: 'numeric', month: 'long', year: 'numeric' })} Прогнозата за повече от 3 дни напред се основава на въртенето на Слънцето (27 дни) и е ориентировъчна.</p>
+      <p class="storm-updated">Измерено: най-високият 3-часов Kp за деня (оценка на NOAA). Прогноза: 3-дневната и 27-дневната прогноза на NOAA SWPC от ${date(data.issued, { day: 'numeric', month: 'long', year: 'numeric' })} Прогнозата за повече от 3 дни напред се основава на въртенето на Слънцето (27 дни) и е ориентировъчна.${notYet(data, month, days)}</p>
     </section>`}${month >= thisMonth ? `
-    <p class="storm-intro">${intro}</p>${stormDaysSection(data, days, name)}
+    <p class="storm-intro">${intro}</p>${stormDaysSection(data, days, name)}${activeDaysSection(data, days, name)}
     ${TodayPanel.panel({ lang: 'bg', topic: 'storm-month' })}${moonNote(data, month)}` : ''}
     <p class="city-actions">${monthsOf(data).includes(prev.slice(0, 7)) ? `<a class="btn" href="${monthUrl(prev)}">← ${monthTitle(prev)}</a> ` : ''}${monthsOf(data).includes(next) ? `<a class="btn" href="${monthUrl(next + '-01')}">${monthTitle(next + '-01')} →</a>` : ''}</p>
 ${month < thisMonth ? '' : '    ' + Photos.figure('aurora') + '\n'}${KP_WIDGET}
