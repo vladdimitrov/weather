@@ -20,7 +20,9 @@
     pl: { latitude: 52.2297, longitude: 21.0122, name: 'Warszawa', zone: 'Europe/Warsaw' },
     ro: { latitude: 44.4268, longitude: 26.1025, name: 'București', zone: 'Europe/Bucharest' },
     cs: { latitude: 50.0755, longitude: 14.4378, name: 'Praha', zone: 'Europe/Prague' },
-    el: { latitude: 37.9838, longitude: 23.7275, name: 'Αθήνα', zone: 'Europe/Athens' }
+    el: { latitude: 37.9838, longitude: 23.7275, name: 'Αθήνα', zone: 'Europe/Athens' },
+    hu: { latitude: 47.4979, longitude: 19.0402, name: 'Budapest', zone: 'Europe/Budapest' },
+    pt: { latitude: 38.7223, longitude: -9.1393, name: 'Lisboa', zone: 'Europe/Lisbon' }
   };
   const HOME_SKY = HOMES[document.documentElement.lang] || null;
   const HOME_ZONE = HOME_SKY ? HOME_SKY.zone : 'Europe/Sofia';

@@ -23,7 +23,14 @@ const { sunTimes } = require('./sun.js');
 const { page: basePage, write, redirect, VERSION } = require('./build-pages.js');
 // the premium look on every page of this family (owner, 2 Dec 2026; css/premium.css)
 // the picture of the home tile behind the title of the hub and the full moon page (12 Dec 2026, owner, after a Lighthouse check)
-const page = options => basePage({ premium: true, hero: ['/luna/', '/luna/pylnolunie/'].includes(options.url) ? 'tile-moon' : '', ...options });
+// Hungarian writes the year before the month ("2026. december") and a date ends with a full stop, so a sentence that ends
+// with a date must not get two
+const HU_MONTHS = Array.from({ length: 12 }, (_, month) => I18N.monthName('hu', month)).join('|');
+const huOrder = html => html.replace(new RegExp(`(${HU_MONTHS}) (20\\d\\d)(?!\\d)`, 'g'), '$2. $1').replace(/(\d)\.\.(?![./])/g, '$1.');
+const page = options => {
+  const html = basePage({ premium: true, hero: ['/luna/', '/luna/pylnolunie/'].includes(options.url) ? 'tile-moon' : '', ...options });
+  return options.lang === 'hu' ? huOrder(html) : html;
+};
 
 const ROOT = process.cwd();
 // The time zone of the pages of a language: Sofia, and Central European time for the German pages
@@ -44,7 +51,10 @@ const HOMES = {
   ro: { zone: 'Europe/Bucharest', at: [44.4268, 26.1025], city: 'București' },
   // Czech and Greek since 17 Dec 2026 (owner): new languages, the Moon calendar only
   cs: { zone: 'Europe/Prague', at: [50.0755, 14.4378], city: 'Praha' },
-  el: { zone: 'Europe/Athens', at: [37.9838, 23.7275], city: 'Αθήνα' }
+  el: { zone: 'Europe/Athens', at: [37.9838, 23.7275], city: 'Αθήνα' },
+  // Hungarian and Portuguese (Portugal), prepared 24 Dec 2026
+  hu: { zone: 'Europe/Budapest', at: [47.4979, 19.0402], city: 'Budapest' },
+  pt: { zone: 'Europe/Lisbon', at: [38.7223, -9.1393], city: 'Lisboa' }
 };
 const ZONES = Object.fromEntries(Object.entries(HOMES).map(([lang, h]) => [lang, h.zone]));
 // the place of the moonrise/sunset sentences: Sofia, else the capital above
@@ -56,7 +66,7 @@ const SLUGS = ['yanuari', 'fevruari', 'mart', 'april', 'may', 'yuni', 'yuli', 'a
 const ICONS = Moon.ICONS;
 const HEAD = '  <link rel="stylesheet" href="/css/luna.css?v=6">\n';
 const SCRIPTS = `<script src="/js/moon.js?v=${VERSION.moon}" defer></script>
-<script src="/js/moon-view.js?v=8" defer></script>
+<script src="/js/moon-view.js?v=9" defer></script>
 <script src="/js/place-context.js?v=${VERSION.placeContext}" defer></script>
 <script src="/js/luna-today.js?v=${VERSION.lunaToday}" defer></script>
 <script src="/js/luna-local.js?v=${VERSION.lunaLocal}" defer></script>\n`;
@@ -77,9 +87,9 @@ const dayKey = date => { const s = sofia(date); return `${s.year}-${s.month}-${s
 const hhmm = date => { const s = sofia(date); return `${String(s.hour).padStart(2, '0')}:${String(s.minute).padStart(2, '0')}`; };
 const weekdayIndex = (year, month, day) => new Date(Date.UTC(year, month, day, 12)).getUTCDay();
 
-// Instant of 12:00 local time (ZONE) on a date (the offset is 1 to 3 hours)
+// Instant of 12:00 local time (ZONE) on a date (the offset is 0 to 3 hours)
 function noon(year, month, day) {
-  for (const offset of [2, 3, 1]) {
+  for (const offset of [2, 3, 1, 0]) {
     const date = new Date(Date.UTC(year, month, day, 12 - offset));
     if (sofia(date).hour === 12) return date;
   }
@@ -139,7 +149,7 @@ const INDEXED = ['bg'];
 // single full moons stay Bulgarian only, except the yearly lists of new moons (14 Dec 2026, owner: /luna/2026/ and
 // /2027/novolunie/ brought 35 clicks in 3 months).
 // French, Spanish, Italian and Dutch since 17 Dec 2026 (owner, see HOMES)
-const INDEXED_CAL = ['bg', 'de', 'fr', 'es', 'it', 'nl', 'pl', 'ro', 'cs', 'el'];
+const INDEXED_CAL = ['bg', 'de', 'fr', 'es', 'it', 'nl', 'pl', 'ro', 'cs', 'el', 'hu', 'pt'];
 // In Bulgarian all full moons are on one page with an address without the year (/luna/pylnolunie/, a row per
 // full moon with an anchor); the yearly lists and the pages of single full moons redirect to it. The
 // translations keep their lists and single pages.
@@ -147,7 +157,7 @@ const FULL_URL = '/luna/pylnolunie/';
 const fullAnchor = event => { const s = sofia(event.time); return `p-${s.year}-${String(s.month + 1).padStart(2, '0')}-${String(s.day).padStart(2, '0')}`; };
 // German has the same page since 14 Dec 2026 (owner), in Central European time; French, Spanish, Italian and
 // Dutch since 17 Dec 2026 (fullMoonsPageIntl, texts in text-fullmoon-intl.js)
-const FULL_LANGS = ['bg', 'de', 'fr', 'es', 'it', 'nl', 'pl', 'ro', 'cs', 'el'];
+const FULL_LANGS = ['bg', 'de', 'fr', 'es', 'it', 'nl', 'pl', 'ro', 'cs', 'el', 'hu', 'pt'];
 // the languages of the calendar: the seven of the site, Polish and Romanian (only the calendar: hub, years, months,
 // lists of new moons, /luna/pylnolunie/; MOON_PAGE in i18n.js)
 const MOON_LANGS = [...I18N.LANGS, 'pl', 'ro', ...I18N.MOON_ONLY];
@@ -506,7 +516,8 @@ function monthPage(lang, year, month, years) {
     fr: ['les phases du nouveau mois', 'Ceci est une archive. Maintenant'], es: ['las fases del nuevo mes', 'Esto es un archivo. Ahora'],
     it: ['le fasi del nuovo mese', 'Questo è un archivio. Ora'], nl: ['de fasen van de nieuwe maand', 'Dit is een archief. Nu'],
     pl: ['fazy nowego miesiąca', 'To jest archiwum. Teraz'], ro: ['fazele lunii următoare', 'Aceasta este o arhivă. Acum'],
-    cs: ['fáze nového měsíce', 'Toto je archiv. Nyní'], el: ['οι φάσεις του νέου μήνα', 'Αυτό είναι αρχείο. Τώρα'] };
+    cs: ['fáze nového měsíce', 'Toto je archiv. Nyní'], el: ['οι φάσεις του νέου μήνα', 'Αυτό είναι αρχείο. Τώρα'],
+    hu: ['az új hónap holdfázisai', 'Ez archívum. Most'], pt: ['as fases do novo mês', 'Isto é um arquivo. Agora'] };
   const lastDays = year === today.year && month === today.month && today.day > daysIn(year, month) - 5;
   const switchNote = !MONTH_SWITCH[lang] ? '' : past
     ? `\n    <!-- volatile --><p class="storm-intro"><strong>${MONTH_SWITCH[lang][1]}: <a href="${L(lang, monthUrl(today.year, today.month))}">${T.cal} ${monthName(lang, today.month)} ${today.year} →</a></strong></p><!-- /volatile -->`
@@ -527,7 +538,7 @@ function monthPage(lang, year, month, years) {
   }).join('\n');
 
   // the first sentence of the note names the time zone (replaced by /js/luna-local.js)
-  const noteParts = T.daysNote.match(/^(.*?)\s+((?:Изчислено|Calculated|Berechnet|Calcolata|Calculado|Calculé|Berekend|Obliczono|Calculat|Vypočteno|Υπολογίστηκε) .*)$/);
+  const noteParts = T.daysNote.match(/^(.*?)\s+((?:Изчислено|Calculated|Berechnet|Calcolata|Calculado|Calculé|Berekend|Obliczono|Calculat|Vypočteno|Υπολογίστηκε|Számítva) .*)$/);
   const noteHtml = noteParts ? `<span id="dayNoteTz">${noteParts[1]}</span> ${noteParts[2]}` : T.daysNote;
   const calUrl = L(lang, '/luna/');
   const html = page({
@@ -537,7 +548,7 @@ function monthPage(lang, year, month, years) {
     multi: true,
     indexed: INDEXED_CAL,
     ...(past ? { indexed: [] } : {}),
-    scripts: SCRIPTS + `<script src="/js/moon-grid.js?v=6" defer></script>
+    scripts: SCRIPTS + `<script src="/js/moon-grid.js?v=7" defer></script>
 ` + PANEL_SCRIPTS,
     title: esc(superFull
       ? (T.superTitle ? T.superTitle(name, year, firstFull, firstNew)
@@ -614,7 +625,7 @@ function yearPage(lang, year, years) {
   const rows = Array.from({ length: 12 }, (_, month) => {
     const cell = type => {
       const list = events.filter(event => event.type === type && sofia(event.time).month === month);
-      return list.map(event => `${sofia(event.time).day} ${monthShort(lang, year, month)}, ${hhmm(event.time)}`).join('<br>') || '–';
+      return list.map(event => `${lang === 'hu' ? dateFormat(lang, { day: 'numeric', month: 'short' }).format(atNoon(year, month, sofia(event.time).day)) : `${sofia(event.time).day} ${monthShort(lang, year, month)}`}, ${hhmm(event.time)}`).join('<br>') || '–';
     };
     return `          <tr><td><a href="${L(lang, monthUrl(year, month))}">${monthName(lang, month)}</a></td><td>${cell(0)}</td><td>${cell(1)}</td><td>${cell(2)}</td><td>${cell(3)}</td></tr>`;
   }).join('\n');
@@ -1059,7 +1070,7 @@ function fullMoonsPageIntl(lang, years, now, afterLast) {
   const watchSky = Moon.riseSet(noon(watchDay.year, watchDay.month, watchDay.day), lat, lon);
   const clock = time => (time ? hhmm(time) : '–');
   const isSuper = isSuperMoon(next);
-  const nextDate = `${dayMonth(lang, nf.s.year, nf.s.month, nf.s.day)}${nf.s.year !== sofia(now).year ? `${X.yearSep}${nf.s.year}` : ''}`;
+  const nextDate = lang === 'hu' && nf.s.year !== sofia(now).year ? fullDate(lang, next.time, true) : `${dayMonth(lang, nf.s.year, nf.s.month, nf.s.day)}${nf.s.year !== sofia(now).year ? `${X.yearSep}${nf.s.year}` : ''}`;
   const weekday = weekdayOf(lang, nf.s.year, nf.s.month, nf.s.day);
   const later = [...all, afterLast].filter(Boolean).find(event => event.time > next.time && isSuperMoon(event));
   const eve = addDays(nf.s, -1);

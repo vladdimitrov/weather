@@ -157,6 +157,12 @@ module.exports = {
     },
     el: {
       watchOn: c => `Η πανσέληνος ανατέλλει περίπου με τη δύση του Ήλιου: στις ${c.on}, ώρα ${c.rise}, πάνω από τον ανατολικό ορίζοντα, ενώ ο Ήλιος δύει στις ${c.sunset}. Φαίνεται πιο όμορφη χαμηλά στον ορίζοντα, γι’ αυτό διαλέξτε ένα ανοιχτό σημείο με θέα προς την ανατολή. Δύει το επόμενο πρωί στις ${c.set}. Οι ώρες αφορούν την Αθήνα· σε άλλες πόλεις διαφέρουν κατά λίγα λεπτά.`
+    },
+    hu: {
+      watchOn: c => `A telihold nagyjából napnyugtakor kel. Időpontok: ${c.on} holdkelte a keleti látóhatár fölött ${c.rise}, napnyugta ${c.sunset}. Alacsonyan, a látóhatár közelében a legszebb, ezért keressen nyílt, kelet felé néző helyet. Másnap reggel nyugszik: ${c.set}. Az időpontok Budapestre vonatkoznak; más városokban néhány perc az eltérés.`
+    },
+    pt: {
+      watchOn: c => `A lua cheia nasce mais ou menos ao pôr do sol: a ${c.on}, às ${c.rise}, sobre o horizonte leste, enquanto o Sol se põe às ${c.sunset}. É mais bonita quando está baixa, por isso escolha um local aberto com vista para leste. Põe-se na manhã seguinte, às ${c.set}. As horas são para Lisboa; noutras cidades diferem alguns minutos.`
     }
   }
 };

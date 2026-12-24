@@ -424,6 +424,82 @@ module.exports = {
       share: { btn: '📤 Κοινοποίηση', copied: '✓ Ο σύνδεσμος αντιγράφηκε' },
       cal: 'Σεληνιακό ημερολόγιο',
       ics: { name: 'Φάσεις της Σελήνης', super: 'υπερπανσέληνος', blue: 'μπλε φεγγάρι' }
+    },
+    hu: {
+      listFull: {
+        title: y => `Telihold ${y} – dátumok és időpontok`,
+        h1: y => `Teliholdak – ${y}`,
+        description: (y, n, first) => `Az összes telihold (${y}): ${n} dátum pontos magyar idővel, szuperholdak és kék hold. Az első: ${first}.`,
+        intro: c => `A teliholdak száma a ${c.year}. évben: ${c.n}. Az első: ${c.first}, az utolsó: ${c.last}.${c.blue ? ` Kék hold: ${c.blue}.` : ''}${c.super ? ` Szuperholdak: ${c.super}.` : ''} Az időpontok magyar idő szerintiek.`,
+        sub: 'Telihold'
+      },
+      listNew: {
+        title: y => `Újhold ${y} – dátumok és időpontok`,
+        h1: y => `Újholdak – ${y}`,
+        description: (y, n, first) => `Az összes újhold (${y}): ${n} dátum pontos magyar idővel. Az első: ${first}.`,
+        intro: c => `Az újholdak száma a ${c.year}. évben: ${c.n}. Az első: ${c.first}, az utolsó: ${c.last}. Az újhold a hónap legsötétebb éjszakája, a legjobb alkalom a csillagok és ködök megfigyelésére. Az időpontok magyar idő szerintiek.`,
+        sub: 'Újhold'
+      },
+      cols: { n: 'Ssz.', date: 'Dátum', day: 'Nap', time: 'Időpont', distance: 'Távolság', note: 'Megjegyzés' },
+      superMoon: 'szuperhold', blueMoon: 'kék hold', km: 'km',
+      otherKind: { full: 'Újholdak', new: 'Teliholdak' },
+      listNote: 'A távolság a Föld és a Hold középpontja között értendő a fázis pillanatában. Számítva Jean Meeus algoritmusával; az időpontokat az USNO adataival ellenőriztük.',
+      faqH: 'Gyakori kérdések a Holdról',
+      faq: c => [
+        ['Mikor lesz a következő telihold és újhold?', `A következő telihold: ${c.full}, a következő újhold: ${c.fresh} (magyar idő szerint).`],
+        ['Mennyi ideig tart egy holdciklus?', 'Az újholdtól újholdig átlagosan 29 nap, 12 óra és 44 perc telik el. Ez a szinodikus hónap. Két újhold között néhány órával több vagy kevesebb is lehet, mert a Hold pályája ellipszis.'],
+        ['Miért vannak a Holdnak fázisai?', 'A Holdnak nincs saját fénye, a Nap fényét veri vissza. Miközben a Föld körül kering, megvilágított félgömbjének más-más részét látjuk: a keskeny sarlótól az első negyeden és a teliholdon át az utolsó negyedig, majd újra az újholdig.'],
+        ['Mi az a szuperhold?', 'A szuperhold olyan telihold, amely közel esik a földközelponthoz (körülbelül 356 000 km a földtávoli 406 000 km-rel szemben). Akár 14 %-kal nagyobbnak és 30 %-kal fényesebbnek látszik, mint a legtávolabbi telihold.'],
+        ['Mi az a kék hold?', `Kék holdnak egy naptári hónap második teliholdját nevezzük. A színe nem kék. ${c.blue ? `A következő: ${c.blue}.` : 'Ebben a két évben nincs kék hold.'}`]
+      ],
+      subscribe: {
+        h: 'Holdnaptár a saját naptárában',
+        text: years => `Iratkozzon fel, és a Hold minden fázisa (${years}) megjelenik a Google, az Apple vagy az Outlook naptárában, a saját időzónája szerint. A naptár minden évben bővül.`,
+        btn: '📅 Feliratkozás',
+        download: '.ics letöltése',
+        how: 'Google Naptár: „További naptárak” → „URL-címmel”, majd illessze be a címet:'
+      },
+      share: { btn: '📤 Megosztás', copied: '✓ A hivatkozás a vágólapra került' },
+      cal: 'Holdnaptár',
+      ics: { name: 'Holdfázisok', super: 'szuperhold', blue: 'kék hold' }
+    },
+    pt: {
+      listFull: {
+        title: y => `Lua cheia ${y} – datas e horas`,
+        h1: y => `Luas cheias em ${y}`,
+        description: (y, n, first) => `Todas as luas cheias de ${y}: ${n} datas com a hora exata de Portugal, superluas e lua azul. A primeira é a ${first}.`,
+        intro: c => `Em ${c.year} há ${c.n} luas cheias. A primeira é a ${c.first} e a última a ${c.last}.${c.blue ? ` A lua cheia de ${c.blue} é uma «lua azul».` : ''}${c.super ? ` Superluas: ${c.super}.` : ''} As horas são de Portugal continental.`,
+        sub: 'Lua cheia'
+      },
+      listNew: {
+        title: y => `Lua nova ${y} – datas e horas`,
+        h1: y => `Luas novas em ${y}`,
+        description: (y, n, first) => `Todas as luas novas de ${y}: ${n} datas com a hora exata de Portugal. A primeira é a ${first}.`,
+        intro: c => `Em ${c.year} há ${c.n} luas novas. A primeira é a ${c.first} e a última a ${c.last}. A lua nova é a noite mais escura do mês e a melhor para observar estrelas e nebulosas. As horas são de Portugal continental.`,
+        sub: 'Lua nova'
+      },
+      cols: { n: 'N.º', date: 'Data', day: 'Dia', time: 'Hora', distance: 'Distância', note: 'Nota' },
+      superMoon: 'superlua', blueMoon: 'lua azul', km: 'km',
+      otherKind: { full: 'Luas novas', new: 'Luas cheias' },
+      listNote: 'A distância é do centro da Terra ao centro da Lua no momento da fase. Calculado com o algoritmo de Jean Meeus; as horas foram verificadas com os dados do USNO.',
+      faqH: 'Perguntas frequentes sobre a Lua',
+      faq: c => [
+        ['Quando é a próxima lua cheia e a próxima lua nova?', `A próxima lua cheia é a ${c.full} e a próxima lua nova a ${c.fresh} (hora de Portugal continental).`],
+        ['Quanto dura um ciclo lunar?', 'De lua nova a lua nova passam em média 29 dias, 12 horas e 44 minutos. É o mês sinódico. O intervalo entre duas luas novas pode ser algumas horas mais curto ou mais longo, porque a órbita da Lua é uma elipse.'],
+        ['Porque é que a Lua tem fases?', 'A Lua não tem luz própria, reflete a luz do Sol. À medida que gira à volta da Terra, vemos uma parte diferente da sua metade iluminada: de um fino crescente ao quarto crescente, à lua cheia, ao quarto minguante e de novo à lua nova.'],
+        ['O que é uma superlua?', 'Uma superlua é uma lua cheia perto do perigeu, o ponto da órbita mais próximo da Terra (cerca de 356 000 km, contra 406 000 km no apogeu). Parece até 14 % maior e 30 % mais brilhante do que a lua cheia mais distante.'],
+        ['O que é a lua azul?', `A lua azul é a segunda lua cheia do mesmo mês. Não é azul. ${c.blue ? `A próxima é a ${c.blue}.` : 'Nestes dois anos não há lua azul.'}`]
+      ],
+      subscribe: {
+        h: 'O calendário lunar no seu calendário',
+        text: years => `Subscreva e todas as fases da Lua de ${years} aparecem no seu calendário Google, Apple ou Outlook, à hora exata do seu fuso horário. O calendário é prolongado todos os anos.`,
+        btn: '📅 Subscrever',
+        download: 'Transferir .ics',
+        how: 'Google Calendar: «Outros calendários» → «A partir do URL» e cole o endereço:'
+      },
+      share: { btn: '📤 Partilhar', copied: '✓ Ligação copiada' },
+      cal: 'Calendário lunar',
+      ics: { name: 'Fases da Lua', super: 'superlua', blue: 'lua azul' }
     }
 
   }

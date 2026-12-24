@@ -102,6 +102,8 @@ weatherpulse.eu: a static weather site on GitHub Pages, part of the VYZYA brand 
 - **Dropped for now:** software for guest houses (separate business), YouTube channel.
 - **Not worth it:** FAQPage/HowTo schema for CTR (Google limits FAQ rich results to government/health sites and removed HowTo).
 
+- **Hungarian and Portuguese Moon calendar (prepared 24 Dec 2026, owner asked to prepare every planned task; released after 4 Jan 2027 if the languages of 17 Dec get impressions):** `/hu/hold/` (`telihold`, `2026/december`) and `/pt/lua/` (`lua-cheia`, `2026/dezembro`), `MOON_ONLY` like Czech and Greek; Budapest and Lisbon time, Portuguese of Portugal. Hungarian writes the year before the month and a full stop after the day: `huOrder` in `build-luna.js` does it for the whole page, so the texts of `hu` avoid case endings on dates. Texts not checked by native speakers.
+
 ## Suggested next (not decided yet, ask first)
 
 - Context for the city descriptions (25 Nov 2026): for "времето" / "времето утре" Google shows a different city page by the searcher's location, 98 % on phones, under Google's own weather box, so 0.1–0.2 % CTR at position 8–9 is normal; the clicks come from precise queries ("10 дни", "14 дни"). Not "кога спира дъждът" (would need hourly data and is not true every day).

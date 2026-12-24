@@ -16,11 +16,12 @@ const MOON_PAGE = /^\/luna\/(\d{4}\/((?!pylnolunie\/)[a-z]+\/)?|pylnolunie\/|moo
 const hasPl = url => PL_PAGE.test(url) || MOON_PAGE.test(url);
 const hasRo = url => RO_URLS.includes(url) || MOON_PAGE.test(url);
 // Czech and Greek (17 Dec 2026, owner): the Moon calendar only (MOON_PAGE); every other link of their pages goes to English
-const MOON_ONLY = ['cs', 'el'];
+// Hungarian and Portuguese (Portugal) the same way (prepared 24 Dec 2026)
+const MOON_ONLY = ['cs', 'el', 'hu', 'pt'];
 const ALL = [...LANGS, 'ro', 'pl', ...MOON_ONLY];
 const langsFor = url => [...LANGS, ...(hasRo(url) ? ['ro'] : []), ...(hasPl(url) ? ['pl'] : []), ...(MOON_PAGE.test(url) ? MOON_ONLY : [])];
-const LOCALE = { bg: 'bg-BG', en: 'en-GB', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', nl: 'nl-NL', ro: 'ro-RO', pl: 'pl-PL', cs: 'cs-CZ', el: 'el-GR' };
-const OG_LOCALE = { bg: 'bg_BG', en: 'en_GB', de: 'de_DE', it: 'it_IT', es: 'es_ES', fr: 'fr_FR', nl: 'nl_NL', ro: 'ro_RO', pl: 'pl_PL', cs: 'cs_CZ', el: 'el_GR' };
+const LOCALE = { bg: 'bg-BG', en: 'en-GB', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', nl: 'nl-NL', ro: 'ro-RO', pl: 'pl-PL', cs: 'cs-CZ', el: 'el-GR', hu: 'hu-HU', pt: 'pt-PT' };
+const OG_LOCALE = { bg: 'bg_BG', en: 'en_GB', de: 'de_DE', it: 'it_IT', es: 'es_ES', fr: 'fr_FR', nl: 'nl_NL', ro: 'ro_RO', pl: 'pl_PL', cs: 'cs_CZ', el: 'el_GR', hu: 'hu_HU', pt: 'pt_PT' };
 
 // base: the language of the root URLs of a page family (Bulgarian everywhere)
 const prefix = (lang, base = 'bg') => (lang === base ? '' : `/${lang}`);
@@ -66,6 +67,14 @@ const SLUGS = {
   el: {
     luna: 'selini', pylnolunie: 'panselinos', novolunie: 'nea-selini',
     ...monthWords('ianouarios fevrouarios martios aprilios maios iounios ioulios avgoustos septemvrios oktovrios noemvrios dekemvrios')
+  },
+  hu: {
+    luna: 'hold', pylnolunie: 'telihold', novolunie: 'ujhold',
+    ...monthWords('januar februar marcius aprilis majus junius julius augusztus szeptember oktober november december')
+  },
+  pt: {
+    luna: 'lua', pylnolunie: 'lua-cheia', novolunie: 'lua-nova',
+    ...monthWords('janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro')
   }
 };
 // "dekemvri-2026" -> "grudzien-2026" (Polish only: the other languages have no storm month pages of their own words)
@@ -81,14 +90,14 @@ const localUrl = (lang, url, base = 'bg') => ((lang === 'ro' && !hasRo(url)) || 
 // in the header is drawn by JavaScript, so without these a crawler finds the translations only
 // through hreflang and the sitemap. paths: { lang: path } of the versions to link (the indexed
 // ones); data-set-lang makes /js/language-selector.js remember the choice before the page opens.
-const LANG_NAMES = { bg: 'Български', en: 'English', de: 'Deutsch', it: 'Italiano', es: 'Español', fr: 'Français', nl: 'Nederlands', ro: 'Română', pl: 'Polski', cs: 'Čeština', el: 'Ελληνικά' };
+const LANG_NAMES = { bg: 'Български', en: 'English', de: 'Deutsch', it: 'Italiano', es: 'Español', fr: 'Français', nl: 'Nederlands', ro: 'Română', pl: 'Polski', cs: 'Čeština', el: 'Ελληνικά', hu: 'Magyar', pt: 'Português' };
 const LANG_LINKS_START = '<!-- lang-links:start -->';
 const LANG_LINKS_END = '<!-- lang-links:end -->';
 function langLinks(lang, paths) {
   const others = ALL.filter(code => code !== lang && paths[code]);
   if (!others.length) return '';
   return `  ${LANG_LINKS_START}
-  <nav class="lang-links" aria-label="${{ ro: 'Limbi', pl: 'Języki', cs: 'Jazyky', el: 'Γλώσσες' }[lang] || 'Languages'}" style="text-align: center; font-size: 0.85em; color: #999; margin: 18px 0 6px;">
+  <nav class="lang-links" aria-label="${{ ro: 'Limbi', pl: 'Języki', cs: 'Jazyky', el: 'Γλώσσες', hu: 'Nyelvek', pt: 'Idiomas' }[lang] || 'Languages'}" style="text-align: center; font-size: 0.85em; color: #999; margin: 18px 0 6px;">
     ${others.map(code => `<a href="${paths[code]}" hreflang="${code}" lang="${code}" data-set-lang="${code}" class="footer-link">${LANG_NAMES[code]}</a>`).join(' · ')}
   </nav>
   ${LANG_LINKS_END}
@@ -112,9 +121,11 @@ const NAV = {
   ro: { home: 'Acasă', weather: 'Prognoza meteo', maps: 'Hărți meteo', holidays: 'Calendarul sărbătorilor', storms: 'Furtuni magnetice', sky: 'Cerul', sources: 'Surse de date', sourcesShort: 'Surse', moon: 'Calendar lunar', cities: 'Toate orașele', about: 'Despre site', privacy: 'Confidențialitate', resorts: 'Stațiuni', dataBy: 'Date:' },
   pl: { home: 'Strona główna', weather: 'Prognoza pogody', maps: 'Mapy pogody', holidays: 'Kalendarz świąt', storms: 'Burze magnetyczne', sky: 'Niebo', sources: 'Źródła danych', sourcesShort: 'Źródła', moon: 'Kalendarz księżycowy', cities: 'Wszystkie miasta', about: 'O stronie', privacy: 'Prywatność', resorts: 'Kurorty', dataBy: 'Dane:' },
   cs: { home: 'Úvod', weather: 'Předpověď počasí', maps: 'Mapy počasí', holidays: 'Kalendář svátků', storms: 'Magnetické bouře', sky: 'Obloha', sources: 'Zdroje dat', sourcesShort: 'Zdroje', moon: 'Lunární kalendář', cities: 'Všechna města', about: 'O webu', privacy: 'Soukromí', resorts: 'Střediska', dataBy: 'Data:' },
-  el: { home: 'Αρχική', weather: 'Πρόγνωση καιρού', maps: 'Χάρτες καιρού', holidays: 'Ημερολόγιο αργιών', storms: 'Μαγνητικές καταιγίδες', sky: 'Ο ουρανός', sources: 'Πηγές δεδομένων', sourcesShort: 'Πηγές', moon: 'Σεληνιακό ημερολόγιο', cities: 'Όλες οι πόλεις', about: 'Σχετικά', privacy: 'Απόρρητο', resorts: 'Θέρετρα', dataBy: 'Δεδομένα:' }
+  el: { home: 'Αρχική', weather: 'Πρόγνωση καιρού', maps: 'Χάρτες καιρού', holidays: 'Ημερολόγιο αργιών', storms: 'Μαγνητικές καταιγίδες', sky: 'Ο ουρανός', sources: 'Πηγές δεδομένων', sourcesShort: 'Πηγές', moon: 'Σεληνιακό ημερολόγιο', cities: 'Όλες οι πόλεις', about: 'Σχετικά', privacy: 'Απόρρητο', resorts: 'Θέρετρα', dataBy: 'Δεδομένα:' },
+  hu: { home: 'Kezdőlap', weather: 'Időjárás-előrejelzés', maps: 'Időjárási térképek', holidays: 'Ünnepnaptár', storms: 'Mágneses viharok', sky: 'Az égbolt', sources: 'Adatforrások', sourcesShort: 'Források', moon: 'Holdnaptár', cities: 'Összes város', about: 'Az oldalról', privacy: 'Adatvédelem', resorts: 'Üdülőhelyek', dataBy: 'Adatok:' },
+  pt: { home: 'Início', weather: 'Previsão do tempo', maps: 'Mapas do tempo', holidays: 'Calendário de feriados', storms: 'Tempestades magnéticas', sky: 'O céu', sources: 'Fontes de dados', sourcesShort: 'Fontes', moon: 'Calendário lunar', cities: 'Todas as cidades', about: 'Sobre', privacy: 'Privacidade', resorts: 'Destinos', dataBy: 'Dados:' }
 };
-const LOGO_ALT = { bg: 'Лого', en: 'Logo', de: 'Logo', it: 'Logo', es: 'Logo', fr: 'Logo', nl: 'Logo', ro: 'Logo', pl: 'Logo', cs: 'Logo', el: 'Λογότυπο' };
+const LOGO_ALT = { bg: 'Лого', en: 'Logo', de: 'Logo', it: 'Logo', es: 'Logo', fr: 'Logo', nl: 'Logo', ro: 'Logo', pl: 'Logo', cs: 'Logo', el: 'Λογότυπο', hu: 'Logó', pt: 'Logótipo' };
 
 const esc = text => String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 

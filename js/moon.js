@@ -232,7 +232,9 @@
     nl: ['Nieuwe maan', 'Wassende sikkel', 'Eerste kwartier', 'Wassende maan', 'Volle maan', 'Afnemende maan', 'Laatste kwartier', 'Afnemende sikkel'],
     pl: ['Nów', 'Przybywający sierp', 'Pierwsza kwadra', 'Przybywający garb', 'Pełnia', 'Ubywający garb', 'Ostatnia kwadra', 'Ubywający sierp'],
     cs: ['Nov', 'Dorůstající srpek', 'První čtvrť', 'Dorůstající Měsíc', 'Úplněk', 'Couvající Měsíc', 'Poslední čtvrť', 'Couvající srpek'],
-    el: ['Νέα σελήνη', 'Αύξων μηνίσκος', 'Πρώτο τέταρτο', 'Αύξουσα σελήνη', 'Πανσέληνος', 'Φθίνουσα σελήνη', 'Τελευταίο τέταρτο', 'Φθίνων μηνίσκος']
+    el: ['Νέα σελήνη', 'Αύξων μηνίσκος', 'Πρώτο τέταρτο', 'Αύξουσα σελήνη', 'Πανσέληνος', 'Φθίνουσα σελήνη', 'Τελευταίο τέταρτο', 'Φθίνων μηνίσκος'],
+    hu: ['Újhold', 'Növekvő holdsarló', 'Első negyed', 'Növekvő Hold', 'Telihold', 'Fogyó Hold', 'Utolsó negyed', 'Fogyó holdsarló'],
+    pt: ['Lua nova', 'Lua crescente', 'Quarto crescente', 'Gibosa crescente', 'Lua cheia', 'Gibosa minguante', 'Quarto minguante', 'Lua minguante']
   };
 
   const Moon = { phaseEvents, nextPhase, state, position, altitude, riseSet, phaseJde, jdFromDate, dateFromJd, ICONS, NAMES };
