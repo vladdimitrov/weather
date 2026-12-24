@@ -54,7 +54,7 @@ const homeAt = lang => HOME_AT[lang] || [42.6977, 23.3219];
 let ZONE = 'Europe/Sofia';
 const SLUGS = ['yanuari', 'fevruari', 'mart', 'april', 'may', 'yuni', 'yuli', 'avgust', 'septemvri', 'oktomvri', 'noemvri', 'dekemvri'];
 const ICONS = Moon.ICONS;
-const HEAD = '  <link rel="stylesheet" href="/css/luna.css?v=6">\n';
+const HEAD = '  <link rel="stylesheet" href="/css/luna.css?v=7">\n';
 const SCRIPTS = `<script src="/js/moon.js?v=${VERSION.moon}" defer></script>
 <script src="/js/moon-view.js?v=8" defer></script>
 <script src="/js/place-context.js?v=${VERSION.placeContext}" defer></script>

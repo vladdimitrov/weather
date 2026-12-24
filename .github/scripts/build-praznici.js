@@ -205,8 +205,8 @@ const STYLE = `  <style>
     .holiday-forecast td:first-child, .holiday-forecast th:first-child { text-align: left; }
     .holiday-forecast .hf-min { opacity: 0.7; }
     .holiday-forecast .hf-rain { display: block; font-size: 0.8em; opacity: 0.7; }
-    .holiday-pending { border-left: 4px solid var(--gold, #ffd700); }
-    .next-year-featured { border: 1px solid var(--gold, #ffd700); }
+    .holiday-pending { border-left: 4px solid var(--gold, #EAC76B); }
+    .next-year-featured { border: 1px solid var(--gold, #EAC76B); }
     .holiday-faq h3 { margin: 14px 0 4px; }
   </style>
 `;

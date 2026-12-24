@@ -22,7 +22,7 @@ body {
   background: linear-gradient(180deg, #0b1226 0%, #070b16 100%);
   background-repeat: repeat;
   background-size: cover; /* Changed back to cover for better filling */
-  color: #FFD700;
+  color: #EAC76B;
   font-family: 'Exo 2', 'Exo 2 Fallback', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   margin: 0;
   padding: 0;
@@ -75,8 +75,8 @@ main {
   text-align: center;
 }
 table {
-  border: 2px solid #FFFF00;
-  box-shadow: 0 0 15px #FFFF00;
+  border: 2px solid #EAC76B;
+  box-shadow: 0 0 15px #EAC76B;
   width: 100%;
   max-width: 1000px;
   margin: 20px auto;
@@ -85,8 +85,8 @@ table {
   border-radius: 8px;
 }
 th, td {
-  border: 1px solid #FFFF00;
-  box-shadow: 0 0 5px #FFFF00;
+  border: 1px solid #EAC76B;
+  box-shadow: 0 0 5px #EAC76B;
   padding: 12px;
   text-align: center;
 }
@@ -106,13 +106,13 @@ select, input, button {
 }
 button:hover {
   transform: scale(1.05);
-  background-color: #FFD700;
+  background-color: #EAC76B;
   color: #0b0f2a;
-  box-shadow: 0 0 10px #FFFF00;
+  box-shadow: 0 0 10px #EAC76B;
 }
 
 #kp-summary a:hover .kp-icon {
-  text-shadow: 0 0 10px #FFD700;
+  text-shadow: 0 0 10px #EAC76B;
 }
 
 /* Background watermark removed */
@@ -225,11 +225,11 @@ button:hover {
 /* Footer Styles */
 .footer-container {
   background: var(--card-bg, rgba(28, 46, 74, 0.8));
-  border-top: 1px solid var(--card-border, rgba(255, 215, 0, 0.3));
+  border-top: 1px solid var(--card-border, rgba(234, 199, 107, 0.3));
   margin-top: 30px;
   padding: 20px; /* Restored to original value */
   text-align: center;
-  box-shadow: var(--shadow-glow, 0 0 15px rgba(255, 215, 0, 0.5));
+  box-shadow: var(--shadow-glow, 0 0 15px rgba(234, 199, 107, 0.5));
 }
 
 .footer-sections {
@@ -247,10 +247,10 @@ button:hover {
 }
 
 .footer-section h3 {
-  color: var(--primary-color, #FFD700);
+  color: var(--primary-color, #EAC76B);
   font-size: 1.1em;
   margin-bottom: 10px;
-  text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+  text-shadow: 0 0 5px rgba(234, 199, 107, 0.3);
 }
 
 .footer-links {
@@ -267,11 +267,11 @@ button:hover {
   border-radius: 5px;
   transition: all 0.3s ease;
   background: rgba(28, 46, 74, 0.5);
-  border: 1px solid rgba(255, 215, 0, 0.2);
+  border: 1px solid rgba(234, 199, 107, 0.2);
 }
 
 .footer-links a:hover {
-  background: var(--primary-color, #FFD700);
+  background: var(--primary-color, #EAC76B);
   color: var(--secondary-dark, #162447);
   transform: translateY(-2px);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
@@ -279,7 +279,7 @@ button:hover {
 
 .footer-attribution {
   font-size: 0.9em;
-  color: var(--primary-color, #FFD700);
+  color: var(--primary-color, #EAC76B);
   margin-top: 15px; /* Restored to original value */
 }
 
@@ -339,8 +339,8 @@ button:hover {
 /* Navigation Header */
 .nav-header {
   background: var(--card-bg, rgba(28, 46, 74, 0.8));
-  border-bottom: 1px solid var(--card-border, rgba(255, 215, 0, 0.3));
-  box-shadow: var(--shadow-glow, 0 0 15px rgba(255, 215, 0, 0.5));
+  border-bottom: 1px solid var(--card-border, rgba(234, 199, 107, 0.3));
+  box-shadow: var(--shadow-glow, 0 0 15px rgba(234, 199, 107, 0.5));
   padding: 15px;
   height: var(--header-height);
   width: 100%;
@@ -360,8 +360,8 @@ button:hover {
 
 /* Style for focused header */
 .nav-header:focus {
-  box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
-  border-bottom: 1px solid var(--primary-color, #FFD700);
+  box-shadow: 0 0 20px rgba(234, 199, 107, 0.8);
+  border-bottom: 1px solid var(--primary-color, #EAC76B);
 }
 
 /* Removed scrolled class - header stays fixed */
@@ -391,16 +391,16 @@ button:hover {
 
 .header-selectors .form-group label {
   font-size: 0.9em;
-  color: #FFD700;
+  color: #EAC76B;
   white-space: nowrap;
   margin: 0;
 }
 
 .header-selectors .form-group select {
   background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 215, 0, 0.3);
+  border: 1px solid rgba(234, 199, 107, 0.3);
   border-radius: 4px;
-  color: #FFD700;
+  color: #EAC76B;
   padding: 4px 8px;
   font-size: 0.85em;
   min-width: 120px;
@@ -408,13 +408,13 @@ button:hover {
 
 .header-selectors .form-group select:focus {
   outline: none;
-  border-color: #FFD700;
-  box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+  border-color: #EAC76B;
+  box-shadow: 0 0 5px rgba(234, 199, 107, 0.5);
 }
 
 .header-selectors .form-group select option {
   background: rgba(28, 46, 74, 0.9);
-  color: #FFD700;
+  color: #EAC76B;
 }
 
 .language-icon {
@@ -423,22 +423,22 @@ button:hover {
 }
 
 .nav-link {
-  color: var(--primary-color, #FFD700);
+  color: var(--primary-color, #EAC76B);
   text-decoration: none;
   padding: 2px 15px;
   border-radius: 7px;
-  border: 1px solid var(--card-border, rgba(255, 215, 0, 0.3));
+  border: 1px solid var(--card-border, rgba(234, 199, 107, 0.3));
   background: var(--secondary-color, #1c2e4a);
   transition: all 0.3s ease;
   font-weight: 600;
   font-size: 0.9rem;
-  text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+  text-shadow: 0 0 5px rgba(234, 199, 107, 0.3);
   display: inline-flex;
   align-items: center;
 }
 
 .nav-link:hover {
-  background: var(--primary-color, #FFD700);
+  background: var(--primary-color, #EAC76B);
   color: var(--secondary-dark, #162447);
   transform: translateY(-2px);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);

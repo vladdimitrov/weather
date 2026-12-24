@@ -151,11 +151,11 @@
   font-size: 0.85rem;
   cursor: pointer;
 }
-.quick-days button:hover { color: #fff; border-color: rgba(255, 215, 0, 0.5); }
+.quick-days button:hover { color: #fff; border-color: rgba(234, 199, 107, 0.5); }
 .quick-days button[aria-pressed="true"] {
   color: #1b1b2f;
-  background: var(--gold, #ffd700);
-  border-color: var(--gold, #ffd700);
+  background: var(--gold, #EAC76B);
+  border-color: var(--gold, #EAC76B);
   font-weight: 650;
 }
 .quick-days .qd-share { margin-inline-start: 6px; }

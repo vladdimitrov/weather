@@ -554,7 +554,7 @@
     if (items.length && box.dataset.warn && isBg()) {
       const all = el('a', 'city-alerts-all', 'Всички предупреждения в България →');
       all.href = '/vremeto/preduprezhdeniya/';
-      all.style.cssText = 'align-self:flex-end;font-size:0.9rem;color:var(--gold, #ffd700)';
+      all.style.cssText = 'align-self:flex-end;font-size:0.9rem;color:var(--gold, #EAC76B)';
       items.push(all);
     }
     list.replaceChildren(...items);

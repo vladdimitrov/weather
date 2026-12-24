@@ -1,7 +1,7 @@
 /* Modern Form Styling for Weather Application */
 :root {
-  --primary-color: #FFD700;
-  --primary-dark: #e6c200;
+  --primary-color: #EAC76B;
+  --primary-dark: #d4ae4f;
   --secondary-color: #1c2e4a;
   --secondary-dark: #162447;
   --text-light: #ffffff;
@@ -10,9 +10,9 @@
   --error-color: #ff6b6b;
   --success-color: #28a745;
   --card-bg: rgba(28, 46, 74, 0.8);
-  --card-border: rgba(255, 215, 0, 0.3);
+  --card-border: rgba(234, 199, 107, 0.3);
   --input-bg: rgba(255, 255, 255, 0.1);
-  --shadow-glow: 0 0 15px rgba(255, 215, 0, 0.5);
+  --shadow-glow: 0 0 15px rgba(234, 199, 107, 0.5);
   --transition-speed: 0.3s;
 }
 
@@ -43,7 +43,7 @@
   margin-bottom: 7px; /* Reduced by 15% from 8px */
   font-weight: 600;
   color: var(--primary-color);
-  text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+  text-shadow: 0 0 5px rgba(234, 199, 107, 0.3);
   font-size: 0.85rem; /* Reduced by ~15% from 0.9rem */
   letter-spacing: 0.5px;
   padding-left: 25px; /* Add space for the icon */
@@ -82,7 +82,7 @@
 .form-group select:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+  box-shadow: 0 0 10px rgba(234, 199, 107, 0.5);
   background: rgba(255, 255, 255, 0.15);
 }
 
@@ -200,7 +200,7 @@
 }
 
 .suggestion:hover {
-  background-color: rgba(255, 215, 0, 0.2);
+  background-color: rgba(234, 199, 107, 0.2);
   color: var(--primary-color);
 }
 
@@ -235,9 +235,9 @@
 
 /* Animation */
 @keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
-  70% { box-shadow: 0 0 0 10px rgba(255, 215, 0, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(234, 199, 107, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(234, 199, 107, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(234, 199, 107, 0); }
 }
 
 .pulse {
@@ -283,12 +283,12 @@
 }
 
 #selectors-container select:hover {
-  box-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+  box-shadow: 0 0 8px rgba(234, 199, 107, 0.5);
 }
 
 #selectors-container select:focus {
   outline: none;
-  box-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
+  box-shadow: 0 0 12px rgba(234, 199, 107, 0.7);
 }
 
 #selectors-container label {

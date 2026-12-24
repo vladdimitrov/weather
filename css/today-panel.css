@@ -15,7 +15,7 @@
   background: var(--pm-card, rgba(255, 255, 255, 0.045)); border: 1px solid var(--pm-line, rgba(255, 255, 255, 0.08));
   border-radius: var(--pm-radius, 16px); color: var(--pm-ink, #f4f6fb); text-decoration: none; text-align: left;
 }
-.today-tile:hover, .today-tile:focus-visible { background: var(--pm-card-hover, rgba(255, 255, 255, 0.075)); border-color: rgba(255, 213, 79, 0.35); }
+.today-tile:hover, .today-tile:focus-visible { background: var(--pm-card-hover, rgba(255, 255, 255, 0.075)); border-color: rgba(234, 199, 107, 0.35); }
 .today-tile { position: relative; }
 .tp-label { font-size: 0.9rem; font-weight: 500; padding-right: 38px; }
 /* the thin line icon of the tile (text-panel.js), top right; the air tile: a ring with the index (today-panel.js) */
@@ -33,7 +33,7 @@
 @keyframes tpPulseRun { from { background-position: 110% 0; } to { background-position: -40% 0; } }
 .tp-value.is-loading {
   height: 22px; max-width: 120px;
-  background: linear-gradient(90deg, rgba(255, 213, 79, 0.35) 0 34%, #ffd54f 45%, #fffbe8 50%, rgba(255, 213, 79, 0.35) 56% 100%) 0 0 / 200% 100%;
+  background: linear-gradient(90deg, rgba(234, 199, 107, 0.35) 0 34%, #EAC76B 45%, #fffbe8 50%, rgba(234, 199, 107, 0.35) 56% 100%) 0 0 / 200% 100%;
   -webkit-mask: var(--wp-pulse-line) center / 100% 100% no-repeat; mask: var(--wp-pulse-line) center / 100% 100% no-repeat;
   animation: tpPulseRun 1.6s linear 8;
 }

@@ -411,7 +411,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const countryHeader = document.createElement('h2');
       countryHeader.textContent = countryName;
       countryHeader.style.textAlign = 'center';
-      countryHeader.style.color = '#FFD700';
+      countryHeader.style.color = '#EAC76B';
       countryHeader.style.marginBottom = '15px';
       calendarDiv.appendChild(countryHeader);
     }
@@ -508,7 +508,7 @@ document.addEventListener('DOMContentLoaded', function() {
           }
         }
       } else if (!isWeekend) {
-        // If it's not a holiday and not a weekend, mark it with yellow grid
+        // If it's not a holiday and not a weekend, mark it with the gold grid
         calendarCell.classList.add('working-day-grid');
       } else if (isWeekend) {
         calendarCell.classList.add('weekend-aura');

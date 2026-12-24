@@ -12,7 +12,7 @@ html.premium {
   --pm-card: rgba(255, 255, 255, 0.045);
   --pm-card-hover: rgba(255, 255, 255, 0.075);
   --pm-line: rgba(255, 255, 255, 0.08);
-  --pm-gold: #ffd54f;
+  --pm-gold: #EAC76B;
   --pm-radius: 20px;
   --pm-font: Inter, 'Inter Fallback', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-text: var(--pm-font);
@@ -99,7 +99,7 @@ html.premium a.now-card:hover,
 html.premium .now-day:hover,
 html.premium .today-chip:hover,
 html.premium .home-tile:hover,
-html.premium #dayCards .day-card:hover { background: var(--pm-card-hover) !important; border-color: rgba(255, 213, 79, 0.35) !important; transform: none !important; }
+html.premium #dayCards .day-card:hover { background: var(--pm-card-hover) !important; border-color: rgba(234, 199, 107, 0.35) !important; transform: none !important; }
 
 /* buttons and pills: round, no glow */
 html.premium .btn,
@@ -116,7 +116,7 @@ html.premium .city-links a {
 }
 html.premium .btn:hover,
 html.premium .recent-place:hover,
-html.premium .city-links a:hover { background: rgba(255, 255, 255, 0.1) !important; border-color: rgba(255, 213, 79, 0.45) !important; }
+html.premium .city-links a:hover { background: rgba(255, 255, 255, 0.1) !important; border-color: rgba(234, 199, 107, 0.45) !important; }
 html.premium .city-actions .btn { border-radius: 16px !important; }
 html.premium .btn-primary { background: var(--pm-gold) !important; color: #0b1226 !important; border-color: var(--pm-gold) !important; }
 
@@ -206,7 +206,7 @@ html.premium .home-search input {
   font-size: 16px !important;
   color: var(--pm-ink) !important;
 }
-html.premium .home-search input:focus { border-color: rgba(255, 213, 79, 0.6) !important; outline: none; }
+html.premium .home-search input:focus { border-color: rgba(234, 199, 107, 0.6) !important; outline: none; }
 
 /* home: "Днес в България" and the tiles: text, no shadows */
 html.premium .today-chip,
@@ -262,7 +262,7 @@ html.premium .circular-nav .orbit-button {
 }
 html.premium .circular-nav .orbit-button::before,
 html.premium .circular-nav .orbit-button::after { display: none !important; }
-html.premium .circular-nav .orbit-button:hover { background: rgba(255, 255, 255, 0.1) !important; border-color: rgba(255, 213, 79, 0.45) !important; }
+html.premium .circular-nav .orbit-button:hover { background: rgba(255, 255, 255, 0.1) !important; border-color: rgba(234, 199, 107, 0.45) !important; }
 html.premium .circular-nav .orbit-button .label {
   position: static !important;
   transform: none !important;
@@ -346,7 +346,7 @@ html.premium #dayCards .day-card [class*="badge"] {
   color: var(--pm-soft) !important;
 }
 html.premium #dayCards .day-card .day-hourly,
-html.premium #dayCards .day-card [class*="hourly"] { border-color: rgba(255, 213, 79, 0.4) !important; color: var(--pm-gold) !important; }
+html.premium #dayCards .day-card [class*="hourly"] { border-color: rgba(234, 199, 107, 0.4) !important; color: var(--pm-gold) !important; }
 
 /* our own forecast hints (forecast-extras.js; not official codes): outlined, grey */
 html.premium .wx-warning {
@@ -427,7 +427,7 @@ html.premium .sky-card {
   box-shadow: none !important;
   backdrop-filter: none !important;
 }
-html.premium .storm-card.is-current { border-color: rgba(255, 213, 79, 0.45) !important; }
+html.premium .storm-card.is-current { border-color: rgba(234, 199, 107, 0.45) !important; }
 html.premium .storm-kp { font-weight: 300 !important; letter-spacing: -0.03em; }
 html.premium .storm-intro,
 html.premium .info-card p { color: var(--pm-soft); }
@@ -500,7 +500,7 @@ html.premium .moon-strip-day {
   border-radius: 16px !important;
   box-shadow: none !important;
 }
-html.premium .moon-strip-day.is-today { border-color: rgba(255, 213, 79, 0.5) !important; }
+html.premium .moon-strip-day.is-today { border-color: rgba(234, 199, 107, 0.5) !important; }
 
 /* ---- storms and Moon, polish (7 Dec 2026, owner, after the mock-ups "Магнитни бури – изгладена" and
    "Лунен календар – изгладен") ---- */

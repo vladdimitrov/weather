@@ -264,7 +264,7 @@ function snapshot(page, data, today, official = []) {
   const ours = HAZARDS.list(daily, lang, official)
     .map(h => `        <p class="city-alert city-alert-ours" style="background:#eceff1;font-weight:500;border-left:4px solid #90a4ae">${esc(`${HAZARDS.ours[lang] || HAZARDS.ours.en}: ${h.text}`)}</p>\n`).join('');
   const all = (officialItems || ours) && page.warn && lang === 'bg'
-    ? '        <a class="city-alerts-all" href="/vremeto/preduprezhdeniya/" style="align-self:flex-end;font-size:0.9rem;color:var(--gold, #ffd700)">Всички предупреждения в България →</a>\n' : '';
+    ? '        <a class="city-alerts-all" href="/vremeto/preduprezhdeniya/" style="align-self:flex-end;font-size:0.9rem;color:var(--gold, #EAC76B)">Всички предупреждения в България →</a>\n' : '';
   const alerts = officialItems + ours + all;
   // Deeper than the closing </div> of #cityForecast (4 spaces), which marks the end of the block
   return `${alerts ? `      <div class="city-alerts" id="cityAlerts" role="status">\n${alerts}      </div>\n` : ''}      <div class="kp-forecast city-now" id="cityNow">

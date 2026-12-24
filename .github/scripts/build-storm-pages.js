@@ -332,8 +332,8 @@ const shortLevel = name => name.toLowerCase().replace(' магнитна бур�
 const STORM_STYLE = `  <style>
     .storm-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
     .storm-card { display: block; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--card-border, rgba(255, 255, 255, 0.15)); background: var(--card-bg, rgba(255, 255, 255, 0.06)); color: inherit; text-decoration: none; }
-    a.storm-card:hover { border-color: var(--gold, #ffd700); }
-    .storm-card.is-current { border-color: var(--gold, #ffd700); }
+    a.storm-card:hover { border-color: var(--gold, #EAC76B); }
+    .storm-card.is-current { border-color: var(--gold, #EAC76B); }
     .storm-card h2 { margin: 0 0 6px; font-size: 1.05em; }
     .storm-card .storm-kp { font-size: 2.2em; font-weight: 700; line-height: 1.1; }
     .storm-card .storm-badge { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; font-size: 0.9em; font-weight: 600; color: #162447; vertical-align: middle; }

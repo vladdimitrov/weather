@@ -203,7 +203,7 @@
         overflow-y: auto;
         border-radius: 0 0 8px 8px;
         box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-        border: 1px solid rgba(255, 215, 0, 0.3);
+        border: 1px solid rgba(234, 199, 107, 0.3);
         background-color: rgba(28, 46, 74, 0.97);
         z-index: 1100;
       }
@@ -216,15 +216,15 @@
       }
       .city-suggestion:hover,
       .city-suggestion.active {
-        background-color: rgba(255, 215, 0, 0.2);
-        color: #FFD700;
+        background-color: rgba(234, 199, 107, 0.2);
+        color: #EAC76B;
       }
       .city-suggestion .place-region {
         font-size: 0.85em;
         opacity: 0.75;
       }
       .city-suggestion .place-distance {
-        color: #FFD700;
+        color: #EAC76B;
         font-size: 0.9em;
         margin-left: 5px;
       }
@@ -862,7 +862,7 @@
         padding: 4px 0;
         border: none;
         background: none;
-        color: #FFD700;
+        color: #EAC76B;
         font-family: inherit;
         font-size: 0.85em;
         text-decoration: underline dotted;

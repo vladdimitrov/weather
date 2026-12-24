@@ -212,7 +212,7 @@ window.ForecastExtras = (function () {
       const above = labelled++ % 2 === 0;
       const py = y(p.temperature);
       const ty = above ? Math.max(11, py - 8) : Math.min(height - pad.bottom - 3, py + 17);
-      return `<text x="${x(i).toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" style="fill:#ffd700;font-size:11px;font-weight:700;paint-order:stroke;stroke:rgba(10,25,60,0.85);stroke-width:3px;stroke-linejoin:round">${Math.round(p.temperature)}°</text>`;
+      return `<text x="${x(i).toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" style="fill:#EAC76B;font-size:11px;font-weight:700;paint-order:stroke;stroke:rgba(10,25,60,0.85);stroke-width:3px;stroke-linejoin:round">${Math.round(p.temperature)}°</text>`;
     }).join('');
     const step = Math.max(1, Math.ceil(chartPoints.length / 8));
     const xLabels = chartPoints.map((p, i) => i % step === 0 ? `<text x="${x(i).toFixed(1)}" y="${height - 8}" text-anchor="middle">${p.time}</text>` : '').join('');

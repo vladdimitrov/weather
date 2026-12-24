@@ -168,9 +168,9 @@
         box-sizing: border-box;
         padding: 16px 20px;
         background: rgba(10, 25, 60, 0.95);
-        border: 1px solid #FFD700;
+        border: 1px solid #EAC76B;
         border-radius: 12px;
-        box-shadow: 0 0 20px rgba(255, 215, 0, 0.35);
+        box-shadow: 0 0 20px rgba(234, 199, 107, 0.35);
         color: #fff;
         font-family: 'Exo 2', sans-serif;
         font-size: 13px;
@@ -195,16 +195,16 @@
         font-size: 13px;
         padding: 8px 16px;
         border-radius: 20px;
-        border: 2px solid #FFD700;
+        border: 2px solid #EAC76B;
         cursor: pointer;
       }
       .cc-accept {
-        background: #FFD700;
+        background: #EAC76B;
         color: #0a193c;
       }
       .cc-reject {
         background: transparent;
-        color: #FFD700;
+        color: #EAC76B;
       }
       .cc-btn:hover {
         filter: brightness(1.15);
