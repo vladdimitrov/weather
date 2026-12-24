@@ -10,7 +10,11 @@ html.wx2 {
 html.wx2 { background: #050d22 !important; }
 html.wx2 body:is(.bg-auto, .bg-night), html.wx2 body:not([class*="bg-"]) { background: #050d22 !important; }
 html.wx2 body:is(.bg-auto, .bg-night), html.wx2 body:not([class*="bg-"]) { background-image: radial-gradient(ellipse 90% 520px at 50% 0%, rgba(30, 70, 150, 0.45), transparent 70%) !important; background-attachment: scroll !important; }
-html.wx2 #main-content { max-width: 1120px; margin-inline: auto !important; }
+/* width: 100%: body is a flex column and the auto margins switch off its stretching, so without a width the block grew
+   to 1120px on phones as soon as the hourly strip opened, and the phone shrank the whole page (24 Dec 2026) */
+html.wx2 #main-content { width: 100%; min-width: 0; box-sizing: border-box; max-width: 1120px; margin-inline: auto !important; }
+/* a tapped card keeps :hover on phones: dark words on the gold button (they were gold on gold) */
+html.wx2 #dayCards .day-card:is(:hover, :focus-visible) .city-day-hourly { color: #0b1226 !important; }
 
 /* title */
 html.wx2 #main-content > h1 { color: #fff !important; font-weight: 600 !important; letter-spacing: -0.01em; text-shadow: none !important; }
