@@ -71,6 +71,10 @@ jobs:
           restore-keys: open-meteo-${{ steps.day.outputs.day }}-
       - name: Write the forecast
         run: node .github/scripts/build-forecast.js
+      # Frost, spraying, soil and rain in "За земеделците"; the forecast is still committed if it fails
+      - name: Write the farmers' numbers
+        continue-on-error: true
+        run: node .github/scripts/build-agro.js
       # NOAA's 3-day forecast in /magnitni-buri/; the city pages are still committed if it fails
       - name: Write the storm forecast
         continue-on-error: true
