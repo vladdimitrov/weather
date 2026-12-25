@@ -34,14 +34,14 @@ const monthWords = list => Object.fromEntries(MONTHS.map((month, i) => [month, l
 const SLUGS = {
   fr: {
     vremeto: 'meteo', luna: 'lune', pylnolunie: 'pleine-lune', novolunie: 'nouvelle-lune', praznici: 'jours-feries', darzhavi: 'pays',
-    gradove: 'villes', kurorti: 'stations', nebeto: 'ciel', 'magnitni-buri': 'tempetes-magnetiques', 'za-saita': 'a-propos',
+    gradove: 'villes', kurorti: 'stations', nebeto: 'ciel', zatamnenie: 'eclipse', 'magnitni-buri': 'tempetes-magnetiques', 'za-saita': 'a-propos',
     poveritelnost: 'confidentialite', iztochnici: 'sources', uidzhet: 'widget-meteo', '10-dni': '10-jours', uikend: 'week-end',
     weather: 'previsions', maps: 'cartes', holliday_calendar: 'calendrier-jours-feries',
     ...monthWords('janvier fevrier mars avril mai juin juillet aout septembre octobre novembre decembre')
   },
   nl: {
     vremeto: 'weer', luna: 'maan', pylnolunie: 'volle-maan', novolunie: 'nieuwe-maan', praznici: 'feestdagen', darzhavi: 'landen',
-    gradove: 'steden', kurorti: 'vakantieoorden', nebeto: 'hemel', 'magnitni-buri': 'magnetische-stormen', 'za-saita': 'over-ons',
+    gradove: 'steden', kurorti: 'vakantieoorden', nebeto: 'hemel', zatamnenie: 'zonsverduistering', 'magnitni-buri': 'magnetische-stormen', 'za-saita': 'over-ons',
     poveritelnost: 'privacy', iztochnici: 'bronnen', uidzhet: 'weerwidget', '10-dni': '10-dagen', uikend: 'weekend',
     weather: 'weersverwachting', maps: 'weerkaarten', holliday_calendar: 'feestdagenkalender', europe: 'europa',
     ...monthWords('januari februari maart april mei juni juli augustus september oktober november december')

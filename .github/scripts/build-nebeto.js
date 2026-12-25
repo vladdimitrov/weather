@@ -13,6 +13,7 @@ const path = require('path');
 const Moon = require('../../js/moon.js');
 const I18N = require('./i18n.js');
 const { NEBETO } = require('./text-nebeto.js');
+const ECLIPSE = require('./text-eclipse.js');
 const { page, write, VERSION } = require('./build-pages.js');
 // Medallion icons from the forecast (js/weather-icons.js), drawn into the static HTML
 global.window = global.window || {};
@@ -224,7 +225,8 @@ function nebetoPage(lang, shower = '') {
   const eclipseBlocks = EVENTS.eclipses.map(e => `
       <div class="sky-eclipse" data-end="${e.max}">${Icons.medal('eclipse', '', 'md')}<h3>${esc(e.name[lang])} – ${dateText(lang, e.max)}</h3></div>
       <p data-bg-only>${T.visible} ${esc(e.visible[lang])}. ${esc(e.text[lang])} ${T.sourceWord}: ${link(e.url, e.source[lang])}.</p>
-      <p id="skyEclipseGeneric" data-other-only hidden></p>`).join('\n');
+      <p id="skyEclipseGeneric" data-other-only hidden></p>`).join('\n') + (Date.now() < Date.UTC(2027, 7, 3) ? `
+      <p><a href="${L(lang, '/nebeto/zatamnenie/')}">${ECLIPSE[lang].h1} – ${ECLIPSE[lang].pickH.toLowerCase()} →</a></p>` : '');
 
   const supermoonRows = EVENTS.supermoons.map(s => `          <tr data-end="${s.full}"><td><div class="sky-name">${Icons.medal('moonSuper', '', 'md')}<strong data-utc="${s.full}" data-fmt="date">${dateText(lang, s.full)}</strong></div></td><td data-utc="${s.full}" data-fmt="time">${T.time(clock(s.full))}</td><td>${s.distanceKm ? T.distance(kmFormat.format(s.distanceKm)) : '–'}</td><td>${link(s.url, s.source)}</td></tr>`).join('\n');
 
