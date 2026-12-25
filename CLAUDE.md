@@ -115,6 +115,8 @@ weatherpulse.eu: a static weather site on GitHub Pages, part of the VYZYA brand 
 - **Dropped for now:** software for guest houses (separate business), YouTube channel.
 - **Not worth it:** FAQPage/HowTo schema for CTR (Google limits FAQ rich results to government/health sites and removed HowTo).
 
+- **10-/14-day titles for every city (prepared 24 Dec 2026, released only if the test wins on about 5 Jan 2027):** `DAYS_TITLE_WITHOUT` in `build-forecast.js` replaces the list of the six test cities; Pernik stays out.
+
 ## Suggested next (not decided yet, ask first)
 
 - Context for the city descriptions (25 Nov 2026): for "времето" / "времето утре" Google shows a different city page by the searcher's location, 98 % on phones, under Google's own weather box, so 0.1–0.2 % CTR at position 8–9 is normal; the clicks come from precise queries ("10 дни", "14 дни"). Not "кога спира дъждът" (would need hourly data and is not true every day).

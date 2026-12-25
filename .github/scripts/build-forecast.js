@@ -411,7 +411,8 @@ const RO_SKI_TITLE = /^(Vremea în .+?) – prognoza meteo pe 7 zile(?: \| Weath
 // Test (15 Dec 2026, owner): the 10- and 14-day pages of 6 cities carry the numbers of their days in the title,
 // "Времето в Пловдив за 10 дни – дъжд на 18 и 19 декември, от −2° до 12°"; the other cities are the control
 // (Search Console, CTR of the 10-/14-day pages, about 5 Jan 2027). Pernik and the ski resorts are not in it.
-const DAYS_TITLE_TEST = ['plovdiv', 'burgas', 'ruse', 'pleven', 'veliko-tarnovo', 'blagoevgrad'];
+// After the test: every city whose title has the usual words, without Pernik
+const DAYS_TITLE_WITHOUT = ['pernik'];
 const DAYS_TITLE = /^(Времето (?:във|в) .+? за (?:10|14) дни) – температура, валежи и вятър(?: \| Weather Pulse)?$/;
 const MONTHS_OF = ['януари', 'февруари', 'март', 'април', 'май', 'юни', 'юли', 'август', 'септември', 'октомври', 'ноември', 'декември'];
 function daysTitle(base, d) {
@@ -450,7 +451,7 @@ function dayTitle(page, data, snow, today) {
   if (days) {
     const base = (titleOf(page.html) || '').replace(/&amp;/g, '&');
     if (SKI_DAYS_TITLE.test(base)) return skiDaysTitle(base, data.daily);
-    return DAYS_TITLE_TEST.includes(days[1]) ? daysTitle(base, data.daily) : '';
+    return DAYS_TITLE_WITHOUT.includes(days[1]) ? '' : daysTitle(base, data.daily);
   }
   const base = (titleOf(page.html) || '').replace(/&amp;/g, '&');
   const d = data.daily;
