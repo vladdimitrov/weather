@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25T16:07Z",
+ "checked": "2026-12-25T17:07Z",
  "regions": {
   "attiki": [
    {
@@ -294,19 +294,6 @@
    }
   ],
   "ne-aegean": [
-   {
-    "level": "yellow",
-    "type": "thunderstorm",
-    "event": {
-     "el": "Κίτρινη Προειδοποίηση",
-     "en": "Yellow Warning"
-    },
-    "onset": "2026-12-25T09:00:00+00:00",
-    "expires": "2026-12-25T17:00:00+00:00",
-    "types": [
-     "thunderstorm"
-    ]
-   },
    {
     "level": "yellow",
     "type": "rain",
