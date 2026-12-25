@@ -65,7 +65,8 @@ const changedDays = [...new Set(Object.keys(after).flatMap(key =>
 const months = [...new Set(changedDays.map(monthUrl))];
 const hubOrDay = /\/(magnitni-buri|furtuni-magnetice|magnetische-stormen|tempetes-magnetiques|burze-magnetyczne)\/((dnes|utre|azi|maine|dzis|jutro)\/)?$/;
 // the Polish month pages have their own words (/pl/burze-magnetyczne/grudzien-2026/)
-const plMonths = months.map(month => require('./i18n.js').localUrl('pl', month));
+// and the Romanian ones (/ro/furtuni-magnetice/decembrie-2026/)
+const plMonths = ['pl', 'ro'].flatMap(lang => months.map(month => require('./i18n.js').localUrl(lang, month)));
 let sitemap = fs.readFileSync(SITEMAP, 'utf8');
 let touched = 0;
 sitemap = sitemap.replace(/<loc>([^<]+)<\/loc>(\s*)<lastmod>[^<]*<\/lastmod>/g, (all, loc, space) => {
@@ -96,7 +97,7 @@ const urls = [...new Set([
   ...(fresh.some(item => item.day === addDays(today, 1)) ? ['/magnitni-buri/utre/'] : []),
   '/magnitni-buri/',
   // the Polish month page (16 Dec 2026): last, the Bulgarian ones come first if the daily quota is short
-  ...fresh.map(item => require('./i18n.js').localUrl('pl', monthUrl(item.day)))
+  ...['pl', 'ro'].flatMap(lang => fresh.map(item => require('./i18n.js').localUrl(lang, monthUrl(item.day))))
 ])];
 const title = `${first.stronger ? 'По-силна магнитна буря' : 'Магнитна буря'} на ${dayText(first.day)} (Kp ${first.kp}, ${LABEL[first.key]}) – заяви индексиране`;
 fs.writeFileSync(ISSUE, `${title}\n` + [
