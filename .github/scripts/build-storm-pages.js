@@ -23,6 +23,7 @@ const page = options => basePage({ premium: true, hero: /\/magnitni-buri\/[a-z]+
 const DATA_FILE = path.join(__dirname, 'storms-data.json');
 const TodayPanel = require('./text-panel.js');
 const Photos = require('./photos.js');
+const Aurora = require('./aurora-head.js');
 const ONLY_BG = { lang: 'bg', multi: true, langs: ['bg'] };
 const esc = I18N.esc;
 // Same folder names as the Moon calendar (/luna/2026/noemvri/)
@@ -448,6 +449,10 @@ ${next.map(d => `          <tr><td>${dateIn(lang, d.day, { weekday: 'long', day:
     if (description.length > 155) description = parts.slice(0, 2).join('');
   }
 
+  // de: "Polarlichter heute Abend?" while a strong storm is forecast for the night of this day (aurora-head.js)
+  const auroraNow = Aurora.aurora(lang, lang === 'de' ? daysIn(data, lang) : [], index);
+  if (auroraNow) ({ title, description } = auroraNow);
+
   const cards = day ? `
     <!-- volatile -->
     <div class="storm-cards">
@@ -471,7 +476,8 @@ ${dayCard(data, 1 - index, false, lang)}
     <div data-share></div>${cards}
     <section class="info-card">
       <!-- volatile -->
-      <p class="storm-intro">${summary}</p>${day ? `
+      ${auroraNow ? `<p class="storm-intro">${auroraNow.line}</p>
+      ` : ''}<p class="storm-intro">${summary}</p>${day ? `
       <p>${meaning(day.kp, lang)}${storm ? W.health : W.quietDay ? W.quietDay(which) : ''}</p>` : ''}
       <!-- /volatile -->
       <p>${W.about}</p>
@@ -1100,7 +1106,7 @@ function moonNote(data, month) {
   return `\n    <!-- volatile --><p class="storm-updated">${superMoon ? 'Суперлуна' : 'Пълнолуние'} на ${date(day, { day: 'numeric', month: 'long' })} в ${parts.hour}:${parts.minute} ч. – <a href="/luna/pylnolunie/${superMoon ? '#superluna' : ''}">кога да я гледаме от България →</a> Луната не предизвиква магнитни бури: те идват от Слънцето.</p><!-- /volatile -->`;
 }
 
-module.exports = { build, monthPage, monthUrl, monthTitle, monthTitleEn, monthTitleIn, daysIn };
+module.exports = { build, monthPage, monthUrl, monthTitle, monthTitleEn, monthTitleIn, daysIn, cetDays };
 if (require.main === module) {
   const { months } = build();
   console.log(`Wrote /magnitni-buri/dnes/, /utre/, /vchera/, /tazi-sedmitsa/, /kp-indeks/, /zdrave/ and ${months.length} month page(s).`);

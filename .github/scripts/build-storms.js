@@ -15,6 +15,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const Photos = require('./photos.js');
+const Aurora = require('./aurora-head.js');
 const I18N = require('./i18n.js');
 
 const ROOT = process.cwd();
@@ -210,6 +211,9 @@ function hubHead(html, days) {
     else if (html.includes(EMPTY)) html = html.replace(EMPTY, () => block);
     else throw new Error(`${url}index.html: the #stormForecast block was not found`);
     if (lang === 'bg') html = hubHead(html, days);
+    // de, nl: the aurora question while a strong storm is forecast (aurora-head.js)
+    const ogTitle = word(PAGE, 'title', lang === 'bg' ? 'en' : lang).replace(/ \| Weather Pulse$/, '');
+    html = Aurora.hub(html, lang, StormPages.cetDays(days), { title: I18N.withBrand(ogTitle), ogTitle, description: word(PAGE, 'description', lang === 'bg' ? 'en' : lang) });
     fs.writeFileSync(file, html);
     urls.push(url);
   });

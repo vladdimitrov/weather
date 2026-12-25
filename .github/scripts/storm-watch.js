@@ -95,6 +95,8 @@ const urls = [...new Set([
   ...(fresh.some(item => item.day === today) ? ['/magnitni-buri/dnes/'] : []),
   ...(fresh.some(item => item.day === addDays(today, 1)) ? ['/magnitni-buri/utre/'] : []),
   '/magnitni-buri/',
+  // a strong storm in the dark hours: the German and Dutch pages that ask the aurora question (aurora-head.js)
+  ...(require('./aurora-head.js').aurora('de', require('./build-storm-pages.js').cetDays(read().days || [])) ? ['/de/magnitni-buri/', '/de/magnitni-buri/dnes/', '/nl/magnetische-stormen/'] : []),
   // the Polish month page (16 Dec 2026): last, the Bulgarian ones come first if the daily quota is short
   ...fresh.map(item => require('./i18n.js').localUrl('pl', monthUrl(item.day)))
 ])];
