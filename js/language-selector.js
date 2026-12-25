@@ -17,7 +17,8 @@
     { value: 'ro', label: 'Română' },
     { value: 'pl', label: 'Polski' },
     { value: 'cs', label: 'Čeština' },
-    { value: 'el', label: 'Ελληνικά' }
+    { value: 'el', label: 'Ελληνικά' },
+    { value: 'uk', label: 'Українська' }
   ];
 
   const labelTranslations = {
@@ -29,6 +30,7 @@
     fr: 'Langue :',
     ro: 'Limba:',
     pl: 'Język:',
+    uk: 'Мова:',
     cs: 'Jazyk:',
     el: 'Γλώσσα:',
     nl: 'Taal:'
@@ -111,6 +113,8 @@
       // Czech and Greek exist for the Moon calendar only (17 Dec 2026)
       if (!target && selectedLanguage === 'cs') target = '/cs/mesic/';
       if (!target && selectedLanguage === 'el') target = '/el/selini/';
+      // Ukrainian exists for the magnetic storms only
+      if (!target && selectedLanguage === 'uk') target = '/uk/magnitni-buri/';
       if (target && selectedLanguage !== document.documentElement.dataset.pageLang) {
         location.href = target + location.search + location.hash;
         return;

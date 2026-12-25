@@ -449,8 +449,8 @@ function embedCode(lat, lon, name, page, lang) {
 // The sky widgets (Kp from NOAA, the Moon computed in the browser): free data, so any site may embed them.
 // The same code as on /magnitni-buri/; the link under the frame is the brand name, to the page of its language.
 const SITE = 'https://weatherpulse.eu';
-const KP_WORD = { bg: 'Данни', en: 'Data', de: 'Daten', it: 'Dati', es: 'Datos', fr: 'Données', nl: 'Gegevens', ro: 'Date', pl: 'Dane' };
-const KP_NAMES = { bg: 'Български', en: 'English', de: 'Deutsch', it: 'Italiano', es: 'Español', fr: 'Français', nl: 'Nederlands', ro: 'Română', pl: 'Polski' };
+const KP_WORD = { bg: 'Данни', en: 'Data', de: 'Daten', it: 'Dati', es: 'Datos', fr: 'Données', nl: 'Gegevens', ro: 'Date', pl: 'Dane', uk: 'Дані' };
+const KP_NAMES = { bg: 'Български', en: 'English', de: 'Deutsch', it: 'Italiano', es: 'Español', fr: 'Français', nl: 'Nederlands', ro: 'Română', pl: 'Polski', uk: 'Українська' };
 const SKY_WIDGETS = {
   kp: {
     langs: Object.keys(KP_WORD), height: { wide: 190, narrow: 215 },

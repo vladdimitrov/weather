@@ -84,7 +84,7 @@ function indexable(file) {
 // Priority of a new page; pages already in the sitemap keep theirs
 function priority(url) {
   // (the Romanian and Polish addresses have their own words: back to the Bulgarian ones, 16 Dec 2026)
-  const lang = (url.match(/^\/(en|de|it|es|fr|nl|ro|pl)(?=\/)/) || [])[1];
+  const lang = (url.match(/^\/(en|de|it|es|fr|nl|ro|pl|uk)(?=\/)/) || [])[1];
   const bare = lang ? require('./i18n.js').bgPath(lang, url.slice(lang.length + 1)) : url;
   if (bare === '/') return url === '/' ? '1.0' : '0.8';
   if (['/magnitni-buri/', '/weather/', '/maps/', '/holliday_calendar/', '/praznici/'].includes(bare) || url === '/praznici/2027/') return '0.8';

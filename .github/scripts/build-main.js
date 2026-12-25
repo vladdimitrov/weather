@@ -112,6 +112,11 @@ function common(html, lang, url, { title, ogTitle, description, source, pending 
       if (I18N.hasPl(page)) return `href="${I18N.localUrl('pl', page)}${rest}"`;
       return OWN.includes(page) || fs.existsSync(path.join(ROOT, 'en', page, 'index.html')) ? `href="/en${page}${rest}"` : m;
     }
+    // Ukrainian: the storm pages (i18n.js, hasUk), else the English page
+    if (lang === 'uk') {
+      if (I18N.hasUk(page)) return `href="${I18N.localUrl('uk', page)}${rest}"`;
+      return OWN.includes(page) || fs.existsSync(path.join(ROOT, 'en', page, 'index.html')) ? `href="/en${page}${rest}"` : m;
+    }
     const translated = OWN.includes(page) || fs.existsSync(path.join(ROOT, I18N.localUrl(lang, page), 'index.html'));
     return translated ? `href="${I18N.localUrl(lang, page)}${rest}"` : m;
   });
@@ -127,7 +132,9 @@ function leftovers(html, file) {
   // (the language links name each language in its own language: "Български")
   const visible = html.replace(new RegExp(`${I18N.LANG_LINKS_START}[\\s\\S]*?${I18N.LANG_LINKS_END}`), '')
     .replace(/<script[\s\S]*?<\/script>/g, '').replace(/<!--[\s\S]*?-->/g, '');
-  const lines = visible.split('\n').filter(line => /[Ѐ-ӿ]/.test(line));
+  // (Ukrainian is Cyrillic too: there a missed text is a line that is the same on the Bulgarian page)
+  const bg = file.startsWith('uk/') ? new Set(read(file.slice(3)).split('\n').map(line => line.trim())) : null;
+  const lines = visible.split('\n').filter(line => /[Ѐ-ӿ]/.test(line) && (!bg || bg.has(line.trim())));
   if (lines.length) throw new Error(`${file}: Bulgarian text left in the page:\n  ${lines.map(line => line.trim().slice(0, 120)).join('\n  ')}`);
 }
 
@@ -227,7 +234,7 @@ function storms() {
   };
 
   // Polish since 16 Dec 2026 (owner): the storm pages only
-  [...TARGETS, 'ro', 'pl'].forEach(lang => {
+  [...TARGETS, 'ro', 'pl', 'uk'].forEach(lang => {
     const ogTitle = text(PAGE, 'title', lang).replace(/ \| Weather Pulse$/, '');
     const title = I18N.withBrand(ogTitle);
     let html = common(template, lang, '/magnitni-buri/', {
@@ -246,7 +253,7 @@ function storms() {
     const widgetName = esc(text(T, 'widgetName', lang));
     html = once(html, /(<textarea id="widgetCode"[^>]*>)[^<]*(<\/textarea>)/, (m, open, close) =>
       // the iframe and under it a plain link with the brand as its text (a link inside an iframe is not a link of the page)
-      `${open}&lt;div style="max-width:320px"&gt;&lt;iframe src="${SITE}/widget/kp.html?lang=${lang}" width="320" height="190" style="border:0;max-width:100%" title="${widgetName}" loading="lazy"&gt;&lt;/iframe&gt;&lt;p style="margin:4px 0 0;font:12px/1.4 sans-serif"&gt;${{ en: 'Data', de: 'Daten', it: 'Dati', es: 'Datos', fr: 'Données', nl: 'Gegevens', ro: 'Date', pl: 'Dane' }[lang] || 'Data'}: &lt;a href="${SITE}${I18N.localUrl(lang, '/magnitni-buri/')}"&gt;WeatherPulse&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;${close}`, 'widget code');
+      `${open}&lt;div style="max-width:320px"&gt;&lt;iframe src="${SITE}/widget/kp.html?lang=${lang}" width="320" height="190" style="border:0;max-width:100%" title="${widgetName}" loading="lazy"&gt;&lt;/iframe&gt;&lt;p style="margin:4px 0 0;font:12px/1.4 sans-serif"&gt;${{ en: 'Data', de: 'Daten', it: 'Dati', es: 'Datos', fr: 'Données', nl: 'Gegevens', ro: 'Date', pl: 'Dane', uk: 'Дані' }[lang] || 'Data'}: &lt;a href="${SITE}${I18N.localUrl(lang, '/magnitni-buri/')}"&gt;WeatherPulse&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;${close}`, 'widget code');
     html = once(html, /(<iframe id="widgetPreview" src=")[^"]*("[^>]* title=")[^"]*"/, (m, a, b) => `${a}/widget/kp.html?lang=${lang}${b}${widgetName}"`, 'widget preview');
     // The questions and answers of the page as FAQ data
     const faq = {

@@ -40,7 +40,8 @@ const PHOTOS = {
     es: { alt: 'Aurora boreal sobre montañas nevadas', caption: 'Aurora boreal – durante tormentas magnéticas fuertes (ilustración)' },
     fr: { alt: 'Aurore boréale au-dessus de montagnes enneigées', caption: 'Aurore boréale – lors de fortes tempêtes magnétiques (illustration)' },
     nl: { alt: 'Noorderlicht boven besneeuwde bergen', caption: 'Noorderlicht – bij sterke magnetische stormen (illustratie)' },
-    pl: { alt: 'Zorza polarna nad ośnieżonymi górami', caption: 'Zorza polarna – przy silnych burzach magnetycznych (ilustracja)' } }
+    pl: { alt: 'Zorza polarna nad ośnieżonymi górami', caption: 'Zorza polarna – przy silnych burzach magnetycznych (ilustracja)' },
+    uk: { alt: 'Полярне сяйво над засніженими горами', caption: 'Полярне сяйво – під час сильних магнітних бур (ілюстрація)' } }
 };
 
 // shown as a wide strip (object-fit), the file itself is square with the subject in it

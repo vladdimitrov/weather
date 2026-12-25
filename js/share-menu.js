@@ -9,7 +9,8 @@
     de: ['Teilen auf', 'E-Mail', 'Link kopieren', 'Link kopiert'], it: ['Condividi su', 'E-mail', 'Copia il link', 'Link copiato'],
     es: ['Compartir en', 'Correo', 'Copiar el enlace', 'Enlace copiado'], fr: ['Partager sur', 'E-mail', 'Copier le lien', 'Lien copié'],
     ro: ['Distribuie pe', 'E-mail', 'Copiază linkul', 'Link copiat'], nl: ['Delen op', 'E-mail', 'Link kopiëren', 'Link gekopieerd'],
-    pl: ['Udostępnij na', 'E-mail', 'Kopiuj link', 'Link skopiowany']
+    pl: ['Udostępnij na', 'E-mail', 'Kopiuj link', 'Link skopiowany'],
+    uk: ['Поділитися в', 'Ел. пошта', 'Копіювати посилання', 'Посилання скопійовано']
   };
   const CHAT = 'M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z';
   const ICONS = {

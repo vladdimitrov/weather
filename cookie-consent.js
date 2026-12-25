@@ -78,6 +78,14 @@
       reject: 'Odrzucam',
       settings: 'Ustawienia cookie'
     },
+    uk: {
+      link: 'Файли cookie',
+      more: 'Політика конфіденційності',
+      message: 'Ми використовуємо аналітичні файли cookie (Google Analytics), щоб зрозуміти, як користуються сайтом. Вони записуються лише за вашої згоди.',
+      accept: 'Приймаю',
+      reject: 'Відхиляю',
+      settings: 'Налаштування cookie'
+    },
     nl: {
       link: 'Cookies',
       more: 'Privacybeleid',
@@ -115,7 +123,7 @@
   function privacyUrl() {
     const lang = pageLanguage();
     // Romanian and Polish have no privacy page: the English one
-    return lang === 'bg' ? '/poveritelnost/' : '/' + (lang === 'ro' || lang === 'pl' ? 'en' : lang) + '/poveritelnost/';
+    return lang === 'bg' ? '/poveritelnost/' : '/' + (lang === 'ro' || lang === 'pl' || lang === 'uk' ? 'en' : lang) + '/poveritelnost/';
   }
 
   // Clicks on the buttons to our Telegram/Viber channels (.github/scripts/channels.js): sent to Google Analytics only when

@@ -121,7 +121,10 @@ const ALERT_TEXTS = {
   it: { title: 'Tempesta magnetica', body: 'Previsto Kp {kp} ({when}).', locale: 'it-IT' },
   es: { title: 'Tormenta magnética', body: 'Se espera Kp {kp} ({when}).', locale: 'es-ES' },
   fr: { title: 'Tempête magnétique', body: 'Kp {kp} attendu ({when}).', locale: 'fr-FR' },
-  nl: { title: 'Magnetische storm', body: 'Kp {kp} verwacht ({when}).', locale: 'nl-NL' }
+  nl: { title: 'Magnetische storm', body: 'Kp {kp} verwacht ({when}).', locale: 'nl-NL' },
+  ro: { title: 'Furtună magnetică', body: 'Se așteaptă Kp {kp} ({when}).', locale: 'ro-RO' },
+  pl: { title: 'Burza magnetyczna', body: 'Spodziewany Kp {kp} ({when}).', locale: 'pl-PL' },
+  uk: { title: 'Магнітна буря', body: 'Очікується Kp {kp} ({when}).', locale: 'uk-UA' }
 };
 
 async function alertLanguage() {
