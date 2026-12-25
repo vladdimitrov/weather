@@ -4011,43 +4011,43 @@
 
   <url>
     <loc>https://weatherpulse.eu/fr/europe/greece/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/fr/europe/greece/athens/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/fr/europe/greece/heraklion/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/fr/europe/greece/mykonos/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/fr/europe/greece/rhodes/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/fr/europe/greece/santorini/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/fr/europe/greece/thessaloniki/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.5</priority>
   </url>
 
@@ -4983,7 +4983,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/nl/europa/spain/malaga/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.5</priority>
   </url>
 
@@ -6093,7 +6093,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/nl/europa/spain/madrid/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.5</priority>
   </url>
 
@@ -6561,6 +6561,66 @@
 
   <url>
     <loc>https://weatherpulse.eu/nl/maan/volle-maan/2027-12-13/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/es/europe/iceland/reykjavik/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/es/europe/portugal/porto/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/es/europe/spain/valencia/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/fr/europe/france/marseille/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/fr/europe/switzerland/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/nl/europa/finland/rovaniemi/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/nl/europa/hungary/budapest/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/nl/europa/norway/oslo/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/nl/europa/norway/tromso/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/nl/europa/portugal/faro/</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.5</priority>
   </url>

@@ -42,12 +42,21 @@ const bgIndexed = slug => { const base = TOURIST_BG.includes(slug) ? ALL : BASIC
 const FOREIGN_COUNTRIES = ['GR'];
 // Dutch Rome and Madrid, 24 Dec 2026 (owner): Google keeps showing their noindex pages, and Google Trends has a steady
 // search for them in the Netherlands ("weer malaga" 49, "weer madrid" 23, "weer rome" 22; Faro 6, Oslo 5, Rovaniemi 1: not made)
-const KEEP_FOREIGN = { 'IE/dublin': ['es'], 'ES/malaga': ['nl'], 'ES/madrid': ['nl'], 'IT/rome': ['nl'] };
+// 25 Dec 2026 (owner: "Да не ги крием от гоогле повече", every hidden page with potential): the noindex pages that Google
+// shows for the name of the place and people click (Search Console, 3 months). Not the English Dnipro, Graz, Banja Luka
+// and Podgorica or the Spanish Larnaca: thousands of impressions, but for "weather", "tiempo", 0 clicks
+const KEEP_FOREIGN = {
+  'IE/dublin': ['es'], 'ES/malaga': ['nl'], 'ES/madrid': ['nl'], 'IT/rome': ['nl'],
+  'FI/rovaniemi': ['nl'], 'NO/tromso': ['nl'], 'NO/oslo': ['nl'], 'PT/faro': ['nl'], 'HU/budapest': ['nl'],
+  'ES/valencia': ['es'], 'PT/porto': ['es'], 'IS/reykjavik': ['es'], 'FR/marseille': ['fr']
+};
+// country pages: the French Switzerland ("meteo suisse", position 11)
+const KEEP_COUNTRY = { CH: ['fr'] };
 const europeIndexed = (code, slug) => (!FOREIGN_COUNTRIES.includes(code) ? ['bg', ...(KEEP_FOREIGN[`${code}/${slug}`] || [])]
   : TOURIST_EUROPE.includes(slug) ? ALL
   : [...new Set([...BASIC, ...(SPEAKERS[code] || []), ...(GERMAN_TOURIST.includes(slug) ? ['de'] : [])])].sort((a, b) => ALL.indexOf(a) - ALL.indexOf(b)));
 // /europe/<country>/ and /europe/: indexed in all languages for Greece, in Bulgarian only for the rest
-const europeCountryIndexed = code => (FOREIGN_COUNTRIES.includes(code) ? ALL : ['bg']);
+const europeCountryIndexed = code => (FOREIGN_COUNTRIES.includes(code) ? ALL : ['bg', ...(KEEP_COUNTRY[code] || [])]);
 const EUROPE_HUB_INDEXED = ['bg'];
 
 const bgName = (city, lang) => (lang === 'bg' ? city.name : I18N.latinName(lang, city.slug));
