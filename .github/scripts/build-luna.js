@@ -138,7 +138,7 @@ const monthUrl = (year, month) => `/luna/${year}/${SLUGS[month]}/`;
 const INDEXED = ['bg'];
 // The calendar itself (hub, years, months) also in German since 14 Dec 2026 (owner: "пълнолуние декември 2026"
 // and the month pages bring many clicks; the German equivalents, in German time). The lists and the pages of
-// single full moons stay Bulgarian only, except the yearly lists of new moons (14 Dec 2026, owner: /luna/2026/ and
+// single full moons stayed Bulgarian only (single pages: see SINGLE_DAYS), except the yearly lists of new moons (14 Dec 2026, owner: /luna/2026/ and
 // /2027/novolunie/ brought 35 clicks in 3 months).
 // French, Spanish, Italian and Dutch since 17 Dec 2026 (owner, see HOMES)
 // English prepared on 24 Dec 2026: the only language of the calendar that was not indexed
@@ -648,7 +648,8 @@ ${dayRows}
     <p class="city-actions">
       ${prev ? `<a class="btn" href="${L(lang, monthUrl(...prev))}">← ${monthName(lang, prev[1])} ${prev[0]}</a>` : ''}
       ${next ? `<a class="btn" href="${L(lang, monthUrl(...next))}">${monthName(lang, next[1])} ${next[0]} →</a>` : ''}
-      <a class="btn" href="${L(lang, `/luna/${year}/`)}">${T.wholeYear(year)}</a>${A ? `
+      <a class="btn" href="${L(lang, `/luna/${year}/`)}">${T.wholeYear(year)}</a>${!past && singleLink(lang, firstFullEvent) ? `
+      ${singleLink(lang, firstFullEvent)}` : ''}${A ? `
       <a class="btn" href="${L(lang, FULL_URL)}">${A.next(year)}</a>
       <a class="btn" href="${L(lang, `/luna/${year}/novolunie/`)}">${A.newMoons(year)}</a>` : ''}
     </p>
@@ -808,6 +809,22 @@ ${INDEXED_CAL.includes(lang) ? '    ' + Photos.figure('moon', lang) + '\n' : ''}
 
 // --- One page per full moon: /luna/pylnolunie/<yyyy-mm-dd>/ ---------------------------
 const fullMoonUrl = event => { const s = sofia(event.time); return `/luna/pylnolunie/${s.year}-${String(s.month + 1).padStart(2, '0')}-${String(s.day).padStart(2, '0')}/`; };
+// Indexed since 25 Dec 2026 (owner): "maanopkomst 24 december 2026" brought 49 clicks in 24 hours to the Dutch page of
+// that full moon, which was noindex. From now on every coming full moon, and the last one for a week; then noindex,
+// like the months that are over.
+const SINGLE_DAYS = 7;
+const SINGLE_LANGS = MOON_LANGS.filter(lang => lang !== 'bg' && !FEW.includes(lang));
+const singleOpen = event => Boolean(event) && event.time.getTime() > Date.now() - SINGLE_DAYS * 86400000;
+// the languages in which this full moon has the same address (the day depends on the time zone: 20 Feb 2027 in the
+// United Kingdom is 21 Feb on the continent)
+const singleLangs = event => {
+  const zone = ZONE, url = fullMoonUrl(event);
+  const list = SINGLE_LANGS.filter(lang => { ZONE = ZONES[lang] || 'Europe/Sofia'; return fullMoonUrl(event) === url; });
+  ZONE = zone;
+  return list;
+};
+const singleLink = (lang, event, cls = 'btn') => (SINGLE_LANGS.includes(lang) && singleOpen(event)
+  ? `<a class="${cls}" href="${L(lang, fullMoonUrl(event))}">${FULLMOON[lang].h1({ date: fullDate(lang, event.time, true) })}</a>` : '');
 const fullMoonLink = (lang, event) => (lang === 'bg' ? `${FULL_URL}#${fullAnchor(event)}` : L(lang, fullMoonUrl(event)));
 
 function fullMoonPage(lang, event, previous, next, afterLast) {
@@ -833,6 +850,14 @@ function fullMoonPage(lang, event, previous, next, afterLast) {
     super: isSuperMoon(event),
     next: next || afterLast ? fullDate(lang, (next || afterLast).time, true) : ''
   };
+  const open = singleOpen(event);
+  const same = singleLangs(event);
+  const X = FULLMOON_INTL[lang];
+  const riseRows = X.cities.map(([name, la, lo]) => {
+    const at = Moon.riseSet(noon(s.year, s.month, s.day), la, lo);
+    const set = sunTimes(s.year, s.month, s.day, la, lo).sunset;
+    return `          <tr><td>${name}</td><td>${at.rise ? hhmm(at.rise) : '–'}</td><td>${set ? hhmm(set) : '–'}</td></tr>`;
+  }).join('\n');
   const faq = F.faq(c);
   const faqData = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang,
     mainEntity: faq.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) };
@@ -851,14 +876,15 @@ function fullMoonPage(lang, event, previous, next, afterLast) {
     url,
     lang,
     multi: true,
-    indexed: INDEXED,
+    langs: ['bg', ...same],
+    indexed: open ? same : [],
     scripts: SCRIPTS,
     image: ogImage(lang),
     title: esc(F.title(c)),
     description: esc(F.description(c)),
-    jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [L2.cal, '/luna/'], [`${PROMO[lang].otherKind.new} ${s.year}`, `/luna/${s.year}/pylnolunie/`], [F.h1(c), url]]) +
+    jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [L2.cal, '/luna/'], [X.crumb, FULL_URL], [F.h1(c), url]]) + (open ? Photos.webPageJson('moon', L(lang, url), F.h1(c), lang) : '') +
       `  <script type="application/ld+json">\n  ${JSON.stringify(faqData, null, 2).replace(/\n/g, '\n  ').replace(/<\//g, '<\\/')}\n  </script>\n`,
-    body: `    <p class="breadcrumbs"><a href="${L(lang, '/luna/')}">${L2.cal}</a> › <a href="${L(lang, `/luna/${s.year}/pylnolunie/`)}">${PROMO[lang].otherKind.new.replace(/^./, m => m)} ${s.year}</a> › ${c.date}</p>
+    body: `    <p class="breadcrumbs"><a href="${L(lang, '/luna/')}">${L2.cal}</a> › <a href="${L(lang, FULL_URL)}">${X.crumb}</a> › ${c.date}</p>
     <h1>${F.h1(c)}</h1>
     <p class="storm-intro">${F.intro(c)}</p>
     <section class="info-card moon-full-hero">
@@ -874,14 +900,25 @@ ${rows}
       <h2>${F.watchH}</h2>
       <p>${F.watchOn({ ...c, on: dayMonth(lang, s.year, s.month, s.day) })}</p>
     </section>
-    <section class="info-card moon-faq">
+    <section class="info-card" id="izgrev">
+      <h2>${X.riseH} – ${dayMonth(lang, s.year, s.month, s.day)}</h2>
+      <div class="table-scroll">
+      <table class="kp-table">
+        <thead><tr><th>${X.city}</th><th>${F.labels.rise}</th><th>${F.labels.sunset}</th></tr></thead>
+        <tbody>
+${riseRows}
+        </tbody>
+      </table>
+      </div>
+    </section>
+${open ? '    ' + Photos.figure('moon', lang) + '\n' : ''}    <section class="info-card moon-faq">
       <h2>${F.faqH}</h2>
 ${faq.map(([q, a]) => `      <details class="moon-q"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
     </section>
     <p class="city-actions">
-      ${previous ? `<a class="btn" href="${L(lang, fullMoonUrl(previous))}">← ${F.prev}</a>` : ''}
+      ${previous && (!open || singleOpen(previous)) ? `<a class="btn" href="${L(lang, fullMoonUrl(previous))}">← ${F.prev}</a>` : ''}
       ${next ? `<a class="btn" href="${L(lang, fullMoonUrl(next))}">${F.next} →</a>` : ''}
-      <a class="btn" href="${L(lang, `/luna/${s.year}/pylnolunie/`)}">${F.all(s.year)}</a>
+      <a class="btn" href="${fullListLink(lang, s.year)}">${F.all(s.year)}</a>
       <a class="btn" href="${L(lang, '/luna/')}">${L2.cal}</a>
     </p>`
   });
@@ -1167,7 +1204,8 @@ function fullMoonsPageIntl(lang, years, now, afterLast) {
 ${riseRows}
         </tbody>
       </table>
-      </div>
+      </div>${singleLink(lang, next) ? `
+      <p class="city-actions">${singleLink(lang, next)}</p>` : ''}
     </section>
 <!-- /volatile -->`;
   const yearSection = year => {
@@ -1178,7 +1216,7 @@ ${riseRows}
       const f = facts(event);
       const notes = [supers.includes(event) ? P.superMoon : '', blue.includes(event) ? P.blueMoon : ''].filter(Boolean).join(', ');
       const km = Math.round(MoonView.distance(event.time) / 100) * 100;
-      return `          <tr id="${fullAnchor(event)}"><td>${i + 1}</td><td><a href="${L(lang, monthUrl(year, f.s.month))}">${dayMonth(lang, f.s.year, f.s.month, f.s.day)}</a></td><td>${weekdayOf(lang, f.s.year, f.s.month, f.s.day)}</td><td>${hhmm(event.time)}</td><td>${f.rise}</td><td>${km.toLocaleString(I18N.LOCALE[lang])} ${P.km}</td><td>${notes || '–'}</td></tr>`;
+      return `          <tr id="${fullAnchor(event)}"><td>${i + 1}</td><td><a href="${SINGLE_LANGS.includes(lang) && singleOpen(event) ? L(lang, fullMoonUrl(event)) : L(lang, monthUrl(year, f.s.month))}">${dayMonth(lang, f.s.year, f.s.month, f.s.day)}</a></td><td>${weekdayOf(lang, f.s.year, f.s.month, f.s.day)}</td><td>${hhmm(event.time)}</td><td>${f.rise}</td><td>${km.toLocaleString(I18N.LOCALE[lang])} ${P.km}</td><td>${notes || '–'}</td></tr>`;
     }).join('\n');
     return `
     <section class="info-card" id="g-${year}">
@@ -1237,6 +1275,7 @@ const dir = (lang, url) => L(lang, url).slice(1);
 const allFull = years.flatMap(year => yearEvents(year).filter(event => event.type === 2));
 const after = Moon.phaseEvents(new Date(allFull[allFull.length - 1].time.getTime() + 86400000), new Date(allFull[allFull.length - 1].time.getTime() + 40 * 86400000)).find(event => event.type === 2);
 const chain = allFull;
+const lastFull = yearEvents(firstYear - 1).filter(event => event.type === 2);
 
 (async function run() {
 // the cloud block of the next full moon (kept from the page when Open-Meteo does not answer)
@@ -1269,6 +1308,18 @@ MOON_LANGS.forEach(lang => {
     const target = dir(lang, monthUrl(lastYear, month));
     if (fs.existsSync(path.join(ROOT, target, 'index.html'))) write(target, monthPage(lang, lastYear, month, [lastYear, ...years]));
   }
+  // last year's too, where they exist, so that December's leaves the index in January
+  if (SINGLE_LANGS.includes(lang)) lastFull.filter(event => fs.existsSync(path.join(ROOT, dir(lang, fullMoonUrl(event)), 'index.html'))).forEach(event => {
+    const list = [...lastFull, ...allFull], i = list.indexOf(event);
+    write(dir(lang, fullMoonUrl(event)), fullMoonPage(lang, event, list[i - 1], list[i + 1], after));
+  });
+  // English has some full moons a day earlier (UK time): the continental and the Bulgarian date (old pages) lead to it
+  if (lang === 'en') allFull.forEach(event => {
+    const url = fullMoonUrl(event);
+    const others = [ZONES.de, 'Europe/Sofia'].map(zone => { ZONE = zone; return fullMoonUrl(event); });
+    ZONE = ZONES.en;
+    new Set(others.filter(other => other !== url)).forEach(other => redirect(dir('en', other).replace(/\/$/, ''), L('en', singleOpen(event) ? url : FULL_URL), 'en'));
+  });
   allFull.forEach(event => {
     const i = chain.indexOf(event);
     if (lang === 'bg') redirect(fullMoonUrl(event).slice(1, -1), FULL_URL);
