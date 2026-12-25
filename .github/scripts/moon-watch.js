@@ -70,7 +70,9 @@ const month = `/luna/${fullDay.slice(0, 4)}/${SLUGS[Number(fullDay.slice(5, 7)) 
 // the indexed calendars in other languages (German since 14 Dec, French, Spanish, Italian, Dutch since 17 Dec 2026)
 // get the same <lastmod>; the issue below still lists only the first addresses (the daily quota of Search Console)
 const I18N = require('./i18n.js');
-const urls = ['/luna/pylnolunie/', month, ...['en', 'de', 'fr', 'es', 'it', 'nl', 'pl', 'ro', 'cs', 'el'].flatMap(lang => [I18N.localUrl(lang, '/luna/pylnolunie/'), I18N.localUrl(lang, month)])];
+const urls = ['/luna/pylnolunie/', month, ...['en', 'de', 'fr', 'es', 'it', 'nl', 'pl', 'ro', 'cs', 'el'].flatMap(lang => [I18N.localUrl(lang, '/luna/pylnolunie/'), I18N.localUrl(lang, month)]),
+  // the page of this full moon (indexed since 25 Dec 2026; where the date differs, English, it is not in the sitemap)
+  ...['en', 'de', 'fr', 'es', 'it', 'nl'].map(lang => I18N.localUrl(lang, `/luna/pylnolunie/${fullDay}/`))];
 const start = addDays(fullDay, -WINDOW);
 let sitemap = fs.readFileSync(SITEMAP, 'utf8');
 let touched = 0;
@@ -89,7 +91,7 @@ fs.writeFileSync(ISSUE, `${title}\n` + [
   '',
   'За да види Google по-бързо днешните страници: Search Console → „Проверка на URL“ → поставяш адреса → „Заявяване на индексиране“. По един адрес, в този ред:',
   '',
-  ...[month, '/luna/pylnolunie/', `/de${month}`].map(url => `1. ${SITE}${url}`),
+  ...[month, '/luna/pylnolunie/', `/de${month}`, I18N.localUrl('nl', `/luna/pylnolunie/${fullDay}/`)].map(url => `1. ${SITE}${url}`),
   '',
   'Ако Search Console каже, че квотата за деня е изчерпана, стигат първите два.',
   '',
