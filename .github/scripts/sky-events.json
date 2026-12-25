@@ -195,27 +195,27 @@
   "eclipses": [
     {
       "name": { "bg": "Частично слънчево затъмнение", "en": "Partial solar eclipse", "de": "Partielle Sonnenfinsternis", "it": "Eclissi solare parziale", "es": "Eclipse solar parcial", "fr": "Éclipse partielle de Soleil", "nl": "Gedeeltelijke zonsverduistering" },
-      "max": "2027-08-02T09:25:00Z",
+      "max": "2027-08-02T09:29:00Z",
       "visible": { "bg": "от цяла България", "en": "from all of Bulgaria", "de": "aus ganz Bulgarien", "it": "da tutta la Bulgaria", "es": "desde toda Bulgaria", "fr": "depuis toute la Bulgarie", "nl": "vanuit heel Bulgarije" },
       "text": {
-        "bg": "В София затъмнението започва в 11:18 ч., максимумът е в 12:25 ч. (закрити са около 53% от диска на Слънцето, степен на затъмнението 0,67) и свършва в 13:41 ч. Пълно е в ивица, която минава през Гибралтар и Северна Африка. Никога не гледайте Слънцето без специални очила за затъмнение.",
-        "en": "In Sofia the eclipse begins at 11:18, the maximum is at 12:25 (about 53% of the Sun's disk is covered, magnitude 0.67) and it ends at 13:41. It is total in a band that passes over Gibraltar and North Africa. Never look at the Sun without special eclipse glasses.",
-        "de": "In Sofia beginnt die Finsternis um 11:18 Uhr, das Maximum ist um 12:25 Uhr (etwa 53 % der Sonnenscheibe sind bedeckt, Größe 0,67) und sie endet um 13:41 Uhr. Total ist sie in einem Streifen, der über Gibraltar und Nordafrika verläuft. Schauen Sie niemals ohne spezielle Finsternisbrille in die Sonne.",
-        "it": "A Sofia l'eclissi inizia alle 11:18, il massimo è alle 12:25 (circa il 53% del disco del Sole è coperto, magnitudine 0,67) e termina alle 13:41. È totale in una fascia che passa sopra Gibilterra e il Nord Africa. Non guardare mai il Sole senza occhiali speciali per eclissi.",
-        "es": "En Sofía el eclipse empieza a las 11:18, el máximo es a las 12:25 (queda cubierto cerca del 53 % del disco del Sol, magnitud 0,67) y termina a las 13:41. Es total en una franja que pasa por Gibraltar y el norte de África. No mires nunca al Sol sin gafas especiales para eclipses.",
-        "fr": "À Sofia, l’éclipse commence à 11 h 18, le maximum est à 12 h 25 (environ 53 % du disque solaire caché, magnitude 0,67) et elle se termine à 13 h 41. Elle est totale dans une bande qui passe au-dessus de Gibraltar et de l’Afrique du Nord. Ne regardez jamais le Soleil sans lunettes spéciales pour éclipses.",
-        "nl": "In Sofia begint de verduistering om 11:18, het maximum is om 12:25 (ongeveer 53% van de zonneschijf bedekt, magnitude 0,67) en ze eindigt om 13:41. Ze is totaal in een strook over Gibraltar en Noord-Afrika. Kijk nooit naar de zon zonder speciale eclipsbril."
+        "bg": "В София затъмнението започва в 11:18 ч., максимумът е в 12:29 ч. (закрити са около 61% от диска на Слънцето, степен на затъмнението 0,68) и свършва в 13:41 ч. Пълно е в ивица, която минава през Гибралтар и Северна Африка. Никога не гледайте Слънцето без специални очила за затъмнение.",
+        "en": "In Sofia the eclipse begins at 11:18, the maximum is at 12:29 (about 61% of the Sun's disk is covered, magnitude 0.68) and it ends at 13:41. It is total in a band that passes over Gibraltar and North Africa. Never look at the Sun without special eclipse glasses.",
+        "de": "In Sofia beginnt die Finsternis um 11:18 Uhr, das Maximum ist um 12:29 Uhr (etwa 61 % der Sonnenscheibe sind bedeckt, Größe 0,68) und sie endet um 13:41 Uhr. Total ist sie in einem Streifen, der über Gibraltar und Nordafrika verläuft. Schauen Sie niemals ohne spezielle Finsternisbrille in die Sonne.",
+        "it": "A Sofia l'eclissi inizia alle 11:18, il massimo è alle 12:29 (circa il 61% del disco del Sole è coperto, magnitudine 0,68) e termina alle 13:41. È totale in una fascia che passa sopra Gibilterra e il Nord Africa. Non guardare mai il Sole senza occhiali speciali per eclissi.",
+        "es": "En Sofía el eclipse empieza a las 11:18, el máximo es a las 12:29 (queda cubierto cerca del 61 % del disco del Sol, magnitud 0,68) y termina a las 13:41. Es total en una franja que pasa por Gibraltar y el norte de África. No mires nunca al Sol sin gafas especiales para eclipses.",
+        "fr": "À Sofia, l’éclipse commence à 11 h 18, le maximum est à 12 h 29 (environ 61 % du disque solaire caché, magnitude 0,68) et elle se termine à 13 h 41. Elle est totale dans une bande qui passe au-dessus de Gibraltar et de l’Afrique du Nord. Ne regardez jamais le Soleil sans lunettes spéciales pour éclipses.",
+        "nl": "In Sofia begint de verduistering om 11:18, het maximum is om 12:29 (ongeveer 61% van de zonneschijf bedekt, magnitude 0,68) en ze eindigt om 13:41. Ze is totaal in een strook over Gibraltar en Noord-Afrika. Kijk nooit naar de zon zonder speciale eclipsbril."
       },
       "source": {
-        "bg": "time.now – затъмнения в София (изчислени данни)",
-        "en": "time.now – eclipses in Sofia (calculated data)",
-        "de": "time.now – Finsternisse in Sofia (berechnete Daten)",
-        "it": "time.now – eclissi a Sofia (dati calcolati)",
-        "es": "time.now – eclipses en Sofía (datos calculados)",
-        "fr": "time.now – éclipses à Sofia (données calculées)",
-        "nl": "time.now – verduisteringen in Sofia (berekende gegevens)"
+        "bg": "Absolute Eclipse – затъмнения в София (изчислени данни)",
+        "en": "Absolute Eclipse – eclipses in Sofia (calculated data)",
+        "de": "Absolute Eclipse – Finsternisse in Sofia (berechnete Daten)",
+        "it": "Absolute Eclipse – eclissi a Sofia (dati calcolati)",
+        "es": "Absolute Eclipse – eclipses en Sofía (datos calculados)",
+        "fr": "Absolute Eclipse – éclipses à Sofia (données calculées)",
+        "nl": "Absolute Eclipse – verduisteringen in Sofia (berekende gegevens)"
       },
-      "url": "https://time.now/sofia/eclipses/"
+      "url": "https://absoluteeclipse.eu/pages/solar-eclipses-in/bulgaria"
     }
   ],
   "supermoons": [

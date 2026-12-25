@@ -9,7 +9,7 @@ const path = require('path');
 const I18N = require('./i18n.js');
 
 const ROOT = process.cwd();
-const VERSION = { theme: 72, premium: 8, brand2: 7, brandHeader: 5, mobileNav: 35, languageSelector: 12, cityForecast: 35, moon: 7, lunaToday: 11, lunaLocal: 9, auroraKp: 3, placeContext: 5, skyLocal: 3, homeCities: 7, regionWeather: 9, passes: 4, share: 17, hero: 3, heroFit: 1, mobilePriority: 2 };
+const VERSION = { theme: 72, premium: 8, brand2: 7, brandHeader: 5, mobileNav: 35, languageSelector: 12, cityForecast: 35, moon: 7, lunaToday: 11, lunaLocal: 10, auroraKp: 3, placeContext: 5, skyLocal: 3, homeCities: 7, regionWeather: 9, passes: 4, share: 17, hero: 3, heroFit: 1, mobilePriority: 2 };
 
 const CITIES = require('./bg-cities.js');
 
@@ -672,7 +672,7 @@ function hubPage(lang) {
     body: `    <h1>${T.hubTitle}</h1>
     <p class="storm-intro">${T.hubIntro(text => linkTo('/weather/', text))}</p>
 
-    <p class="city-actions">${lang === 'bg' ? '<a class="btn" href="/vremeto/utre/">Времето утре →</a> <a class="btn" href="/vremeto/uv-indeks/">UV индекс →</a> <a class="btn" href="/vremeto/polen/">Полени →</a> ' : ''}<a class="btn" href="${L(lang, '/europe/')}">${T.europe}</a> <a class="btn" href="${L(lang, '/gradove/')}">${I18N.NAV[lang].cities} →</a></p>
+    <p class="city-actions">${lang === 'bg' ? '<a class="btn" href="/vremeto/utre/">Времето утре →</a> <a class="btn" href="/vremeto/10-dni/">Времето за 10 дни →</a> <a class="btn" href="/vremeto/yanuari/">Времето през януари →</a> <a class="btn" href="/vremeto/fevruari/">Времето през февруари →</a> <a class="btn" href="/vremeto/uv-indeks/">UV индекс →</a> <a class="btn" href="/vremeto/polen/">Полени →</a> ' : ''}<a class="btn" href="${L(lang, '/europe/')}">${T.europe}</a> <a class="btn" href="${L(lang, '/gradove/')}">${I18N.NAV[lang].cities} →</a></p>
 ${lang === 'bg' ? `
     <section class="info-card">
       <h2>${BG_ONLY.ski.hubH}</h2>
