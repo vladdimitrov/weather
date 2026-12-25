@@ -6721,4 +6721,28 @@
     <priority>0.6</priority>
   </url>
 
+  <url>
+    <loc>https://weatherpulse.eu/cs/obloha/zatmeni/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/el/ouranos/ekleipsi/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/pl/niebo/zacmienie/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/ro/cerul/eclipsa/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+  </url>
+
 </urlset>

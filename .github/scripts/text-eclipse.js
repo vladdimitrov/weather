@@ -85,5 +85,53 @@ module.exports = {
     safeH: 'Zo kijk je veilig', safe: ['Draag de hele tijd een speciale eclipsbril (ISO 12312-2). Een gewone zonnebril beschermt je ogen niet.', 'Kijk niet door een verrekijker, telescoop of camera zonder zonnefilter ervoor.', 'Zonder bril: prik een klein gaatje in een stuk karton en bekijk het beeld van de zon op een vel papier, met je rug naar de zon.'],
     noteH: 'Hoe de tijden zijn berekend', note: 'De posities van de zon en de maan zijn voor elke stad berekend; ze wijken hooguit ongeveer een minuut af van gepubliceerde gegevens. Het percentage is het bedekte deel van de zonneschijf.',
     sky: 'Vallende sterren en andere gebeurtenissen →', moon: 'Maankalender →', crumb: 'Zonsverduistering 2027', schema: 'Zonsverduistering van 2 augustus 2027', home: 'amsterdam'
+  },
+  ro: {
+    title: 'Eclipsă de Soare 2 august 2027 – ore și acoperire pe orașe',
+    description: c => `Eclipsa de Soare de luni, 2 august 2027, la ${c.city}: începe la ${c.start}, maximul la ${c.max}, se termină la ${c.end}, ${c.pct}% din Soare acoperit. Orele pentru orașele din România și unde este totală.`,
+    h1: 'Eclipsa de Soare din 2 august 2027',
+    lead: c => `<strong>La ${c.city} eclipsa începe la ${c.start}, atinge maximul la ${c.max} (${c.pct}% din Soare acoperit) și se termină la ${c.end}.</strong> Este luni, 2 august 2027. În România și Republica Moldova este parțială; este totală doar într-o fâșie îngustă peste sudul extrem al Spaniei și Africa de Nord.`,
+    pickH: 'Alege orașul', pick: 'Oraș', start: 'Început', max: 'Maxim', end: 'Sfârșit', pct: 'Soare acoperit', local: 'Ora locală.',
+    homeH: 'Orele pentru orașele din România și Republica Moldova', totalH: 'Unde eclipsa este totală', total: 'Totală', about: m => `circa ${m} min`, none: 'Nu se vede',
+    totalP: 'Fâșia de totalitate trece peste strâmtoarea Gibraltar, Maroc, Algeria, Tunisia, Libia și Egipt, unde lângă Luxor durează puțin peste 6 minute. În Europa continentală o văd totală doar sudul extrem al Spaniei și Gibraltarul. Chiar și cu 99% din Soare acoperit cerul rămâne luminos: coroana se vede doar în fâșie.',
+    safeH: 'Cum o privești în siguranță', safe: ['Poartă tot timpul ochelari speciali pentru eclipsă (ISO 12312-2). Ochelarii de soare obișnuiți nu protejează ochii.', 'Nu privi prin binoclu, telescop sau aparat foto fără filtru solar în față.', 'Fără ochelari: fă o gaură mică într-un carton și privește imaginea Soarelui pe o foaie de hârtie, cu spatele la Soare.'],
+    noteH: 'Cum sunt calculate orele', note: 'Pozițiile Soarelui și Lunii sunt calculate pentru fiecare oraș; față de datele publicate diferă cu cel mult aproximativ un minut. Procentul este partea acoperită a discului solar.',
+    sky: 'Ploi de stele și alte evenimente →', moon: 'Calendar lunar →', crumb: 'Eclipsa 2027', schema: 'Eclipsa de Soare din 2 august 2027'
+  },
+  pl: {
+    title: 'Zaćmienie Słońca 2 sierpnia 2027 – godziny w miastach',
+    description: c => `Zaćmienie Słońca w poniedziałek 2 sierpnia 2027, ${c.city}: początek ${c.start}, maksimum ${c.max}, koniec ${c.end}, zakryte ${c.pct}% Słońca. Godziny dla polskich miast i gdzie zaćmienie jest całkowite.`,
+    h1: 'Zaćmienie Słońca 2 sierpnia 2027',
+    lead: c => `<strong>${c.city}: zaćmienie zaczyna się o ${c.start}, jest największe o ${c.max} (zakryte ${c.pct}% Słońca) i kończy się o ${c.end}.</strong> To poniedziałek, 2 sierpnia 2027 roku. W Polsce jest częściowe; całkowite tylko w wąskim pasie przez najdalsze południe Hiszpanii i Afrykę Północną.`,
+    pickH: 'Wybierz miasto', pick: 'Miasto', start: 'Początek', max: 'Maks.', end: 'Koniec', pct: 'Zakryte', local: 'Czas lokalny.',
+    homeH: 'Godziny dla polskich miast', totalH: 'Gdzie zaćmienie jest całkowite', total: 'Całkowite', about: m => `około ${m} min`, none: 'Niewidoczne',
+    totalP: 'Pas całkowitego zaćmienia przechodzi przez Cieśninę Gibraltarską, Maroko, Algierię, Tunezję, Libię i Egipt, gdzie koło Luksoru trwa nieco ponad 6 minut. W kontynentalnej Europie całkowite zobaczą tylko najdalsze południe Hiszpanii i Gibraltar. Nawet gdy zakryte jest 99% Słońca, niebo pozostaje jasne: koronę widać tylko w pasie.',
+    safeH: 'Jak oglądać bezpiecznie', safe: ['Przez cały czas noś specjalne okulary do zaćmień (ISO 12312-2). Zwykłe okulary przeciwsłoneczne nie chronią oczu.', 'Nie patrz przez lornetkę, teleskop ani aparat bez filtra słonecznego z przodu.', 'Bez okularów: zrób małą dziurkę w kartonie i oglądaj obraz Słońca na kartce papieru, stojąc tyłem do Słońca.'],
+    noteH: 'Jak obliczono godziny', note: 'Położenie Słońca i Księżyca obliczono dla każdego miasta; od opublikowanych danych różni się najwyżej o około minutę. Procent to zakryta część tarczy Słońca.',
+    sky: 'Roje meteorów i inne zjawiska →', moon: 'Kalendarz księżycowy →', crumb: 'Zaćmienie 2027', schema: 'Zaćmienie Słońca 2 sierpnia 2027'
+  },
+  cs: {
+    title: 'Zatmění Slunce 2. srpna 2027 – časy pro města',
+    description: c => `Zatmění Slunce v pondělí 2. srpna 2027, ${c.city}: začátek ${c.start}, maximum ${c.max}, konec ${c.end}, zakryto ${c.pct} % Slunce. Časy pro česká města a kde je zatmění úplné.`,
+    h1: 'Zatmění Slunce 2. srpna 2027',
+    lead: c => `<strong>${c.city}: zatmění začíná v ${c.start}, největší je v ${c.max} (zakryto ${c.pct} % Slunce) a končí v ${c.end}.</strong> Je to pondělí 2. srpna 2027. V Česku a na Slovensku je částečné; úplné je jen v úzkém pásu přes nejjižnější Španělsko a severní Afriku.`,
+    pickH: 'Vyberte město', pick: 'Město', start: 'Začátek', max: 'Max.', end: 'Konec', pct: 'Zakryto', local: 'Místní čas.',
+    homeH: 'Časy pro města v Česku a Bratislavu', totalH: 'Kde je zatmění úplné', total: 'Úplné', about: m => `asi ${m} min`, none: 'Není vidět',
+    totalP: 'Pás úplného zatmění vede přes Gibraltarský průliv, Maroko, Alžírsko, Tunisko, Libyi a Egypt, kde u Luxoru trvá něco přes 6 minut. V kontinentální Evropě ho jako úplné uvidí jen nejjižnější Španělsko a Gibraltar. I když je zakryto 99 % Slunce, obloha zůstává světlá: koróna je vidět jen v pásu.',
+    safeH: 'Jak ho sledovat bezpečně', safe: ['Po celou dobu mějte speciální brýle na zatmění (ISO 12312-2). Běžné sluneční brýle oči nechrání.', 'Nedívejte se dalekohledem, teleskopem ani fotoaparátem bez slunečního filtru vpředu.', 'Bez brýlí: udělejte malý otvor do kartonu a sledujte obraz Slunce na listu papíru, zády ke Slunci.'],
+    noteH: 'Jak jsou časy spočítány', note: 'Polohy Slunce a Měsíce jsou spočítány pro každé město; od zveřejněných údajů se liší nejvýše asi o minutu. Procento je zakrytá část slunečního kotouče.',
+    sky: 'Meteorické roje a další úkazy →', moon: 'Lunární kalendář →', crumb: 'Zatmění 2027', schema: 'Zatmění Slunce 2. srpna 2027'
+  },
+  el: {
+    title: 'Έκλειψη Ηλίου 2 Αυγούστου 2027 – ώρες ανά πόλη',
+    description: c => `Έκλειψη Ηλίου τη Δευτέρα 2 Αυγούστου 2027, ${c.city}: αρχή ${c.start}, μέγιστο ${c.max}, τέλος ${c.end}, κάλυψη ${c.pct}% του Ήλιου. Ώρες για τις πόλεις της Ελλάδας και πού είναι ολική.`,
+    h1: 'Έκλειψη Ηλίου στις 2 Αυγούστου 2027',
+    lead: c => `<strong>${c.city}: η έκλειψη αρχίζει στις ${c.start}, το μέγιστο είναι στις ${c.max} (κάλυψη ${c.pct}% του Ήλιου) και τελειώνει στις ${c.end}.</strong> Είναι Δευτέρα, 2 Αυγούστου 2027. Στην Ελλάδα είναι μερική· ολική είναι μόνο σε μια στενή ζώνη στον ακραίο νότο της Ισπανίας και στη Βόρεια Αφρική.`,
+    pickH: 'Διάλεξε πόλη', pick: 'Πόλη', start: 'Αρχή', max: 'Μέγ.', end: 'Τέλος', pct: 'Κάλυψη', local: 'Τοπική ώρα.',
+    homeH: 'Ώρες για τις πόλεις της Ελλάδας', totalH: 'Πού είναι ολική η έκλειψη', total: 'Ολική', about: m => `περίπου ${m} λεπτά`, none: 'Δεν φαίνεται',
+    totalP: 'Η ζώνη της ολικότητας περνά από το στενό του Γιβραλτάρ, το Μαρόκο, την Αλγερία, την Τυνησία, τη Λιβύη και την Αίγυπτο, όπου κοντά στο Λούξορ διαρκεί λίγο πάνω από 6 λεπτά. Στην ηπειρωτική Ευρώπη ολική τη βλέπουν μόνο ο ακραίος νότος της Ισπανίας και το Γιβραλτάρ. Ακόμη και με κάλυψη 99% ο ουρανός μένει φωτεινός: το στέμμα φαίνεται μόνο μέσα στη ζώνη.',
+    safeH: 'Πώς να τη δεις με ασφάλεια', safe: ['Φόρα σε όλη τη διάρκεια ειδικά γυαλιά έκλειψης (ISO 12312-2). Τα συνηθισμένα γυαλιά ηλίου δεν προστατεύουν τα μάτια.', 'Μην κοιτάς με κιάλια, τηλεσκόπιο ή φωτογραφική μηχανή χωρίς ηλιακό φίλτρο μπροστά.', 'Χωρίς γυαλιά: κάνε μια μικρή τρύπα σε ένα χαρτόνι και δες το είδωλο του Ήλιου σε ένα φύλλο χαρτί, με την πλάτη στον Ήλιο.'],
+    noteH: 'Πώς υπολογίστηκαν οι ώρες', note: 'Οι θέσεις του Ήλιου και της Σελήνης υπολογίστηκαν για κάθε πόλη· διαφέρουν το πολύ κατά περίπου ένα λεπτό από τα δημοσιευμένα στοιχεία. Το ποσοστό είναι το καλυμμένο μέρος του ηλιακού δίσκου.',
+    sky: 'Βροχές διαττόντων και άλλα φαινόμενα →', moon: 'Σεληνιακό ημερολόγιο →', crumb: 'Έκλειψη 2027', schema: 'Έκλειψη Ηλίου της 2ας Αυγούστου 2027'
   }
 };
