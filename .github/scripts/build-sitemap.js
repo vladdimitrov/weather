@@ -78,7 +78,7 @@ function indexable(file) {
   if (canonical !== SITE + url) return null;
   if (/<meta http-equiv="refresh"/i.test(head) || /<meta name="robots" content="[^"]*noindex/i.test(head)) return null;
   // the storm pages with the forecast of the day too (9 Dec 2026: Google showed /magnitni-buri/ of 30 Nov)
-  return { url, forecast: /id="cityForecast"|id="stormForecast"|class="storm-cards"/.test(html), hash: crypto.createHash('sha1').update(content(html)).digest('hex').slice(0, 16) };
+  return { url, forecast: /id="cityForecast"|id="stormForecast"|class="storm-cards"|id="daysTable"/.test(html), hash: crypto.createHash('sha1').update(content(html)).digest('hex').slice(0, 16) };
 }
 
 // Priority of a new page; pages already in the sitemap keep theirs

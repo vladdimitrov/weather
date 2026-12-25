@@ -92,6 +92,10 @@ jobs:
         continue-on-error: true
         run: node .github/scripts/accuracy.js
       # the Moon calendar hub: today's Moon and the next phases in the HTML (and the .ics file)
+      # /vremeto/10-dni/ and the months (/vremeto/yanuari/ …): read from the 14-day pages written above (no request)
+      - name: Write the pages of 10 days and of the months
+        continue-on-error: true
+        run: node .github/scripts/build-period.js
       - name: Write the Moon calendar
         run: node .github/scripts/build-luna.js
       # /nebeto/: the cloud cover of the nights of the next big meteor shower (keeps the block of the day before if Open-Meteo is down)

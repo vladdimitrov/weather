@@ -26,6 +26,8 @@ const PHOTOS = {
     ro: { alt: 'Luna pe cerul înstelat, deasupra norilor', caption: 'Luna (ilustrație)' },
     cs: { alt: 'Měsíc na hvězdné obloze nad mraky', caption: 'Měsíc (ilustrace)' },
     el: { alt: 'Η Σελήνη στον έναστρο ουρανό πάνω από τα σύννεφα', caption: 'Η Σελήνη (εικονογράφηση)' } },
+  winter: { src: '/images/photo/winter.webp', width: 540, height: 540, position: '50% 50%', alt: 'Снеговалеж в планината', caption: 'Зима в планината (илюстрация)' },
+  earth: { src: '/images/photo/earth.webp', width: 540, height: 540, position: '50% 40%', alt: 'Земята, гледана от космоса', caption: 'Земята от космоса (илюстрация)' },
   aurora: { src: '/images/photo/aurora.webp', width: 540, height: 540, position: '50% 35%', alt: 'Полярно сияние над заснежени планини', caption: 'Полярно сияние – при силни магнитни бури, в България се вижда рядко (илюстрация)',
     en: { alt: 'Aurora over snowy mountains', caption: 'Aurora – seen during strong geomagnetic storms (illustration)' },
     de: { alt: 'Polarlicht über verschneiten Bergen', caption: 'Polarlicht – bei starken Magnetstürmen (Illustration)' },
