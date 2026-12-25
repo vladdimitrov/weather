@@ -68,6 +68,11 @@ alerts:
   full_moon: true
   moon_phases: ["full", "new", "first", "last"]
 
+# „Небето днес“: една картичка на ден в 08:29 с Луната и Kp по часове (python main.py sky)
+sky:
+  enabled: true
+  hashtags: "#луна #магнитнибури #небето #weatherpulse"
+
 # Канали във Viber и Telegram (токени: WP_VIBER_TOKEN, WP_TELEGRAM_TOKEN + WP_TELEGRAM_CHAT; без тях са изключени).
 # forecast: false – сутрешната прогноза не отива в каналите; бурите, пълнолунието и предупрежденията продължават.
 channels:
