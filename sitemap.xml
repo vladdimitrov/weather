@@ -3591,13 +3591,13 @@
 
   <url>
     <loc>https://weatherpulse.eu/de/vremeto/slanchev-bryag/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/de/vremeto/zlatni-pyasatsi/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -3657,13 +3657,13 @@
 
   <url>
     <loc>https://weatherpulse.eu/en/vremeto/slanchev-bryag/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/en/vremeto/zlatni-pyasatsi/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -3723,13 +3723,13 @@
 
   <url>
     <loc>https://weatherpulse.eu/es/vremeto/slanchev-bryag/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/es/vremeto/zlatni-pyasatsi/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -3789,13 +3789,13 @@
 
   <url>
     <loc>https://weatherpulse.eu/it/vremeto/slanchev-bryag/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/it/vremeto/zlatni-pyasatsi/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -3951,7 +3951,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/vremeto/slanchev-bryag/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -3975,7 +3975,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/vremeto/zlatni-pyasatsi/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -4233,7 +4233,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/fr/meteo/slanchev-bryag/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -4263,7 +4263,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/fr/meteo/zlatni-pyasatsi/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -4485,7 +4485,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/nl/weer/slanchev-bryag/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -4515,7 +4515,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/nl/weer/zlatni-pyasatsi/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -4533,37 +4533,37 @@
 
   <url>
     <loc>https://weatherpulse.eu/ro/statiuni/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/ro/vremea/bansko/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/ro/vremea/borovets/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/ro/vremea/chepelare/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/ro/vremea/dobrinishte/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/ro/vremea/pamporovo/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.5</priority>
   </url>
 
@@ -6717,6 +6717,18 @@
 
   <url>
     <loc>https://weatherpulse.eu/nl/hemel/zonsverduistering/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/ro/vremea/slanchev-bryag/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/ro/vremea/zlatni-pyasatsi/</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>

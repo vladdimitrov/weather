@@ -14,7 +14,7 @@
     const LATIN = { sofia: 'Sofia', plovdiv: 'Plovdiv', varna: 'Varna', burgas: 'Burgas', ruse: 'Ruse', 'stara-zagora': 'Stara Zagora', pleven: 'Pleven', 'veliko-tarnovo': 'Veliko Tarnovo', blagoevgrad: 'Blagoevgrad', bansko: 'Bansko' };
     // the folder of the city pages in French, Dutch and Romanian (.github/scripts/i18n.js)
     const CITY_FOLDER = { fr: 'meteo', nl: 'weer', ro: 'vremea' };
-    const RO_CITIES = ['bansko', 'borovets', 'pamporovo', 'chepelare', 'dobrinishte'];
+    const RO_CITIES = ['bansko', 'borovets', 'pamporovo', 'chepelare', 'dobrinishte', 'zlatni-pyasatsi', 'slanchev-bryag'];
     const LATIN_LANG = { es: { sofia: 'Sofía' }, fr: { burgas: 'Bourgas', ruse: 'Roussé' } };
     const cityLinks = [...section.querySelectorAll('.city-links a[href^="vremeto/"]')].filter(a => /^vremeto\/[^/]+\/$/.test(a.getAttribute('href')));
     const original = cityLinks.map(a => ({ text: a.textContent, href: a.getAttribute('href') }));
