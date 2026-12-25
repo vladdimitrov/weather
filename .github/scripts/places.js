@@ -48,7 +48,9 @@ const FOREIGN_COUNTRIES = ['GR'];
 const KEEP_FOREIGN = {
   'IE/dublin': ['es'], 'ES/malaga': ['nl'], 'ES/madrid': ['nl'], 'IT/rome': ['nl'],
   'FI/rovaniemi': ['nl'], 'NO/tromso': ['nl'], 'NO/oslo': ['nl'], 'PT/faro': ['nl'], 'HU/budapest': ['nl'],
-  'ES/valencia': ['es'], 'PT/porto': ['es'], 'IS/reykjavik': ['es'], 'FR/marseille': ['fr']
+  'ES/valencia': ['es', 'nl'], 'PT/porto': ['es', 'nl'], 'IS/reykjavik': ['es'], 'FR/marseille': ['fr'],
+  // a trial after Google Trends (25 Dec 2026, owner), measured about 25 Jan 2027
+  'ES/barcelona': ['nl'], 'ES/seville': ['nl'], 'PT/lisbon': ['nl'], 'AT/vienna': ['de']
 };
 // country pages: the French Switzerland ("meteo suisse", position 11)
 const KEEP_COUNTRY = { CH: ['fr'] };

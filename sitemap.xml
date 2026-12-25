@@ -6625,4 +6625,40 @@
     <priority>0.5</priority>
   </url>
 
+  <url>
+    <loc>https://weatherpulse.eu/de/europe/austria/vienna/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/nl/europa/portugal/lisbon/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/nl/europa/portugal/porto/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/nl/europa/spain/barcelona/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/nl/europa/spain/seville/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/nl/europa/spain/valencia/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.5</priority>
+  </url>
+
 </urlset>
