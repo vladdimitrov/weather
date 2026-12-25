@@ -2433,7 +2433,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/magnitni-buri/noemvri-2026/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -4827,7 +4827,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/magnitni-buri/yanuari-2027/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -4839,13 +4839,13 @@
 
   <url>
     <loc>https://weatherpulse.eu/en/magnitni-buri/noemvri-2026/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/en/magnitni-buri/yanuari-2027/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -4857,13 +4857,13 @@
 
   <url>
     <loc>https://weatherpulse.eu/de/magnitni-buri/noemvri-2026/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/de/magnitni-buri/yanuari-2027/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -5025,13 +5025,13 @@
 
   <url>
     <loc>https://weatherpulse.eu/pl/burze-magnetyczne/listopad-2026/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/pl/burze-magnetyczne/styczen-2027/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -6717,6 +6717,42 @@
 
   <url>
     <loc>https://weatherpulse.eu/nl/hemel/zonsverduistering/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/uk/magnitni-buri/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/uk/magnitni-buri/hruden-2026/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/uk/magnitni-buri/lystopad-2026/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/uk/magnitni-buri/sichen-2027/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/uk/magnitni-buri/sohodni/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/uk/magnitni-buri/zavtra/</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>

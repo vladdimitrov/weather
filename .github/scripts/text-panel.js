@@ -21,12 +21,13 @@ const TEXT = {
   nl: { title: 'Vandaag op WeatherPulse', weather: ['Weer nu', 'Verwachting per uur →'], kp: ['Kp-index nu', 'Magnetische stormen →'], moon: ['De maan vandaag', 'Maankalender →'] },
   ro: { title: 'Azi pe WeatherPulse', weather: ['Vremea acum', 'Prognoză pe ore →'], kp: ['Indicele Kp acum', 'Furtuni magnetice →'], moon: ['Luna azi', 'Calendar lunar →'] },
   pl: { title: 'Dziś w WeatherPulse', weather: ['Pogoda teraz', 'Prognoza godzinowa →'], kp: ['Indeks Kp teraz', 'Burze magnetyczne →'], moon: ['Księżyc dziś', 'Kalendarz księżycowy →'] },
+  uk: { title: 'Сьогодні у WeatherPulse', weather: ['Погода зараз', 'Погодинний прогноз →'], kp: ['Індекс Kp зараз', 'Магнітні бурі →'], moon: ['Місяць сьогодні', 'Місячний календар →'] },
   cs: { title: 'Dnes na WeatherPulse', weather: ['Počasí teď', 'Předpověď po hodinách →'], kp: ['Index Kp teď', 'Magnetické bouře →'], moon: ['Měsíc dnes', 'Lunární kalendář →'] },
   el: { title: 'Σήμερα στο WeatherPulse', weather: ['Ο καιρός τώρα', 'Πρόγνωση ανά ώρα →'], kp: ['Δείκτης Kp τώρα', 'Μαγνητικές καταιγίδες →'], moon: ['Η Σελήνη σήμερα', 'Σεληνιακό ημερολόγιο →'] }
 };
 
 // the link of the translated page (Romanian and Polish have no forecast or Moon pages: the English ones)
-const link = (lang, url) => I18N.localUrl(lang === 'ro' || lang === 'pl' ? 'en' : lang, url);
+const link = (lang, url) => I18N.localUrl(['ro', 'pl', 'uk'].includes(lang) ? 'en' : lang, url);
 const URLS = {
   weather: lang => link(lang, '/weather/'),
   kp: lang => I18N.localUrl(lang, '/magnitni-buri/'),

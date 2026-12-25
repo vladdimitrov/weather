@@ -38,15 +38,16 @@ const level = kp => LEVELS.find(([min]) => Math.round(kp) >= min) || LEVELS[LEVE
 // German since 14 Dec 2026 (owner: the German equivalents of the Bulgarian pages that bring clicks); its hours are
 // in Central European time (one hour behind Sofia)
 // Polish since 16 Dec 2026 (owner: does the model of the Bulgarian month pages work in Eastern Europe?), Central European time
-const DAY_LANGS = ['bg', 'en', 'ro', 'de', 'pl'];
+const DAY_LANGS = ['bg', 'en', 'ro', 'de', 'pl', 'uk'];
 // The languages of the month pages (English since 7 Dec 2026, German since 14 Dec 2026, owner)
-const MONTH_LANGS = ['bg', 'en', 'de', 'pl'];
+const MONTH_LANGS = ['bg', 'en', 'de', 'pl', 'uk'];
 const LEVEL_EN = { 9: 'Extreme geomagnetic storm', 8: 'Severe geomagnetic storm', 7: 'Strong geomagnetic storm', 6: 'Moderate geomagnetic storm', 5: 'Minor geomagnetic storm', 4: 'Active', 0: 'Quiet' };
 // the name of the level in a language (the Bulgarian one is the second item of LEVELS)
 const LEVEL_RO = { 9: 'Furtună geomagnetică extremă', 8: 'Furtună geomagnetică foarte puternică', 7: 'Furtună geomagnetică puternică', 6: 'Furtună geomagnetică moderată', 5: 'Furtună geomagnetică slabă', 4: 'Activitate crescută', 0: 'Calm' };
 const LEVEL_DE = { 9: 'Extremer Magnetsturm', 8: 'Sehr starker Magnetsturm', 7: 'Starker Magnetsturm', 6: 'Mäßiger Magnetsturm', 5: 'Schwacher Magnetsturm', 4: 'Erhöhte Aktivität', 0: 'Ruhig' };
 const LEVEL_PL = { 9: 'Ekstremalna burza magnetyczna', 8: 'Bardzo silna burza magnetyczna', 7: 'Silna burza magnetyczna', 6: 'Umiarkowana burza magnetyczna', 5: 'Słaba burza magnetyczna', 4: 'Podwyższona aktywność', 0: 'Spokojnie' };
-const levelName = (kp, lang) => (lang === 'en' ? LEVEL_EN[level(kp)[0]] : lang === 'ro' ? LEVEL_RO[level(kp)[0]] : lang === 'de' ? LEVEL_DE[level(kp)[0]] : lang === 'pl' ? LEVEL_PL[level(kp)[0]] : level(kp)[1]);
+const LEVEL_UK = { 9: 'Екстремальна магнітна буря', 8: 'Дуже сильна магнітна буря', 7: 'Сильна магнітна буря', 6: 'Помірна магнітна буря', 5: 'Слабка магнітна буря', 4: 'Підвищена активність', 0: 'Спокійно' };
+const levelName = (kp, lang) => (lang === 'en' ? LEVEL_EN[level(kp)[0]] : lang === 'ro' ? LEVEL_RO[level(kp)[0]] : lang === 'de' ? LEVEL_DE[level(kp)[0]] : lang === 'pl' ? LEVEL_PL[level(kp)[0]] : lang === 'uk' ? LEVEL_UK[level(kp)[0]] : level(kp)[1]);
 const kpText = kp => (Math.round(kp * 10) / 10).toFixed(1);
 const date = (iso, options) => new Date(iso + 'T12:00:00Z').toLocaleDateString('bg-BG', { timeZone: 'UTC', ...options });
 const longDate = iso => date(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -77,8 +78,15 @@ const KP_WIDGET_PL = `
       <p class="city-actions" style="text-align:center"><a class="btn" href="/pl/burze-magnetyczne/">Kp na żywo, wykres i wiatr słoneczny →</a></p>
       <p class="storm-updated" style="text-align:center">Aktualizacja co kilka minut według danych NOAA.</p>
     </section>`;
+const KP_WIDGET_UK = `
+    <section class="info-card">
+      <h2>Індекс Kp зараз</h2>
+      <iframe src="/widget/kp.html?lang=uk" width="320" height="190" style="border:0;max-width:100%;display:block;margin:0 auto" title="Індекс Kp зараз" loading="lazy"></iframe>
+      <p class="city-actions" style="text-align:center"><a class="btn" href="/uk/magnitni-buri/">Kp онлайн, графік і сонячний вітер →</a></p>
+      <p class="storm-updated" style="text-align:center">Оновлення кожні кілька хвилин за даними NOAA.</p>
+    </section>`;
 // the Kp widget of a page in its language
-const kpWidget = lang => ({ en: KP_WIDGET_EN, ro: KP_WIDGET_RO, de: KP_WIDGET_DE, pl: KP_WIDGET_PL }[lang] || KP_WIDGET);
+const kpWidget = lang => ({ en: KP_WIDGET_EN, ro: KP_WIDGET_RO, de: KP_WIDGET_DE, pl: KP_WIDGET_PL, uk: KP_WIDGET_UK }[lang] || KP_WIDGET);
 const KP_WIDGET = `
     <section class="info-card">
       <h2>Kp индекс сега</h2>
@@ -117,6 +125,8 @@ function links(current, data, lang = 'bg') {
     const list = (lang === 'en'
       ? [['/magnitni-buri/', 'Kp index now'], ['/magnitni-buri/dnes/', 'Magnetic storms today'], ['/magnitni-buri/utre/', 'Magnetic storms tomorrow'],
         ...monthsOf(data).map(month => [monthUrl(month + '-01'), `Magnetic storms in ${monthTitleEn(month + '-01')}`]), ['/nebeto/', 'Northern lights and the sky']]
+      : lang === 'uk'
+      ? [['/magnitni-buri/', 'Індекс Kp зараз'], ['/magnitni-buri/dnes/', 'Магнітна буря сьогодні'], ['/magnitni-buri/utre/', 'Магнітна буря завтра'], ...monthsOf(data).map(month => [monthUrl(month + '-01'), `Магнітні бурі ${monthTitleIn('uk', month + '-01')}`])]
       : lang === 'pl'
       ? [['/magnitni-buri/', 'Indeks Kp teraz'], ['/magnitni-buri/dnes/', 'Burza magnetyczna dziś'], ['/magnitni-buri/utre/', 'Burza magnetyczna jutro'], ...monthsOf(data).map(month => [monthUrl(month + '-01'), `Burze magnetyczne ${monthTitleIn('pl', month + '-01')}`])]
       : lang === 'de'
@@ -125,7 +135,7 @@ function links(current, data, lang = 'bg') {
       .filter(([url]) => L(lang, url) !== current);
     return `
     <section class="info-card">
-      <h2>${{ en: 'More about magnetic storms', de: 'Mehr zu Magnetstürmen', pl: 'Więcej o burzach magnetycznych' }[lang] || 'Mai multe despre furtunile magnetice'}</h2>
+      <h2>${{ en: 'More about magnetic storms', de: 'Mehr zu Magnetstürmen', pl: 'Więcej o burzach magnetycznych', uk: 'Більше про магнітні бурі' }[lang] || 'Mai multe despre furtunile magnetice'}</h2>
       <div class="city-links">
         ${list.map(([url, text]) => `<a href="${L(lang, url)}" class="recent-place">${text}</a>`).join('\n        ')}
       </div>
@@ -197,7 +207,16 @@ const MEANING_PL = {
   4: 'Podwyższona aktywność: pole jest niespokojne, ale to jeszcze nie burza i nie ma skutków dla ludzi.',
   0: 'Spokojnie: brak zaburzeń pola geomagnetycznego, nie należy się spodziewać problemów z łącznością i nawigacją.'
 };
-const meaning = (kp, lang = 'bg') => { const found = MEANING.find(([min]) => Math.round(kp) >= min) || MEANING[MEANING.length - 1]; return lang === 'en' ? MEANING_EN[found[0]] : lang === 'ro' ? MEANING_RO[found[0]] : lang === 'de' ? MEANING_DE[found[0]] : lang === 'pl' ? MEANING_PL[found[0]] : found[1]; };
+const MEANING_UK = {
+  9: 'Екстремальна буря: можливі аварії в енергомережах, зникнення GPS і радіозв’язку, а сяйво видно навіть на півдні Європи.',
+  8: 'Дуже сильна буря: можливі проблеми з енергомережами та супутниками, полярне сяйво можливе і в Україні.',
+  7: 'Сильна буря: можливі похибки GPS і перешкоди короткохвильового радіозв’язку, сяйво видно в Північній Європі; в Україні – рідко, низько над північним горизонтом.',
+  6: 'Помірна буря: можливі радіоперешкоди у високих широтах, сяйво видно над Скандинавією та Балтикою.',
+  5: 'Слабка буря: можливі слабкі коливання в енергомережах і сяйво над північчю Європи; в Україні зазвичай без видимих наслідків.',
+  4: 'Підвищена активність: поле неспокійне, але це ще не буря.',
+  0: 'Спокійно: збурень магнітного поля немає, проблем зі зв’язком і навігацією не очікується.'
+};
+const meaning = (kp, lang = 'bg') => { const found = MEANING.find(([min]) => Math.round(kp) >= min) || MEANING[MEANING.length - 1]; return lang === 'en' ? MEANING_EN[found[0]] : lang === 'ro' ? MEANING_RO[found[0]] : lang === 'de' ? MEANING_DE[found[0]] : lang === 'pl' ? MEANING_PL[found[0]] : lang === 'uk' ? MEANING_UK[found[0]] : found[1]; };
 // The words of the pages of today and tomorrow
 const DAY = {
   bg: {
@@ -319,6 +338,30 @@ const DAY = {
     summary: ({ label, longDate, storm, name, g, quiet, kp, top }) => `${label}, ${longDate}, NOAA prognozuje ${storm ? `<strong>burzę magnetyczną</strong> – ${name.toLowerCase()}${g ? ` (${g})` : ''}` : quiet ? '<strong>spokojne</strong> pole geomagnetyczne' : '<strong>podwyższoną aktywność</strong>, ale nie burzę magnetyczną'}. Najwyższy indeks Kp tego dnia to ${kp}${top ? `, a szczyt przypada między ${top[0]} a ${top[1]} czasu polskiego` : ''}.`,
     health: ' Większość ludzi niczego nie odczuwa.',
     about: 'Burza magnetyczna to indeks Kp 5 lub więcej (G1 w skali NOAA). Przy Kp 4 pole jest niespokojne, ale to jeszcze nie burza. Prognoza pochodzi z Centrum Prognoz Pogody Kosmicznej NOAA i jest tu aktualizowana codziennie rano; bieżąca wartość jest w ramce poniżej. Burze magnetyczne są globalne: indeks Kp jest ten sam dla całej Europy. Zorzę polarną na północy Polski widać zwykle od około Kp 6–7.'
+  },
+  // Ukrainian (25 Dec 2026): Kyiv time is Sofia time; the searches are "магнітні бурі сьогодні", "прогноз магнітних бур"
+  uk: {
+    locale: 'uk-UA', which: ['сьогодні', 'завтра'], label: ['Сьогодні', 'Завтра'], ahead: ['Наступні дні', 'Пізніше'],
+    noForecast: which => `NOAA ще не опублікувала прогноз на ${which}.`,
+    noForecastCard: 'NOAA ще не опублікувала прогноз.',
+    peak: (from, to) => `Пік між <strong>${from}</strong> і <strong>${to}</strong> (київський час).`,
+    byHours: label => `${label} по годинах →`,
+    hoursH: which => `Індекс Kp по годинах – ${which}`,
+    thHours: 'Години (київський час)', thLevel: 'Рівень', thDay: 'День', thHighest: 'Найвищий Kp',
+    slotsNote: issued => `Kp подають для 3-годинних проміжків. Прогноз NOAA SWPC від ${issued}`,
+    stormsTitle: 'Магнітні бурі', h1: which => `Магнітні бурі ${which}`,
+    genericTitle: which => `Магнітні бурі ${which} – прогноз Kp по годинах`,
+    genericDescription: which => `Чи буде магнітна буря ${which}? Найвищий індекс Kp, прогноз за 3-годинними проміжками (київський час) і рівень бурі за шкалою NOAA. Оновлюється щоранку.`,
+    title: (which, when, kp, short) => `Магнітні бурі ${which} (${when}) – Kp ${kp}, ${short}`,
+    shortLevel: name => name.replace(' магнітна буря', ' буря').replace(/^./, c => c.toLowerCase()),
+    yes: (name, g) => `Так – ${name.toLowerCase()}${g ? ` (${g})` : ''}`, no: 'Ні',
+    question: (which, when, answer, kp) => `Чи є магнітна буря ${which} (${when})? ${answer}: найвищий Kp ${kp}`,
+    peakShort: (from, to) => `, пік ${from}–${to}.`,
+    otherShort: (other, kp, short) => ` ${other}: Kp ${kp}, ${short}.`,
+    tail: ' Kp по годинах за даними NOAA, оновлюється щоранку.',
+    summary: ({ label, longDate, storm, name, g, quiet, kp, top }) => `${label}, ${longDate}, NOAA прогнозує ${storm ? `<strong>магнітну бурю</strong> – ${name.toLowerCase()}${g ? ` (${g})` : ''}` : quiet ? '<strong>спокійне</strong> магнітне поле' : '<strong>підвищену активність</strong>, але не магнітну бурю'}. Найвищий індекс Kp цього дня – ${kp}${top ? `, пік між ${top[0]} і ${top[1]} за київським часом` : ''}.`,
+    health: ' Більшість людей нічого не відчуває.',
+    about: 'Магнітна буря – це індекс Kp 5 або більше (G1 за шкалою NOAA). При Kp 4 поле неспокійне, але це ще не буря. Прогноз складає Центр прогнозування космічної погоди NOAA, тут він оновлюється щоранку; поточне значення – у віджеті нижче. Магнітні бурі глобальні: індекс Kp однаковий для Києва, Львова, Одеси та Харкова. Полярне сяйво в Україні можливе зазвичай лише при Kp 8–9.'
   }
 };
 const L = (lang, url) => I18N.localUrl(lang, url);
@@ -772,9 +815,27 @@ const MONTH_TEXT = {
     nowLink: (url, n) => `<a href="${url}">burze magnetyczne ${n}</a>`,
     tableH: n => `Indeks Kp dzień po dniu – ${n}`, th: ['Data', 'Dzień', 'Kp', 'Poziom', ''], measured: 'zmierzony', forecast: 'prognoza',
     note: issued => `Zmierzony: najwyższy 3-godzinny Kp dnia (szacunek NOAA). Prognoza: 3-dniowa i 27-dniowa prognoza NOAA SWPC z ${issued}. Powyżej 3 dni prognoza opiera się na 27-dniowym obrocie Słońca i jest tylko orientacyjna. Burza zaczyna się od Kp 5 (G1 w skali NOAA).`
+  },
+  // Ukrainian (25 Dec 2026): the month in the nominative as people search it ("магнітні бурі грудень 2026")
+  uk: {
+    locale: 'uk-UA', storms: 'Магнітні бурі', and: 'і', genitive: true,
+    title: { none: n => `Магнітні бурі ${n} – прогноз по днях`, few: (n, d) => `Магнітні бурі ${n} – ${/,| і /.test(d) ? 'бурі' : 'буря'} ${d}`, many: (n, c, kp) => `Магнітні бурі ${n} – днів із бурею: ${c} (Kp до ${kp})`, quiet: n => `Магнітні бурі ${n} – календар Kp по днях` },
+    descNone: n => `Магнітні бурі ${n}: індекс Kp по днях і дні бур із 27-денного прогнозу NOAA. Оновлюється щотижня.`,
+    descSure: (n, d, kp) => `Дні з магнітною бурею – ${n}: ${d} (Kp до ${kp}).`, descQuiet: n => `Поки що без магнітної бурі – ${n}.`,
+    descTail: ' Індекс Kp по днях за даними та прогнозами NOAA, київський час.',
+    descMaybeFirst: (n, d) => `Можлива магнітна буря ${d} за 27-денним прогнозом NOAA. Індекс Kp по днях – ${n}, поки що без виміряної бурі.`,
+    maybe: d => ` Можлива буря за 27-денним прогнозом: ${d}.`,
+    h1: n => `Магнітні бурі ${n}`,
+    introNone: (n, today) => `Магнітні бурі ${n}: прогноз NOAA ще не охоплює цей місяць. Він оновлюється щотижня, а дні бур (Kp 5 і більше) з’являться тут автоматично; індекс Kp на сьогодні й завтра – на <a href="${today}">сторінці на сьогодні</a>.`,
+    introNoneHub: (n, hub) => `Магнітні бурі ${n}: прогноз NOAA ще не охоплює цей місяць. Поточний індекс Kp – на <a href="${hub}">сторінці про магнітні бурі</a>.`,
+    intro: (n, sure, d, kp, maybe, issued) => `Магнітні бурі ${n} по днях: ${sure ? `магнітна буря (Kp 5 або більше) ${d}, Kp до ${kp}.` : 'поки що без виміряної бурі та без бурі в прогнозі на 3 дні.'}${maybe} Для минулих днів – виміряний індекс Kp, для наступних – прогноз NOAA (станом на ${issued}).`,
+    archive: (n, nowLink, todayLink, hub) => `<strong>Це архів: ${n}.</strong> Зараз: ${nowLink}${todayLink ? ` · <a href="${todayLink}">магнітні бурі сьогодні</a>` : ''} · <a href="${hub}">індекс Kp зараз</a>.`,
+    nowLink: (url, n) => `<a href="${url}">магнітні бурі ${n}</a>`,
+    tableH: n => `Індекс Kp по днях – ${n}`, th: ['Дата', 'День', 'Kp', 'Рівень', ''], measured: 'виміряно', forecast: 'прогноз',
+    note: issued => `Виміряно: найвищий 3-годинний Kp дня (оцінка NOAA). Прогноз: 3-денний і 27-денний прогноз NOAA SWPC від ${issued} Понад 3 дні прогноз спирається на 27-денне обертання Сонця й лише орієнтовний. Буря починається з Kp 5 (G1 за шкалою NOAA).`
   }
 };
-const monthTitleIn = (lang, iso) => new Date(iso.slice(0, 7) + '-15T12:00:00Z').toLocaleDateString(MONTH_TEXT[lang].locale, { timeZone: 'UTC', month: 'long', year: 'numeric' });
+const monthTitleIn = (lang, iso) => new Date(iso.slice(0, 7) + '-15T12:00:00Z').toLocaleDateString(MONTH_TEXT[lang].locale, { timeZone: 'UTC', month: 'long', year: 'numeric' }).replace(/ р\.$/, ''); // uk: "грудень 2026 р."
 const KP_WIDGET_DE = `
     <section class="info-card">
       <h2>Kp-Index jetzt</h2>
@@ -1070,7 +1131,7 @@ function build() {
 // The change of month (15 Dec 2026, owner): the month page brings half of the storm clicks and its searches stop
 // with the month, so in its last 5 days it points to the page of the next month, high on the page (between
 // volatile marks: it comes and goes with the date). The month after links back through its archive card.
-const NEXT_MONTH = { bg: 'прогнозата за новия месец', en: 'the forecast for the new month', de: 'die Vorhersage für den neuen Monat', pl: 'prognoza na nowy miesiąc' };
+const NEXT_MONTH = { bg: 'прогнозата за новия месец', en: 'the forecast for the new month', de: 'die Vorhersage für den neuen Monat', pl: 'prognoza na nowy miesiąc', uk: 'прогноз на новий місяць' };
 function nextMonthNote(data, month, lang) {
   const today = data.issued.slice(0, 10);
   const next = addDays(month + '-28', 5).slice(0, 7);

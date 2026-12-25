@@ -29,12 +29,12 @@ const EMPTY = '<div class="kp-forecast" id="stormForecast" hidden></div>';
 
 // Words that are not on the page yet
 const TEXT = {
-  day: { bg: 'Ден', en: 'Day', de: 'Tag', it: 'Giorno', es: 'Día', fr: 'Jour', nl: 'Dag', ro: 'Ziua', pl: 'Dzień' },
-  highest: { bg: 'Най-висок Kp', en: 'Highest Kp', de: 'Höchster Kp', it: 'Kp massimo', es: 'Kp máximo', fr: 'Kp maximal', nl: 'Hoogste Kp', ro: 'Kp maxim', pl: 'Najwyższy Kp' },
-  peak: { bg: 'Пик (българско време)', en: 'Peak (Sofia time)', de: 'Spitze (MEZ)', it: 'Picco (ora di Sofia)', es: 'Pico (hora de Sofía)', fr: 'Pic (heure de Sofia)', nl: 'Piek (tijd Sofia)', ro: 'Vârf (ora Sofiei, ca în România)', pl: 'Szczyt (czas polski)' },
+  day: { bg: 'Ден', en: 'Day', de: 'Tag', it: 'Giorno', es: 'Día', fr: 'Jour', nl: 'Dag', ro: 'Ziua', pl: 'Dzień', uk: 'День' },
+  highest: { bg: 'Най-висок Kp', en: 'Highest Kp', de: 'Höchster Kp', it: 'Kp massimo', es: 'Kp máximo', fr: 'Kp maximal', nl: 'Hoogste Kp', ro: 'Kp maxim', pl: 'Najwyższy Kp', uk: 'Найвищий Kp' },
+  peak: { bg: 'Пик (българско време)', en: 'Peak (Sofia time)', de: 'Spitze (MEZ)', it: 'Picco (ora di Sofia)', es: 'Pico (hora de Sofía)', fr: 'Pic (heure de Sofia)', nl: 'Piek (tijd Sofia)', ro: 'Vârf (ora Sofiei, ca în România)', pl: 'Szczyt (czas polski)', uk: 'Пік (київський час)' },
   issued: {
     bg: 'Прогноза на NOAA от', en: 'NOAA forecast of', de: 'NOAA-Vorhersage vom', it: 'Previsione NOAA del', es: 'Pronóstico de la NOAA del',
-    fr: 'Prévision de la NOAA du', nl: 'NOAA-verwachting van', ro: 'Prognoza NOAA din', pl: 'Prognoza NOAA z'
+    fr: 'Prévision de la NOAA du', nl: 'NOAA-verwachting van', ro: 'Prognoza NOAA din', pl: 'Prognoza NOAA z', uk: 'Прогноз NOAA від'
   }
 };
 
@@ -106,7 +106,8 @@ ${rows}
       <p class="storm-updated">${days.some(d => Math.round(d.kp) >= 5) ? 'Буря и възможни сияния: ' : ''}Облачно ли ще е тази нощ? <a href="/weather/">Почасова прогноза за вашия град →</a></p>` : lang === 'en' ? `
       <p class="city-actions"><a class="btn" href="/en/magnitni-buri/dnes/">Today by the hour →</a> <a class="btn" href="/en/magnitni-buri/utre/">Tomorrow →</a> <a class="btn" href="/en${StormPages.monthUrl(today)}">In ${StormPages.monthTitleEn(today)} →</a></p>` : lang === 'de' ? `
       <p class="city-actions"><a class="btn" href="/de/magnitni-buri/dnes/">Heute nach Stunden →</a> <a class="btn" href="/de/magnitni-buri/utre/">Morgen →</a> <a class="btn" href="/de${StormPages.monthUrl(today)}">Im ${StormPages.monthTitleIn('de', today)} →</a></p>` : lang === 'ro' ? `
-      <p class="city-actions"><a class="btn" href="/ro/furtuni-magnetice/azi/">Azi pe ore →</a> <a class="btn" href="/ro/furtuni-magnetice/maine/">Mâine →</a></p>` : lang === 'pl' ? `
+      <p class="city-actions"><a class="btn" href="/ro/furtuni-magnetice/azi/">Azi pe ore →</a> <a class="btn" href="/ro/furtuni-magnetice/maine/">Mâine →</a></p>` : lang === 'uk' ? `
+      <p class="city-actions"><a class="btn" href="/uk/magnitni-buri/sohodni/">Сьогодні по годинах →</a> <a class="btn" href="/uk/magnitni-buri/zavtra/">Завтра →</a> <a class="btn" href="${I18N.localUrl('uk', StormPages.monthUrl(today))}">${StormPages.monthTitleIn('uk', today).replace(/^./, c => c.toUpperCase())} →</a></p>` : lang === 'pl' ? `
       <p class="city-actions"><a class="btn" href="/pl/burze-magnetyczne/dzis/">Dziś godzina po godzinie →</a> <a class="btn" href="/pl/burze-magnetyczne/jutro/">Jutro →</a> <a class="btn" href="${I18N.localUrl('pl', StormPages.monthUrl(today))}">${StormPages.monthTitleIn('pl', today).replace(/^./, c => c.toUpperCase())} →</a></p>` : ''}
     ${END}`;
 }

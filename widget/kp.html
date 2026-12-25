@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex">
   <title>Магнитни бури — Weather Pulse</title>
   <!-- Embeddable card for other sites: <iframe src="https://weatherpulse.eu/widget/kp.html" width="320" height="190">.
-       Self-contained (no site scripts, no cookies or analytics). ?lang=en, de, it, es, fr, nl, ro or pl for other languages; &theme=light for white sites; any width from about 240 px; theme=auto follows the browser's preferred color scheme. -->
+       Self-contained (no site scripts, no cookies or analytics). ?lang=en, de, it, es, fr, nl, ro, pl or uk for other languages; &theme=light for white sites; any width from about 240 px; theme=auto follows the browser's preferred color scheme. -->
   <link rel="stylesheet" href="/widget/premium.css?v=3">
   <script>
     const widgetTheme = new URLSearchParams(location.search).get('theme');
@@ -35,14 +35,15 @@
         fr: { title: 'Tempêtes magnétiques', now: 'Kp actuel', updated: 'Actualisé', today: 'Aujourd’hui', tomorrow: 'Demain', calm: 'calme', active: 'élevé', storm: 'tempête', error: 'Données indisponibles', locale: 'fr-FR' },
         nl: { title: 'Magnetische stormen', now: 'Kp nu', updated: 'Bijgewerkt', today: 'Vandaag', tomorrow: 'Morgen', calm: 'rustig', active: 'verhoogd', storm: 'storm', error: 'Geen gegevens beschikbaar', locale: 'nl-NL' },
         ro: { title: 'Furtuni magnetice', now: 'Kp acum', updated: 'Actualizat', today: 'Azi', tomorrow: 'Mâine', calm: 'calm', active: 'activ', storm: 'furtună', error: 'Date indisponibile', locale: 'ro-RO' },
-        pl: { title: 'Burze magnetyczne', now: 'Kp teraz', updated: 'Aktualizacja', today: 'Dziś', tomorrow: 'Jutro', calm: 'spokojnie', active: 'aktywnie', storm: 'burza', error: 'Brak danych', locale: 'pl-PL' }
+        pl: { title: 'Burze magnetyczne', now: 'Kp teraz', updated: 'Aktualizacja', today: 'Dziś', tomorrow: 'Jutro', calm: 'spokojnie', active: 'aktywnie', storm: 'burza', error: 'Brak danych', locale: 'pl-PL' },
+        uk: { title: 'Магнітні бурі', now: 'Kp зараз', updated: 'Оновлено', today: 'Сьогодні', tomorrow: 'Завтра', calm: 'спокійно', active: 'активно', storm: 'буря', error: 'Немає даних', locale: 'uk-UA' }
       };
       const requested = new URLSearchParams(location.search).get('lang');
       const language = texts[requested] ? requested : 'bg';
       const t = texts[language];
       document.documentElement.lang = language;
       document.getElementById('title').textContent = t.title;
-      document.getElementById('get').textContent = { bg: 'за вашия сайт', en: 'for your site', de: 'für Ihre Website', it: 'per il tuo sito', es: 'para tu web', fr: 'pour votre site', nl: 'voor je site', ro: 'pentru site-ul tău', pl: 'na Twoją stronę' }[language];
+      document.getElementById('get').textContent = { bg: 'за вашия сайт', en: 'for your site', de: 'für Ihre Website', it: 'per il tuo sito', es: 'para tu web', fr: 'pour votre site', nl: 'voor je site', ro: 'pentru site-ul tău', pl: 'na Twoją stronę', uk: 'на ваш сайт' }[language];
 
       const level = kp => Math.round(kp) >= 5 ? 'storm' : Math.round(kp) >= 4 ? 'active' : 'calm';
 
