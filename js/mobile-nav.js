@@ -14,7 +14,9 @@
     fr: { open: 'Ouvrir le menu', close: 'Fermer le menu' },
     ro: { open: 'Deschide meniul', close: 'Închide meniul' },
     pl: { open: 'Otwórz menu', close: 'Zamknij menu' },
-    nl: { open: 'Menu openen', close: 'Menu sluiten' }
+    nl: { open: 'Menu openen', close: 'Menu sluiten' },
+    hu: { open: 'Menü megnyitása', close: 'Menü bezárása' },
+    pt: { open: 'Abrir menu', close: 'Fechar menu' }
   };
 
   function initMobileNav() {
@@ -109,27 +111,27 @@
   // Menu links marked with data-nav (the newer pages and the "Magnetic
   // storms" link on every page); the older links are translated by each page
   const navTexts = {
-    home: { en: 'Home', bg: 'Начало', de: 'Startseite', it: 'Home', es: 'Inicio', fr: 'Accueil', ro: 'Acasă', nl: 'Home', pl: 'Strona główna', cs: 'Úvod', el: 'Αρχική' },
-    weather: { en: 'Weather Forecast', bg: 'Прогноза за времето', de: 'Wettervorhersage', it: 'Previsioni del tempo', es: 'Pronóstico del tiempo', fr: 'Prévisions météo', ro: 'Prognoza meteo', nl: 'Weerbericht', pl: 'Prognoza pogody', cs: 'Předpověď počasí', el: 'Πρόγνωση καιρού' },
-    maps: { en: 'Weather Maps', bg: 'Карти за времето', de: 'Wetterkarten', it: 'Mappe meteorologiche', es: 'Mapas del tiempo', fr: 'Cartes météo', ro: 'Hărți meteo', nl: 'Weerkaarten', pl: 'Mapy pogody', cs: 'Mapy počasí', el: 'Χάρτες καιρού' },
-    holidays: { en: 'Holiday Calendar', bg: 'Календар на празниците', de: 'Feiertagskalender', it: 'Calendario delle festività', es: 'Calendario de festivos', fr: 'Calendrier des jours fériés', ro: 'Calendarul sărbătorilor', nl: 'Feestdagenkalender', pl: 'Kalendarz świąt', cs: 'Kalendář svátků', el: 'Ημερολόγιο αργιών' },
-    sources: { en: 'Data Sources', bg: 'Източници на данни', de: 'Datenquellen', it: 'Fonti dei dati', es: 'Fuentes de datos', fr: 'Sources des données', ro: 'Surse de date', nl: 'Gegevensbronnen', pl: 'Źródła danych', cs: 'Zdroje dat', el: 'Πηγές δεδομένων' },
-    sourcesShort: { en: 'Sources', bg: 'Източници', de: 'Quellen', it: 'Fonti', es: 'Fuentes', fr: 'Sources', ro: 'Surse', nl: 'Bronnen', pl: 'Źródła', cs: 'Zdroje', el: 'Πηγές' },
-    dataBy: { en: 'Data:', bg: 'Данни:', de: 'Daten:', it: 'Dati:', es: 'Datos:', fr: 'Données :', ro: 'Date:', nl: 'Gegevens:', pl: 'Dane:', cs: 'Data:', el: 'Δεδομένα:' },
-    moon: { en: 'Moon Calendar', bg: 'Лунен календар', de: 'Mondkalender', it: 'Calendario lunare', es: 'Calendario lunar', fr: 'Calendrier lunaire', ro: 'Calendar lunar', nl: 'Maankalender', pl: 'Kalendarz księżycowy', cs: 'Lunární kalendář', el: 'Σεληνιακό ημερολόγιο' },
-    allSections: { en: 'All sections', bg: 'Всички раздели', de: 'Alle Bereiche', it: 'Tutte le sezioni', es: 'Todas las secciones', fr: 'Toutes les rubriques', ro: 'Toate secțiunile', nl: 'Alle onderdelen', pl: 'Wszystkie działy', cs: 'Všechny sekce', el: 'Όλες οι ενότητες' },
-    sky: { en: 'The Sky', bg: 'Небето', de: 'Himmel', it: 'Il cielo', es: 'El cielo', fr: 'Le ciel', ro: 'Cerul', nl: 'De hemel', pl: 'Niebo', cs: 'Obloha', el: 'Ο ουρανός' },
-    auroraLink: { en: 'Northern lights & the sky →', bg: 'Северно сияние и небето →', de: 'Polarlichter & Himmel →', it: 'Aurora e cielo →', es: 'Auroras y el cielo →', fr: 'Aurores boréales et ciel →', ro: 'Aurora boreală și cerul →', nl: 'Noorderlicht en de hemel →', pl: 'Zorza polarna i niebo →', cs: 'Polární záře a obloha →', el: 'Σέλας και ουρανός →' },
-    resorts: { en: 'Resorts', bg: 'Курорти', de: 'Urlaubsorte', it: 'Località', es: 'Destinos', fr: 'Stations', ro: 'Stațiuni', nl: 'Vakantieoorden', pl: 'Kurorty', cs: 'Střediska', el: 'Θέρετρα' },
-    storms: { en: 'Magnetic Storms', bg: 'Магнитни бури', de: 'Magnetstürme', it: 'Tempeste magnetiche', es: 'Tormentas magnéticas', fr: 'Tempêtes magnétiques', ro: 'Furtuni magnetice', nl: 'Magnetische stormen', pl: 'Burze magnetyczne', cs: 'Magnetické bouře', el: 'Μαγνητικές καταιγίδες' },
-    about: { en: 'About', bg: 'За сайта', de: 'Über uns', it: 'Chi siamo', es: 'Acerca de', fr: 'À propos', ro: 'Despre site', nl: 'Over ons', pl: 'O stronie', cs: 'O webu', el: 'Σχετικά' },
-    privacy: { en: 'Privacy', bg: 'Поверителност', de: 'Datenschutz', it: 'Privacy', es: 'Privacidad', fr: 'Confidentialité', ro: 'Confidențialitate', nl: 'Privacy', pl: 'Prywatność', cs: 'Soukromí', el: 'Απόρρητο' },
-    cities: { en: 'Weather in Bulgarian cities', bg: 'Времето в градовете на България', de: 'Wetter in bulgarischen Städten', it: 'Meteo nelle città bulgare', es: 'El tiempo en ciudades de Bulgaria', fr: 'Météo dans les villes bulgares', ro: 'Vremea în orașele din Bulgaria', nl: 'Weer in Bulgaarse steden', pl: 'Pogoda w miastach Bułgarii', cs: 'Počasí v bulharských městech', el: 'Ο καιρός στις πόλεις της Βουλγαρίας' },
-    europe: { en: 'Weather in Europe →', bg: 'Времето в Европа →', de: 'Wetter in Europa →', it: 'Meteo in Europa →', es: 'El tiempo en Europa →', fr: 'Météo en Europe →', ro: 'Vremea în Europa →', nl: 'Weer in Europa →', pl: 'Pogoda w Europie →', cs: 'Počasí v Evropě →', el: 'Ο καιρός στην Ευρώπη →' },
-    cityIndex: { en: 'All cities', bg: 'Всички градове', de: 'Alle Städte', it: 'Tutte le città', es: 'Todas las ciudades', fr: 'Toutes les villes', ro: 'Toate orașele', nl: 'Alle steden', pl: 'Wszystkie miasta', cs: 'Všechna města', el: 'Όλες οι πόλεις' },
-    allCities: { en: 'All cities →', bg: 'Всички градове →', de: 'Alle Städte →', it: 'Tutte le città →', es: 'Todas las ciudades →', fr: 'Toutes les villes →', ro: 'Toate orașele →', nl: 'Alle steden →', pl: 'Wszystkie miasta →', cs: 'Všechna města →', el: 'Όλες οι πόλεις →' },
-    holidaysBg: { en: 'Public holidays in Bulgaria', bg: 'Официални празници в България', de: 'Feiertage in Bulgarien', it: 'Festività in Bulgaria', es: 'Festivos en Bulgaria', fr: 'Jours fériés en Bulgarie', ro: 'Sărbători legale în Bulgaria', nl: 'Feestdagen in Bulgarije', pl: 'Święta w Bułgarii', cs: 'Svátky v Bulharsku', el: 'Αργίες στη Βουλγαρία' },
-    stormsToday: { en: '🧭 Magnetic storms today →', bg: '🧭 Магнитни бури днес →', de: '🧭 Magnetstürme heute →', it: '🧭 Tempeste magnetiche oggi →', es: '🧭 Tormentas magnéticas hoy →', fr: '🧭 Tempêtes magnétiques aujourd’hui →', ro: '🧭 Furtuni magnetice azi →', nl: '🧭 Magnetische stormen vandaag →', pl: '🧭 Burze magnetyczne dziś →', cs: '🧭 Magnetické bouře dnes →', el: '🧭 Μαγνητικές καταιγίδες σήμερα →' }
+    home: { en: 'Home', bg: 'Начало', de: 'Startseite', it: 'Home', es: 'Inicio', fr: 'Accueil', ro: 'Acasă', nl: 'Home', pl: 'Strona główna', cs: 'Úvod', el: 'Αρχική', hu: 'Kezdőlap', pt: 'Início' },
+    weather: { en: 'Weather Forecast', bg: 'Прогноза за времето', de: 'Wettervorhersage', it: 'Previsioni del tempo', es: 'Pronóstico del tiempo', fr: 'Prévisions météo', ro: 'Prognoza meteo', nl: 'Weerbericht', pl: 'Prognoza pogody', cs: 'Předpověď počasí', el: 'Πρόγνωση καιρού', hu: 'Időjárás-előrejelzés', pt: 'Previsão do tempo' },
+    maps: { en: 'Weather Maps', bg: 'Карти за времето', de: 'Wetterkarten', it: 'Mappe meteorologiche', es: 'Mapas del tiempo', fr: 'Cartes météo', ro: 'Hărți meteo', nl: 'Weerkaarten', pl: 'Mapy pogody', cs: 'Mapy počasí', el: 'Χάρτες καιρού', hu: 'Időjárási térképek', pt: 'Mapas do tempo' },
+    holidays: { en: 'Holiday Calendar', bg: 'Календар на празниците', de: 'Feiertagskalender', it: 'Calendario delle festività', es: 'Calendario de festivos', fr: 'Calendrier des jours fériés', ro: 'Calendarul sărbătorilor', nl: 'Feestdagenkalender', pl: 'Kalendarz świąt', cs: 'Kalendář svátků', el: 'Ημερολόγιο αργιών', hu: 'Ünnepnaptár', pt: 'Calendário de feriados' },
+    sources: { en: 'Data Sources', bg: 'Източници на данни', de: 'Datenquellen', it: 'Fonti dei dati', es: 'Fuentes de datos', fr: 'Sources des données', ro: 'Surse de date', nl: 'Gegevensbronnen', pl: 'Źródła danych', cs: 'Zdroje dat', el: 'Πηγές δεδομένων', hu: 'Adatforrások', pt: 'Fontes de dados' },
+    sourcesShort: { en: 'Sources', bg: 'Източници', de: 'Quellen', it: 'Fonti', es: 'Fuentes', fr: 'Sources', ro: 'Surse', nl: 'Bronnen', pl: 'Źródła', cs: 'Zdroje', el: 'Πηγές', hu: 'Források', pt: 'Fontes' },
+    dataBy: { en: 'Data:', bg: 'Данни:', de: 'Daten:', it: 'Dati:', es: 'Datos:', fr: 'Données :', ro: 'Date:', nl: 'Gegevens:', pl: 'Dane:', cs: 'Data:', el: 'Δεδομένα:', hu: 'Adatok:', pt: 'Dados:' },
+    moon: { en: 'Moon Calendar', bg: 'Лунен календар', de: 'Mondkalender', it: 'Calendario lunare', es: 'Calendario lunar', fr: 'Calendrier lunaire', ro: 'Calendar lunar', nl: 'Maankalender', pl: 'Kalendarz księżycowy', cs: 'Lunární kalendář', el: 'Σεληνιακό ημερολόγιο', hu: 'Holdnaptár', pt: 'Calendário lunar' },
+    allSections: { en: 'All sections', bg: 'Всички раздели', de: 'Alle Bereiche', it: 'Tutte le sezioni', es: 'Todas las secciones', fr: 'Toutes les rubriques', ro: 'Toate secțiunile', nl: 'Alle onderdelen', pl: 'Wszystkie działy', cs: 'Všechny sekce', el: 'Όλες οι ενότητες', hu: 'Minden rovat', pt: 'Todas as secções' },
+    sky: { en: 'The Sky', bg: 'Небето', de: 'Himmel', it: 'Il cielo', es: 'El cielo', fr: 'Le ciel', ro: 'Cerul', nl: 'De hemel', pl: 'Niebo', cs: 'Obloha', el: 'Ο ουρανός', hu: 'Az égbolt', pt: 'O céu' },
+    auroraLink: { en: 'Northern lights & the sky →', bg: 'Северно сияние и небето →', de: 'Polarlichter & Himmel →', it: 'Aurora e cielo →', es: 'Auroras y el cielo →', fr: 'Aurores boréales et ciel →', ro: 'Aurora boreală și cerul →', nl: 'Noorderlicht en de hemel →', pl: 'Zorza polarna i niebo →', cs: 'Polární záře a obloha →', el: 'Σέλας και ουρανός →', hu: 'Sarki fény és égbolt →', pt: 'Auroras e o céu →' },
+    resorts: { en: 'Resorts', bg: 'Курорти', de: 'Urlaubsorte', it: 'Località', es: 'Destinos', fr: 'Stations', ro: 'Stațiuni', nl: 'Vakantieoorden', pl: 'Kurorty', cs: 'Střediska', el: 'Θέρετρα', hu: 'Üdülőhelyek', pt: 'Estâncias' },
+    storms: { en: 'Magnetic Storms', bg: 'Магнитни бури', de: 'Magnetstürme', it: 'Tempeste magnetiche', es: 'Tormentas magnéticas', fr: 'Tempêtes magnétiques', ro: 'Furtuni magnetice', nl: 'Magnetische stormen', pl: 'Burze magnetyczne', cs: 'Magnetické bouře', el: 'Μαγνητικές καταιγίδες', hu: 'Mágneses viharok', pt: 'Tempestades magnéticas' },
+    about: { en: 'About', bg: 'За сайта', de: 'Über uns', it: 'Chi siamo', es: 'Acerca de', fr: 'À propos', ro: 'Despre site', nl: 'Over ons', pl: 'O stronie', cs: 'O webu', el: 'Σχετικά', hu: 'Az oldalról', pt: 'Sobre o site' },
+    privacy: { en: 'Privacy', bg: 'Поверителност', de: 'Datenschutz', it: 'Privacy', es: 'Privacidad', fr: 'Confidentialité', ro: 'Confidențialitate', nl: 'Privacy', pl: 'Prywatność', cs: 'Soukromí', el: 'Απόρρητο', hu: 'Adatvédelem', pt: 'Privacidade' },
+    cities: { en: 'Weather in Bulgarian cities', bg: 'Времето в градовете на България', de: 'Wetter in bulgarischen Städten', it: 'Meteo nelle città bulgare', es: 'El tiempo en ciudades de Bulgaria', fr: 'Météo dans les villes bulgares', ro: 'Vremea în orașele din Bulgaria', nl: 'Weer in Bulgaarse steden', pl: 'Pogoda w miastach Bułgarii', cs: 'Počasí v bulharských městech', el: 'Ο καιρός στις πόλεις της Βουλγαρίας', hu: 'Időjárás Bulgária városaiban', pt: 'O tempo nas cidades da Bulgária' },
+    europe: { en: 'Weather in Europe →', bg: 'Времето в Европа →', de: 'Wetter in Europa →', it: 'Meteo in Europa →', es: 'El tiempo en Europa →', fr: 'Météo en Europe →', ro: 'Vremea în Europa →', nl: 'Weer in Europa →', pl: 'Pogoda w Europie →', cs: 'Počasí v Evropě →', el: 'Ο καιρός στην Ευρώπη →', hu: 'Időjárás Európában →', pt: 'O tempo na Europa →' },
+    cityIndex: { en: 'All cities', bg: 'Всички градове', de: 'Alle Städte', it: 'Tutte le città', es: 'Todas las ciudades', fr: 'Toutes les villes', ro: 'Toate orașele', nl: 'Alle steden', pl: 'Wszystkie miasta', cs: 'Všechna města', el: 'Όλες οι πόλεις', hu: 'Összes város', pt: 'Todas as cidades' },
+    allCities: { en: 'All cities →', bg: 'Всички градове →', de: 'Alle Städte →', it: 'Tutte le città →', es: 'Todas las ciudades →', fr: 'Toutes les villes →', ro: 'Toate orașele →', nl: 'Alle steden →', pl: 'Wszystkie miasta →', cs: 'Všechna města →', el: 'Όλες οι πόλεις →', hu: 'Összes város →', pt: 'Todas as cidades →' },
+    holidaysBg: { en: 'Public holidays in Bulgaria', bg: 'Официални празници в България', de: 'Feiertage in Bulgarien', it: 'Festività in Bulgaria', es: 'Festivos en Bulgaria', fr: 'Jours fériés en Bulgarie', ro: 'Sărbători legale în Bulgaria', nl: 'Feestdagen in Bulgarije', pl: 'Święta w Bułgarii', cs: 'Svátky v Bulharsku', el: 'Αργίες στη Βουλγαρία', hu: 'Ünnepnapok Bulgáriában', pt: 'Feriados na Bulgária' },
+    stormsToday: { en: '🧭 Magnetic storms today →', bg: '🧭 Магнитни бури днес →', de: '🧭 Magnetstürme heute →', it: '🧭 Tempeste magnetiche oggi →', es: '🧭 Tormentas magnéticas hoy →', fr: '🧭 Tempêtes magnétiques aujourd’hui →', ro: '🧭 Furtuni magnetice azi →', nl: '🧭 Magnetische stormen vandaag →', pl: '🧭 Burze magnetyczne dziś →', cs: '🧭 Magnetické bouře dnes →', el: '🧭 Μαγνητικές καταιγίδες σήμερα →', hu: '🧭 Mágneses viharok ma →', pt: '🧭 Tempestades magnéticas hoje →' }
   };
 
   // Pages that exist as a translation in /en/, /de/, /it/, /es/: the link follows the language
@@ -141,6 +143,8 @@
     pl: { 'magnitni-buri': 'burze-magnetyczne', luna: 'ksiezyc' },
     cs: { luna: 'mesic' },
     el: { luna: 'selini' },
+    hu: { luna: 'hold' },
+    pt: { luna: 'lua' },
     ro: { weather: 'prognoza', maps: 'harti', holliday_calendar: 'calendar-sarbatori', 'magnitni-buri': 'furtuni-magnetice', kurorti: 'statiuni', vremeto: 'vremea', praznici: 'sarbatori', nebeto: 'cerul', 'za-saita': 'despre', poveritelnost: 'confidentialitate', iztochnici: 'surse', gradove: 'orase', europe: 'europa' }
   };
   const localPage = (lang, page) => page.replace(/^[^/]+/, word => (localWords[lang] || {})[word] || word);
@@ -158,14 +162,14 @@
       }
       // the Bulgarian holiday page is /praznici/ (the calendar of other countries moved to /praznici/darzhavi/)
       const page = lang === 'bg' && link.dataset.nav === 'holidays' ? 'praznici/' : localPages[link.dataset.nav];
-      if (page !== undefined && (link.dataset.navLocal || !/^\/?(en|de|it|es|fr|nl|ro|pl|cs|el)\//.test(link.getAttribute('href') || ''))) {
+      if (page !== undefined && (link.dataset.navLocal || !/^\/?(en|de|it|es|fr|nl|ro|pl|cs|el|hu|pt)\//.test(link.getAttribute('href') || ''))) {
         link.dataset.navLocal = '1';
         // Romanian exists for the home page and the resorts only: the other links lead to the English page
         const own = lang === 'ro' && !['', 'kurorti/', 'luna/'].includes(page) ? 'en' : lang;
         // Polish exists for the magnetic storms (16 Dec 2026) and the Moon calendar (17 Dec 2026) only
         if (lang === 'pl' && !['magnitni-buri/', 'luna/'].includes(page)) { link.setAttribute('href', '/en/' + page); return; }
         // Czech and Greek: the Moon calendar only (17 Dec 2026)
-        if ((lang === 'cs' || lang === 'el') && page !== 'luna/') { link.setAttribute('href', '/en/' + page); return; }
+        if (['cs', 'el', 'hu', 'pt'].includes(lang) && page !== 'luna/') { link.setAttribute('href', '/en/' + page); return; }
         link.setAttribute('href', (own === 'bg' || !navTexts.home[own] ? '/' : '/' + own + '/') + localPage(own, page));
       }
     });

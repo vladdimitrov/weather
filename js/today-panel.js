@@ -13,7 +13,7 @@
   if (!panel) return;
   const lang = document.documentElement.lang || 'bg';
   const pick = table => table[lang] || table.en;
-  const locale = { bg: 'bg-BG', en: 'en-GB', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', ro: 'ro-RO', nl: 'nl-NL', pl: 'pl-PL', cs: 'cs-CZ', el: 'el-GR' }[lang] || 'en-GB';
+  const locale = { bg: 'bg-BG', en: 'en-GB', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', ro: 'ro-RO', nl: 'nl-NL', pl: 'pl-PL', cs: 'cs-CZ', el: 'el-GR', hu: 'hu-HU', pt: 'pt-PT' }[lang] || 'en-GB';
   const comma = value => String(value).replace('.', lang === 'en' ? '.' : ',');
   const deg = value => { const n = Math.round(value) || 0; return `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}°`; }; // rounded first: 0.3 is "0°", not "+0°"
 
@@ -43,7 +43,7 @@
   });
 
   // ---- the place of the visitor ----
-  const SOFIA = { bg: 'София', en: 'Sofia', de: 'Sofia', it: 'Sofia', es: 'Sofía', fr: 'Sofia', ro: 'Sofia', nl: 'Sofia', pl: 'Sofia', cs: 'Sofie', el: 'Σόφια' };
+  const SOFIA = { bg: 'София', en: 'Sofia', de: 'Sofia', it: 'Sofia', es: 'Sofía', fr: 'Sofia', ro: 'Sofia', nl: 'Sofia', pl: 'Sofia', cs: 'Sofie', el: 'Σόφια', hu: 'Szófia', pt: 'Sófia' };
   let place = { name: pick(SOFIA), latitude: 42.6977, longitude: 23.3219, countryCode: 'BG', saved: false };
   // German pages: Berlin, not Sofia, until the visitor picks a place (15 Dec 2026, an outside check of the German storm page)
   if (lang === 'de') place = { name: 'Berlin', latitude: 52.52, longitude: 13.405, countryCode: 'DE', saved: false, link: true };
@@ -68,7 +68,7 @@
 
   // ---- the Moon calendar: in the language of the page (the static link is the Bulgarian, indexed address) ----
   const moonLink = tile('moon');
-  const LUNA = { en: '/en/luna/', de: '/de/luna/', it: '/it/luna/', es: '/es/luna/', fr: '/fr/lune/', nl: '/nl/maan/', ro: '/ro/luna/', pl: '/pl/ksiezyc/', cs: '/cs/mesic/', el: '/el/selini/' };
+  const LUNA = { en: '/en/luna/', de: '/de/luna/', it: '/it/luna/', es: '/es/luna/', fr: '/fr/lune/', nl: '/nl/maan/', ro: '/ro/luna/', pl: '/pl/ksiezyc/', cs: '/cs/mesic/', el: '/el/selini/', hu: '/hu/hold/', pt: '/pt/lua/' };
   if (moonLink && lang !== 'bg' && LUNA[lang]) moonLink.setAttribute('href', LUNA[lang]);
   if (typeof Moon !== 'undefined' && box('moon')) {
     const state = Moon.state(new Date());
@@ -78,14 +78,14 @@
 
   // ---- the weather now ----
   const CONDITIONS = [
-    [[0], { en: 'Clear', bg: 'Ясно', de: 'Klar', it: 'Sereno', es: 'Despejado', fr: 'Dégagé', ro: 'Senin', nl: 'Helder', pl: 'Bezchmurnie', cs: 'Jasno', el: 'Αίθριος' }],
-    [[1, 2], { en: 'Partly cloudy', bg: 'Променлива облачност', de: 'Teilweise bewölkt', it: 'Parzialmente nuvoloso', es: 'Parcialmente nublado', fr: 'Partiellement nuageux', ro: 'Parțial noros', nl: 'Half bewolkt', pl: 'Częściowe zachmurzenie', cs: 'Polojasno', el: 'Λίγα σύννεφα' }],
-    [[3], { en: 'Cloudy', bg: 'Облачно', de: 'Bewölkt', it: 'Nuvoloso', es: 'Nublado', fr: 'Nuageux', ro: 'Noros', nl: 'Bewolkt', pl: 'Pochmurno', cs: 'Zataženo', el: 'Συννεφιά' }],
-    [[45, 48], { en: 'Fog', bg: 'Мъгла', de: 'Nebel', it: 'Nebbia', es: 'Niebla', fr: 'Brouillard', ro: 'Ceață', nl: 'Mist', pl: 'Mgła', cs: 'Mlha', el: 'Ομίχλη' }],
-    [[51, 53, 55, 56, 57], { en: 'Drizzle', bg: 'Ръмеж', de: 'Nieselregen', it: 'Pioviggine', es: 'Llovizna', fr: 'Bruine', ro: 'Burniță', nl: 'Motregen', pl: 'Mżawka', cs: 'Mrholení', el: 'Ψιχάλα' }],
-    [[61, 63, 65, 66, 67, 80, 81, 82], { en: 'Rain', bg: 'Дъжд', de: 'Regen', it: 'Pioggia', es: 'Lluvia', fr: 'Pluie', ro: 'Ploaie', nl: 'Regen', pl: 'Deszcz', cs: 'Déšť', el: 'Βροχή' }],
-    [[71, 73, 75, 77, 85, 86], { en: 'Snow', bg: 'Сняг', de: 'Schnee', it: 'Neve', es: 'Nieve', fr: 'Neige', ro: 'Ninsoare', nl: 'Sneeuw', pl: 'Śnieg', cs: 'Sníh', el: 'Χιόνι' }],
-    [[95, 96, 99], { en: 'Thunderstorm', bg: 'Гръмотевична буря', de: 'Gewitter', it: 'Temporale', es: 'Tormenta', fr: 'Orage', ro: 'Furtună', nl: 'Onweer', pl: 'Burza', cs: 'Bouřka', el: 'Καταιγίδα' }]
+    [[0], { en: 'Clear', bg: 'Ясно', de: 'Klar', it: 'Sereno', es: 'Despejado', fr: 'Dégagé', ro: 'Senin', nl: 'Helder', pl: 'Bezchmurnie', cs: 'Jasno', el: 'Αίθριος', hu: 'Derült', pt: 'Céu limpo' }],
+    [[1, 2], { en: 'Partly cloudy', bg: 'Променлива облачност', de: 'Teilweise bewölkt', it: 'Parzialmente nuvoloso', es: 'Parcialmente nublado', fr: 'Partiellement nuageux', ro: 'Parțial noros', nl: 'Half bewolkt', pl: 'Częściowe zachmurzenie', cs: 'Polojasno', el: 'Λίγα σύννεφα', hu: 'Részben felhős', pt: 'Parcialmente nublado' }],
+    [[3], { en: 'Cloudy', bg: 'Облачно', de: 'Bewölkt', it: 'Nuvoloso', es: 'Nublado', fr: 'Nuageux', ro: 'Noros', nl: 'Bewolkt', pl: 'Pochmurno', cs: 'Zataženo', el: 'Συννεφιά', hu: 'Borult', pt: 'Nublado' }],
+    [[45, 48], { en: 'Fog', bg: 'Мъгла', de: 'Nebel', it: 'Nebbia', es: 'Niebla', fr: 'Brouillard', ro: 'Ceață', nl: 'Mist', pl: 'Mgła', cs: 'Mlha', el: 'Ομίχλη', hu: 'Köd', pt: 'Nevoeiro' }],
+    [[51, 53, 55, 56, 57], { en: 'Drizzle', bg: 'Ръмеж', de: 'Nieselregen', it: 'Pioviggine', es: 'Llovizna', fr: 'Bruine', ro: 'Burniță', nl: 'Motregen', pl: 'Mżawka', cs: 'Mrholení', el: 'Ψιχάλα', hu: 'Szitálás', pt: 'Chuvisco' }],
+    [[61, 63, 65, 66, 67, 80, 81, 82], { en: 'Rain', bg: 'Дъжд', de: 'Regen', it: 'Pioggia', es: 'Lluvia', fr: 'Pluie', ro: 'Ploaie', nl: 'Regen', pl: 'Deszcz', cs: 'Déšť', el: 'Βροχή', hu: 'Eső', pt: 'Chuva' }],
+    [[71, 73, 75, 77, 85, 86], { en: 'Snow', bg: 'Сняг', de: 'Schnee', it: 'Neve', es: 'Nieve', fr: 'Neige', ro: 'Ninsoare', nl: 'Sneeuw', pl: 'Śnieg', cs: 'Sníh', el: 'Χιόνι', hu: 'Hó', pt: 'Neve' }],
+    [[95, 96, 99], { en: 'Thunderstorm', bg: 'Гръмотевична буря', de: 'Gewitter', it: 'Temporale', es: 'Tormenta', fr: 'Orage', ro: 'Furtună', nl: 'Onweer', pl: 'Burza', cs: 'Bouřka', el: 'Καταιγίδα', hu: 'Zivatar', pt: 'Trovoada' }]
   ];
   if (box('weather')) {
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude.toFixed(4)}&longitude=${place.longitude.toFixed(4)}&current=temperature_2m,weather_code,is_day&daily=weather_code&forecast_days=2&timezone=auto`;   // (daily: ForecastCore wants a model in it)
@@ -113,9 +113,9 @@
 
   // ---- Kp now (NOAA): below 4 calm, 4 active, from 5 a storm – the levels of the storm page ----
   const KP_LEVEL = {
-    calm: { en: 'calm', bg: 'спокойно', de: 'ruhig', it: 'calmo', es: 'calma', fr: 'calme', ro: 'calm', nl: 'rustig', pl: 'spokojnie', cs: 'klid', el: 'ήρεμα' },
-    active: { en: 'active', bg: 'активно', de: 'aktiv', it: 'attivo', es: 'activo', fr: 'actif', ro: 'activ', nl: 'actief', pl: 'aktywnie', cs: 'aktivní', el: 'ενεργό' },
-    storm: { en: 'storm', bg: 'буря', de: 'Sturm', it: 'tempesta', es: 'tormenta', fr: 'tempête', ro: 'furtună', nl: 'storm', pl: 'burza', cs: 'bouře', el: 'καταιγίδα' }
+    calm: { en: 'calm', bg: 'спокойно', de: 'ruhig', it: 'calmo', es: 'calma', fr: 'calme', ro: 'calm', nl: 'rustig', pl: 'spokojnie', cs: 'klid', el: 'ήρεμα', hu: 'nyugodt', pt: 'calmo' },
+    active: { en: 'active', bg: 'активно', de: 'aktiv', it: 'attivo', es: 'activo', fr: 'actif', ro: 'activ', nl: 'actief', pl: 'aktywnie', cs: 'aktivní', el: 'ενεργό', hu: 'aktív', pt: 'ativo' },
+    storm: { en: 'storm', bg: 'буря', de: 'Sturm', it: 'tempesta', es: 'tormenta', fr: 'tempête', ro: 'furtună', nl: 'storm', pl: 'burza', cs: 'bouře', el: 'καταιγίδα', hu: 'vihar', pt: 'tempestade' }
   };
   if (box('kp')) {
     json('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json').then(list => {

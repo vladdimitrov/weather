@@ -17,7 +17,9 @@
     { value: 'ro', label: 'Română' },
     { value: 'pl', label: 'Polski' },
     { value: 'cs', label: 'Čeština' },
-    { value: 'el', label: 'Ελληνικά' }
+    { value: 'el', label: 'Ελληνικά' },
+    { value: 'hu', label: 'Magyar' },
+    { value: 'pt', label: 'Português' }
   ];
 
   const labelTranslations = {
@@ -30,7 +32,7 @@
     ro: 'Limba:',
     pl: 'Język:',
     cs: 'Jazyk:',
-    el: 'Γλώσσα:',
+    el: 'Γλώσσα:', hu: 'Nyelv:', pt: 'Idioma:',
     nl: 'Taal:'
   };
 
@@ -111,6 +113,8 @@
       // Czech and Greek exist for the Moon calendar only (17 Dec 2026)
       if (!target && selectedLanguage === 'cs') target = '/cs/mesic/';
       if (!target && selectedLanguage === 'el') target = '/el/selini/';
+      if (!target && selectedLanguage === 'hu') target = '/hu/hold/';
+      if (!target && selectedLanguage === 'pt') target = '/pt/lua/';
       if (target && selectedLanguage !== document.documentElement.dataset.pageLang) {
         location.href = target + location.search + location.hash;
         return;

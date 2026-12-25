@@ -16,11 +16,12 @@
     de: { zone: 'Europe/Berlin', codes: ['DE', 'AT', 'CH'] }, fr: { zone: 'Europe/Paris', codes: ['FR', 'BE', 'CH', 'LU', 'MC'] },
     es: { zone: 'Europe/Madrid', codes: ['ES', 'AD'] }, it: { zone: 'Europe/Rome', codes: ['IT', 'SM', 'VA', 'CH'] }, nl: { zone: 'Europe/Amsterdam', codes: ['NL', 'BE'] },
     pl: { zone: 'Europe/Warsaw', codes: ['PL'] }, ro: { zone: 'Europe/Bucharest', codes: ['RO', 'MD'] },
-    cs: { zone: 'Europe/Prague', codes: ['CZ', 'SK'] }, el: { zone: 'Europe/Athens', codes: ['GR', 'CY'] } };
+    cs: { zone: 'Europe/Prague', codes: ['CZ', 'SK'] }, el: { zone: 'Europe/Athens', codes: ['GR', 'CY'] },
+    hu: { zone: 'Europe/Budapest', codes: ['HU'] }, pt: { zone: 'Europe/Lisbon', codes: ['PT'] } };
   const homeOf = lang => HOME[lang] || { zone: 'Europe/Sofia', codes: ['BG'] };
-  const LOCALES = { bg: 'bg-BG', en: 'en-GB', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', nl: 'nl-NL', pl: 'pl-PL', ro: 'ro-RO', cs: 'cs-CZ', el: 'el-GR' };
+  const LOCALES = { bg: 'bg-BG', en: 'en-GB', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', nl: 'nl-NL', pl: 'pl-PL', ro: 'ro-RO', cs: 'cs-CZ', el: 'el-GR', hu: 'hu-HU', pt: 'pt-PT' };
   const SUFFIX = { bg: ' ч.', de: ' Uhr' };
-  const AT = { bg: t => `в ${t} ч.`, en: t => `at ${t}`, de: t => `um ${t} Uhr`, it: t => `alle ${t}`, es: t => `a las ${t}`, fr: t => `à ${t}`, nl: t => `om ${t}`, pl: t => `o ${t}`, ro: t => `la ${t}`, cs: t => `v ${t}`, el: t => `στις ${t}` };
+  const AT = { bg: t => `в ${t} ч.`, en: t => `at ${t}`, de: t => `um ${t} Uhr`, it: t => `alle ${t}`, es: t => `a las ${t}`, fr: t => `à ${t}`, nl: t => `om ${t}`, pl: t => `o ${t}`, ro: t => `la ${t}`, cs: t => `v ${t}`, el: t => `στις ${t}`, hu: t => t, pt: t => `às ${t}` };
   const D = {
     bg: { label: 'Показано за:', hint: 'Датите и часовете следват избраната държава.', tz: z => `Часовете са по местно време (${z}).`, note: z => `Осветеността е в 12:00 ч. местно време (${z}).`, bulgaria: 'Часовете са за България', other: 'друга държава' },
     en: { label: 'Showing for:', hint: 'Dates and times follow the chosen country.', tz: z => `Times are local time (${z}).`, note: z => `Illumination is at 12:00 local time (${z}).`, bulgaria: 'Times are for the United Kingdom and Ireland', other: 'another country' },
@@ -32,7 +33,9 @@
     pl: { label: 'Pokazano dla:', hint: 'Daty i godziny odpowiadają wybranemu krajowi.', tz: z => `Godziny według czasu lokalnego (${z}).`, note: z => `Oświetlenie podano na 12:00 czasu lokalnego (${z}).`, bulgaria: 'Godziny dla Polski', other: 'inny kraj' },
     ro: { label: 'Afișat pentru:', hint: 'Datele și orele urmează țara aleasă.', tz: z => `Orele sunt în ora locală (${z}).`, note: z => `Iluminarea este la ora 12:00, ora locală (${z}).`, bulgaria: 'Orele pentru România și Republica Moldova', other: 'altă țară' },
     cs: { label: 'Zobrazeno pro:', hint: 'Data a časy odpovídají zvolené zemi.', tz: z => `Časy jsou v místním čase (${z}).`, note: z => `Osvětlení je pro 12:00 místního času (${z}).`, bulgaria: 'Časy pro Česko a Slovensko', other: 'jiná země' },
-    el: { label: 'Εμφάνιση για:', hint: 'Οι ημερομηνίες και οι ώρες ακολουθούν τη χώρα που επιλέξατε.', tz: z => `Οι ώρες είναι τοπική ώρα (${z}).`, note: z => `Ο φωτισμός αφορά τις 12:00 τοπική ώρα (${z}).`, bulgaria: 'Ώρες για Ελλάδα και Κύπρο', other: 'άλλη χώρα' }
+    el: { label: 'Εμφάνιση για:', hint: 'Οι ημερομηνίες και οι ώρες ακολουθούν τη χώρα που επιλέξατε.', tz: z => `Οι ώρες είναι τοπική ώρα (${z}).`, note: z => `Ο φωτισμός αφορά τις 12:00 τοπική ώρα (${z}).`, bulgaria: 'Ώρες για Ελλάδα και Κύπρο', other: 'άλλη χώρα' },
+    hu: { label: 'Megjelenítve:', hint: 'A dátumok és időpontok a választott országhoz igazodnak.', tz: z => `Az időpontok helyi idő szerint értendők (${z}).`, note: z => `A megvilágítás helyi idő szerint 12:00-ra vonatkozik (${z}).`, bulgaria: 'Magyarországi időpontok', other: 'másik ország' },
+    pt: { label: 'Apresentado para:', hint: 'As datas e horas seguem o país escolhido.', tz: z => `As horas estão na hora local (${z}).`, note: z => `A iluminação é às 12:00, hora local (${z}).`, bulgaria: 'Horas de Portugal continental', other: 'outro país' }
   };
 
   // --- time zone helpers ------------------------------------------------------
