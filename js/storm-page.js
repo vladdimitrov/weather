@@ -281,7 +281,8 @@
   function translatePage() {
     const language = lang();
     if (!original.has('title')) original.set('title', document.title);
-    document.title = language === 'bg' ? original.get('title') : (PAGE.title[language] || PAGE.title.en);
+    // (#auroraNow: a strong storm is forecast and the title of the day is already in the HTML, aurora-head.js)
+    if (!$('auroraNow') || language !== document.documentElement.dataset.pageLang) document.title = language === 'bg' ? original.get('title') : (PAGE.title[language] || PAGE.title.en);
     document.querySelectorAll('[data-i18n]').forEach(element => {
       const key = element.dataset.i18n;
       if (!original.has(element)) original.set(element, element.textContent);

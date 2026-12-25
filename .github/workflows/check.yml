@@ -34,3 +34,4 @@ jobs:
       - run: node --test .github/scripts/test-kp-current.js
       - run: node --test .github/scripts/test-kp-days.js
       - run: node --test .github/scripts/test-storm-month.js
+      - run: node --test .github/scripts/test-aurora-head.js
