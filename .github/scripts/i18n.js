@@ -12,7 +12,8 @@ const PL_PAGE = /^\/magnitni-buri\/((dnes|utre)\/|[a-z]+-\d{4}\/)?$/;
 // The Moon calendar in Polish and Romanian too (17 Dec 2026, owner, after Google Trends: "pełnia" and "lună plină" are
 // searched steadily every month): the hub, the years, the months, the lists of new moons and /luna/pylnolunie/; not the
 // pages of single full moons and the yearly lists of full moons (one page with all of them, as in Bulgarian)
-const MOON_PAGE = /^\/luna\/(\d{4}\/((?!pylnolunie\/)[a-z]+\/)?|pylnolunie\/|moon-phases\.ics)?$/;
+// (and, since 25 Dec 2026, the page of the solar eclipse of 2 Aug 2027: the same languages)
+const MOON_PAGE = /^\/(luna\/(\d{4}\/((?!pylnolunie\/)[a-z]+\/)?|pylnolunie\/|moon-phases\.ics)?|nebeto\/zatamnenie\/)$/;
 const hasPl = url => PL_PAGE.test(url) || MOON_PAGE.test(url);
 const hasRo = url => RO_URLS.includes(url) || MOON_PAGE.test(url);
 // Czech and Greek (17 Dec 2026, owner): the Moon calendar only (MOON_PAGE); every other link of their pages goes to English
@@ -48,23 +49,23 @@ const SLUGS = {
   },
   ro: {
     vremeto: 'vremea', pylnolunie: 'luna-plina', novolunie: 'luna-noua', praznici: 'sarbatori', darzhavi: 'tari',
-    gradove: 'orase', kurorti: 'statiuni', nebeto: 'cerul', 'magnitni-buri': 'furtuni-magnetice', 'za-saita': 'despre',
+    gradove: 'orase', kurorti: 'statiuni', nebeto: 'cerul', zatamnenie: 'eclipsa', 'magnitni-buri': 'furtuni-magnetice', 'za-saita': 'despre',
     poveritelnost: 'confidentialitate', iztochnici: 'surse', uidzhet: 'widget', '10-dni': '10-zile', uikend: 'weekend', dnes: 'azi', utre: 'maine',
     weather: 'prognoza', maps: 'harti', holliday_calendar: 'calendar-sarbatori', europe: 'europa',
     ...monthWords('ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie')
   },
   // the storm pages only; the month pages are one word with the year (/pl/burze-magnetyczne/grudzien-2026/)
   pl: {
-    'magnitni-buri': 'burze-magnetyczne', dnes: 'dzis', utre: 'jutro', luna: 'ksiezyc', pylnolunie: 'pelnia', novolunie: 'now',
+    'magnitni-buri': 'burze-magnetyczne', dnes: 'dzis', utre: 'jutro', nebeto: 'niebo', zatamnenie: 'zacmienie', luna: 'ksiezyc', pylnolunie: 'pelnia', novolunie: 'now',
     ...monthWords('styczen luty marzec kwiecien maj czerwiec lipiec sierpien wrzesien pazdziernik listopad grudzien')
   },
   // the Moon calendar only (17 Dec 2026); Greek in Latin letters (ELOT 743)
   cs: {
-    luna: 'mesic', pylnolunie: 'uplnek', novolunie: 'nov',
+    nebeto: 'obloha', zatamnenie: 'zatmeni', luna: 'mesic', pylnolunie: 'uplnek', novolunie: 'nov',
     ...monthWords('leden unor brezen duben kveten cerven cervenec srpen zari rijen listopad prosinec')
   },
   el: {
-    luna: 'selini', pylnolunie: 'panselinos', novolunie: 'nea-selini',
+    nebeto: 'ouranos', zatamnenie: 'ekleipsi', luna: 'selini', pylnolunie: 'panselinos', novolunie: 'nea-selini',
     ...monthWords('ianouarios fevrouarios martios aprilios maios iounios ioulios avgoustos septemvrios oktovrios noemvrios dekemvrios')
   }
 };

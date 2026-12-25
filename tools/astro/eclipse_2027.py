@@ -48,6 +48,8 @@ if __name__ == '__main__':
     extra = [('ceuta', 35.8894, -5.3213), ('tarifa', 36.0143, -5.6044), ('cadiz', 36.5271, -6.2886), ('gibraltar', 36.1408, -5.3536), ('algeciras', 36.1408, -5.4562), ('marbella', 36.5101, -4.8825)]
     out = {p['url']: circumstances(p['lat'], p['lon']) for p in json.load(open(sys.argv[1]))}
     out['extra'] = {n: circumstances(a, b) for n, a, b in extra}
+    # the cities of the Romanian, Polish, Czech and Greek pages (text-fullmoon-intl.js), as {lang: [[name, lat, lon], …]}
+    if len(sys.argv) > 2: out['home'] = {lang: [[n, circumstances(a, b)] for n, a, b in cities] for lang, cities in json.load(open(sys.argv[2])).items()}
     print(out['extra']); print([k for k, v in out.items() if v is None])
-    print({k: v['pct'] for k, v in list(out.items())[:-1] if v and k.count('/') == 4 and any(x in k for x in ['madrid','malaga','seville','london','paris','berlin','rome','athens','amsterdam','warsaw','lisbon','valletta','oslo'])})
+    print({k: v['pct'] for k, v in list(out.items()) if k not in ('extra', 'home') and v and k.count('/') == 4 and any(x in k for x in ['madrid','malaga','seville','london','paris','berlin','rome','athens','amsterdam','warsaw','lisbon','valletta','oslo'])})
     json.dump(out, open('.github/scripts/eclipse-2027.json', 'w'), separators=(',', ':'))
