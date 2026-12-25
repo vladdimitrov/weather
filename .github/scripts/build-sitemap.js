@@ -65,6 +65,8 @@ function content(html) {
     // the links to the other language versions: a new translation of a page is not new content of the page (24 Dec 2026)
     .replace(/[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*" ?\/?>\n?/g, '')
     .replace(/[ \t]*<!-- lang-links:start -->[\s\S]*?<!-- lang-links:end -->\n?/g, '')
+    // (the same list for the language switcher: data-alt on <html> and "const alt" of the language script, 25 Dec 2026)
+    .replace(/ data-alt='[^']*'/, '').replace(/const alt = \{[^}]*\};/, '')
     .replace(/(\.(?:js|css|json|ico|png|webp|svg|jpg))\?v=\d+/g, '$1');
 }
 

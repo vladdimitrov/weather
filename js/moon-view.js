@@ -101,7 +101,7 @@
   }
 
   // ---- the "Moon today" block ----
-  const LOCALES = { en: 'en-GB', bg: 'bg-BG', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', nl: 'nl-NL', pl: 'pl-PL', ro: 'ro-RO', cs: 'cs-CZ', el: 'el-GR' };
+  const LOCALES = { en: 'en-GB', bg: 'bg-BG', de: 'de-DE', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', nl: 'nl-NL', pl: 'pl-PL', ro: 'ro-RO', cs: 'cs-CZ', el: 'el-GR', hu: 'hu-HU', pt: 'pt-PT' };
   const T = {
     bg: {
       rise: 'Изгрев на Луната', set: 'Залез на Луната', untilFull: 'До пълнолунието', untilNew: 'До новолунието', d: 'д.', h: 'ч.', min: 'мин.', none: 'няма', placeFor: 'Времената са за',
@@ -168,9 +168,21 @@
       lit: 'Φωτισμός', age: 'Ηλικία', days: 'ημέρες', distance: 'Απόσταση', km: 'χλμ.', waxing: 'Η Σελήνη αυξάνεται', waning: 'Η Σελήνη μειώνεται',
       cycle: 'Σεληνιακός κύκλος', next: 'Επόμενες φάσεις', today: 'σήμερα', tomorrow: 'αύριο', inDays: n => `σε ${n} ημέρες`, at: 'στις', clock: t => t,
       strip: 'Η Σελήνη τις επόμενες 14 ημέρες'
+    },
+    hu: {
+      rise: 'Holdkelte', set: 'Holdnyugta', untilFull: 'Teliholdig', untilNew: 'Újholdig', d: 'nap', h: 'óra', min: 'perc', none: 'nincs', placeFor: 'Időpontok:',
+      lit: 'Megvilágítás', age: 'Kor', days: 'nap', distance: 'Távolság', km: 'km', waxing: 'A Hold növekszik', waning: 'A Hold fogy',
+      cycle: 'Holdciklus', next: 'Következő fázisok', today: 'ma', tomorrow: 'holnap', inDays: n => `${n} nap múlva`, at: '', clock: t => t,
+      strip: 'A Hold a következő 14 napban'
+    },
+    pt: {
+      rise: 'Nascer da Lua', set: 'Pôr da Lua', untilFull: 'Até à lua cheia', untilNew: 'Até à lua nova', d: 'd', h: 'h', min: 'min', none: 'não há', placeFor: 'Horas para',
+      lit: 'Iluminação', age: 'Idade', days: 'dias', distance: 'Distância', km: 'km', waxing: 'A Lua está a crescer', waning: 'A Lua está a minguar',
+      cycle: 'Ciclo lunar', next: 'Próximas fases', today: 'hoje', tomorrow: 'amanhã', inDays: n => `daqui a ${n} dias`, at: 'às', clock: t => t,
+      strip: 'A Lua nos próximos 14 dias'
     }
   };
-  const SOFIA = { bg: 'София', en: 'Sofia', de: 'Sofia', it: 'Sofia', es: 'Sofía', fr: 'Sofia', nl: 'Sofia', pl: 'Sofia', ro: 'Sofia', cs: 'Sofie', el: 'Σόφια' };
+  const SOFIA = { bg: 'София', en: 'Sofia', de: 'Sofia', it: 'Sofia', es: 'Sofía', fr: 'Sofia', nl: 'Sofia', pl: 'Sofia', ro: 'Sofia', cs: 'Sofie', el: 'Σόφια', hu: 'Szófia', pt: 'Sófia' };
   const PHASE_ANGLE = [0, 90, 180, 270];
   const PHASE_NAME = [0, 2, 4, 6]; // index of Moon.NAMES for new, first quarter, full, last quarter
 
@@ -205,7 +217,7 @@
     const strip = Array.from({ length: 14 }, (_, i) => {
       const date = new Date(now.getTime() + i * DAY);
       const day = Moon.state(date);
-      return `<div class="moon-strip-day${i === 0 ? ' is-today' : ''}"><span>${format(date, { weekday: 'short' })}</span>` +
+      return `<div class="moon-strip-day${i === 0 ? ' is-today' : ''}"><span>${format(date, { weekday: 'short' }).slice(0, lang === 'pt' ? 3 : undefined)}</span>` +
         `${svg(day.angle, 34, names[day.index])}<strong>${format(date, { day: 'numeric' })}</strong><em>${Math.round(day.fraction * 100)}%</em></div>`;
     }).join('\n        ');
 

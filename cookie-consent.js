@@ -85,6 +85,22 @@
       accept: 'Accepteren',
       reject: 'Weigeren',
       settings: 'Cookie-instellingen'
+    },
+    hu: {
+      link: 'Sütik',
+      more: 'Adatvédelmi tájékoztató',
+      message: 'Elemző sütiket (Google Analytics) használunk, hogy megértsük, hogyan használják az oldalt. Csak akkor helyezzük el őket, ha elfogadja.',
+      accept: 'Elfogadom',
+      reject: 'Elutasítom',
+      settings: 'Süti-beállítások'
+    },
+    pt: {
+      link: 'Cookies',
+      more: 'Política de privacidade',
+      message: 'Usamos cookies de análise (Google Analytics) para perceber como o site é utilizado. Só são guardados se aceitar.',
+      accept: 'Aceitar',
+      reject: 'Recusar',
+      settings: 'Definições de cookies'
     }
   };
 
@@ -115,7 +131,7 @@
   function privacyUrl() {
     const lang = pageLanguage();
     // Romanian and Polish have no privacy page: the English one
-    return lang === 'bg' ? '/poveritelnost/' : '/' + (lang === 'ro' || lang === 'pl' ? 'en' : lang) + '/poveritelnost/';
+    return lang === 'bg' ? '/poveritelnost/' : '/' + (['ro', 'pl', 'cs', 'el', 'hu', 'pt'].includes(lang) ? 'en' : lang) + '/poveritelnost/';
   }
 
   // Clicks on the buttons to our Telegram/Viber channels (.github/scripts/channels.js): sent to Google Analytics only when
