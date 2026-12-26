@@ -34,7 +34,7 @@ const today = new Date().toISOString().slice(0, 10);
 const FORECAST_DAYS = 7;
 // the 10- and 14-day pages change most with the days (26 Dec 2026: Google still showed forecasts for days that were over)
 const DAYS_PAGE_DAYS = 3;
-const refreshAfter = url => (/^\/vremeto\/[a-z-]+\/1[04]-dni\/$/.test(url) ? DAYS_PAGE_DAYS : FORECAST_DAYS);
+const refreshAfter = url => (/^\/vremeto\/[a-z-]+\/1[04]-dni\/$|^\/nl\/europa\/spain\/malaga\/$/.test(url) ? DAYS_PAGE_DAYS : FORECAST_DAYS);
 const daysSince = date => Math.round((Date.parse(today) - Date.parse(date)) / 86400000);
 
 function walk(dir, found = []) {

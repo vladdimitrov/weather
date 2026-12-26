@@ -22,3 +22,9 @@ test('the sentences with dates are not for the snippet, the description has no n
   });
 });
 test('Pernik is unchanged', () => assert.doesNotMatch(read('pernik', '10'), /data-nosnippet/));
+test('the Dutch page of Málaga has 14 days and a description without the numbers of the day', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'nl/europa/spain/malaga/index.html'), 'utf8');
+  assert.match(html, /id="cityForecast"[^>]* data-days="14"/);
+  assert.match(html, /<title>Weer Málaga – 14-daagse/);
+  assert.doesNotMatch(html.match(/<meta name="description" content="([^"]*)"/)[1], /Vandaag:|Morgen:/);
+});
