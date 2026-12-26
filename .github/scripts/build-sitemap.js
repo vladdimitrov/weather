@@ -18,6 +18,7 @@
 // least every FORECAST_DAYS days even when nothing else changed, because its forecast is then really for
 // other days. Google had kept the copy of 20 Nov of /vremeto/bansko/10-dni/ until December, when its
 // 10 days were over, and the resort pages fell from position ~10 to ~25 (Search Console, 29 Nov - 5 Dec 2026).
+// The Bulgarian 10- and 14-day pages every DAYS_PAGE_DAYS days (26 Dec 2026).
 // Not every day: a date that moves every day is not trusted.
 // Run it after the generators (the daily workflow runs it after build-forecast.js and build-storms.js).
 const fs = require('fs');
@@ -31,6 +32,9 @@ const HASHES = path.join(__dirname, 'sitemap-hashes.json');
 const SEED = process.argv.includes('--seed');
 const today = new Date().toISOString().slice(0, 10);
 const FORECAST_DAYS = 7;
+// the 10- and 14-day pages change most with the days (26 Dec 2026: Google still showed forecasts for days that were over)
+const DAYS_PAGE_DAYS = 3;
+const refreshAfter = url => (/^\/vremeto\/[a-z-]+\/1[04]-dni\/$/.test(url) ? DAYS_PAGE_DAYS : FORECAST_DAYS);
 const daysSince = date => Math.round((Date.parse(today) - Date.parse(date)) / 86400000);
 
 function walk(dir, found = []) {
@@ -112,7 +116,7 @@ const entries = pages.map(({ url, hash, forecast }) => {
     // a page seen for the first time keeps the date it had in the sitemap
     if (hashes[url] || !before) lastmod = today;
   }
-  if (!SEED && forecast && lastmod !== today && daysSince(lastmod) >= FORECAST_DAYS) {
+  if (!SEED && forecast && lastmod !== today && daysSince(lastmod) >= refreshAfter(url)) {
     lastmod = today;
     refreshed++;
   }
@@ -145,5 +149,5 @@ ${entries.map(e => `
 `;
   fs.writeFileSync(SITEMAP, xml);
   const removed = [...old.keys()].filter(url => !newHashes[url]).length;
-  console.log(`sitemap.xml: ${entries.length} pages, ${changed} with new content and ${refreshed} forecast pages older than ${FORECAST_DAYS} days (lastmod ${today}), ${removed} removed.`);
+  console.log(`sitemap.xml: ${entries.length} pages, ${changed} with new content and ${refreshed} forecast pages refreshed (every ${FORECAST_DAYS} days, the 10-/14-day pages every ${DAYS_PAGE_DAYS}; lastmod ${today}), ${removed} removed.`);
 }

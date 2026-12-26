@@ -36,3 +36,4 @@ jobs:
       - run: node --test .github/scripts/test-storm-month.js
       - run: node --test .github/scripts/test-aurora-head.js
       - run: node --test .github/scripts/test-sky-icons.js
+      - run: node --test .github/scripts/test-days-snippet.js

@@ -275,7 +275,7 @@ function snapshot(page, data, today, official = []) {
       </div>
       <div class="kp-forecast" id="cityDays">
         <h3>${esc(heading)}</h3>
-        <p class="city-summary">${esc(summary)}</p>
+        <p class="city-summary">${isDays(page) ? noSnippet(summary) : esc(summary)}</p>
         <div class="city-days">
 ${days}
         </div>${note ? `
@@ -315,8 +315,14 @@ function forecastWords(page, data, snow) {
   // a hiking place (hikeSection in build-pages.js) has no slopes
   const only = page.html.includes('id="hikeSnow"') ? { bg: 'Нов сняг за 7 дни: до', en: 'New snow in 7 days: up to' }[lang] || SHORT[lang].only : SHORT[lang].only;
   const snowText = (snow ? NimhSnow.words(snow.measured, lang) : '') + (snow && snow.fresh >= 1 ? `${only} ${snow.fresh} ${cm}. ` : '');
+  if (isDays(page)) return snowText;
   return `${snowText}${day(text.today, 0)}. ${daily.time.length > 1 ? day(text.tomorrow, 1) + '. ' : ''}`;
 }
+// The Bulgarian 10- and 14-day pages (26 Dec 2026, owner; not Pernik): Google keeps its copy for a week or more, and on 26 Dec it
+// still quoted "най-топло ще е в понеделник, 21 декември" for Yambol. So the sentence with the dates is not for the snippet
+// (data-nosnippet) and the description carries no numbers of the day, only what stays true; the visitor sees both fresh.
+const isDays = page => page.lang === 'bg' && /^\/vremeto\/(?!pernik\/)[a-z-]+\/(?:10|14)-dni\/$/.test(page.url);
+const noSnippet = text => `<span data-nosnippet>${esc(text)}</span>`;
 const DESCRIPTION = /(<meta name="description" content=")([^"]*)(">)/;
 function describePage(html, words) {
   // the description of the generator is the end of the current one (data-description keeps it)
@@ -515,7 +521,7 @@ function fillSnow(html, values, measured, lang) {
 
 // "Today here and in Sofia" (Bulgarian pages of cities abroad, build-europe.js): today and tomorrow in the city and
 // in Sofia, between <!-- volatile --> so that a new day is not a new lastmod
-const LEAD = /<!-- volatile --><p class="storm-intro city-lead" id="cityLead"[^>]*>[^<]*<\/p><!-- \/volatile -->/;
+const LEAD = /<!-- volatile --><p class="storm-intro city-lead" id="cityLead"[^>]*>(?:<span data-nosnippet>)?[^<]*(?:<\/span>)?<\/p><!-- \/volatile -->/;
 const ABROAD_TABLE = /(<table class="kp-table" id="abroadTable">[\s\S]*?<tbody>)<!-- volatile -->[\s\S]*?<!-- \/volatile -->/;
 function fillAbroad(html, name, here, home) {
   const cell = (data, i) => {
@@ -576,7 +582,7 @@ const bgCode = page => page.lang === 'bg' && page.url.startsWith('/vremeto/') &&
       return open + snapshot(page, data.get(page.key), today, bgCode(page) ? WarningsHead.cityWarnings(warnings, page.warn) : []) + close;
     });
     if (count !== 1) throw new Error(`${path.relative(ROOT, page.file)}: the forecast block was not found`);
-    if (page.lead && page.days >= 10 && !page.weekend) html = html.replace(LEAD, () => `<!-- volatile --><p class="storm-intro city-lead" id="cityLead" style="font-weight:600">${esc(page.lead)}</p><!-- /volatile -->`);
+    if (page.lead && page.days >= 10 && !page.weekend) html = html.replace(LEAD, () => `<!-- volatile --><p class="storm-intro city-lead" id="cityLead" style="font-weight:600">${noSnippet(page.lead)}</p><!-- /volatile -->`);
     // today's and tomorrow's sunrise of the Bulgarian city pages (sun.js; computed, no request)
     html = html.replace(SUN_TODAY, (m, lat, lon, where) => sunTodayHtml(where, Number(lat), Number(lon)) || m);
     if (ABROAD_TABLE.test(html)) html = fillAbroad(html, page.name, data.get(page.key), data.get(sofia.key));
@@ -585,7 +591,7 @@ const bgCode = page => page.lang === 'bg' && page.url.startsWith('/vremeto/') &&
     if (SNOW_TABLE.test(html)) html = fillSnow(html, page.snow, measured, page.lang);
     const snowNow = (page.snow || measured) && { measured, fresh: page.snow ? Math.max(...page.snow.map(v => v.fresh)) : 0 };
     // a code of NIMH in the province of the page first (Bulgarian pages under /vremeto/, not Pernik; CLAUDE.md "Official warnings")
-    const code = bgCode(page) ? WarningsHead.cityLead(warnings, page.warn) : '';
+    const code = bgCode(page) && !isDays(page) ? WarningsHead.cityLead(warnings, page.warn) : '';
     html = describePage(html, code + (inTest(page) ? testWords(data.get(page.key), hourly.get(page.key))
       : isAbroad(page) ? (abroadWords(data.get(page.key), page.days) || forecastWords(page, data.get(page.key), snowNow))
       : forecastWords(page, data.get(page.key), snowNow)));
