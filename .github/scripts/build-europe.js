@@ -90,6 +90,9 @@ const POPULAR = [['germany', 'munich'], ['austria', 'vienna'], ['germany', 'fran
 // Greek or Turkish names. Bulgarian pages only; the description is unchanged.
 const LOCAL_IN_TITLE = ['vienna', 'brussels', 'antwerp', 'bruges', 'prague', 'copenhagen', 'munich', 'cologne', 'rome', 'naples',
   'florence', 'venice', 'the-hague', 'warsaw', 'lisbon', 'bucharest', 'belgrade', 'seville', 'gothenburg', 'geneva', 'lucerne', 'zurich'];
+// Pages of a city abroad with 14 days (26 Dec 2026, owner): Dutch Málaga, position 12 for "weer malaga" (~19 000 impressions in
+// 28 days) under Weeronline, Buienradar and Weerplaza, all with 14 days. The texts: cityLong in text-europe.js.
+const LONG_FORECAST = { malaga: ['nl'] };
 const ABROAD_URL = '/europe/balgari-v-chuzhbina/';
 const HOME_CITIES = [['sofia', 'София'], ['plovdiv', 'Пловдив'], ['varna', 'Варна'], ['burgas', 'Бургас']];
 
@@ -141,6 +144,7 @@ function cityPage(lang, country, city) {
   // the local name (Bulgarian page only) for the title and the H1
   const inTitle = lang === 'bg' && LOCAL_IN_TITLE.includes(slug) ? local : '';
   if (LOCAL_IN_TITLE.includes(slug) && !/^[\p{Script=Latin}\s'.-]+$/u.test(local)) throw new Error(`LOCAL_IN_TITLE: ${slug} has no Latin local name`);
+  const long = (LONG_FORECAST[slug] || []).includes(lang) && T.cityLong;
   const term = search.word && search.lang === lang ? `${search.word} ${local}` : '';
   const localTerm = search.word && local !== name ? `${search.word} ${local}` : '';
   const selfIndexed = PLACES.europeIndexed(country.code, slug).includes(lang);
@@ -159,15 +163,15 @@ function cityPage(lang, country, city) {
     url,
     indexed: PLACES.europeIndexed(country.code, slug),
     // in Bulgarian the country goes into the title of a seaside place: people search "времето керамоти гърция"
-    title: esc(dublinEs ? 'El tiempo en Dublín hoy – clima y previsión a 7 días' : sea && !term ? TXT[lang].seaTitle(TXT[lang].where(name) + (lang === 'bg' ? `, ${k},` : '')) : T.cityTitle(name, term, inTitle)),
-    description: esc(dublinEs ? 'El tiempo y el clima en Dublín, Irlanda hoy: previsión para mañana y los próximos 7 días con temperatura, lluvia y viento. Actualizado cada hora (datos: Open-Meteo).' : sea && !term ? TXT[lang].seaDescription(TXT[lang].where(name) + (lang === 'bg' ? `, ${k},` : '')) : T.cityDescription(name, k, term)),
+    title: esc(long ? long.title(name) : dublinEs ? 'El tiempo en Dublín hoy – clima y previsión a 7 días' : sea && !term ? TXT[lang].seaTitle(TXT[lang].where(name) + (lang === 'bg' ? `, ${k},` : '')) : T.cityTitle(name, term, inTitle)),
+    description: esc(long ? long.description(name, k) : dublinEs ? 'El tiempo y el clima en Dublín, Irlanda hoy: previsión para mañana y los próximos 7 días con temperatura, lluvia y viento. Actualizado cada hora (datos: Open-Meteo).' : sea && !term ? TXT[lang].seaDescription(TXT[lang].where(name) + (lang === 'bg' ? `, ${k},` : '')) : T.cityDescription(name, k, term)),
     jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.europeH1, '/europe/'], [k, `/europe/${country.slug}/`], [T.cityH1(name, inTitle), url]]) +
       placeJson({ title: T.cityH1(name, inTitle), name, country: country.code, lat, lon, url: E(lang, url), lang }),
     body: `    <p class="breadcrumbs"><a href="${E(lang, '/europe/')}">${T.europeH1}</a> › <a href="${E(lang, `/europe/${country.slug}/`)}">${esc(k)}</a> › ${esc(name)}</p>
-    <h1>${esc(T.cityH1(name, inTitle))}</h1>
-    <p class="storm-intro">${esc(T.cityIntro(name, k, localTerm, local))}</p>
+    <h1>${esc(long ? long.h1(name) : T.cityH1(name, inTitle))}</h1>
+    <p class="storm-intro">${esc(long ? long.intro(name, k) : T.cityIntro(name, k, localTerm, local))}</p>
 
-    <div class="city-forecast" id="cityForecast" data-name="${esc(name)}" data-lat="${lat}" data-lon="${lon}" data-query="${params}"${warnGr}>
+    <div class="city-forecast" id="cityForecast" data-name="${esc(name)}" data-lat="${lat}" data-lon="${lon}" data-query="${params}"${warnGr}${long ? ' data-days="14"' : ''}>
       <div class="kp-forecast city-now" id="cityNow"><p class="storm-loading">${T.loading}</p></div>
       <div class="kp-forecast" id="cityDays" hidden></div>
     </div>

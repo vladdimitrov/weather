@@ -116,6 +116,13 @@ const EUROPE = {
   nl: {
     and: ' en ',
     cityH1: c => `Weer in ${c}`,
+    // a page with 14 days (LONG_FORECAST in build-europe.js); no numbers of the day in the description: Google keeps old copies
+    cityLong: {
+      h1: c => `Weer in ${c}: 14-daagse verwachting`,
+      title: c => `Weer ${c} – 14-daagse weersverwachting, vandaag en morgen`,
+      description: (c, k) => `Het weer in ${c}, ${k}: weersverwachting voor 14 dagen, per dag met temperatuur, kans op regen en wind. Drie weermodellen vergeleken, met het klimaat per maand. Elke ochtend bijgewerkt.`,
+      intro: (c, k) => `Weersverwachting voor ${c}, ${k}, voor vandaag, morgen en de komende 14 dagen: temperatuur, kans op regen en wind. De verwachting is de mediaan van drie weermodellen (ECMWF, ICON en GFS, via Open-Meteo). De eerste drie tot vier dagen zijn het zekerst. Kijk voor de tweede week naar de trend, niet naar de exacte temperatuur.`
+    },
     cityTitle: (c, t) => (t ? `${t} – Weer in ${c}, 7-daagse verwachting` : `Weer in ${c} vandaag – 7-daagse verwachting`),
     cityDescription: (c, k, t) => `Weer in ${c}, ${k} vandaag: verwachting voor morgen en de komende 7 dagen met temperatuur, regen en wind.${t ? ` ${t}.` : ''} Elk uur bijgewerkt (gegevens: Open-Meteo).`,
     cityIntro: (c, k, t, local) => `Weerbericht voor ${c}, ${k}, voor vandaag, morgen en de komende 7 dagen: temperatuur, regen, wind en kans op neerslag.${t ? ` Plaatselijke naam: ${local} (${t}).` : ''} Gegevens van Open-Meteo, elk uur bijgewerkt.`,

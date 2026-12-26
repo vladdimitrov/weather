@@ -321,7 +321,8 @@ function forecastWords(page, data, snow) {
 // The Bulgarian 10- and 14-day pages (26 Dec 2026, owner; not Pernik): Google keeps its copy for a week or more, and on 26 Dec it
 // still quoted "най-топло ще е в понеделник, 21 декември" for Yambol. So the sentence with the dates is not for the snippet
 // (data-nosnippet) and the description carries no numbers of the day, only what stays true; the visitor sees both fresh.
-const isDays = page => page.lang === 'bg' && /^\/vremeto\/(?!pernik\/)[a-z-]+\/(?:10|14)-dni\/$/.test(page.url);
+// The translated pages with 14 days too (LONG_FORECAST in build-europe.js).
+const isDays = page => (page.lang !== 'bg' && page.days >= 10) || page.lang === 'bg' && /^\/vremeto\/(?!pernik\/)[a-z-]+\/(?:10|14)-dni\/$/.test(page.url);
 const noSnippet = text => `<span data-nosnippet>${esc(text)}</span>`;
 const DESCRIPTION = /(<meta name="description" content=")([^"]*)(">)/;
 function describePage(html, words) {
