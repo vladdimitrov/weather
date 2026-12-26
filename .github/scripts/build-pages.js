@@ -9,7 +9,7 @@ const path = require('path');
 const I18N = require('./i18n.js');
 
 const ROOT = process.cwd();
-const VERSION = { theme: 72, premium: 8, brand2: 7, brandHeader: 5, mobileNav: 35, languageSelector: 12, cityForecast: 35, moon: 7, lunaToday: 11, lunaLocal: 10, auroraKp: 4, placeContext: 5, skyLocal: 3, homeCities: 7, regionWeather: 9, passes: 4, share: 17, hero: 3, heroFit: 1, mobilePriority: 2 };
+const VERSION = { theme: 72, premium: 8, brand2: 7, brandHeader: 5, mobileNav: 35, languageSelector: 12, cityForecast: 36, moon: 7, lunaToday: 11, lunaLocal: 10, auroraKp: 4, placeContext: 5, skyLocal: 3, homeCities: 7, regionWeather: 9, passes: 4, share: 17, hero: 3, heroFit: 1, mobilePriority: 2 };
 
 const CITIES = require('./bg-cities.js');
 
@@ -655,7 +655,7 @@ ${nearbySection({ lat: city.lat, lon: city.lon, url: `/vremeto/${city.slug}/`, c
         ${cityLinks(city, lang)}
       </div>
     </section>`,
-    scripts: `<script src="/js/weather-icons.js?v=12" defer></script>
+    scripts: `<script src="/js/weather-icons.js?v=16" defer></script>
 <script src="/js/moon.js?v=${VERSION.moon}" defer></script>
 <script src="/js/city-forecast.js?v=${VERSION.cityForecast}" defer></script>\n<script src="/js/share.js?v=${VERSION.share}" defer></script>\n${Agro.on(city.slug, lang) ? Agro.script() : ''}${SKI_POINTS[city.slug] || HIKE_POINTS[city.slug] || BG_SEA[city.slug] ? `<script src="/js/region-weather.js?v=${VERSION.regionWeather}" defer></script>\n` : ''}`
   });
@@ -710,7 +710,7 @@ ${lang === 'bg' ? `
         ${Object.entries(BG_ONLY.regionLinks).map(([slug, text]) => `<a href="/vremeto/${slug}/" class="recent-place">${text}</a>`).join('\n        ')}
       </div>
     </section>` : ''}`,
-    scripts: `<script src="/js/weather-icons.js?v=12" defer></script>
+    scripts: `<script src="/js/weather-icons.js?v=16" defer></script>
 <script src="/js/city-forecast.js?v=${VERSION.cityForecast}" defer></script>\n`
   });
 }

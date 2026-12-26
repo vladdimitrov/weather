@@ -145,8 +145,12 @@ window.WeatherIcons = (function () {
   // thin high cloud or scattered cumulus give 90-100 % while the sun is out (Sofia, 21 Nov 2026: 92 % and
   // a cloud icon in full sun). sunSeconds of sunshine in periodSeconds (an hour, 15 minutes, the daylight):
   // 'sun', 'cloudSun', or null when there is too little sun to say (then the cloud cover decides).
-  function skyFromSun(sunSeconds, periodSeconds) {
+  // lowCloud (%): low cloud is thick, so above LOW_CLOUD_MAX the sunshine of the models is not believed
+  // (Dragovishtitsa, 26 Dec 2026: sunny icons at 14 and 15 h under 80-90 % low cloud).
+  const LOW_CLOUD_MAX = 70;
+  function skyFromSun(sunSeconds, periodSeconds, lowCloud) {
     if (typeof sunSeconds !== 'number' || !(periodSeconds > 0)) return null;
+    if (typeof lowCloud === 'number' && lowCloud > LOW_CLOUD_MAX) return null;
     const share = sunSeconds / periodSeconds;
     if (share >= 0.6) return 'sun';
     if (share >= 0.25) return 'cloudSun';
