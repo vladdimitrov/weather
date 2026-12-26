@@ -117,7 +117,10 @@ const FULLMOON_INTL = {
   },
   nl: {
     cities: [['Amsterdam', 52.3676, 4.9041], ['Rotterdam', 51.9244, 4.4777], ['Den Haag', 52.0705, 4.3007], ['Utrecht', 52.0907, 5.1214],
-      ['Eindhoven', 51.4416, 5.4697], ['Groningen', 53.2194, 6.5665], ['Antwerpen', 51.2194, 4.4025], ['Gent', 51.0543, 3.7174]],
+      ['Eindhoven', 51.4416, 5.4697], ['Groningen', 53.2194, 6.5665], ['Nijmegen', 51.8126, 5.8372], ['Enschede', 52.2215, 6.8937],
+      // Belgium: the second country of the Dutch Moon pages (49 clicks, 18–24 Dec 2026)
+      ['Maastricht', 50.8514, 5.691], ['Brussel', 50.8503, 4.3517], ['Antwerpen', 51.2194, 4.4025], ['Gent', 51.0543, 3.7174],
+      ['Brugge', 51.2093, 3.2247], ['Leuven', 50.8798, 4.7005], ['Hasselt', 50.9307, 5.3325]],
     answer: c => `De volgende volle maan is op ${c.weekday} ${c.date}, om ${c.time} (Nederlandse tijd)${c.isSuper ? ', een supermaan' : ''}. Bijgewerkt op ${c.today}.`,
     nextH: 'De volgende volle maan',
     nextLine: c => `<strong>${c.weekday} ${c.date}, ${c.time}</strong>${c.isSuper ? ' Supermaan.' : ''}`,

@@ -91,7 +91,8 @@ fs.writeFileSync(ISSUE, `${title}\n` + [
   '',
   'За да види Google по-бързо днешните страници: Search Console → „Проверка на URL“ → поставяш адреса → „Заявяване на индексиране“. По един адрес, в този ред:',
   '',
-  ...[month, '/luna/pylnolunie/', `/de${month}`, I18N.localUrl('nl', `/luna/pylnolunie/${fullDay}/`)].map(url => `1. ${SITE}${url}`),
+  // the Dutch page of this full moon third: 77 clicks for 24 Dec 2026, the most of all translated pages
+  ...[month, '/luna/pylnolunie/', I18N.localUrl('nl', `/luna/pylnolunie/${fullDay}/`), I18N.localUrl('it', `/luna/pylnolunie/${fullDay}/`), `/de${month}`].map(url => `1. ${SITE}${url}`),
   '',
   'Ако Search Console каже, че квотата за деня е изчерпана, стигат първите два.',
   '',
