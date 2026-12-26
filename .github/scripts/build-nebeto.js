@@ -321,6 +321,7 @@ ${supermoonRows}
       </div>
     </section>`,
     scripts: `<script src="/js/place-context.js?v=${VERSION.placeContext}" defer></script>
+<script src="/js/kp-current.js?v=2" defer></script>
 <script src="/js/aurora-kp.js?v=${VERSION.auroraKp}" defer></script>
 <script src="/js/sky-local.js?v=${VERSION.skyLocal}" defer></script>
 <script>

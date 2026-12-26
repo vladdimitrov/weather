@@ -4,7 +4,6 @@
 (function () {
   const target = document.getElementById('auroraKp');
   if (!target) return;
-  const URL = 'https://services.swpc.noaa.gov/json/planetary_k_index_1m.json';
   // {place} is the name of the place, {dir} north (south in the southern hemisphere)
   const T = {
     bg: { now: 'Kp сега', low: 'За {place} сиянието е практически невъзможно сега.', mid: 'Сияние е възможно само далеч към {dir}, не над {place}.', high: 'За {place} сияние е възможно: ясно небе, тъмно място, поглед към {dir}.', error: 'Текущият Kp не може да се зареди.', north: 'север', south: 'юг' },
@@ -31,9 +30,8 @@
 
   place = PlaceContext.get();
   PlaceContext.destinations().then(all => { list = all; });
-  fetch(URL).then(r => r.json()).then(data => {
-    const last = data[data.length - 1];
-    kp = parseFloat(last.estimated_kp ?? last.kp_index);
+  KpCurrent.read().then(sample => { // js/kp-current.js
+    kp = sample.kp;
     return PlaceContext.destinations();
   }).then(all => { list = all; render(); }).catch(() => render());
   document.addEventListener('change', event => { if (event.target && event.target.id === 'language') render(); });

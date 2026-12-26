@@ -117,7 +117,7 @@ function updateHourlyForecast(selectedDate) {
 
       let i = 0;
       let allWeatherCodes = []; // Declare weatherCodes here
-      let allSunshines = [], allIsDays = [], allSnowModels = [], allProbMax = [];
+      let allSunshines = [], allLowClouds = [], allIsDays = [], allSnowModels = [], allProbMax = [];
       while (allTimes.length < hours) {
         let currentDate;
         
@@ -138,9 +138,9 @@ function updateHourlyForecast(selectedDate) {
         parsedInterval = parseInt(document.getElementById("interval").value);
         let hourlyURL;
         if (parsedInterval <= 30) {
-          hourlyURL = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&minutely_15=temperature_2m,cloudcover,precipitation,precipitation_probability,windspeed_10m,wind_gusts_10m,weather_code,sunshine_duration,is_day&temperature_unit=celsius&windspeed_unit=kmh&timezone=auto&start_date=${startDate}&end_date=${endDateString}&interval=${parsedInterval}`;
+          hourlyURL = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&minutely_15=temperature_2m,cloudcover,precipitation,precipitation_probability,windspeed_10m,wind_gusts_10m,weather_code,sunshine_duration,cloud_cover_low,is_day&temperature_unit=celsius&windspeed_unit=kmh&timezone=auto&start_date=${startDate}&end_date=${endDateString}&interval=${parsedInterval}`;
         } else {
-          hourlyURL = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,cloudcover,precipitation,precipitation_probability,windspeed_10m,wind_gusts_10m,weather_code,sunshine_duration,is_day&temperature_unit=celsius&windspeed_unit=kmh&timezone=auto&start_date=${startDate}&end_date=${endDateString}&interval=${parsedInterval}`;
+          hourlyURL = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,cloudcover,precipitation,precipitation_probability,windspeed_10m,wind_gusts_10m,weather_code,sunshine_duration,cloud_cover_low,is_day&temperature_unit=celsius&windspeed_unit=kmh&timezone=auto&start_date=${startDate}&end_date=${endDateString}&interval=${parsedInterval}`;
         }
         
         const hourlyRes = null;
@@ -152,7 +152,7 @@ function updateHourlyForecast(selectedDate) {
         const totalDataPoints = days * dataPointsPerDay;
         let times, temperatures, cloudcovers, precipitations, precipitationProbabilities, windspeeds, gusts;
         let weatherCodes; // Declare weatherCodes here
-        let sunshines, isDays, snowModels, probMax;
+        let sunshines, lowClouds, isDays, snowModels, probMax;
         if (parsedInterval <= 30) {
           times = hourlyData.minutely_15.time.slice(0, Math.min(totalDataPoints, hourlyData.minutely_15.time.length));
           temperatures = hourlyData.minutely_15.temperature_2m.slice(0, Math.min(totalDataPoints, hourlyData.minutely_15.temperature_2m.length));
@@ -163,6 +163,7 @@ function updateHourlyForecast(selectedDate) {
           gusts = hourlyData.minutely_15.wind_gusts_10m ? hourlyData.minutely_15.wind_gusts_10m.slice(0, totalDataPoints) : Array(times.length).fill(null);
           weatherCodes = hourlyData.minutely_15.weather_code ? hourlyData.minutely_15.weather_code.slice(0, Math.min(totalDataPoints, hourlyData.minutely_15.weather_code.length)) : Array(times.length).fill(0);
           sunshines = hourlyData.minutely_15.sunshine_duration ? hourlyData.minutely_15.sunshine_duration.slice(0, totalDataPoints) : Array(times.length).fill(null);
+          lowClouds = hourlyData.minutely_15.cloud_cover_low || [];
           isDays = hourlyData.minutely_15.is_day ? hourlyData.minutely_15.is_day.slice(0, totalDataPoints) : Array(times.length).fill(null);
           snowModels = []; probMax = [];
         } else {
@@ -175,6 +176,7 @@ function updateHourlyForecast(selectedDate) {
           gusts = hourlyData.hourly.wind_gusts_10m ? hourlyData.hourly.wind_gusts_10m.slice(0, totalDataPoints) : Array(times.length).fill(null);
           weatherCodes = hourlyData.hourly.weather_code ? hourlyData.hourly.weather_code.slice(0, Math.min(totalDataPoints, hourlyData.hourly.weather_code.length)) : Array(times.length).fill(0);
           sunshines = hourlyData.hourly.sunshine_duration ? hourlyData.hourly.sunshine_duration.slice(0, totalDataPoints) : Array(times.length).fill(null);
+          lowClouds = hourlyData.hourly.cloud_cover_low || [];
           isDays = hourlyData.hourly.is_day ? hourlyData.hourly.is_day.slice(0, totalDataPoints) : Array(times.length).fill(null);
           snowModels = hourlyData.hourly.snow_models || [];
           probMax = hourlyData.hourly.precipitation_probability_max || [];
@@ -195,6 +197,7 @@ function updateHourlyForecast(selectedDate) {
             allGusts.push(gusts[j]);
             allWeatherCodes.push(weatherCodes[j]); // Corrected: push to allWeatherCodes
             allSunshines.push(sunshines[j]);
+            allLowClouds.push(lowClouds[j]);
             allIsDays.push(isDays[j]);
             allSnowModels.push(snowModels[j] || 0);
             allProbMax.push(probMax[j]);
@@ -232,7 +235,7 @@ function updateHourlyForecast(selectedDate) {
         const gust = allGusts[i];
         const weatherCode = allWeatherCodes[i]; // Use allWeatherCodes here
         // sunshine_duration is per data point: 15 minutes in the 15/30 minute tables, an hour otherwise
-        const sky = allIsDays[i] === 0 || !WeatherIcons.skyFromSun ? null : WeatherIcons.skyFromSun(allSunshines[i], stepMinutes <= 30 ? 900 : 3600);
+        const sky = allIsDays[i] === 0 || !WeatherIcons.skyFromSun ? null : WeatherIcons.skyFromSun(allSunshines[i], stepMinutes <= 30 ? 900 : 3600, allLowClouds[i]);
         const weatherIcon = getWeatherIcon(cloudcover, precipitation, temperature, sky, snowPossible, allIsDays[i] === 0, weatherCode);
         // Create precipitation probability bar for print view
         const precipProbBar = createPrecipProbabilityBar(precipitationProbability);
@@ -253,10 +256,10 @@ function updateHourlyForecast(selectedDate) {
      tbody.innerHTML = filteredRows.join("");
      drawHourLine(tbody);
 
-     // Temperature chart for the same hours (see forecast-extras.js)
+     // The chart for the same hours (see forecast-extras.js)
      if (window.ForecastExtras) {
        const chartPoints = allTimes
-         .map((time, i) => ({ date: time.substring(0, 10), time: time.substring(11, 16), temperature: allTemperatures[i], rainChance: allCloudcovers[i] === 0 ? 0 : (allPrecipitationProbabilities[i] || 0) }))
+         .map((time, i) => ({ date: time.substring(0, 10), time: time.substring(11, 16), temperature: allTemperatures[i], rainChance: allCloudcovers[i] === 0 ? 0 : (allPrecipitationProbabilities[i] || 0), rain: allPrecipitations[i], wind: allWindspeeds[i], gust: allGusts[i], clouds: allCloudcovers[i] }))
          .filter(point => !selectedDate || point.date === selectedDate);
        ForecastExtras.renderHourlyChart(chartPoints);
      }

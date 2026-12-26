@@ -423,11 +423,9 @@
     kpNow().then(kpResponse => {
       if (!Array.isArray(kpResponse)) return;
       try {
-        const last = kpResponse[kpResponse.length - 1];
-        if (!last) return;
-        kp = Math.round(parseFloat(last.estimated_kp ?? last.kp_index) * 10) / 10;
-        if (isNaN(kp)) { kp = null; return; }
-        kpTime = last.time_tag ? new Date(last.time_tag.replace(/Z?$/, 'Z')) : null;
+        const sample = KpCurrent.current(kpResponse); // not 0 at the start of NOAA's 3-hour interval, not an old value
+        kp = sample.kp;
+        kpTime = sample.time;
       } catch (e) { kp = null; return; }
       render();
     });

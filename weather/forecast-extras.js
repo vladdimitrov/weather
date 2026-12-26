@@ -1,7 +1,7 @@
 // Extra forecast information for the Weather page:
 //   - sunrise, sunset and moon phase for each day
 //   - warning badges (storm, strong wind, heavy rain, snow, frost, heat)
-//   - temperature chart above the hourly table
+//   - chart above the hourly table: temperature, precipitation, wind or clouds, chosen with buttons
 // Texts in 7 languages via pickText() (/js/language-selector.js).
 window.ForecastExtras = (function () {
   const T = {
@@ -113,7 +113,7 @@ window.ForecastExtras = (function () {
 
   const NOW_TEXT = { en: 'now', bg: 'сега', de: 'jetzt', it: 'ora', es: 'ahora', fr: 'maintenant', nl: 'nu' };
 
-  // The hour you point at: a line, and a small box with the time, temperature and chance of rain.
+  // The hour you point at: a line, and a small box with the time and the values of the chosen chart.
   // If the chart is for today (in the place's time), a dashed line marks the current hour.
   function decorateChart(chart, width, pad) {
     const svg = chart.querySelector('svg');
@@ -132,13 +132,17 @@ window.ForecastExtras = (function () {
           if (index >= 0) {
             const line = document.createElementNS(ns, 'line');
             line.setAttribute('x1', xAt(index)); line.setAttribute('x2', xAt(index));
-            line.setAttribute('y1', pad.top); line.setAttribute('y2', 220 - pad.bottom);
+            line.setAttribute('y1', 4); line.setAttribute('y2', 220 - pad.bottom);
             line.setAttribute('class', 'chart-now-line');
             const label = document.createElementNS(ns, 'text');
-            label.setAttribute('x', xAt(index) + 4); label.setAttribute('y', pad.top + 9);
+            // above the plot, where it does not cover the numbers
+            const late = xAt(index) > width - 60;
+            label.setAttribute('x', xAt(index) + (late ? -4 : 4)); label.setAttribute('y', 9);
+            if (late) label.setAttribute('text-anchor', 'end');
             label.setAttribute('class', 'chart-now-label');
             label.textContent = pickText(NOW_TEXT);
-            svg.append(line, label);
+            svg.insertBefore(line, svg.querySelector('.chart-value, .chart-dry'));
+            svg.append(label);
           }
         }
       } catch (e) { /* unknown time zone: no marker */ }
@@ -165,11 +169,63 @@ window.ForecastExtras = (function () {
       const p = chartPoints[i];
       hoverLine.setAttribute('x1', xAt(i)); hoverLine.setAttribute('x2', xAt(i));
       hoverLine.style.display = '';
-      tip.textContent = `${p.time} · ${Math.round(p.temperature * 10) / 10}°${typeof p.rainChance === 'number' && p.rainChance > 0 ? ` · ☔ ${p.rainChance}%` : ''}`;
+      tip.textContent = tipText(p);
       tip.hidden = false;
       const left = xAt(i) / width * box.width;
       tip.style.left = Math.max(40, Math.min(box.width - 40, left)) + 'px';
     });
+  }
+
+  // What the chart shows is chosen with the buttons above it, like the layer of the maps (owner, 26 Dec 2026)
+  const VIEWS = [
+    { key: 'temperature', text: { en: 'Temperature', bg: 'Температура', de: 'Temperatur', it: 'Temperatura', es: 'Temperatura', fr: 'Température', nl: 'Temperatuur' } },
+    { key: 'rain', text: { en: 'Precipitation', bg: 'Валежи', de: 'Niederschlag', it: 'Precipitazioni', es: 'Precipitación', fr: 'Précipitations', nl: 'Neerslag' } },
+    { key: 'wind', text: { en: 'Wind', bg: 'Вятър', de: 'Wind', it: 'Vento', es: 'Viento', fr: 'Vent', nl: 'Wind' } },
+    { key: 'clouds', text: { en: 'Clouds', bg: 'Облачност', de: 'Bewölkung', it: 'Nuvole', es: 'Nubes', fr: 'Nuages', nl: 'Bewolking' } }
+  ];
+  const CHART_T = {
+    choose: { en: 'What the chart shows', bg: 'Какво показва графиката', de: 'Was das Diagramm zeigt', it: 'Cosa mostra il grafico', es: 'Qué muestra el gráfico', fr: 'Ce que montre le graphique', nl: 'Wat de grafiek toont' },
+    rain: { en: 'Precipitation (mm)', bg: 'Валежи (мм)', de: 'Niederschlag (mm)', it: 'Precipitazioni (mm)', es: 'Precipitación (mm)', fr: 'Précipitations (mm)', nl: 'Neerslag (mm)' },
+    dry: { en: 'No precipitation expected', bg: 'Не се очакват валежи', de: 'Kein Niederschlag erwartet', it: 'Nessuna precipitazione prevista', es: 'No se esperan precipitaciones', fr: 'Pas de précipitations prévues', nl: 'Geen neerslag verwacht' },
+    wind: { en: 'Wind (km/h)', bg: 'Вятър (км/ч)', de: 'Wind (km/h)', it: 'Vento (km/h)', es: 'Viento (km/h)', fr: 'Vent (km/h)', nl: 'Wind (km/h)' },
+    gusts: { en: 'Gusts (km/h)', bg: 'Пориви (км/ч)', de: 'Böen (km/h)', it: 'Raffiche (km/h)', es: 'Rachas (km/h)', fr: 'Rafales (km/h)', nl: 'Windstoten (km/h)' },
+    clouds: { en: 'Cloud cover (%)', bg: 'Облачност (%)', de: 'Bewölkung (%)', it: 'Nuvolosità (%)', es: 'Nubosidad (%)', fr: 'Couverture nuageuse (%)', nl: 'Bewolking (%)' }
+  };
+  const VIEW_KEY = 'hourlyChartView';
+  let chartView = 'temperature';
+  try { if (VIEWS.some(v => v.key === localStorage.getItem(VIEW_KEY))) chartView = localStorage.getItem(VIEW_KEY); } catch (e) { /* no storage */ }
+
+  const isNumber = v => typeof v === 'number' && isFinite(v);
+  // The bare numbers in the chart: js/units.js converts only texts with a unit beside them
+  const imperial = () => !!(window.Units && window.Units.imperial);
+  const speedText = v => String(Math.round(imperial() ? v * 0.621371 : v));
+  const rainText = v => (imperial() ? (v / 25.4).toFixed(2) : String(Math.round(v * 10) / 10));
+
+  function tipText(p) {
+    const bg = document.documentElement.lang === 'bg';
+    const chance = isNumber(p.rainChance) && p.rainChance > 0 ? ` · ${p.rainChance}%` : '';
+    if (chartView === 'rain') return `${p.time} · ${Math.round((p.rain || 0) * 10) / 10} ${bg ? 'мм' : 'mm'}${chance}`;
+    if (chartView === 'wind') return `${p.time} · ${Math.round(p.wind)} ${bg ? 'км/ч' : 'km/h'}${isNumber(p.gust) ? ` (${gustLabel()} ${Math.round(p.gust)} ${bg ? 'км/ч' : 'km/h'})` : ''}`;
+    if (chartView === 'clouds') return `${p.time} · ${Math.round(p.clouds)}%`;
+    return `${p.time} · ${Math.round(p.temperature * 10) / 10}°${chance ? ` · ☔ ${p.rainChance}%` : ''}`;
+  }
+
+  function buildSwitch(chart) {
+    const row = document.createElement('div');
+    row.className = 'chart-views';
+    row.setAttribute('role', 'group');
+    VIEWS.forEach(view => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.view = view.key;
+      button.addEventListener('click', () => {
+        chartView = view.key;
+        try { localStorage.setItem(VIEW_KEY, chartView); } catch (e) { /* no storage */ }
+        renderHourlyChart();
+      });
+      row.appendChild(button);
+    });
+    chart.appendChild(row);
   }
 
   function renderHourlyChart(points) {
@@ -182,47 +238,109 @@ window.ForecastExtras = (function () {
       chart = document.createElement('div');
       chart.id = 'hourlyChart';
       chart.className = 'hourly-chart';
+      buildSwitch(chart);
+      const plot = document.createElement('div');
+      plot.className = 'chart-plot';
+      chart.appendChild(plot);
       const heading = block.querySelector('h2');
       (heading || block.firstChild).insertAdjacentElement(heading ? 'afterend' : 'beforebegin', chart);
+      // drawn for the width it has, so the numbers keep their size on a phone; again when the phone is turned
+      if (window.ResizeObserver) new ResizeObserver(() => {
+        if (chart.dataset.width && plot.clientWidth && Math.abs(plot.clientWidth - chart.dataset.width) > 8) renderHourlyChart();
+      }).observe(plot);
     }
+    const plot = chart.querySelector('.chart-plot');
+    chart.dataset.view = chartView;
+    chart.dataset.width = plot.clientWidth || '';
+    const group = chart.querySelector('.chart-views');
+    group.setAttribute('aria-label', pickText(CHART_T.choose));
+    group.querySelectorAll('button').forEach(button => {
+      button.textContent = pickText(VIEWS.find(v => v.key === button.dataset.view).text);
+      button.setAttribute('aria-pressed', String(button.dataset.view === chartView));
+    });
 
-    const width = 720, height = 220;
-    const pad = { left: 36, right: 12, top: 18, bottom: 28 };
-    const temps = chartPoints.map(p => p.temperature);
-    let min = Math.floor(Math.min(...temps)) - 1;
-    let max = Math.ceil(Math.max(...temps)) + 1;
-    if (max - min < 4) { min -= 2; max += 2; }
-    const x = i => pad.left + i * (width - pad.left - pad.right) / (chartPoints.length - 1);
-    const y = t => pad.top + (max - t) * (height - pad.top - pad.bottom) / (max - min);
-    const barWidth = Math.max(2, (width - pad.left - pad.right) / chartPoints.length * 0.6);
-    const plotHeight = height - pad.top - pad.bottom;
+    const data = chartPoints, count = data.length;
+    const width = Math.max(280, plot.clientWidth || 720), height = 220;
+    const pad = { left: 46, right: 16, top: 18, bottom: chartView === 'rain' ? 44 : 28 };
+    const plotWidth = width - pad.left - pad.right, plotHeight = height - pad.top - pad.bottom;
+    const base = height - pad.bottom;
+    const x = i => pad.left + i * plotWidth / (count - 1);
+    const barWidth = Math.max(2, plotWidth / count * 0.6);
+    // every how many points a number or an hour fits
+    const every = px => Math.max(1, Math.ceil(px * count / plotWidth));
 
-    const bars = chartPoints.map((p, i) => {
-      const h = (p.rainChance || 0) / 100 * plotHeight;
-      return h > 0 ? `<rect x="${(x(i) - barWidth / 2).toFixed(1)}" y="${(height - pad.bottom - h).toFixed(1)}" width="${barWidth.toFixed(1)}" height="${h.toFixed(1)}" class="chart-rain"><title>${p.time} · ${p.rainChance}%</title></rect>` : '';
+    const scale = (min, max) => v => pad.top + (max - v) * plotHeight / (max - min);
+    const grid = (y, ticks, text) => ticks.map(t => `<line x1="${pad.left}" x2="${width - pad.right}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" class="chart-grid"/><text x="${pad.left - 14}" y="${(y(t) + 4).toFixed(1)}" text-anchor="end">${text(t)}</text>`).join('');
+    const bars = (value, y, cls) => data.map((p, i) => {
+      const h = base - y(value(p) || 0);
+      return h > 0 ? `<rect x="${(x(i) - barWidth / 2).toFixed(1)}" y="${(base - h).toFixed(1)}" width="${barWidth.toFixed(1)}" height="${h.toFixed(1)}" class="${cls}"/>` : '';
     }).join('');
-    const line = chartPoints.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.temperature).toFixed(1)}`).join(' ');
-    const dots = chartPoints.map((p, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(p.temperature).toFixed(1)}" r="3" class="chart-dot"><title>${p.time} · ${p.temperature}°</title></circle>`).join('');
-    // The temperature at each point, alternately above and below it so neighbouring numbers
-    // do not touch. With many points (15-minute steps) only about 24 are written.
-    const valueStep = Math.max(1, Math.ceil(chartPoints.length / 24));
-    let labelled = 0;
-    const values = chartPoints.map((p, i) => {
-      if (i % valueStep !== 0) return '';
-      const above = labelled++ % 2 === 0;
-      const py = y(p.temperature);
-      const ty = above ? Math.max(11, py - 8) : Math.min(height - pad.bottom - 3, py + 17);
-      return `<text x="${x(i).toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" style="fill:#ffd700;font-size:11px;font-weight:700;paint-order:stroke;stroke:rgba(10,25,60,0.85);stroke-width:3px;stroke-linejoin:round">${Math.round(p.temperature)}°</text>`;
-    }).join('');
-    const step = Math.max(1, Math.ceil(chartPoints.length / 8));
-    const xLabels = chartPoints.map((p, i) => i % step === 0 ? `<text x="${x(i).toFixed(1)}" y="${height - 8}" text-anchor="middle">${p.time}</text>` : '').join('');
-    const yTicks = [min, Math.round((min + max) / 2), max].map(t => `<line x1="${pad.left}" x2="${width - pad.right}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" class="chart-grid"/><text x="${pad.left - 6}" y="${(y(t) + 4).toFixed(1)}" text-anchor="end">${t}°</text>`).join('');
+    const line = (value, y, cls) => {
+      let open = false;
+      const path = data.map((p, i) => {
+        if (!isNumber(value(p))) { open = false; return ''; }
+        const part = `${open ? 'L' : 'M'}${x(i).toFixed(1)},${y(value(p)).toFixed(1)}`;
+        open = true;
+        return part;
+      }).join(' ');
+      return `<path d="${path}" class="${cls}"/>`;
+    };
+    const dots = (value, y, cls) => data.map((p, i) => (isNumber(value(p)) ? `<circle cx="${x(i).toFixed(1)}" cy="${y(value(p)).toFixed(1)}" r="${count > 30 ? 1.5 : 3}" class="${cls}"/>` : '')).join('');
+    const label = (i, y, text, cls) => `<text x="${x(i).toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" class="chart-value ${cls}">${text}</text>`;
+    const legend = items => `<div class="chart-legend">${items.map(([cls, text]) => `<span class="chart-item"><span class="${cls}"></span>${pickText(text)}</span>`).join('')}</div>`;
 
-    chart.innerHTML =
-      `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeAttribute(pickText(T.chartTemperature))}">${yTicks}${bars}<path d="${line}" class="chart-line"/>${dots}${values}${xLabels}</svg>` +
-      `<div class="chart-legend"><span class="legend-line"></span>${pickText(T.chartTemperature)}` +
-      `<span class="legend-rain"></span>${pickText(T.chartRainChance)}</div>`;
-    decorateChart(chart, width, pad);
+    let body, keys, name;
+    if (chartView === 'rain') {
+      name = CHART_T.rain;
+      const top = Math.max(2, Math.ceil(Math.max(...data.map(p => p.rain || 0)) * 1.15));
+      const y = scale(0, top);
+      const wet = data.some(p => p.rain > 0);
+      const step = every(26), chanceStep = every(34);
+      body = grid(y, [0, top / 2, top], rainText) + bars(p => p.rain, y, 'chart-bar-rain') +
+        data.map((p, i) => (i % step === 0 && p.rain > 0 ? label(i, Math.max(11, y(p.rain) - 5), rainText(p.rain), 'is-rain') : '')).join('') +
+        data.map((p, i) => (i % chanceStep === 0 && isNumber(p.rainChance) ? label(i, height - 24, `${p.rainChance}%`, 'is-chance') : '')).join('') +
+        (wet ? '' : `<text x="${(pad.left + plotWidth / 2).toFixed(1)}" y="${(pad.top + plotHeight / 2 - 12).toFixed(1)}" text-anchor="middle" class="chart-dry">${pickText(CHART_T.dry)}</text>`);
+      keys = [['legend-bar-rain', CHART_T.rain], ['legend-percent', T.chartRainChance]];
+    } else if (chartView === 'wind') {
+      name = CHART_T.wind;
+      const top = Math.max(20, Math.ceil(Math.max(...data.map(p => Math.max(p.wind || 0, p.gust || 0))) * 1.12 / 10) * 10);
+      const y = scale(0, top), step = every(28);
+      body = grid(y, [0, top / 2, top], speedText) + line(p => p.gust, y, 'chart-line-gust') + line(p => p.wind, y, 'chart-line-wind') + dots(p => p.gust, y, 'chart-dot-gust') + dots(p => p.wind, y, 'chart-dot-wind') +
+        data.map((p, i) => {
+          if (i % step) return '';
+          const wind = isNumber(p.wind), gust = isNumber(p.gust);
+          // the wind's number goes under its dot; at the bottom of the chart, where it does not fit, it is left to the axis
+          return (gust ? label(i, Math.max(11, y(p.gust) - 7), speedText(p.gust), 'is-gust') : '') +
+            (wind && y(p.wind) + 16 < base ? label(i, y(p.wind) + 16, speedText(p.wind), 'is-wind') : '');
+        }).join('');
+      keys = [['legend-line-wind', CHART_T.wind], ['legend-line-gust', CHART_T.gusts]];
+    } else if (chartView === 'clouds') {
+      name = CHART_T.clouds;
+      const y = scale(0, 100), step = every(28);
+      body = grid(y, [0, 50, 100], t => `${t}%`) + bars(p => p.clouds, y, 'chart-bar-cloud') +
+        data.map((p, i) => (i % step === 0 && isNumber(p.clouds) ? label(i, Math.max(11, y(p.clouds) - 5), Math.round(p.clouds), 'is-cloud') : '')).join('');
+      keys = [['legend-bar-cloud', CHART_T.clouds]];
+    } else {
+      name = T.chartTemperature;
+      const temps = data.map(p => p.temperature);
+      let min = Math.floor(Math.min(...temps)) - 1, max = Math.ceil(Math.max(...temps)) + 1;
+      if (max - min < 4) { min -= 2; max += 2; }
+      const y = scale(min, max), percent = scale(0, 100), step = every(22);
+      let labelled = 0;
+      // the numbers alternately above and below the line, so neighbours do not touch
+      body = grid(y, [min, Math.round((min + max) / 2), max], t => `${t}°`) + bars(p => p.rainChance, percent, 'chart-rain') + line(p => p.temperature, y, 'chart-line') + dots(p => p.temperature, y, 'chart-dot') +
+        data.map((p, i) => {
+          if (i % step) return '';
+          const py = y(p.temperature);
+          return label(i, labelled++ % 2 === 0 ? Math.max(11, py - 8) : Math.min(base - 3, py + 17), `${Math.round(p.temperature)}°`, 'is-temp');
+        }).join('');
+      keys = [['legend-line', T.chartTemperature], ['legend-rain', T.chartRainChance]];
+    }
+    const hourStep = Math.max(every(46), Math.ceil(count / 8));
+    const hours = data.map((p, i) => (i % hourStep === 0 ? `<text x="${x(i).toFixed(1)}" y="${height - 8}" text-anchor="middle">${p.time}</text>` : '')).join('');
+
+    plot.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeAttribute(pickText(name))}">${body}${hours}</svg>${legend(keys)}`;
+    decorateChart(plot, width, pad);
   }
 
   // ---- Local time of the selected place, kept current ----

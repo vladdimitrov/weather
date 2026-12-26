@@ -29,12 +29,9 @@
   window.kpNowList
     .then(list => {
       if (!Array.isArray(list)) return;
-      const last = list[list.length - 1];
-      const kp = last ? parseFloat(last.estimated_kp ?? last.kp_index) : NaN;
-      if (isNaN(kp)) return;
+      const { kp, time: at } = KpCurrent.current(list); // js/kp-current.js; throws for old data: the chip stays empty
       // the minute of the value (UTC in the file) as local time: two pages opened minutes apart can differ
-      const at = last.time_tag ? new Date(last.time_tag.replace(/Z?$/, 'Z')) : null;
-      const time = at && !isNaN(at) ? ` · ${at.toLocaleTimeString(lang === 'bg' ? 'bg-BG' : undefined, { hour: '2-digit', minute: '2-digit' })}` : '';
+      const time = ` · ${at.toLocaleTimeString(lang === 'bg' ? 'bg-BG' : undefined, { hour: '2-digit', minute: '2-digit' })}`;
       set('kp', `${KP[lang] || KP.en} ${kp.toFixed(1).replace('.', lang === 'en' ? '.' : ',')} · ${level(kp)}${time}`);
       document.querySelectorAll('.tc-value[data-today="kp"]').forEach(node => { node.dataset.level = Math.round(kp) >= 5 ? 2 : 0; });
     })

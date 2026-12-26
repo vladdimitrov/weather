@@ -18,18 +18,19 @@
   const condition = code => conditions.find(c => c.codes.includes(code)) || conditions[2];
   // Codes 1-3 come from the total cloud cover, which thin high cloud fills while the sun is out:
   // with enough sunshine (WeatherIcons.skyFromSun) the sky is 'sun' or 'cloudSun' instead
-  const sunnyCondition = (code, sunSeconds, periodSeconds) => {
-    const sky = [1, 2, 3].includes(code) && WeatherIcons.skyFromSun ? WeatherIcons.skyFromSun(sunSeconds, periodSeconds) : null;
+  const sunnyCondition = (code, sunSeconds, periodSeconds, lowCloud) => {
+    const sky = [1, 2, 3].includes(code) && WeatherIcons.skyFromSun ? WeatherIcons.skyFromSun(sunSeconds, periodSeconds, lowCloud) : null;
     if (sky === 'sun') return conditions[0];
     if (sky === 'cloudSun' && code === 3) return conditions[1];
     return condition(code);
   };
   // the sunshine of the hour the "now" falls in (hourly values are the sum of the hour before them)
+  // and its low cloud, under which that sunshine does not count
   const sunNow = () => {
     const hourly = forecast.hourly, now = forecast.current;
-    if (!hourly || !hourly.sunshine_duration || !now || !now.time || now.is_day === 0) return null;
+    if (!hourly || !hourly.sunshine_duration || !now || !now.time || now.is_day === 0) return {};
     const index = hourly.time.findIndex(time => time >= now.time);
-    return index >= 0 ? hourly.sunshine_duration[index] : null;
+    return index >= 0 ? { seconds: hourly.sunshine_duration[index], low: (hourly.cloud_cover_low || [])[index] } : {};
   };
 
   const T = {
@@ -410,7 +411,8 @@
     if (!forecast) return;
     const text = t();
     const now = forecast.current;
-    const current = sunnyCondition(now.weather_code, sunNow(), 3600);
+    const sun = sunNow();
+    const current = sunnyCondition(now.weather_code, sun.seconds, 3600, sun.low);
 
     const nowDetails = [
       el('p', 'storm-updated', `${text.wind}: ${Math.round(now.wind_speed_10m)} km/h${typeof now.wind_gusts_10m === 'number' ? `, ${wind().gusts} ${Math.round(now.wind_gusts_10m)} km/h` : ''} · ${text.humidity}: ${now.relative_humidity_2m}%`),
@@ -610,7 +612,7 @@
     loadWarnings();
     const url = `${API}?latitude=${box.dataset.lat}&longitude=${box.dataset.lon}` +
       '&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_gusts_10m,is_day' +
-      '&hourly=wind_speed_10m,wind_gusts_10m,sunshine_duration' +
+      '&hourly=wind_speed_10m,wind_gusts_10m,sunshine_duration,cloud_cover_low' +
       '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset,daylight_duration,sunshine_duration' +
       `&forecast_days=${Math.min(Math.max(+box.dataset.days || 7, 7), 16)}&timezone=auto`;
     try {

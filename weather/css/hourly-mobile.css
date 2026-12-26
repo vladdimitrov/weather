@@ -162,3 +162,51 @@
     stroke-width: 2;
   }
 }
+
+/* The chart above the hours: the buttons choose what it shows (renderHourlyChart in forecast-extras.js).
+   It is drawn for the width of the screen, so the sizes here are the real ones. */
+.chart-plot { position: relative; min-width: 0; }
+.chart-views { display: flex; gap: 2px; margin: 0 0 10px; }
+.chart-views button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 4px 3px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: none;
+  color: rgba(226, 234, 248, 0.86);
+  font: 500 clamp(0.75rem, 3.6vw, 0.95rem)/1.2 var(--font-text);
+  white-space: nowrap;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+.chart-views button:hover { color: #fff; }
+.chart-views button:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.chart-views button[aria-pressed="true"] { border-color: var(--gold); background: rgba(234, 199, 107, 0.12); color: var(--gold); font-weight: 600; }
+#hourlyChart svg text { font-size: 12px; }
+#hourlyChart svg .chart-value { font-size: 11px; font-weight: 700; paint-order: stroke; stroke: rgba(10, 25, 60, 0.85); stroke-width: 3px; stroke-linejoin: round; }
+#hourlyChart .is-temp { fill: var(--gold); }
+#hourlyChart .is-rain { fill: #a9d8ff; }
+#hourlyChart .is-chance { fill: #8fb6e0; font-weight: 500; }
+#hourlyChart .is-wind { fill: #7fe0cd; }
+#hourlyChart .is-gust { fill: #ffc59a; }
+#hourlyChart .is-cloud { fill: #dbe4f5; }
+#hourlyChart svg .chart-dry { font-size: 15px; fill: rgba(226, 234, 248, 0.86); paint-order: stroke; stroke: rgb(10, 22, 50); stroke-width: 6px; }
+.chart-bar-rain, .legend-bar-rain { fill: #4aa3e8; background: #4aa3e8; }
+.chart-bar-cloud, .legend-bar-cloud { fill: rgba(178, 194, 222, 0.6); background: rgba(178, 194, 222, 0.6); }
+.chart-line-wind { fill: none; stroke: #4fcab3; stroke-width: 2.5; }
+.chart-line-gust { fill: none; stroke: #ff9f5c; stroke-width: 2; stroke-dasharray: 5 4; }
+.chart-dot-wind { fill: #4fcab3; }
+.chart-dot-gust { fill: #ff9f5c; }
+.chart-item { display: inline-flex; align-items: center; gap: 7px; }
+.chart-item > span { display: inline-block; flex: none; width: 18px; margin: 0; }
+.legend-bar-rain, .legend-bar-cloud { height: 10px; border-radius: 2px; }
+.legend-line-wind { height: 3px; background: #4fcab3; }
+.legend-line-gust { height: 0; border-top: 2px dashed #ff9f5c; }
+.chart-item > .legend-percent { width: auto; color: #8fb6e0; font-weight: 600; }
+.legend-percent::before { content: "%"; }
+@media print {
+  .chart-views { display: none; }
+  #hourlyChart svg .chart-value { stroke: none; }
+  .chart-bar-rain, .chart-bar-cloud, .legend-bar-rain, .legend-bar-cloud { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
