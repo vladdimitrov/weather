@@ -77,7 +77,9 @@ module.exports = [
   { slug: 'slovenia', en: 'Slovenia', code: 'SI', word: 'Vreme', cities: [
     ['ljubljana', 'Ljubljana', 'Ljubljana', 46.0569, 14.5058], ['maribor', 'Maribor', 'Maribor', 46.5547, 15.6459], ['bled', 'Bled', 'Bled', 46.3683, 14.1146], ['koper', 'Koper', 'Koper', 45.5469, 13.7294] ] },
   { slug: 'spain', en: 'Spain', code: 'ES', word: 'Tiempo', cities: [
-    ['madrid', 'Madrid', 'Madrid', 40.4168, -3.7038], ['barcelona', 'Barcelona', 'Barcelona', 41.3874, 2.1686], ['valencia', 'Valencia', 'Valencia', 39.4699, -0.3763], ['seville', 'Seville', 'Sevilla', 37.3891, -5.9845], ['malaga', 'Málaga', 'Málaga', 36.7213, -4.4214], ['bilbao', 'Bilbao', 'Bilbao', 43.2630, -2.9350], ['palma', 'Palma de Mallorca', 'Palma', 39.5696, 2.6502] ] },
+    ['madrid', 'Madrid', 'Madrid', 40.4168, -3.7038], ['barcelona', 'Barcelona', 'Barcelona', 41.3874, 2.1686], ['valencia', 'Valencia', 'Valencia', 39.4699, -0.3763], ['seville', 'Seville', 'Sevilla', 37.3891, -5.9845], ['malaga', 'Málaga', 'Málaga', 36.7213, -4.4214], ['bilbao', 'Bilbao', 'Bilbao', 43.2630, -2.9350], ['palma', 'Palma de Mallorca', 'Palma', 39.5696, 2.6502],
+    // the Canary Islands (26 Dec 2026): the forecast is for the resorts of the south; their own time zone (europe-zones.js)
+    ['tenerife', 'Tenerife', 'Tenerife', 28.0916, -16.7350], ['gran-canaria', 'Gran Canaria', 'Gran Canaria', 27.7606, -15.5860], ['fuerteventura', 'Fuerteventura', 'Fuerteventura', 28.1600, -14.2270] ] },
   { slug: 'sweden', en: 'Sweden', code: 'SE', word: 'Väder', cities: [
     ['stockholm', 'Stockholm', 'Stockholm', 59.3293, 18.0686], ['gothenburg', 'Gothenburg', 'Göteborg', 57.7089, 11.9746], ['malmo', 'Malmö', 'Malmö', 55.6050, 13.0038], ['uppsala', 'Uppsala', 'Uppsala', 59.8586, 17.6389], ['kiruna', 'Kiruna', 'Kiruna', 67.8558, 20.2253] ] },
   { slug: 'switzerland', en: 'Switzerland', code: 'CH', word: 'Wetter', cities: [

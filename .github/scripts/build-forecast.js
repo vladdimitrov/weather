@@ -321,8 +321,8 @@ function forecastWords(page, data, snow) {
 // The Bulgarian 10- and 14-day pages (26 Dec 2026, owner; not Pernik): Google keeps its copy for a week or more, and on 26 Dec it
 // still quoted "най-топло ще е в понеделник, 21 декември" for Yambol. So the sentence with the dates is not for the snippet
 // (data-nosnippet) and the description carries no numbers of the day, only what stays true; the visitor sees both fresh.
-// The translated pages with 14 days too (LONG_FORECAST in build-europe.js).
-const isDays = page => (page.lang !== 'bg' && page.days >= 10) || page.lang === 'bg' && /^\/vremeto\/(?!pernik\/)[a-z-]+\/(?:10|14)-dni\/$/.test(page.url);
+// The pages with 14 days of cities abroad too (LONG_FORECAST in build-europe.js).
+const isDays = page => page.days >= 10 && !page.weekend && !page.url.startsWith('/vremeto/pernik/');
 const noSnippet = text => `<span data-nosnippet>${esc(text)}</span>`;
 const DESCRIPTION = /(<meta name="description" content=")([^"]*)(">)/;
 function describePage(html, words) {
@@ -594,7 +594,7 @@ const bgCode = page => page.lang === 'bg' && page.url.startsWith('/vremeto/') &&
     // a code of NIMH in the province of the page first (Bulgarian pages under /vremeto/, not Pernik; CLAUDE.md "Official warnings")
     const code = bgCode(page) && !isDays(page) ? WarningsHead.cityLead(warnings, page.warn) : '';
     html = describePage(html, code + (inTest(page) ? testWords(data.get(page.key), hourly.get(page.key))
-      : isAbroad(page) ? (abroadWords(data.get(page.key), page.days) || forecastWords(page, data.get(page.key), snowNow))
+      : isAbroad(page) && !isDays(page) ? (abroadWords(data.get(page.key), page.days) || forecastWords(page, data.get(page.key), snowNow))
       : forecastWords(page, data.get(page.key), snowNow)));
     html = titlePage(html, dayTitle(page, data.get(page.key), snowNow, today));
     fs.writeFileSync(page.file, html);

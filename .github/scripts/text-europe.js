@@ -7,6 +7,14 @@ const EUROPE = {
   bg: {
     and: ' и ',
     // l = the local name in Latin letters, only where it differs from the Bulgarian one (LOCAL_IN_TITLE in build-europe.js)
+    // a page with 14 days (LONG_FORECAST in build-europe.js); no numbers of the day in the description: Google keeps old copies
+    cityLong: {
+      h1: c => `Времето ${bgIn(c)}: прогноза за 14 дни`,
+      title: c => `Времето ${bgIn(c)} – днес, утре и прогноза за 14 дни`,
+      description: (c, k) => `Времето ${bgIn(c)}, ${k}, на български: 14-дневна прогноза по дни с температура, вероятност за дъжд и вятър. Сравнени са 3 модела. Климатът по месеци и кога е най-приятно. Обновява се всяка сутрин.`,
+      intro: (c, k) => `Прогноза за времето ${bgIn(c)}, ${k}, за днес, утре и следващите 14 дни: температура, вероятност за валеж и вятър. Тя е медиана от три метеорологични модела (ECMWF, ICON и GFS чрез Open-Meteo). Първите 3–4 дни са най-сигурни. За втората седмица гледайте тенденцията, а не точния градус.`,
+      aboutH: c => `Какво е особеното на времето ${bgIn(c)}`
+    },
     cityH1: (c, l) => `Времето ${bgIn(c)}${l ? ` (${l})` : ''}`,
     cityTitle: (c, t, l) => (t ? `${t} – Времето ${bgIn(c)}, прогноза за 7 дни` : `Времето ${bgIn(c)}${l ? ` (${l})` : ''} днес и утре – прогноза на български`),
     cityDescription: (c, k, t) => `Времето ${bgIn(c)}, ${k}, на български: днес, утре и следващите 7 дни – температура, дъжд, вятър и пориви по часове.${t ? ` ${t}.` : ''} Обновява се на всеки час.`,
@@ -43,6 +51,13 @@ const EUROPE = {
   },
   de: {
     and: ' und ',
+    cityLong: {
+      h1: c => `Wetter ${c}: 14-Tage-Vorhersage`,
+      title: c => `Wetter ${c} – 14-Tage-Vorhersage, heute und morgen`,
+      description: (c, k) => `Das Wetter in ${c}, ${k}: 14-Tage-Vorhersage für jeden Tag mit Temperatur, Regenwahrscheinlichkeit und Wind. Drei Wettermodelle im Vergleich, dazu Wassertemperatur und Klima nach Monaten. Jeden Morgen aktualisiert.`,
+      intro: (c, k, spot) => `Wettervorhersage für ${c}, ${k}, für heute, morgen und die nächsten 14 Tage: Temperatur, Regenwahrscheinlichkeit und Wind.${spot ? ` ${spot}` : ''} Die Vorhersage ist der Median aus drei Wettermodellen (ECMWF, ICON und GFS, über Open-Meteo). Die ersten drei bis vier Tage sind am sichersten. In der zweiten Woche zählt der Trend, nicht das genaue Grad.`,
+      aboutH: c => `Das Besondere am Wetter in ${c}`
+    },
     cityH1: c => `Wetter in ${c}`,
     cityTitle: (c, t) => (t ? `${t} – Wetter in ${c}, 7-Tage-Vorhersage` : `Wetter in ${c} heute – 7-Tage-Vorhersage`),
     cityDescription: (c, k, t) => `Wetter in ${c}, ${k} heute: Vorhersage für morgen und die nächsten 7 Tage mit Temperatur, Regen und Wind.${t ? ` ${t}.` : ''} Stündlich aktualisiert (Daten: Open-Meteo).`,
@@ -152,4 +167,53 @@ const SUN_NOTE = {
   nl: (year, link) => `De tijden zijn plaatselijke tijd (zomertijd in de zomer) voor ${year}. Berekend met astronomische formules (Meeus, NOAA) en tot op ongeveer een minuut vergeleken met Open-Meteo. Maanfase: ${link('maankalender')}.`
 };
 
-module.exports = { EUROPE, SUN_NOTE };
+// The pages with 14 days: what is special about the weather of the place (26 Dec 2026). sea: points in the sea off the resorts;
+// places: other places of the island, opened in /weather/; point, spot: the place of the island for which the forecast and the climate are
+const PLACE_TEXT = {
+  'istanbul/bg': { text: [
+    'Истанбул е между Черно и Мраморно море и времето често е различно в двата края на града. Северните квартали към Черно море са по-хладни, по-облачни и с повече валежи от южните.',
+    'През зимата северният вятър от Черно море може за кратко да донесе обилен сняг, а южният вятър, наричан лодос, носи меко време, но и силни вълни, при които фериботите спират. Преди пътуване вижте и вятъра в прогнозата.'
+  ] },
+  'thessaloniki/bg': { text: [
+    'Солун е на брега на Термическия залив. Най-известният му вятър е вардарецът: силен и студен северозападен вятър, който се спуска по долината на Вардар, най-често през зимата. С него се усеща доста по-студено, отколкото показва термометърът.',
+    'Лятото е горещо и сухо, а денем бризът от залива леко разхлажда центъра. Мъглите са чести в тихите зимни дни.'
+  ] },
+  'palma/de': {
+    point: 'Palma', spot: 'Sie gilt für Palma im Südwesten der Insel.',
+    text: [
+      'Die Serra de Tramuntana im Nordwesten teilt die Insel: In den Bergen regnet es deutlich mehr als in Palma und an den Stränden im Süden und Osten.',
+      'Im Sommer kühlt am Nachmittag der Seewind, auf Mallorca Embat genannt. Im Herbst ist das Meer noch warm, dann sind kräftige Gewitter am häufigsten.'
+    ],
+    places: [['Palma', 39.5696, 2.6502], ['Alcúdia', 39.8532, 3.1214], ['Cala Ratjada', 39.7110, 3.4630], ['Cala d’Or', 39.3760, 3.2300], ['Sóller', 39.7660, 2.7150]],
+    sea: [['Palma', 39.50, 2.62], ['Alcúdia', 39.83, 3.20], ['Cala Ratjada', 39.72, 3.50], ['Cala d’Or', 39.36, 3.26]]
+  },
+  'tenerife/de': {
+    point: 'Costa Adeje', spot: 'Sie gilt für Costa Adeje im Süden der Insel.',
+    text: [
+      'Der Teide teilt die Insel in zwei Klimazonen: Der Süden um Costa Adeje und Los Cristianos ist trocken und sonnig, der Norden um Puerto de la Cruz bekommt mit dem Nordostpassat mehr Wolken und Regen und ist etwas kühler.',
+      'Bei Calima weht warme, staubige Luft aus der Sahara auf die Inseln: Dann steigen die Temperaturen und die Sicht wird schlecht.'
+    ],
+    places: [['Costa Adeje', 28.0916, -16.7350], ['Puerto de la Cruz', 28.4140, -16.5480], ['Santa Cruz de Tenerife', 28.4636, -16.2518], ['El Médano', 28.0460, -16.5380]],
+    sea: [['Costa Adeje', 28.06, -16.78], ['Puerto de la Cruz', 28.45, -16.56], ['Santa Cruz de Tenerife', 28.44, -16.20]]
+  },
+  'gran-canaria/de': {
+    point: 'Maspalomas', spot: 'Sie gilt für Maspalomas und Playa del Inglés im Süden der Insel.',
+    text: [
+      'Im Süden um Maspalomas scheint oft die Sonne, während es in Las Palmas im Norden bewölkt ist: Der Nordostpassat staut die Wolken an der Nordseite der Berge.',
+      'Bei Calima weht heiße, staubige Luft aus der Sahara. Dann wird es auch im Winter sommerlich warm und die Sicht wird schlecht.'
+    ],
+    places: [['Maspalomas', 27.7606, -15.5860], ['Las Palmas', 28.1235, -15.4363], ['Puerto Rico', 27.7890, -15.7100], ['Puerto de Mogán', 27.8180, -15.7640]],
+    sea: [['Maspalomas', 27.72, -15.58], ['Las Palmas', 28.16, -15.46], ['Puerto Rico', 27.76, -15.73]]
+  },
+  'fuerteventura/de': {
+    point: 'Costa Calma', spot: 'Sie gilt für Costa Calma im Süden der Insel.',
+    text: [
+      'Fuerteventura ist flach und sehr trocken: Die Wolken ziehen meist über die Insel hinweg, ohne abzuregnen. In Costa Calma gibt es im Mittel nur an etwa 18 Tagen im Jahr mindestens 1 mm Regen (2015–2024).',
+      'Der Passat weht fast das ganze Jahr, am stärksten im Sommer. Deshalb fühlt es sich am Strand oft kühler an, als das Thermometer zeigt, und die Sonne wird leicht unterschätzt.'
+    ],
+    places: [['Costa Calma', 28.1600, -14.2270], ['Corralejo', 28.7300, -13.8670], ['Morro Jable', 28.0510, -14.3510], ['Caleta de Fuste', 28.3980, -13.8590]],
+    sea: [['Costa Calma', 28.14, -14.20], ['Corralejo', 28.76, -13.85], ['Morro Jable', 28.02, -14.35]]
+  }
+};
+
+module.exports = { EUROPE, SUN_NOTE, PLACE_TEXT };

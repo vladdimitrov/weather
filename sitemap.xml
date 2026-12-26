@@ -3,7 +3,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>1.0</priority>
   </url>
 
@@ -39,7 +39,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/vremeto/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.7</priority>
   </url>
 
@@ -261,7 +261,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/europe/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -693,7 +693,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/europe/greece/thessaloniki/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.5</priority>
   </url>
 
@@ -1155,7 +1155,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/europe/portugal/funchal/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.5</priority>
   </url>
 
@@ -1293,49 +1293,49 @@
 
   <url>
     <loc>https://weatherpulse.eu/europe/spain/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/europe/spain/madrid/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/europe/spain/barcelona/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/europe/spain/valencia/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/europe/spain/seville/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/europe/spain/malaga/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/europe/spain/bilbao/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/europe/spain/palma/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.5</priority>
   </url>
 
@@ -3261,7 +3261,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/europe/turkey/istanbul/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.5</priority>
   </url>
 
@@ -4569,7 +4569,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/europe/balgari-v-chuzhbina/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -6681,43 +6681,43 @@
 
   <url>
     <loc>https://weatherpulse.eu/de/nebeto/zatamnenie/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/en/nebeto/zatamnenie/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/es/nebeto/zatamnenie/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/fr/ciel/eclipse/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/it/nebeto/zatamnenie/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/nebeto/zatamnenie/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/nl/hemel/zonsverduistering/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -6743,6 +6743,48 @@
     <loc>https://weatherpulse.eu/ro/cerul/eclipsa/</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/de/europe/spain/fuerteventura/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/de/europe/spain/gran-canaria/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/de/europe/spain/palma/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/de/europe/spain/tenerife/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/europe/spain/fuerteventura/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/europe/spain/gran-canaria/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://weatherpulse.eu/europe/spain/tenerife/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.5</priority>
   </url>
 
 </urlset>
