@@ -358,6 +358,18 @@ function cloudLine(visibility, next, now) {
 }
 let CLOUD = { month: '', line: '' };
 
+// The calendar file to subscribe to, on the hub and (Dutch, since 26 Dec 2026) on the pages of single full moons
+function subscribeCard(lang, years) {
+  const P = PROMO[lang];
+  return `
+    <section class="info-card moon-subscribe">
+      <h2>${P.subscribe.h}</h2>
+      <p>${P.subscribe.text(years.join('–'))}</p>
+      <p class="city-actions"><a class="btn" href="webcal://weatherpulse.eu${ICS_URL(lang)}">${P.subscribe.btn}</a> <a class="btn" href="${ICS_URL(lang)}" download>${P.subscribe.download}</a></p>
+      <p class="storm-updated">${P.subscribe.how} <code>https://weatherpulse.eu${ICS_URL(lang)}</code></p>
+${lang === 'bg' ? '      <p class="storm-updated"><a href="/uidzhet/#nebe">Уиджет „Луната днес“ за вашия сайт или блог – безплатно →</a></p>\n' : ''}    </section>`;
+}
+
 // The calendar file to subscribe to: every phase of the years as an event at its exact UTC time,
 // so each calendar shows it in the time zone of its owner
 function icsFile(lang, years) {
@@ -783,13 +795,7 @@ ${years.map(year => `
       </div>${T.hubYearPhases ? `
       <p><a href="${L(lang, `/luna/${year}/`)}">${T.hubYearPhases(year)}</a></p>` : ''}
     </section>`).join('\n')}
-${`
-    <section class="info-card moon-subscribe">
-      <h2>${P.subscribe.h}</h2>
-      <p>${P.subscribe.text(years.join('–'))}</p>
-      <p class="city-actions"><a class="btn" href="webcal://weatherpulse.eu${ICS_URL(lang)}">${P.subscribe.btn}</a> <a class="btn" href="${ICS_URL(lang)}" download>${P.subscribe.download}</a></p>
-      <p class="storm-updated">${P.subscribe.how} <code>https://weatherpulse.eu${ICS_URL(lang)}</code></p>
-${lang === 'bg' ? '      <p class="storm-updated"><a href="/uidzhet/#nebe">Уиджет „Луната днес“ за вашия сайт или блог – безплатно →</a></p>\n' : ''}    </section>`}
+${subscribeCard(lang, years)}
     ${lang === 'bg' ? Channels.block('info-card') : ''}
 ${skyCards(lang, now)}
     <section class="info-card moon-about">
@@ -848,7 +854,8 @@ function fullMoonPage(lang, event, previous, next, afterLast) {
     set: sky.set ? hhmm(sky.set) : '–',
     sunset: sun.sunset ? hhmm(sun.sunset) : '–',
     super: isSuperMoon(event),
-    next: next || afterLast ? fullDate(lang, (next || afterLast).time, true) : ''
+    next: next || afterLast ? fullDate(lang, (next || afterLast).time, true) : '',
+    nextTime: next || afterLast ? hhmm((next || afterLast).time) : ''
   };
   const open = singleOpen(event);
   const same = singleLangs(event);
@@ -858,6 +865,10 @@ function fullMoonPage(lang, event, previous, next, afterLast) {
     const set = sunTimes(s.year, s.month, s.day, la, lo).sunset;
     return `          <tr><td>${name}</td><td>${at.rise ? hhmm(at.rise) : '–'}</td><td>${set ? hhmm(set) : '–'}</td></tr>`;
   }).join('\n');
+  // from the day after the full moon the visitor is sent to the next one (26 Dec 2026, owner; Dutch, where F.past exists)
+  const dayNumber = d => d.year * 10000 + d.month * 100 + d.day;
+  const pastLine = F.past && next && dayNumber(sofia(now)) > dayNumber(s)
+    ? `<!-- volatile -->\n    <p class="storm-intro"><a href="${L(lang, fullMoonUrl(next))}"><strong>${F.past(c)} →</strong></a></p>\n<!-- /volatile -->\n` : '';
   const faq = F.faq(c);
   const faqData = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang,
     mainEntity: faq.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) };
@@ -886,7 +897,7 @@ function fullMoonPage(lang, event, previous, next, afterLast) {
       `  <script type="application/ld+json">\n  ${JSON.stringify(faqData, null, 2).replace(/\n/g, '\n  ').replace(/<\//g, '<\\/')}\n  </script>\n`,
     body: `    <p class="breadcrumbs"><a href="${L(lang, '/luna/')}">${L2.cal}</a> › <a href="${L(lang, FULL_URL)}">${X.crumb}</a> › ${c.date}</p>
     <h1>${F.h1(c)}</h1>
-    <p class="storm-intro">${F.intro(c)}</p>
+${pastLine}    <p class="storm-intro">${F.intro(c)}</p>
     <section class="info-card moon-full-hero">
       <div class="moon-hero"><div class="moon-hero-disc">${MoonView.svg(180, 200, Moon.NAMES[lang][4])}</div>
       <div class="moon-hero-text">
@@ -911,7 +922,7 @@ ${riseRows}
       </table>
       </div>
     </section>
-${open ? '    ' + Photos.figure('moon', lang) + '\n' : ''}    <section class="info-card moon-faq">
+${open ? '    ' + Photos.figure('moon', lang) + '\n' : ''}${lang === 'nl' && open ? subscribeCard(lang, years).slice(1) + '\n' : ''}    <section class="info-card moon-faq">
       <h2>${F.faqH}</h2>
 ${faq.map(([q, a]) => `      <details class="moon-q"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
     </section>

@@ -126,9 +126,12 @@ module.exports = {
       prev: 'Pleine lune précédente', next: 'Pleine lune suivante', all: y => `Toutes les pleines lunes de ${y}`
     },
     nl: {
-      title: c => `Volle maan op ${c.date}${c.super ? ' (supermaan)' : ''}: tijd, maanopkomst en waar te kijken`,
+      // the moonrise in the title (26 Dec 2026, owner; Dutch only, a trial): "maanopkomst 24 december 2026" had a CTR of 14 %
+      title: c => `Volle maan ${c.date}: maanopkomst ${c.rise}${c.super ? ' (supermaan)' : ''}`,
+      // on top of the page from the day after the full moon
+      past: c => `Deze volle maan is voorbij. De volgende is op ${c.next}, om ${c.nextTime}`,
       h1: c => `Volle maan op ${c.date}`,
-      description: c => `De volle maan is op ${c.date} om ${c.time}, Nederlandse tijd (${c.utc} UTC). Maanopkomst ${c.rise}, afstand ${c.km} km${c.super ? ', een supermaan' : ''}.`,
+      description: c => `De volle maan is op ${c.date} om ${c.time}, Nederlandse tijd (${c.utc} UTC). Maanopkomst in Amsterdam ${c.rise}, ook voor Brussel, Antwerpen en andere steden. Afstand ${c.km} km${c.super ? ', een supermaan' : ''}.`,
       intro: c => `De volle maan valt op ${c.weekday} ${c.date} om ${c.time}, Nederlandse tijd (${c.utc} UTC). Op dat moment staat de maan precies tegenover de zon en is bijna 100% verlicht. Ze staat ${c.km} km van de aarde.`,
       superText: 'Dit is een supermaan: een volle maan waarbij de maan tot de dichtstbijzijnde van de aarde hoort. De schijf lijkt iets groter en helderder, al is het verschil met het blote oog moeilijk te zien.',
       blueText: 'Dit is een blauwe maan: de tweede volle maan in één kalendermaand. De maan wordt niet blauw.',
