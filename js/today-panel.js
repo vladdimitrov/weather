@@ -118,12 +118,17 @@
     storm: { en: 'storm', bg: 'буря', de: 'Sturm', it: 'tempesta', es: 'tormenta', fr: 'tempête', ro: 'furtună', nl: 'storm', pl: 'burza', cs: 'bouře', el: 'καταιγίδα' }
   };
   if (box('kp')) {
-    json('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json').then(list => {
-      const last = list[list.length - 1];
-      const kp = last ? parseFloat(last.estimated_kp ?? last.kp_index) : NaN;
-      if (isNaN(kp)) return done('kp', '');
-      const at = last.time_tag ? new Date(last.time_tag.replace(/Z?$/, 'Z')) : null;
-      const time = at && !isNaN(at) ? ` · ${at.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}` : '';
+    // js/kp-current.js: the value of now is not 0 at the start of NOAA's 3-hour interval, and never an old one
+    const ready = window.KpCurrent ? Promise.resolve() : new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = '/js/kp-current.js?v=2';
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+    ready.then(() => json(KpCurrent.URL)).then(list => {
+      const { kp, time: at } = KpCurrent.current(list);
+      const time = ` · ${at.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}`;
       done('kp', `Kp ${comma(kp.toFixed(1))} · ${pick(Math.round(kp) >= 5 ? KP_LEVEL.storm : Math.round(kp) >= 4 ? KP_LEVEL.active : KP_LEVEL.calm)}${time}`);
     }).catch(() => done('kp', ''));
   }
