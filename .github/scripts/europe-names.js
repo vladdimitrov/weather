@@ -205,7 +205,10 @@ module.exports = {
   seville: ['Севиля', 'Sevilla', 'Siviglia', 'Sevilla', 'Séville', 'Sevilla'],
   malaga: ['Малага', 'Málaga', 'Malaga', 'Málaga', 'Malaga', 'Málaga'],
   bilbao: ['Билбао', 'Bilbao', 'Bilbao', 'Bilbao', 'Bilbao', 'Bilbao'],
-  palma: ['Палма де Майорка', 'Palma', 'Palma di Maiorca', 'Palma', 'Palma de Majorque', 'Palma de Mallorca'],
+  palma: ['Палма де Майорка', 'Mallorca', 'Palma di Maiorca', 'Palma', 'Palma de Majorque', 'Palma de Mallorca'],
+  tenerife: ['Тенерифе', 'Teneriffa', 'Tenerife', 'Tenerife', 'Tenerife', 'Tenerife'],
+  'gran-canaria': ['Гран Канария', 'Gran Canaria', 'Gran Canaria', 'Gran Canaria', 'Grande Canarie', 'Gran Canaria'],
+  fuerteventura: ['Фуертевентура', 'Fuerteventura', 'Fuerteventura', 'Fuerteventura', 'Fuerteventura', 'Fuerteventura'],
   // Sweden
   stockholm: ['Стокхолм', 'Stockholm', 'Stoccolma', 'Estocolmo', 'Stockholm', 'Stockholm'],
   gothenburg: ['Гьотеборг', 'Göteborg', 'Göteborg', 'Gotemburgo', 'Göteborg', 'Göteborg'],

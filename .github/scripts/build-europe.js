@@ -12,7 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const I18N = require('./i18n.js');
-const { EUROPE, SUN_NOTE } = require('./text-europe.js');
+const { EUROPE, SUN_NOTE, PLACE_TEXT } = require('./text-europe.js');
 const { page, write, VERSION, placeJson, climateSection, sunSection, bestTimeSection, nearbySection, seaSection } = require('./build-pages.js');
 const PLACES = require('./places.js');
 const { BG: BG_ONLY } = require('./text-extra.js');
@@ -24,7 +24,7 @@ const { TXT } = require('./text-pages.js');
 const COUNTRIES = require('./europe-data.js');
 // the area of the official Greek warnings (ΕΜΥ via MeteoAlarm) of a Greek place: js/city-forecast.js shows them
 const GR = require('./gr-regions.js');
-const ZONES = require('./europe-zones.js');
+const { zoneOf } = require('./europe-zones.js');
 // Monthly climate of each city (build-climate.js --europe); optional
 const CLIMATE_FILE = path.join(__dirname, 'climate-europe.json');
 const CLIMATE = fs.existsSync(CLIMATE_FILE) ? JSON.parse(fs.readFileSync(CLIMATE_FILE, 'utf8')) : null;
@@ -92,7 +92,11 @@ const LOCAL_IN_TITLE = ['vienna', 'brussels', 'antwerp', 'bruges', 'prague', 'co
   'florence', 'venice', 'the-hague', 'warsaw', 'lisbon', 'bucharest', 'belgrade', 'seville', 'gothenburg', 'geneva', 'lucerne', 'zurich'];
 // Pages of a city abroad with 14 days (26 Dec 2026, owner): Dutch Málaga, position 12 for "weer malaga" (~19 000 impressions in
 // 28 days) under Weeronline, Buienradar and Weerplaza, all with 14 days. The texts: cityLong in text-europe.js.
-const LONG_FORECAST = { malaga: ['nl'] };
+// The same day: the places Bulgarians (Istanbul, Thessaloniki) and Germans (Mallorca, the Canary Islands) search most in Google
+// Trends. ISLANDS: "auf Mallorca", not "in"; Palma is "Mallorca" in German (europe-names.js), as people search it.
+const LONG_FORECAST = { malaga: ['nl'], istanbul: ['bg'], thessaloniki: ['bg'], palma: ['de'], tenerife: ['de'], 'gran-canaria': ['de'], fuerteventura: ['de'] };
+const ISLANDS = { de: ['Mallorca', 'Teneriffa', 'Gran Canaria', 'Fuerteventura'] };
+const onIslands = (lang, html) => (ISLANDS[lang] ? html.replace(new RegExp(`\\bin (${ISLANDS[lang].join('|')})\\b`, 'g'), 'auf $1') : html);
 const ABROAD_URL = '/europe/balgari-v-chuzhbina/';
 const HOME_CITIES = [['sofia', 'София'], ['plovdiv', 'Пловдив'], ['varna', 'Варна'], ['burgas', 'Бургас']];
 
@@ -117,11 +121,11 @@ function timeDifference(zone, name) {
 
 // "Today here and in Sofia": the time difference (fixed text) and a table of today and tomorrow in the city and in
 // Sofia, filled every morning by build-forecast.js between <!-- volatile --> (no new lastmod in the sitemap)
-function abroadBlock(country, name) {
+function abroadBlock(country, slug, name) {
   return `
     <section class="info-card" id="abroadCompare">
       <h2>Днес ${/^[ВФвф]/.test(name) ? 'във' : 'в'} ${esc(name)} и в София</h2>
-      <p>${esc(timeDifference(ZONES[country.code], name))}</p>
+      <p>${esc(timeDifference(zoneOf(country.code, slug), name))}</p>
       <table class="kp-table" id="abroadTable">
         <thead><tr><th></th><th>Днес</th><th>Утре</th></tr></thead>
         <tbody><!-- volatile --><tr><td>${esc(name)}</td><td>—</td><td>—</td></tr><tr><td>София</td><td>—</td><td>—</td></tr><!-- /volatile --></tbody>
@@ -145,6 +149,8 @@ function cityPage(lang, country, city) {
   const inTitle = lang === 'bg' && LOCAL_IN_TITLE.includes(slug) ? local : '';
   if (LOCAL_IN_TITLE.includes(slug) && !/^[\p{Script=Latin}\s'.-]+$/u.test(local)) throw new Error(`LOCAL_IN_TITLE: ${slug} has no Latin local name`);
   const long = (LONG_FORECAST[slug] || []).includes(lang) && T.cityLong;
+  // what is special about the weather of the place, the sea off its resorts and links to other places on the island
+  const about = long && PLACE_TEXT[`${slug}/${lang}`];
   const term = search.word && search.lang === lang ? `${search.word} ${local}` : '';
   const localTerm = search.word && local !== name ? `${search.word} ${local}` : '';
   const selfIndexed = PLACES.europeIndexed(country.code, slug).includes(lang);
@@ -156,7 +162,7 @@ function cityPage(lang, country, city) {
   const dublinEs = lang === 'es' && slug === 'dublin';
   const region = country.slug === 'greece' && GR.PLACES[slug];
   const warnGr = region ? ` data-warn-gr="${region}" data-warn-gr-name="${esc(lang === 'bg' ? GR.REGIONS[region].bg : GR.REGIONS[region].en)}"` : '';
-  return page({
+  return onIslands(lang, page({
     lang,
     multi: true,
     base: BASE,
@@ -169,7 +175,7 @@ function cityPage(lang, country, city) {
       placeJson({ title: T.cityH1(name, inTitle), name, country: country.code, lat, lon, url: E(lang, url), lang }),
     body: `    <p class="breadcrumbs"><a href="${E(lang, '/europe/')}">${T.europeH1}</a> › <a href="${E(lang, `/europe/${country.slug}/`)}">${esc(k)}</a> › ${esc(name)}</p>
     <h1>${esc(long ? long.h1(name) : T.cityH1(name, inTitle))}</h1>
-    <p class="storm-intro">${esc(long ? long.intro(name, k) : T.cityIntro(name, k, localTerm, local))}</p>
+    <p class="storm-intro">${esc(long ? long.intro(name, k, about && about.spot) : T.cityIntro(name, k, localTerm, local))}</p>
 
     <div class="city-forecast" id="cityForecast" data-name="${esc(name)}" data-lat="${lat}" data-lon="${lon}" data-query="${params}"${warnGr}${long ? ' data-days="14"' : ''}>
       <div class="kp-forecast city-now" id="cityNow"><p class="storm-loading">${T.loading}</p></div>
@@ -179,12 +185,20 @@ function cityPage(lang, country, city) {
     <p class="city-actions">
       <a class="btn" href="/weather/?${params}">${T.hourly}</a>
       <a class="btn" href="/magnitni-buri/">${T.storms}</a>${lang === 'bg' ? abroadButtons(abroadOf(country.slug, slug)) : ''}
-    </p>${lang === 'bg' ? abroadBlock(country, name) : ''}
-${sea ? seaSection([[esc(name), ...sea]], lang, TXT[lang].where(name)) : ''}${sunSection({ lat, lon }, lang, { where: TXT[lang].where(name), zone: ZONES[country.code], note: SUN_NOTE[lang] })}
+    </p>${lang === 'bg' ? abroadBlock(country, slug, name) : ''}
+${about ? `
+    <section class="info-card">
+      <h2>${esc(long.aboutH(name))}</h2>
+      ${about.text.map(text => `<p>${esc(text)}</p>`).join('\n      ')}${about.places ? `
+      <div class="city-links">
+        ${about.places.map(([place, plat, plon]) => `<a href="${BG(lang, '/weather/')}?${new URLSearchParams({ city: place, lat: plat.toFixed(4), lon: plon.toFixed(4), cc: country.code })}" class="recent-place">${esc(place)}</a>`).join('\n        ')}
+      </div>` : ''}
+    </section>
+` : ''}${about && about.sea ? seaSection(about.sea, lang, TXT[lang].where(name)) : ''}${sea ? seaSection([[esc(name), ...sea]], lang, TXT[lang].where(name)) : ''}${sunSection({ lat, lon }, lang, { where: TXT[lang].where(name), zone: zoneOf(country.code, slug), note: SUN_NOTE[lang] })}
 ${climateSection({ slug: `${country.slug}/${slug}` }, lang, {
-      climate, years: CLIMATE && CLIMATE.years, name, where: TXT[lang].where(name)
+      climate, years: CLIMATE && CLIMATE.years, name: (about && about.point) || name, where: TXT[lang].where((about && about.point) || name)
     })}
-${bestTimeSection(climate, lang, TXT[lang].where(name))}
+${zoneOf(country.code, slug) === 'Atlantic/Canary' ? '' : bestTimeSection(climate, lang, TXT[lang].where(name))}
 ${nearbySection({ lat, lon, url, country: country.code }, lang)}
 
     <section class="info-card">
@@ -200,8 +214,8 @@ ${nearbySection({ lat, lon, url, country: country.code }, lang)}
         ${countryLinks(country, lang, selfIndexed)}
       </div>
     </section>`,
-    scripts: SCRIPTS + (sea ? `<script src="/js/region-weather.js?v=${VERSION.regionWeather}" defer></script>\n` : '')
-  });
+    scripts: SCRIPTS + (sea || (about && about.sea) ? `<script src="/js/region-weather.js?v=${VERSION.regionWeather}" defer></script>\n` : '')
+  }));
 }
 
 function countryPage(lang, country) {

@@ -50,7 +50,9 @@ const KEEP_FOREIGN = {
   'FI/rovaniemi': ['nl'], 'NO/tromso': ['nl'], 'NO/oslo': ['nl'], 'PT/faro': ['nl'], 'HU/budapest': ['nl'],
   'ES/valencia': ['es', 'nl'], 'PT/porto': ['es', 'nl'], 'IS/reykjavik': ['es'], 'FR/marseille': ['fr'],
   // a trial after Google Trends (25 Dec 2026, owner), measured about 25 Jan 2027
-  'ES/barcelona': ['nl'], 'ES/seville': ['nl'], 'PT/lisbon': ['nl'], 'AT/vienna': ['de']
+  'ES/barcelona': ['nl'], 'ES/seville': ['nl'], 'PT/lisbon': ['nl'], 'AT/vienna': ['de'],
+  // the holiday islands the Germans search most (Google Trends, 26 Dec 2026, owner)
+  'ES/palma': ['de'], 'ES/tenerife': ['de'], 'ES/gran-canaria': ['de'], 'ES/fuerteventura': ['de']
 };
 // country pages: the French Switzerland ("meteo suisse", position 11)
 const KEEP_COUNTRY = { CH: ['fr'] };
@@ -94,7 +96,8 @@ function nearby(lat, lon, url, country, onlyIndexed, keep) {
     .map(place => ({ place, km: Math.round(distanceKm(lat, lon, place.lat, place.lon)) }))
     .sort((a, b) => a.km - b.km);
   return {
-    home: sorted.filter(item => item.place.country === country).slice(0, 4),
+    // not Mallorca and the Canary Islands (2 000 km) as "near" each other
+    home: sorted.filter(item => item.place.country === country && item.km <= 1900).slice(0, 4),
     // across the border only within 800 km: an indexed exception page (the Dutch Málaga, the Spanish Dublin) has no
     // indexed neighbours in its language but Bulgaria and Greece, 2 400 km away (outside audit, 15 Dec 2026)
     abroad: sorted.filter(item => item.place.country !== country && item.km <= NEAR_KM).slice(0, 4)

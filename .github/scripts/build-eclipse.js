@@ -5,7 +5,7 @@
 const I18N = require('./i18n.js');
 const DATA = require('./eclipse-2027.json');
 const TEXT = require('./text-eclipse.js');
-const ZONES = require('./europe-zones.js');
+const { zoneOf: europeZone } = require('./europe-zones.js');
 const Photos = require('./photos.js');
 const { PLACES } = require('./places.js');
 const { page, write } = require('./build-pages.js');
@@ -39,7 +39,7 @@ function pageOf(lang) {
   const at = (iso, zone) => new Intl.DateTimeFormat('en-GB', { timeZone: zone, hourCycle: 'h23', hour: '2-digit', minute: '2-digit' }).format(new Date(Date.parse(iso) + 30000)); // to the nearest minute
   const pctText = pct => (['de', 'fr', 'es', 'cs'].includes(lang) ? `${pct} %` : `${pct}%`);
   const facts = (d, zone) => ({ start: at(d.start, zone), max: at(d.max, zone), end: at(d.end, zone), pct: Math.min(99, Math.round(d.pct)), total: Math.round(d.total / 60) });
-  const zoneOf = place => (place.country === 'BG' ? 'Europe/Sofia' : ZONES[place.country]);
+  const zoneOf = place => (place.country === 'BG' ? 'Europe/Sofia' : europeZone(place.country, place.url.split('/')[3]));
   const cover = f => (f.total ? `${T.total}, ${T.about(f.total)}` : pctText(f.pct));
   const abroad = ABROAD[lang] && Object.fromEntries(ABROAD.slugs.map((slug, i) => [slug, ABROAD[lang].split('|')[i]]));
   const own = abroad ? DATA.home[lang].map(([name, d], i) => ({ slug: `home-${i}`, name, d, f: facts(d, name === 'Chișinău' ? 'Europe/Chisinau' : HOME_ZONE[lang]) })) : [];

@@ -28,3 +28,22 @@ test('the Dutch page of Málaga has 14 days and a description without the number
   assert.match(html, /<title>Weer Málaga – 14-daagse/);
   assert.doesNotMatch(html.match(/<meta name="description" content="([^"]*)"/)[1], /Vandaag:|Morgen:/);
 });
+
+test('the pages of the top destinations have 14 days; the German islands are "auf", with their own time zone', () => {
+  const read = file => fs.readFileSync(path.join(ROOT, file, 'index.html'), 'utf8');
+  for (const file of ['europe/turkey/istanbul', 'europe/greece/thessaloniki']) {
+    const html = read(file);
+    assert.match(html, /id="cityForecast"[^>]*data-days="14"/);
+    assert.match(html, /<title>Времето в (Истанбул|Солун) – днес, утре и прогноза за 14 дни/);
+  }
+  for (const [slug, name] of [['palma', 'Mallorca'], ['tenerife', 'Teneriffa'], ['gran-canaria', 'Gran Canaria'], ['fuerteventura', 'Fuerteventura']]) {
+    const html = read(`de/europe/spain/${slug}`);
+    assert.match(html, /id="cityForecast"[^>]*data-days="14"/);
+    assert.match(html, new RegExp(`<title>Wetter ${name} – 14-Tage`));
+    assert.doesNotMatch(html, new RegExp(`\\bin ${name}\\b`));
+    assert.doesNotMatch(html, /<meta name="robots" content="noindex/);
+  }
+  const { zoneOf } = require('./europe-zones.js');
+  assert.equal(zoneOf('ES', 'tenerife'), 'Atlantic/Canary');
+  assert.equal(zoneOf('ES', 'malaga'), 'Europe/Madrid');
+});
