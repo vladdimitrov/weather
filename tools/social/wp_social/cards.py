@@ -13,7 +13,7 @@ import hashlib
 import json
 import logging
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -187,11 +187,24 @@ def sample_passes(passes):
     return out
 
 
+def current_kp(rows):
+    """The Kp of now, as js/kp-current.js: NOAA's estimate restarts from 0 with every 3-hour interval (UTC), so in its
+    first 90 minutes the value is not lower than the last one of the interval that has just ended."""
+    seen = []
+    for row in rows:
+        value = row.get("estimated_kp") if row.get("estimated_kp") is not None else row.get("kp_index")
+        if value is not None:
+            seen.append((datetime.fromisoformat(str(row["time_tag"]).replace("Z", "").replace(" ", "T")[:19]), float(value)))
+    seen.sort()
+    at, kp = seen[-1]
+    slot = at.replace(hour=at.hour // 3 * 3, minute=0, second=0)
+    before = [v for t, v in seen if slot - timedelta(hours=3) <= t < slot]
+    return max(kp, before[-1]) if before and at - slot < timedelta(minutes=90) else kp
+
+
 def fetch_kp():
     """(now, highest expected in the next 24 hours): the 1-minute estimate is 'now', the forecast file is only ahead."""
-    one = _get(NOAA_1M, None)
-    last = one[-1]
-    kp_now = float(last.get("estimated_kp") if last.get("estimated_kp") is not None else last.get("kp_index"))
+    kp_now = current_kp(_get(NOAA_1M, None))
     peak = kp_now
     try:
         fc = _get(NOAA_FC, None)
