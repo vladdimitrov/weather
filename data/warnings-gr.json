@@ -1,21 +1,6 @@
 {
- "checked": "2026-12-27T15:07Z",
+ "checked": "2026-12-27T16:07Z",
  "regions": {
-  "attiki": [
-   {
-    "level": "yellow",
-    "type": "wind",
-    "event": {
-     "el": "Προειδοποίηση για Άνεμος",
-     "en": "Moderate Wind warning"
-    },
-    "onset": "2026-12-27T00:00:00+00:00",
-    "expires": "2026-12-27T16:00:00+00:00",
-    "types": [
-     "wind"
-    ]
-   }
-  ],
   "dodekanisa": [
    {
     "level": "orange",
@@ -147,21 +132,6 @@
     },
     "onset": "2026-12-27T00:00:00+00:00",
     "expires": "2026-12-27T18:00:00+00:00",
-    "types": [
-     "wind"
-    ]
-   }
-  ],
-  "ne-aegean": [
-   {
-    "level": "yellow",
-    "type": "wind",
-    "event": {
-     "el": "Κίτρινη Προειδοποίηση",
-     "en": "Yellow Warning"
-    },
-    "onset": "2026-12-27T00:00:00+00:00",
-    "expires": "2026-12-27T16:00:00+00:00",
     "types": [
      "wind"
     ]
