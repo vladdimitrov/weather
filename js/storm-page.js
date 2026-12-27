@@ -371,8 +371,35 @@
       `<text x="24" y="148">0</text><text x="${five[0].toFixed(1)}" y="${(five[1] + 4).toFixed(1)}" text-anchor="middle">5</text><text x="230" y="148">9</text></svg>` +
       `<div class="storm-gauge-value">${kp}</div></div>`;
   }
+  // The Bulgarian page (.kp-answer, written by .github/scripts/kp-answer.js): "Има ли магнитна буря в момента?" with
+  // Да/Не only while the measurement is at most ANSWER_MS old; an older one is shown with its hour, without an answer
+  const ANSWER_MS = 3 * 60 * 60 * 1000;
+  const answerHtml = $('stormNow') && $('stormNow').classList.contains('kp-answer') ? $('stormNow').innerHTML : '';
+  function renderAnswer(box) {
+    if (!$('kpAnswerWord')) box.innerHTML = answerHtml;
+    const fixed = kp => (Math.round(kp * 10) / 10).toFixed(1);
+    const strong = kp => `<strong style="color:${levelColor(Math.round(kp))}">${fixed(kp)}</strong>`;
+    const written = box.dataset.time ? { kp: Number(box.dataset.kp), time: new Date(box.dataset.time) } : null;
+    const last = data.now && (!written || data.now.time >= written.time) ? data.now : written;
+    if (last) {
+      const { kp, time } = last;
+      const at = new Intl.DateTimeFormat('bg-BG', { timeZone: 'Europe/Sofia', day: 'numeric', month: 'long' }).format(time) + ', ' +
+        new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Sofia', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(time) + ' ч.';
+      const fresh = Date.now() - time.getTime() <= ANSWER_MS;
+      const status = statusText(kp).charAt(0).toLowerCase() + statusText(kp).slice(1);
+      const storm = Math.round(kp) >= 5;
+      $('kpAnswerWord').innerHTML = !fresh ? 'Последно измерване' : storm ? `Да – ${status}` : Math.round(kp) >= 4 ? 'Не, но активността е повишена' : 'Не, спокойно е';
+      $('kpAnswerKp').innerHTML = `Kp ${strong(kp)}${gBadge(kp)} · ${fresh ? `измерено в ${at.split(', ')[1]}` : at}`;
+    }
+    const days = data.forecast ? data.forecast.days : [];
+    if (days.length) {
+      const top = (label, day) => `<span>${label} (${day.date.toLocaleDateString('bg-BG', { day: 'numeric', month: 'long' })}) ${strong(day.kp)}</span>`;
+      $('kpAnswerTop').innerHTML = `Най-висок очакван Kp:<br>${top('днес', days[0])}${days[1] ? ` · ${top('утре', days[1])}` : ''}`;
+    }
+  }
   function renderNow() {
     const box = $('stormNow');
+    if (answerHtml && lang() === 'bg') return renderAnswer(box);
     if (data.nowFailed) {
       box.innerHTML = `<h2>${t('kpNow')}</h2><p>${t('noData')}</p>`;
       return;
@@ -389,6 +416,7 @@
   }
 
   function startLiveKp() {
+    if (answerHtml) renderNow();
     KpCurrent.poll(sample => {
       data.now = sample;
       data.nowFailed = false;
@@ -481,6 +509,7 @@
       });
       data.forecast = { points, days };
       renderForecast();
+      if (answerHtml) renderNow();
     } catch (err) {
       console.error('Error loading Kp forecast:', err);
     }

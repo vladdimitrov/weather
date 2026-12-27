@@ -24,6 +24,8 @@ const OUTLOOK = 'https://services.swpc.noaa.gov/text/27-day-outlook.txt';
 const DATA_FILE = path.join(__dirname, 'storms-data.json');
 const StormPages = require('./build-storm-pages.js');
 const { kpDays } = require('./kp-days.js');
+const KpAnswer = require('./kp-answer.js');
+const KpCurrent = require('../../js/kp-current.js');
 const START = '<!-- kp-forecast:start -->';
 const END = '<!-- kp-forecast:end -->';
 const EMPTY = '<div class="kp-forecast" id="stormForecast" hidden></div>';
@@ -63,6 +65,14 @@ async function forecast() {
   const response = await fetch(URL);
   if (!response.ok) throw new Error(`NOAA answered ${response.status}`);
   return kpDays(await response.json());
+}
+
+// The last measured Kp (NOAA's 1-minute list) for the first block of the Bulgarian page
+async function lastKp() {
+  const response = await fetch(KpCurrent.URL);
+  if (!response.ok) throw new Error(`NOAA 1-minute Kp answered ${response.status}`);
+  const { kp, time } = KpCurrent.parseLatest(await response.json());
+  return { kp, time: time.toISOString() };
 }
 
 // NOAA's 27-day outlook: one line a day, "2026 Nov 12     145          12          4"
@@ -158,15 +168,12 @@ ${tableRows}
 // (the page was at position 9–14 for the general queries, the month page at 3–4).
 // Between <!-- volatile --> marks (the lastmod does not move every day); build-main.js takes the marks
 // out when it makes the translations from this page.
-function hubHead(html, days) {
-  const kp = kp => (Math.round(kp * 10) / 10).toFixed(1);
-  const lower = text => text.charAt(0).toLocaleLowerCase('bg-BG') + text.slice(1);
-  const date = new Date(days[0].day + 'T12:00:00Z').toLocaleDateString('bg-BG', { timeZone: 'UTC', day: 'numeric', month: 'long' });
+function hubHead(html, days, now) {
   // No number of the day in the title and the description (9 Dec 2026, owner): Google crawls this page about every
   // 1-2 weeks and showed "днес Kp до 2.0" of 30 Nov on 9 Dec. The numbers stay in the page, the day pages
   // (/dnes/, /utre/: their date in the title says which day) and the month pages.
-  const title = 'Магнитни бури в момента и днес – Kp индекс в реално време';
-  const storm = Math.round(days[0].kp) >= 5;
+  // 27 Dec 2026 (owner, Search Console): the new title; the block "Има ли магнитна буря в момента?" is first on the page
+  const title = 'Магнитни бури в момента – Kp индекс и прогноза за днес';
   const description = 'Има ли магнитни бури в момента? Kp индекс на живо, прогноза на NOAA за днес, утре и 3 дни, слънчев вятър и слънчеви изригвания. Известие при буря.';
   const set = (pattern, tag, what) => {
     const marked = new RegExp(`(?:<!-- volatile -->)?${pattern.source}(?:<!-- /volatile -->)?`);
@@ -177,11 +184,10 @@ function hubHead(html, days) {
   set(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(description)}">`, 'description');
   set(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(title)}">`, 'og:title');
   set(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(description)}">`, 'og:description');
-  // the first sentence of the page (Google often takes it as the snippet): the answer of the day
-  const level = lower(word(T, levelKey(days[0].kp), 'bg'));
-  // the numbers of the day in data-nosnippet: Google keeps its copy for days, the visitor sees them fresh
-  const intro = `<span data-nosnippet>${esc(storm ? `Да – днес (${date}) NOAA очаква ${level} (Kp до ${kp(days[0].kp)}).` : `Магнитни бури в момента: днес (${date}) NOAA очаква Kp до ${kp(days[0].kp)} – ${level}, без буря.`)}</span> ` +
-    esc('Буря има при Kp 5 и повече. Kp индексът сега (обновява се всяка минута) и прогнозата за 3 дни са по-долу.');
+  // the numbers of the day are in the block above (kp-answer.js), inside data-nosnippet: Google keeps its copy for days
+  if (!KpAnswer.MARKS.test(html)) throw new Error('magnitni-buri/index.html: the kp-now block was not found');
+  html = html.replace(KpAnswer.MARKS, () => KpAnswer.block(days, now));
+  const intro = esc('Буря има при Kp 5 и повече. Текущият Kp индекс се обновява всяка минута, а прогнозата за 3 дни е по-долу.');
   const introTag = /(<p class="storm-intro" data-i18n="intro">)(?:<!-- volatile -->)?[\s\S]*?(?:<!-- \/volatile -->)?(<\/p>)/;
   if (!introTag.test(html)) throw new Error('magnitni-buri/index.html: the intro was not found');
   html = html.replace(introTag, (m, open, close) => `${open}<!-- volatile -->${intro}<!-- /volatile -->${close}`);
@@ -200,6 +206,8 @@ function hubHead(html, days) {
   const saved = fs.existsSync(DATA_FILE) ? JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')) : {};
   let longRange = saved.outlook || null;
   try { longRange = await outlook(); } catch (error) { console.warn(error.message); }
+  let now = saved.now || null;
+  try { now = await lastKp(); } catch (error) { console.warn(error.message); }
   const urls = [];
   I18N.langsFor('/magnitni-buri/').forEach(lang => {
     const url = I18N.localUrl(lang, '/magnitni-buri/');
@@ -210,7 +218,7 @@ function hubHead(html, days) {
     if (marked.test(html)) html = html.replace(marked, () => block);
     else if (html.includes(EMPTY)) html = html.replace(EMPTY, () => block);
     else throw new Error(`${url}index.html: the #stormForecast block was not found`);
-    if (lang === 'bg') html = hubHead(html, days);
+    if (lang === 'bg') html = hubHead(html, days, now);
     // de, nl: the aurora question while a strong storm is forecast (aurora-head.js)
     const ogTitle = word(PAGE, 'title', lang === 'bg' ? 'en' : lang).replace(/ \| Weather Pulse$/, '');
     html = Aurora.hub(html, lang, StormPages.cetDays(days), { title: I18N.withBrand(ogTitle), ogTitle, description: word(PAGE, 'description', lang === 'bg' ? 'en' : lang) });
@@ -224,7 +232,7 @@ function hubHead(html, days) {
   const history = { ...(saved.history || {}), ...Object.fromEntries([...past].map(([day, kp]) => [day, Math.round(kp * 100) / 100])) };
   const oldest = new Date(Date.now() - 400 * 86400000).toISOString().slice(0, 10);
   Object.keys(history).forEach(day => { if (day < oldest) delete history[day]; });
-  const data = { issued: today, days, outlook: longRange && longRange.filter(d => d.day >= today), history };
+  const data = { issued: today, now, days, outlook: longRange && longRange.filter(d => d.day >= today), history };
   // when these numbers last changed ("Обновено" on the month page): a run that finds the same numbers keeps the time
   const same = ['days', 'outlook', 'history'].every(key => JSON.stringify(data[key]) === JSON.stringify(saved[key]));
   data.updated = same && saved.updated ? saved.updated : new Date().toISOString();

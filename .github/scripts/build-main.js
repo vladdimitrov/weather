@@ -22,6 +22,14 @@ const APP_TEXT = require('./text-main.js');
 const TodayPanel = require('./text-panel.js');
 const Photos = require('./photos.js');
 const Channels = require('./channels.js');
+const KpAnswer = require('./kp-answer.js');
+// the Kp box of the translations, in the place it had before the Bulgarian page got its answer block (kp-answer.js)
+const KP_NOW = `    <div class="kp-forecast storm-now" id="stormNow">
+      <h2 data-i18n="kpNow">Kp индекс сега</h2>
+      <p class="storm-loading" data-i18n="loading">Зареждане…</p>
+    </div>
+
+`;
 const Aurora = require('./aurora-head.js');
 const StormPages = require('./build-storm-pages.js');
 const STORMS = require('./storms-data.json');
@@ -221,7 +229,9 @@ function storms() {
   if (bgPage !== read(bgFile)) fs.writeFileSync(path.join(ROOT, bgFile), bgPage);
   // (the Bulgarian title and description with the Kp of the day sit between volatile marks: build-storms.js)
   const template = holidaysLinkBack(read(bgFile)).replace(/[ \t]*<!-- storm-date:start -->[\s\S]*?<!-- storm-date:end -->\n/, '').replace(TodayPanel.MARKS, '<!--TODAY-PANEL-->').replace(Channels.MARKS, '').replace(KP_BLOCK, KP_EMPTY)
+    .replace(KpAnswer.MARKS, '').replace(/(<p class="storm-intro" data-i18n="intro">[\s\S]*?<\/p>\n\n)/, (m, intro) => intro + KP_NOW)
     .replace(/<!-- volatile -->(<title>[^<]*<\/title>|<meta (?:name="description"|property="og:(?:title|description)") content="[^"]*">)<!-- \/volatile -->/g, '$1');
+  if (!KpAnswer.MARKS.test(read(bgFile))) throw new Error('magnitni-buri/index.html: the kp-now block was not found');
   const script = read('js/storm-page.js');
   const { PAGE, T } = evaluate(`${declaration(script, 'PAGE', 'js/storm-page.js')}\n${declaration(script, 'T', 'js/storm-page.js')}`, ['PAGE', 'T']);
   const text = (group, key, lang) => {
