@@ -137,6 +137,18 @@ ${countries.map(({ country, name }) => group(name, `/europe/${country.slug}/`, P
 const FORECAST_SLUG = { tenDays: '10-dni', fourteenDays: '14-dni', weekend: 'uikend' };
 // Pages whose texts must not change: the 10-day page of Pernik has a CTR of 28 % at position 9 (Search Console, Nov 2026)
 const KEEP_TEXT = ['pernik'];
+// Places of the same period under the forecast: the 5 nearest; of these pages, which need more links (27 Dec 2026,
+// owner, Search Console), one within PRIORITY_KM takes a place before a nearer one. Pernik and the weekend pages: the 6 nearest.
+const PRIORITY = { fourteenDays: ['dobrich', 'yambol', 'shumen', 'targovishte'], tenDays: ['samokov', 'haskovo', 'asenovgrad'] };
+const PRIORITY_KM = 90;
+function nearPlaces(city, kind) {
+  const near = CITIES.filter(other => other !== city)
+    .map(other => ({ other, km: PLACES.distanceKm(city.lat, city.lon, other.lat, other.lon) }))
+    .sort((a, b) => a.km - b.km);
+  if (!PRIORITY[kind] || KEEP_TEXT.includes(city.slug)) return near.slice(0, 6);
+  const first = near.filter(({ other, km }) => PRIORITY[kind].includes(other.slug) && km <= PRIORITY_KM).slice(0, 2);
+  return [...first, ...near.filter(item => !first.includes(item))].slice(0, 5).sort((a, b) => a.km - b.km);
+}
 function forecastPage(city, kind) {
   const T = KEEP_TEXT.includes(city.slug) && (kind === 'tenDays' || kind === 'fourteenDays') ? BG[kind + 'Legacy'] : BG[kind];
   const url = `/vremeto/${city.slug}/${FORECAST_SLUG[kind]}/`;
@@ -164,9 +176,7 @@ function forecastPage(city, kind) {
   const other = kind === 'tenDays' ? [fourteenButton, weekendButton].join('\n      ')
     : kind === 'fourteenDays' ? [tenButton, weekendButton].join('\n      ')
     : [tenButton, fourteenButton].join('\n      ');
-  const nearby = CITIES.filter(other => other !== city)
-    .map(other => ({ other, km: PLACES.distanceKm(city.lat, city.lon, other.lat, other.lon) }))
-    .sort((a, b) => a.km - b.km).slice(0, 6)
+  const nearby = nearPlaces(city, kind)
     .map(({ other }) => `<a href="${kind !== 'weekend' ? `/vremeto/${other.slug}/${FORECAST_SLUG[kind]}/` : PLACES.weekendUrl(other.slug) || `/vremeto/${other.slug}/10-dni/`}" class="recent-place">${esc(other.name)}</a>`).join('\n        ');
   return page({
     ...ONLY_BG,
