@@ -7,6 +7,7 @@ const slots = (kp, at) => Array.from({ length: 8 }, (_, i) => { const h = n => S
 const day = (d, kp, at = 1) => ({ day: d, kp, slots: slots(kp, at) });
 const make = (days, history = {}, updated = '2026-12-23T16:31:20Z') => ({ issued: '2026-12-23', updated, days, outlook: [], history });
 const description = html => html.match(/<meta name="description" content="([^"]*)"/)[1];
+const title = html => html.match(/<title>([^<]*)</)[1];
 
 test('one storm ahead: peak and the day after', () => {
   const html = monthPage(make([day('2026-12-23', 2), day('2026-12-24', 5), day('2026-12-25', 3.67)]), '2026-12');
@@ -16,14 +17,15 @@ test('one storm ahead: peak and the day after', () => {
 });
 test('an earlier storm too: the peak says which day; no day after: no double full stop', () => {
   const text = description(monthPage(make([day('2026-12-23', 2), day('2026-12-24', 2), day('2026-12-25', 6, 7)], { '2026-12-05': 5 }), '2026-12'));
-  assert.match(text, /5 и 25 декември \(Kp до 6\.0\), пик на 25 декември 23–2 ч\. Kp/);
+  assert.match(text, /: 25 декември \(Kp до 6\.0\), пик 23–2 ч\. Измерена буря: 5 декември \(Kp до 5\.0\)\. Kp/);
 });
 test('two storm days in a row: the first day without a storm after them', () => {
   assert.match(description(monthPage(make([day('2026-12-23', 5), day('2026-12-24', 5), day('2026-12-25', 2)]), '2026-12')), /пик на 23 декември 5–8 ч\.; 25 декември – без буря\./);
 });
-test('a measured storm only: the old text, no forecast peak', () => {
-  const text = description(monthPage(make([day('2026-12-23', 2), day('2026-12-24', 2)], { '2026-12-05': 5 }), '2026-12'));
-  assert.equal(text, 'Опасни дни (магнитни бури) през декември 2026: 5 декември (Kp до 5.0). Kp индекс за всеки ден по данни и прогноза на NOAA.');
+test('a measured storm only: named as measured, nothing to come in the title', () => {
+  const html = monthPage(make([day('2026-12-23', 2), day('2026-12-24', 2)], { '2026-12-05': 5 }), '2026-12');
+  assert.equal(description(html), 'Опасни дни (магнитни бури) през декември 2026: без очаквана буря до 24 декември. Измерена буря: 5 декември (Kp до 5.0). Kp индекс по дни от NOAA.');
+  assert.equal(title(html), 'Магнитни бури декември 2026 година – прогноза и календар по дни');
 });
 test('the time of the data in Sofia, winter and summer; nothing made up without it; not in the archive', () => {
   const days = [day('2026-12-23', 2), day('2026-12-24', 2)];
@@ -43,7 +45,7 @@ test('a quiet month: the Kp 4 days ahead in the card and with their own headings
   assert.match(html, /Най-активни дни: <strong>10 и 11 януари<\/strong> \(Kp 4, без буря\)/);
   assert.match(html, /<h3 id="aktiven-10-yanuari">10 януари 2027 г\. – Kp 4, повишена активност, без буря<\/h3>/);
   assert.match(html, /За 17–31 януари прогнозата още не стига/);
-  assert.match(html, /<title>Магнитни бури януари 2027 година – календар по дни</);
+  assert.match(html, /<title>Магнитни бури януари 2027 година – прогноза и календар по дни</);
 });
 test('a storm in the month: its own section only, no list of the active days', () => {
   const data = make([day('2027-01-01', 4), day('2027-01-02', 6), day('2027-01-03', 4)]);
@@ -56,4 +58,23 @@ test('a storm in the month: its own section only, no list of the active days', (
 test('the archive has neither the active days nor the days not reached', () => {
   const html = monthPage(make([day('2026-12-23', 2)], { '2026-11-07': 4 }), '2026-11');
   assert.doesNotMatch(html, /Най-активни дни|прогнозата още не стига/);
+});
+// 27 Dec 2026, owner: the title still said "буря на 23 и 24 декември" on 27 Dec
+test('title: a storm of the 27-day outlook only is a possible one; the 3-day forecast comes before it', () => {
+  const data = make([day('2026-12-23', 2), day('2026-12-24', 2)], { '2026-12-05': 5 });
+  data.outlook = [{ day: '2026-12-30', kp: 5, ap: 20 }];
+  assert.equal(title(monthPage(data, '2026-12')), 'Магнитни бури декември 2026 година – възможна буря на 30 декември');
+  data.days[1] = day('2026-12-24', 5);
+  const html = monthPage(data, '2026-12');
+  assert.equal(title(html), 'Магнитни бури декември 2026 година – буря на 24 декември');
+  assert.match(description(html), /Измерена буря: 5 декември \(Kp до 5\.0\)\. Възможна буря по 27-дневната прогноза: 30 декември\./);
+  assert.match(html, /<meta property="og:title" content="Магнитни бури декември 2026 година – буря на 24 декември/);
+});
+test('title: the day after the storm, also with the data of the day before; no data; the archive keeps its storms', () => {
+  const quiet = 'година – прогноза и календар по дни';
+  const data = make([day('2026-12-23', 5), day('2026-12-24', 2)], { '2026-11-07': 5, '2026-11-08': 5 });
+  assert.equal(title(monthPage(data, '2026-12', '2026-12-23')), 'Магнитни бури декември 2026 година – буря на 23 декември');
+  assert.equal(title(monthPage(data, '2026-12', '2026-12-24')), `Магнитни бури декември 2026 ${quiet}`);
+  assert.equal(title(monthPage(make([]), '2027-01')), `Магнитни бури януари 2027 ${quiet}`);
+  assert.equal(title(monthPage(data, '2026-11')), 'Магнитни бури ноември 2026 година – буря на 7 и 8 ноември');
 });

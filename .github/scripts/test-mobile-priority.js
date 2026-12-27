@@ -12,7 +12,8 @@ function before(s, a, b) {
 }
 before(html, '<h1>', 'month-forecast-lead');
 before(html, 'month-forecast-lead', 'month-kp-calendar');
-before(html, 'month-kp-calendar', 'class="storm-intro"');
+// (without the link to the next month, which stands above the calendar in the last 5 days of a month)
+before(html.replace(/<!-- volatile --><p class="storm-intro"><strong>[\s\S]*?<!-- \/volatile -->/g, ''), 'month-kp-calendar', 'class="storm-intro"');
 const testData = { ...fixture, issued: '2026-12-22', history: { '2026-12-21': 6 }, days: [{ day: '2026-12-22', kp: 2, slots: [] }, { day: '2026-12-24', kp: 5, slots: [] }], outlook: [{ day: '2027-01-03', kp: 5, ap: 48 }] };
 const current = monthPage(testData, '2026-12');
 assert.match(current, /Следваща очаквана магнитна буря/);

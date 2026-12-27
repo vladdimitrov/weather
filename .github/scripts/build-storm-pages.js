@@ -612,7 +612,8 @@ function stormDetail(data, single) {
 }
 
 // ---- A month ----
-function monthPage(data, month) {
+// `today`: the day the page is built (build()); a storm day before it is never shown as one to come
+function monthPage(data, month, today = data.issued.slice(0, 10)) {
   const url = monthUrl(month + '-01');
   const name = monthTitle(month + '-01');
   const days = Object.entries(data.history).filter(([d]) => d.startsWith(month)).map(([day, kp]) => ({ day, kp, observed: true }));
@@ -632,20 +633,30 @@ function monthPage(data, month) {
     return list.length ? (numbers.length > 1 ? `${numbers.slice(0, -1).join(', ')} и ${numbers[numbers.length - 1]}` : `${numbers[0]}`) + ' ' + date(list[0].day, { month: 'long' }) : '';
   };
   const stormDays = dayList(sure);
-  const maybeText = maybe.length ? ` Възможна буря по 27-дневната прогноза: ${dayList(maybe)}.` : '';
+  // The storms still to come, for the title and description of this month and the next one (27 Dec 2026, owner: the
+  // title still said "буря на 23 и 24 декември" on 27 Dec). Measured storms are named only as measured, in the description.
+  const ahead = days.filter(d => !d.observed && d.day >= today);
+  const comingSure = sure.filter(d => ahead.includes(d)), comingMaybe = maybe.filter(d => ahead.includes(d));
+  const measured = sure.filter(d => d.observed);
+  const maxOf = list => kpText(list.reduce((max, d) => Math.max(max, d.kp), 0));
+  const maybeText = comingMaybe.length ? ` Възможна буря по 27-дневната прогноза: ${dayList(comingMaybe)}.` : '';
+  const measuredText = measured.length ? ` ${measured.length > 1 ? 'Измерени бури' : 'Измерена буря'}: ${dayList(measured)} (Kp до ${maxOf(measured)}).` : '';
   // the active days (Kp 4, rounded) of the 3-day forecast, from the day of the data on
-  const active = days.filter(d => !d.observed && !('ap' in d) && Math.round(d.kp) === 4 && d.day >= data.issued.slice(0, 10));
+  const active = days.filter(d => !d.observed && !('ap' in d) && Math.round(d.kp) === 4 && d.day >= today);
   // A quiet month without active days or a possible storm (21 Dec 2026, owner): the snippet said only "засега без
   // измерена буря", and in the first days of December the page stood at position 5 with a CTR of 7–13 %; so it names
   // the most active days of the 27-day outlook (Kp 4 rounded, at most 3 days, from the day of the data on), "без буря"
   const outlookTop = (() => {
-    const ahead = days.filter(d => 'ap' in d && d.day >= data.issued.slice(0, 10) && Math.round(d.kp) === 4);
+    const ahead = days.filter(d => 'ap' in d && d.day >= today && Math.round(d.kp) === 4);
     return ahead.length && ahead.length <= 3 ? ahead : [];
   })();
   const outlookText = !active.length && !maybe.length && outlookTop.length ? `най-активни дни по 27-дневната прогноза на NOAA – ${dayList(outlookTop)} (Kp 4, без буря)` : '';
   const quietDescription = () => {
-    const lead = [active.length && `Повишена активност (Kp 4) на ${dayList(active)}`, maybe.length && `възможна буря на ${dayList(maybe)} по 27-дневната прогноза`, outlookText].filter(Boolean).join(', ');
-    return `Опасни дни (магнитни бури) през ${name}: ${lead ? `${lead.charAt(0).toLowerCase()}${lead.slice(1)}; ` : ''}засега без измерена буря. Kp индекс за всеки ден по данни и прогноза на NOAA.`;
+    const lead = [active.length && `Повишена активност (Kp 4) на ${dayList(active)}`, comingMaybe.length && `възможна буря на ${dayList(comingMaybe)} по 27-дневната прогноза`, outlookText].filter(Boolean).join(', ');
+    const none = measured.length ? (ahead.length && !comingMaybe.length ? `без очаквана буря до ${date(ahead[ahead.length - 1].day, { day: 'numeric', month: 'long' })}` : '') : 'засега без измерена буря';
+    const text = [lead && `${lead.charAt(0).toLowerCase()}${lead.slice(1)}`, none].filter(Boolean).join('; ');
+    if (measured.length) return `Опасни дни (магнитни бури) през ${name}${text ? `: ${text}` : ''}.${measuredText} Kp индекс по дни от NOAA.`;
+    return `Опасни дни (магнитни бури) през ${name}: ${text}. Kp индекс за всеки ден по данни и прогноза на NOAA.`;
   };
   const past = days.filter(d => d.observed);
   const future = days.filter(d => !d.observed);
@@ -653,7 +664,7 @@ function monthPage(data, month) {
   const thisMonth = data.issued.slice(0, 7);
   const prev = addDays(month + '-01', -1), next = addDays(month + '-28', 5).slice(0, 7);
   const updated = month >= thisMonth ? updatedAt(data) : null;
-  const detail = month >= thisMonth && sure.some(d => !d.observed) ? stormDetail(data, sure.length === 1) : '';
+  const detail = month >= thisMonth && comingSure.length ? stormDetail(data, comingSure.length === 1) : '';
   const parts = [past.length && 'за изминалите дни – измереният най-висок Kp индекс по данни на NOAA', future.length && 'за предстоящите – прогнозата на NOAA'].filter(Boolean);
   // The first sentence answers the search (Google showed it as the snippet, Dec 2026): sure storms and the
   // 27-day outlook kept apart, as in the title and description, and the date of the data
@@ -668,14 +679,18 @@ function monthPage(data, month) {
     // the storm days in the title and first in the description (Nov 2026: "магнитни бури ноември 2026" had 614
     // impressions at position 8 and a CTR of 2 %); they change only when the data does, not every day
     // "година": Dec 2026, "магнитни бури декември 2026 година" was searched too and Google wrote "Missing: година"
-    title: nothing ? `Магнитни бури ${name} година – прогноза по дни` : sure.length && sure.length <= 4 ? `Магнитни бури ${name} година – буря на ${stormDays}`
-      : sure.length ? `Магнитни бури ${name} година – ${sure.length} дни с буря (Kp до ${kpText(maxKp)})`
-      : `Магнитни бури ${name} година – календар по дни`,
+    // 27 Dec 2026 (owner): this month and the next name only the storms to come; an archived month all of its storms
+    title: `Магнитни бури ${name} година – ` + (month < thisMonth
+      ? (sure.length > 4 ? `${sure.length} дни с буря (Kp до ${kpText(maxKp)})` : sure.length ? `буря на ${stormDays}` : 'календар по дни')
+      : comingSure.length ? (comingSure.length > 4 ? `${comingSure.length} дни с буря (Kp до ${maxOf(comingSure)})` : `буря на ${dayList(comingSure)}`)
+        : comingMaybe.length ? (comingMaybe.length > 4 ? `${comingMaybe.length} дни с възможна буря` : `възможна буря на ${dayList(comingMaybe)}`)
+          : 'прогноза и календар по дни'),
     // What comes first (13 Dec 2026, owner): on quiet weeks the snippet said "Засега няма дни с магнитна буря",
     // while news sites above us led with the next active day and the possible storm; so without a storm the
     // description starts with the active days (Kp 4) of the 3-day forecast and the possible storm of the outlook
     description: nothing ? `Магнитни бури през ${name}: Kp индекс за всеки ден и дните с буря по прогнозата на NOAA за 27 дни. Страницата се обновява всяка седмица.`
-      : sure.length ? `Опасни дни (магнитни бури) през ${name}: ${stormDays} (Kp до ${kpText(maxKp)})${detail ? `${detail}${detail.endsWith('.') ? '' : '.'}${maybeText} Kp индекс по дни от NOAA.` : `.${maybeText} Kp индекс за всеки ден по данни и прогноза на NOAA.`}`
+      : month < thisMonth && sure.length ? `Опасни дни (магнитни бури) през ${name}: ${stormDays} (Kp до ${kpText(maxKp)}). Kp индекс за всеки ден по данни и прогноза на NOAA.`
+      : comingSure.length ? `Опасни дни (магнитни бури) през ${name}: ${dayList(comingSure)} (Kp до ${maxOf(comingSure)})${detail}${detail.endsWith('.') ? '' : '.'}${measuredText}${maybeText} Kp индекс по дни от NOAA.`
       : quietDescription(),
     // the date of the data, so search results can show how fresh the page is (between volatile marks below)
     jsonLd: breadcrumbs([['Weather Pulse', '/'], ['Магнитни бури', '/magnitni-buri/'], [`Магнитни бури ${name}`, url]]) +
@@ -709,8 +724,9 @@ ${month < thisMonth ? '' : '    ' + Photos.figure('aurora') + '\n'}${KP_WIDGET}
 ${links(url, data)}`,
     scripts: TodayPanel.scripts(VERSION)
   });
-  // the peak and the day after move with NOAA's updates: not new content for the sitemap (the title carries the storm days)
-  return detail ? volatile(volatile(html, /<meta name="description" content="[^"]*">/), /<meta property="og:description" content="[^"]*">/) : html;
+  // the peak and the day after move with NOAA's updates: not new content for the sitemap (the title carries the storm days);
+  // so does the "без очаквана буря до ..." of a month with a measured storm
+  return detail || (month >= thisMonth && measured.length) ? volatile(volatile(html, /<meta name="description" content="[^"]*">/), /<meta property="og:description" content="[^"]*">/) : html;
 }
 
 
@@ -1065,7 +1081,10 @@ function build() {
   write('magnitni-buri/tazi-sedmitsa', weekPage(data));
   // the month of today, and the next one when the forecast reaches it
   const months = monthsOf(data);
-  months.forEach(month => write(monthUrl(month + '-01').slice(1, -1), monthPage(data, month)));
+  // (a run after midnight with the data of the day before: its days are past already)
+  const now = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Sofia', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const today = now > data.issued.slice(0, 10) ? now : data.issued.slice(0, 10);
+  months.forEach(month => write(monthUrl(month + '-01').slice(1, -1), monthPage(data, month, today)));
   MONTH_LANGS.filter(lang => lang !== 'bg').forEach(lang => months.forEach(month => write(L(lang, monthUrl(month + '-01')).slice(1, -1), monthPageIntl(data, month, lang))));
   write('magnitni-buri/kp-indeks', kpPage(data));
   write('magnitni-buri/zdrave', healthPage(data));
