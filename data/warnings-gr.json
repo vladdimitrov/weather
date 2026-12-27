@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27T11:07Z",
+ "checked": "2026-12-27T12:07Z",
  "regions": {
   "attiki": [
    {
@@ -42,6 +42,45 @@
     "types": [
      "thunderstorm"
     ]
+   },
+   {
+    "level": "yellow",
+    "type": "thunderstorm",
+    "event": {
+     "el": "Κίτρινη Προειδοποίηση",
+     "en": "Yellow Warning"
+    },
+    "onset": "2026-12-27T22:00:00+00:00",
+    "expires": "2026-12-28T05:00:00+00:00",
+    "types": [
+     "thunderstorm"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "el": "Κίτρινη Προειδοποίηση",
+     "en": "Yellow Warning"
+    },
+    "onset": "2026-12-27T22:00:00+00:00",
+    "expires": "2026-12-28T06:00:00+00:00",
+    "types": [
+     "rain"
+    ]
+   },
+   {
+    "level": "yellow",
+    "type": "wind",
+    "event": {
+     "el": "Προειδοποίηση για Άνεμος",
+     "en": "Moderate Wind warning"
+    },
+    "onset": "2026-12-27T22:00:00+00:00",
+    "expires": "2026-12-28T12:00:00+00:00",
+    "types": [
+     "wind"
+    ]
    }
   ],
   "east-peloponnisos": [
@@ -71,19 +110,6 @@
     "expires": "2026-12-27T15:00:00+00:00",
     "types": [
      "wind"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Προειδοποίηση για Βροχές",
-     "en": "Moderate Rain warning"
-    },
-    "onset": "2026-12-27T00:00:00+00:00",
-    "expires": "2026-12-27T12:00:00+00:00",
-    "types": [
-     "rain"
     ]
    }
   ],
