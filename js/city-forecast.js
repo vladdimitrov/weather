@@ -470,7 +470,7 @@
       );
       if (rain !== null && rain !== undefined) {
         const rainText = el('span', 'city-day-rain', `${rain}%${amount >= 0.1 ? ` · ${amount.toFixed(1)} mm` : ''}`);
-        rainText.prepend(WeatherIcons.node('', 'rain', text.rain, 'sm'));
+        rainText.prepend(WeatherIcons.node('', dayCondition.key === 'snow' ? 'snow' : 'rain', text.rain, 'sm')); // a snow day: snow here too (28 Dec 2026, owner)
         rainText.title = text.rain;
         day.appendChild(rainText);
       }
