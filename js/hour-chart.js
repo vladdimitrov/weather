@@ -1,4 +1,4 @@
-// The chart of the hours of a day: temperature, precipitation, wind, sun against clouds or air quality with pollen, chosen with the buttons above
+// The chart of the hours of a day: temperature with precipitation, wind, sun against clouds or air quality with pollen, chosen with the buttons above
 // it. Used by /weather/ (forecast-extras.js) and the city pages (city-forecast.js loads it). Styles: css/hour-chart.css.
 //   HourChart.today(points, anchor)  today's chart (#todayChart), under anchor or in the box the page has for it
 //   HourChart.day(points)            the chart of the chosen day of /weather/ (#hourlyChart)
@@ -79,7 +79,6 @@ window.HourChart = (function () {
   // What the chart shows is chosen with the buttons above it, like the layer of the maps (owner, 26 Dec 2026)
   const VIEWS = [
     { key: 'temperature', text: { en: 'Temperature', bg: 'Температура', de: 'Temperatur', it: 'Temperatura', es: 'Temperatura', fr: 'Température', nl: 'Temperatuur', ro: 'Temperatură' } },
-    { key: 'rain', text: { en: 'Precipitation', bg: 'Валежи', de: 'Niederschlag', it: 'Precipitazioni', es: 'Precipitación', fr: 'Précipitations', nl: 'Neerslag', ro: 'Precipitații' } },
     { key: 'wind', text: { en: 'Wind', bg: 'Вятър', de: 'Wind', it: 'Vento', es: 'Viento', fr: 'Vent', nl: 'Wind', ro: 'Vânt' } },
     { key: 'clouds', text: { en: 'Sun', bg: 'Слънце', de: 'Sonne', it: 'Sole', es: 'Sol', fr: 'Soleil', nl: 'Zon', ro: 'Soare' } },
     { key: 'air', text: { en: 'Air', bg: 'Въздух', de: 'Luft', it: 'Aria', es: 'Aire', fr: 'Air', nl: 'Lucht', ro: 'Aer' } }
@@ -87,12 +86,10 @@ window.HourChart = (function () {
   const CHART_T = {
     sunClouds: { en: 'Sun against clouds', bg: 'Слънце срещу облаци', de: 'Sonne gegen Wolken', it: 'Sole contro nuvole', es: 'Sol contra nubes', fr: 'Soleil contre nuages', ro: 'Soare contra nori', nl: 'Zon tegen wolken' },
     sun: { en: 'Sun (minutes per hour)', bg: 'Слънце (минути в часа)', de: 'Sonne (Minuten pro Stunde)', it: 'Sole (minuti all’ora)', es: 'Sol (minutos por hora)', fr: 'Soleil (minutes par heure)', ro: 'Soare (minute pe oră)', nl: 'Zon (minuten per uur)' },
-    thin: { en: 'Thin high clouds let the sun through.', bg: 'Тънките високи облаци пропускат слънцето.', de: 'Dünne hohe Wolken lassen die Sonne durch.', it: 'Le nubi alte e sottili lasciano passare il sole.', es: 'Las nubes altas y finas dejan pasar el sol.', fr: 'Les nuages fins d’altitude laissent passer le soleil.', ro: 'Norii înalți și subțiri lasă soarele să treacă.', nl: 'Dunne hoge wolken laten de zon door.' },
     temperature: { en: 'Temperature (°C)', bg: 'Температура (°C)', de: 'Temperatur (°C)', it: 'Temperatura (°C)', es: 'Temperatura (°C)', fr: 'Température (°C)', nl: 'Temperatuur (°C)', ro: 'Temperatură (°C)' },
     chance: { en: 'Chance of rain', bg: 'Вероятност за валеж', de: 'Regenwahrscheinlichkeit', it: 'Probabilità di pioggia', es: 'Probabilidad de lluvia', fr: 'Probabilité de pluie', nl: 'Kans op regen', ro: 'Probabilitate de ploaie' },
     today: { en: 'Today by the hour', bg: 'Днес по часове', de: 'Heute stündlich', it: 'Oggi ora per ora', es: 'Hoy por horas', fr: 'Aujourd’hui heure par heure', nl: 'Vandaag per uur', ro: 'Astăzi pe ore' },
     choose: { en: 'What the chart shows', bg: 'Какво показва графиката', de: 'Was das Diagramm zeigt', it: 'Cosa mostra il grafico', es: 'Qué muestra el gráfico', fr: 'Ce que montre le graphique', nl: 'Wat de grafiek toont', ro: 'Ce arată graficul' },
-    rain: { en: 'Precipitation (mm)', bg: 'Валежи (мм)', de: 'Niederschlag (mm)', it: 'Precipitazioni (mm)', es: 'Precipitación (mm)', fr: 'Précipitations (mm)', nl: 'Neerslag (mm)', ro: 'Precipitații (mm)' },
     dry: { en: 'No precipitation expected', bg: 'Не се очакват валежи', de: 'Kein Niederschlag erwartet', it: 'Nessuna precipitazione prevista', es: 'No se esperan precipitaciones', fr: 'Pas de précipitations prévues', nl: 'Geen neerslag verwacht', ro: 'Nu se așteaptă precipitații' },
     wind: { en: 'Wind (km/h)', bg: 'Вятър (км/ч)', de: 'Wind (km/h)', it: 'Vento (km/h)', es: 'Viento (km/h)', fr: 'Vent (km/h)', nl: 'Wind (km/h)', ro: 'Vânt (km/h)' },
     gusts: { en: 'Gusts (km/h)', bg: 'Пориви (км/ч)', de: 'Böen (km/h)', it: 'Raffiche (km/h)', es: 'Rachas (km/h)', fr: 'Rafales (km/h)', nl: 'Windstoten (km/h)', ro: 'Rafale (km/h)' },
@@ -180,12 +177,18 @@ window.HourChart = (function () {
 
   function tipText(p) {
     const bg = document.documentElement.lang === 'bg';
-    const chance = isNumber(p.rainChance) && p.rainChance > 0 ? ` · ${p.rainChance}%` : '';
-    if (chartView === 'rain') return `${p.time} · ${Math.round((p.rain || 0) * 10) / 10} ${bg ? 'мм' : 'mm'}${chance}`;
     if (chartView === 'wind') return `${p.time} · ${Math.round(p.wind)} ${bg ? 'км/ч' : 'km/h'}${isNumber(p.gust) ? ` (${pickText(GUSTS)} ${Math.round(p.gust)} ${bg ? 'км/ч' : 'km/h'})` : ''}`;
     if (chartView === 'air') { const a = airOf(p); return a === null ? `${p.time} · –` : `${p.time} · ${Math.round(a)} · ${pickText(AIR_LEVELS)[airLevel(a)]}`; }
     if (chartView === 'clouds') return `${p.time} · ${isNumber(p.sun) ? `☀ ${Math.round(p.sun)} ${bg ? 'мин' : 'min'} · ` : ''}☁ ${Math.round(p.clouds)}%`;
-    return `${p.time} · ${Math.round(p.temperature * 10) / 10}°${chance ? ` · ☔ ${p.rainChance}%` : ''}`;
+    return `${p.time} · ${Math.round(p.temperature * 10) / 10}°${p.rainChance > 0 ? ` · ☔ ${p.rainChance}%` : ''}${p.rain >= 0.05 ? ` · ${Math.round(p.rain * 10) / 10} ${bg ? 'мм' : 'mm'}` : ''}`;
+  }
+
+  // Which bars get a number when there is no room for all: the highest first, at least gap points apart; none for zeros
+  function peaks(values, gap) {
+    const chosen = [];
+    values.map((v, i) => i).filter(i => values[i] > 0).sort((a, b) => values[b] - values[a] || a - b)
+      .forEach(i => { if (chosen.every(k => Math.abs(k - i) >= gap)) chosen.push(i); });
+    return chosen.sort((a, b) => a - b);
   }
 
   function buildSwitch(chart) {
@@ -240,11 +243,12 @@ window.HourChart = (function () {
     drawDay();
   }
 
-  // Minutes of sun in an hour from the seconds of sunshine in a period; under thick low cloud the sunshine of the models is
-  // not believed, by the same rule as the icons (skyFromSun in js/weather-icons.js, LOW_CLOUD_MAX)
-  function sunMinutes(seconds, period, lowCloud) {
+  // Minutes of sun in an hour from the seconds of sunshine in a period, never more than the clouds leave: the sunshine of the
+  // models counts a grey sky as full sun (28 Dec 2026, owner: 60 minutes of sun under 100 % cloud and "Облачно" above it)
+  function sunMinutes(seconds, period, cloud, lowCloud) {
     if (!isNumber(seconds)) return null;
-    return isNumber(lowCloud) && lowCloud > 70 ? 0 : Math.min(60, seconds / period * 60);
+    const covered = Math.min(100, Math.max(isNumber(cloud) ? cloud : 0, isNumber(lowCloud) ? lowCloud : 0));
+    return Math.min(seconds / period * 60, 60 * (100 - covered) / 100);
   }
 
   // Today's hours (local time of the place) from the "hourly" of Open-Meteo; now: its current.time
@@ -255,7 +259,7 @@ window.HourChart = (function () {
     return (hours.time || []).map((time, i) => ({ date: time.slice(0, 10), time: time.slice(11, 16), temperature: at('temperature_2m', i),
       rainChance: at(cloud, i) === 0 ? 0 : (at('precipitation_probability', i) || 0), rain: at('precipitation', i),
       wind: at('wind_speed_10m', i), gust: at('wind_gusts_10m', i), clouds: at(cloud, i),
-      sun: sunMinutes(at('sunshine_duration', i), 3600, at('cloud_cover_low', i)) }))
+      sun: sunMinutes(at('sunshine_duration', i), 3600, at(cloud, i), at('cloud_cover_low', i)) }))
       .filter(point => point.date === today && typeof point.temperature === 'number');
   }
 
@@ -310,8 +314,10 @@ window.HourChart = (function () {
     });
 
     const data = chartPoints, count = data.length;
-    const width = Math.max(280, plot.clientWidth || 720), height = 220;
-    const pad = { left: 46, right: 16, top: 18, bottom: chartView === 'rain' ? 44 : 28 };
+    const width = Math.max(280, plot.clientWidth || 720), height = 240;
+    // the amounts of rain get a row of their own over the hours
+    const amounts = chartView === 'temperature' && data.some(p => p.rain >= 0.05);
+    const pad = { left: 46, right: 16, top: 18, bottom: amounts ? 44 : 28 };
     const plotWidth = width - pad.left - pad.right, plotHeight = height - pad.top - pad.bottom;
     const base = height - pad.bottom;
     const x = i => pad.left + i * plotWidth / (count - 1);
@@ -340,18 +346,7 @@ window.HourChart = (function () {
     const legend = items => `<div class="chart-legend">${items.map(([cls, text]) => `<span class="chart-item"><span class="${cls}"></span>${pickText(text)}</span>`).join('')}</div>`;
 
     let body, keys, name, legendHtml;
-    if (chartView === 'rain') {
-      name = CHART_T.rain;
-      const top = Math.max(2, Math.ceil(Math.max(...data.map(p => p.rain || 0)) * 1.15));
-      const y = scale(0, top);
-      const wet = data.some(p => p.rain > 0);
-      const step = every(26), chanceStep = every(34);
-      body = grid(y, [0, top / 2, top], rainText) + bars(p => p.rain, y, 'chart-bar-rain') +
-        data.map((p, i) => (i % step === 0 && p.rain > 0 ? label(i, Math.max(11, y(p.rain) - 5), rainText(p.rain), 'is-rain') : '')).join('') +
-        data.map((p, i) => (i % chanceStep === 0 && isNumber(p.rainChance) ? label(i, height - 24, `${p.rainChance}%`, 'is-chance') : '')).join('') +
-        (wet ? '' : `<text x="${(pad.left + plotWidth / 2).toFixed(1)}" y="${(pad.top + plotHeight / 2 - 12).toFixed(1)}" text-anchor="middle" class="chart-dry">${pickText(CHART_T.dry)}</text>`);
-      keys = [['legend-bar-rain', CHART_T.rain], ['legend-percent', CHART_T.chance]];
-    } else if (chartView === 'wind') {
+    if (chartView === 'wind') {
       name = CHART_T.wind;
       const top = Math.max(20, Math.ceil(Math.max(...data.map(p => Math.max(p.wind || 0, p.gust || 0))) * 1.12 / 10) * 10);
       const y = scale(0, top), step = every(28);
@@ -374,8 +369,7 @@ window.HourChart = (function () {
         data.map((p, i) => bar(i, middle - 1 - up(p.sun), up(p.sun), 'chart-bar-sun') + bar(i, middle + 1, down(p.clouds), 'chart-bar-cloud')).join('') +
         data.map((p, i) => (i % step ? '' : (p.sun >= 1 ? label(i, middle - up(p.sun) - 5, Math.round(p.sun), 'is-sun') : '') +
           (p.clouds >= 1 ? label(i, middle + down(p.clouds) + 12, `${Math.round(p.clouds)}`, 'is-cloud') : ''))).join('');
-      legendHtml = `<div class="chart-legend"><span class="chart-item"><span class="legend-bar-sun"></span>${pickText(CHART_T.sun)}</span><span class="chart-item"><span class="legend-bar-cloud"></span>${pickText(CHART_T.clouds)}</span>` +
-        `${data.some(p => p.sun >= 30 && p.clouds >= 70) ? `<span class="chart-air-note">${pickText(CHART_T.thin)}</span>` : ''}</div>`;
+      legendHtml = `<div class="chart-legend"><span class="chart-item"><span class="legend-bar-sun"></span>${pickText(CHART_T.sun)}</span><span class="chart-item"><span class="legend-bar-cloud"></span>${pickText(CHART_T.clouds)}</span></div>`;
     } else if (chartView === 'clouds') {
       name = CHART_T.clouds;
       const y = scale(0, 100), step = every(28);
@@ -399,16 +393,24 @@ window.HourChart = (function () {
       const temps = data.map(p => p.temperature);
       let min = Math.floor(Math.min(...temps)) - 1, max = Math.ceil(Math.max(...temps)) + 1;
       if (max - min < 4) { min -= 2; max += 2; }
-      const y = scale(min, max), percent = scale(0, 100), step = every(22);
+      // with a chance of rain its bars get the bottom of the chart and the temperature the rest, so the numbers never meet
+      const chance = data.some(p => p.rainChance > 0), room = chance ? 74 : 0, step = every(22);
+      const y = v => pad.top + (max - v) * (plotHeight - room) / (max - min);
+      const percent = v => base - v * 46 / 100;
       let labelled = 0;
       // the numbers alternately above and below the line, so neighbours do not touch
-      body = grid(y, [min, Math.round((min + max) / 2), max], t => `${t}°`) + bars(p => p.rainChance, percent, 'chart-rain') + line(p => p.temperature, y, 'chart-line') + dots(p => p.temperature, y, 'chart-dot') +
+      body = grid(y, [min, Math.round((min + max) / 2), max], t => `${t}°`) + `<line x1="${pad.left}" x2="${width - pad.right}" y1="${base}" y2="${base}" class="chart-grid"/>` +
+        bars(p => p.rainChance, percent, 'chart-rain') + line(p => p.temperature, y, 'chart-line') + dots(p => p.temperature, y, 'chart-dot') +
         data.map((p, i) => {
           if (i % step) return '';
           const py = y(p.temperature);
-          return label(i, labelled++ % 2 === 0 ? Math.max(11, py - 8) : Math.min(base - 3, py + 17), `${Math.round(p.temperature)}°`, 'is-temp');
-        }).join('');
+          return label(i, labelled++ % 2 === 0 ? Math.max(11, py - 8) : Math.min(base - room + 12, py + 17), `${Math.round(p.temperature)}°`, 'is-temp');
+        }).join('') +
+        peaks(data.map(p => p.rainChance), every(32)).map(i => label(i, percent(data[i].rainChance) - 4, `${Math.round(data[i].rainChance)}%`, 'is-rain')).join('') +
+        (amounts ? `<text x="${pad.left - 14}" y="${height - 24}" text-anchor="end">${imperial() ? 'in' : document.documentElement.lang === 'bg' ? 'мм' : 'mm'}</text>` +
+          peaks(data.map(p => (p.rain >= 0.05 ? p.rain : 0)), every(22)).map(i => label(i, height - 24, rainText(data[i].rain), 'is-rain')).join('') : '');
       keys = [['legend-line', CHART_T.temperature], ['legend-rain', CHART_T.chance]];
+      if (!amounts && data.every(p => !(p.rainChance >= 30))) keys.push(['legend-none', CHART_T.dry]);
     }
     const hourStep = Math.max(every(46), Math.ceil(count / 8));
     const hours = data.map((p, i) => (i % hourStep === 0 ? `<text x="${x(i).toFixed(1)}" y="${height - 8}" text-anchor="middle">${p.time}</text>` : '')).join('');
@@ -417,5 +419,5 @@ window.HourChart = (function () {
     decorateChart(plot, width, pad, chartPoints);
   }
 
-  return { today: drawToday, day: drawDay, hours: hoursOf, sunMinutes, setAir, setZone: zone => { clockZone = zone; }, redraw: redrawCharts };
+  return { today: drawToday, day: drawDay, hours: hoursOf, sunMinutes, peaks, setAir, setZone: zone => { clockZone = zone; }, redraw: redrawCharts };
 })();

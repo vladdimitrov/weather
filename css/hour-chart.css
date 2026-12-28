@@ -2,7 +2,7 @@
    It is drawn for the width of the screen, so the sizes here are the real ones. */
 .chart-plot { position: relative; min-width: 0; }
 /* today's chart under the "now" panel */
-#todayChart { max-width: 720px; box-sizing: border-box; margin: 12px auto; min-height: 364px; }
+#todayChart { max-width: 720px; box-sizing: border-box; margin: 12px auto; min-height: 384px; }
 .hourly-chart[hidden] { display: none !important; }
 #todayChart .chart-title { margin: 2px 0 10px !important; font-size: 1.05rem !important; text-align: center; }
 .chart-views { display: flex; gap: 2px; margin: 0 0 10px; overflow-x: auto; scrollbar-width: none; }
@@ -26,12 +26,10 @@
 :is(#hourlyChart, #todayChart) svg .chart-value { font-size: 11px; font-weight: 700; paint-order: stroke; stroke: rgba(10, 25, 60, 0.85); stroke-width: 3px; stroke-linejoin: round; }
 :is(#hourlyChart, #todayChart) .is-temp { fill: var(--gold); }
 :is(#hourlyChart, #todayChart) .is-rain { fill: #a9d8ff; }
-:is(#hourlyChart, #todayChart) .is-chance { fill: #8fb6e0; font-weight: 500; }
 :is(#hourlyChart, #todayChart) .is-wind { fill: #7fe0cd; }
 :is(#hourlyChart, #todayChart) .is-gust { fill: #ffc59a; }
 :is(#hourlyChart, #todayChart) .is-cloud { fill: #dbe4f5; }
 :is(#hourlyChart, #todayChart) svg .chart-dry { font-size: 15px; fill: rgba(226, 234, 248, 0.86); paint-order: stroke; stroke: rgb(10, 22, 50); stroke-width: 6px; }
-.chart-bar-rain, .legend-bar-rain { fill: #4aa3e8; background: #4aa3e8; }
 .chart-bar-cloud, .legend-bar-cloud { fill: rgba(178, 194, 222, 0.6); background: rgba(178, 194, 222, 0.6); }
 .chart-bar-sun, .legend-bar-sun { fill: #ffd54f; background: #ffd54f; }
 :is(#hourlyChart, #todayChart) .is-sun { fill: #ffe48a; }
@@ -41,15 +39,14 @@
 .chart-dot-gust { fill: #ff9f5c; }
 .chart-item { display: inline-flex; align-items: center; gap: 7px; }
 .chart-item > span { display: inline-block; flex: none; width: 18px; margin: 0; }
-.legend-bar-rain, .legend-bar-cloud, .legend-bar-sun { height: 10px; border-radius: 2px; }
+.legend-bar-cloud, .legend-bar-sun { height: 10px; border-radius: 2px; }
 .legend-line-wind { height: 3px; background: #4fcab3; }
 .legend-line-gust { height: 0; border-top: 2px dashed #ff9f5c; }
-.chart-item > .legend-percent { width: auto; color: #8fb6e0; font-weight: 600; }
-.legend-percent::before { content: "%"; }
+.chart-item > .legend-none { display: none; }
 @media print {
   .chart-views { display: none; }
   :is(#hourlyChart, #todayChart) svg .chart-value { stroke: none; }
-  .chart-bar-sun, .legend-bar-sun, .chart-bar-rain, .chart-bar-cloud, .legend-bar-rain, .legend-bar-cloud { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .chart-bar-sun, .legend-bar-sun, .chart-bar-cloud, .legend-bar-cloud { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 .chart-bar-air { stroke: rgba(255, 255, 255, 0.35); stroke-width: 0.5; }
 :is(#hourlyChart, #todayChart) .is-air { fill: #e6eefb; }

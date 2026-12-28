@@ -56,18 +56,27 @@ test('the hours of today: only the day of the place, no chance of rain under a c
   assert.strictEqual(context.window.HourChart.hours(hours, '2026-12-28T14:15')[1].clouds, 80);
 });
 
-test('minutes of sun: per hour, none under thick low cloud, unknown stays unknown', () => {
+test('minutes of sun: per hour, never more than the clouds leave, unknown stays unknown', () => {
   const context = { window: {}, document: {}, localStorage: { getItem: () => null } };
   vm.runInNewContext(chart, context);
   const { sunMinutes, hours } = context.window.HourChart;
-  assert.strictEqual(sunMinutes(1800, 3600, 20), 30);
-  assert.strictEqual(sunMinutes(900, 900, 0), 60);
-  assert.strictEqual(sunMinutes(3600, 3600, 85), 0);
+  assert.strictEqual(sunMinutes(1800, 3600, 20, 0), 30);
+  assert.strictEqual(sunMinutes(900, 900, 0, 0), 60);
+  assert.strictEqual(sunMinutes(3600, 3600, 100, 0), 0);
+  assert.strictEqual(sunMinutes(3600, 3600, 75), 15);
+  assert.strictEqual(sunMinutes(3600, 3600, 10, 50), 30);
   assert.strictEqual(sunMinutes(undefined, 3600, 0), null);
-  // the same limit as the icons
-  assert.match(read('js/weather-icons.js'), /LOW_CLOUD_MAX = 70;/);
-  const day = { time: ['2026-12-28T12:00'], temperature_2m: [1], cloud_cover: [95], cloud_cover_low: [10], sunshine_duration: [2700] };
-  assert.strictEqual(hours(day, '2026-12-28T12:15')[0].sun, 45);
+  const day = { time: ['2026-12-28T13:00'], temperature_2m: [4], cloud_cover: [100], cloud_cover_low: [10], sunshine_duration: [3600] };
+  assert.strictEqual(hours(day, '2026-12-28T13:01')[0].sun, 0);
+});
+
+test('the highest bars get the numbers, apart from each other, zeros none', () => {
+  const context = { window: {}, document: {}, localStorage: { getItem: () => 'rain' } }; // the old choice "Валежи" is no error
+  vm.runInNewContext(chart, context);
+  const { peaks } = context.window.HourChart;
+  assert.deepStrictEqual([...peaks([0, 20, 90, 60, 0, 40, 0], 3)], [2, 5]);
+  assert.deepStrictEqual([...peaks([0, 0, undefined], 1)], []);
+  assert.doesNotMatch(chart, /key: 'rain'/);
 });
 
 test('the city pages have a place for the chart, the 10-day ones do not', () => {
