@@ -1,20 +1,4 @@
 {
- "checked": "2026-12-28T11:07Z",
- "regions": {
-  "dodekanisa": [
-   {
-    "level": "yellow",
-    "type": "wind",
-    "event": {
-     "el": "Προειδοποίηση για Άνεμος",
-     "en": "Moderate Wind warning"
-    },
-    "onset": "2026-12-27T22:00:00+00:00",
-    "expires": "2026-12-28T12:00:00+00:00",
-    "types": [
-     "wind"
-    ]
-   }
-  ]
- }
+ "checked": "2026-12-28T12:07Z",
+ "regions": {}
 }
