@@ -373,8 +373,8 @@
         document.head.appendChild(Object.assign(document.createElement(tag), props, { onload: resolve, onerror: reject }));
       });
       chartPromise = Promise.all([
-        add('link', { rel: 'stylesheet', href: '/css/hour-chart.css?v=2' }),
-        add('script', { src: '/js/hour-chart.js?v=2' })
+        add('link', { rel: 'stylesheet', href: '/css/hour-chart.css?v=3' }),
+        add('script', { src: '/js/hour-chart.js?v=4' })
       ]);
     }
     return chartPromise;
