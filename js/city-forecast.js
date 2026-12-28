@@ -365,6 +365,34 @@
     return corePromise;
   }
 
+  // Today's hours under "now" (js/hour-chart.js, the same chart as on /weather/), on the pages with a place for it
+  let chartPromise = null;
+  function loadChart() {
+    if (!chartPromise) {
+      const add = (tag, props) => new Promise((resolve, reject) => {
+        document.head.appendChild(Object.assign(document.createElement(tag), props, { onload: resolve, onerror: reject }));
+      });
+      chartPromise = Promise.all([
+        add('link', { rel: 'stylesheet', href: '/css/hour-chart.css?v=1' }),
+        add('script', { src: '/js/hour-chart.js?v=1' })
+      ]);
+    }
+    return chartPromise;
+  }
+  async function showChart() {
+    const place = document.getElementById('todayChart');
+    if (!place) return;
+    try {
+      await loadChart();
+      HourChart.setZone(forecast.timezone);
+      HourChart.today(HourChart.hours(forecast.hourly || {}, forecast.current.time));
+    } catch (error) { place.hidden = true; }
+  }
+  // the air of the hours, when both the chart and the air quality have come (false: no answer)
+  function chartAir(hourly) {
+    if (document.getElementById('todayChart')) loadChart().then(() => HourChart.setAir(hourly)).catch(() => {});
+  }
+
   async function getJson(url, consensus) {
     const key = 'wp-forecast:' + (consensus ? 'median:' : '') + url;
     try {
@@ -613,15 +641,19 @@
     const url = `${API}?latitude=${box.dataset.lat}&longitude=${box.dataset.lon}` +
       '&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_gusts_10m,is_day' +
       '&hourly=wind_speed_10m,wind_gusts_10m,sunshine_duration,cloud_cover_low' +
+      (document.getElementById('todayChart') ? ',temperature_2m,precipitation,precipitation_probability,cloud_cover' : '') +
       '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset,daylight_duration,sunshine_duration' +
       `&forecast_days=${Math.min(Math.max(+box.dataset.days || 7, 7), 16)}&timezone=auto`;
     try {
       forecast = await getJson(url, true);
       setSky(forecast.current);
       renderCity();
+      showChart();
       loadAir();
     } catch (error) {
       console.error('City forecast:', error);
+      const chart = document.getElementById('todayChart');
+      if (chart) chart.hidden = true;
       // The forecast written into the page this morning stays (build-forecast.js): only a quiet line that
       // it could not be refreshed; the error alone only when the page has no forecast of its own
       const now = document.getElementById('cityNow');
@@ -635,11 +667,15 @@
   async function loadAir() {
     const nowBox = document.getElementById('cityNow');
     if (!nowBox) return;
+    let hourly = false;
     try {
       const response = await fetch(`${AIR.url}?latitude=${box.dataset.lat}&longitude=${box.dataset.lon}` +
-        '&current=european_aqi,pm2_5,pm10&hourly=european_aqi&forecast_days=3&timezone=auto');
+        '&current=european_aqi,pm2_5,pm10&hourly=european_aqi' +
+        // the pollen is only for the chart of today
+        `${document.getElementById('todayChart') ? ',alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,ragweed_pollen,olive_pollen' : ''}&forecast_days=3&timezone=auto`);
       if (!response.ok) return;
       const data = await response.json();
+      hourly = data.hourly || false;
       const now = data.current || {};
       const level = AIR.level(now.european_aqi);
       if (level === null) return;
@@ -662,7 +698,7 @@
       const details = mobilePilot && document.getElementById('cityNowDetailsBody');
       (details || nowBox).appendChild(line);
       if (details) details.parentElement.hidden = false;
-    } catch (e) { /* the forecast is still shown */ }
+    } catch (e) { /* the forecast is still shown */ } finally { chartAir(hourly); }
   }
 
   // --- All cities on the hub page ---

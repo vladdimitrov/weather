@@ -256,12 +256,12 @@ function updateHourlyForecast(selectedDate) {
      tbody.innerHTML = filteredRows.join("");
      drawHourLine(tbody);
 
-     // The chart for the same hours (see forecast-extras.js)
-     if (window.ForecastExtras) {
+     // The chart for the same hours (js/hour-chart.js)
+     if (window.HourChart) {
        const chartPoints = allTimes
          .map((time, i) => ({ date: time.substring(0, 10), time: time.substring(11, 16), temperature: allTemperatures[i], rainChance: allCloudcovers[i] === 0 ? 0 : (allPrecipitationProbabilities[i] || 0), rain: allPrecipitations[i], wind: allWindspeeds[i], gust: allGusts[i], clouds: allCloudcovers[i] }))
          .filter(point => !selectedDate || point.date === selectedDate);
-       ForecastExtras.renderHourlyChart(chartPoints);
+       HourChart.day(chartPoints);
      }
      
      // Update table title with day name and date
