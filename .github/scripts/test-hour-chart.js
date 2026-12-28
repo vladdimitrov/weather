@@ -70,6 +70,15 @@ test('minutes of sun: per hour, none under thick low cloud, unknown stays unknow
   assert.strictEqual(hours(day, '2026-12-28T12:15')[0].sun, 45);
 });
 
+test('the highest bars get the numbers, apart from each other, zeros none', () => {
+  const context = { window: {}, document: {}, localStorage: { getItem: () => 'rain' } }; // the old choice "Валежи" is no error
+  vm.runInNewContext(chart, context);
+  const { peaks } = context.window.HourChart;
+  assert.deepStrictEqual([...peaks([0, 20, 90, 60, 0, 40, 0], 3)], [2, 5]);
+  assert.deepStrictEqual([...peaks([0, 0, undefined], 1)], []);
+  assert.doesNotMatch(chart, /key: 'rain'/);
+});
+
 test('the city pages have a place for the chart, the 10-day ones do not', () => {
   assert.match(read('vremeto/sofia/index.html'), /id="cityNow"[\s\S]*id="todayChart"[\s\S]*id="cityDays"/);
   assert.doesNotMatch(read('vremeto/sofia/10-dni/index.html'), /id="todayChart"/);
