@@ -15,7 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 const I18N = require('./i18n.js');
-const { page, write, VERSION, placeJson, daysOff, redirect, heroOf } = require('./build-pages.js');
+const { page, write, VERSION, placeJson, daysOff, redirect, heroOf, elevationAttr } = require('./build-pages.js');
 const CITIES = require('./bg-cities.js');
 const COUNTRIES = require('./europe-data.js');
 const PLACES = require('./places.js');
@@ -192,7 +192,7 @@ function forecastPage(city, kind) {
     <h1>${T.h1(city.name)}</h1>
 ${lead}    <p class="storm-intro">${T.intro(city.name)}</p>
 
-    <div class="city-forecast" id="cityForecast" data-name="${esc(city.name)}" data-lat="${city.lat}" data-lon="${city.lon}" data-query="${params}" data-warn="${provinceOf(city.slug)}"${extra}>
+    <div class="city-forecast" id="cityForecast" data-name="${esc(city.name)}" data-lat="${city.lat}" data-lon="${city.lon}" data-query="${params}" data-warn="${provinceOf(city.slug)}"${elevationAttr(city.slug)}${extra}>
       <div class="kp-forecast city-now" id="cityNow"><p class="storm-loading">${TXT.bg.loading}</p></div>
       <div class="kp-forecast" id="cityDays" hidden></div>
     </div>

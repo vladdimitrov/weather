@@ -432,6 +432,7 @@
   const box = document.getElementById('cityForecast');
   const mobilePilot = document.getElementById('main-content')?.classList.contains('mobile-city-pilot');
   let forecast = null;
+  let airLine = null; // the line of the air quality under "now"
 
   function renderCity() {
     const nowBox = document.getElementById('cityNow');
@@ -448,11 +449,13 @@
     ];
     const details = mobilePilot && document.getElementById('cityNowDetailsBody');
     nowBox.replaceChildren(
-      el('h2', '', text.now),
+      el('h2', '', height ? `${text.now} · ${height.name}, ${height.label}` : text.now),
       WeatherIcons.node('now-icon', current.key, pickText(current.text)),
       el('span', 'storm-now-value', `${Math.round(now.temperature_2m)}°`),
       el('p', 'storm-now-status', `${pickText(current.text)} · ${text.feels} ${Math.round(now.apparent_temperature)}°`),
-      ...(details ? [] : nowDetails)
+      ...(details ? [] : nowDetails),
+      ...(height ? [el('p', 'storm-updated', (HEIGHT_NOTE[document.documentElement.lang] || HEIGHT_NOTE.en).replace('{m}', height.label))] : []),
+      ...(airLine ? [airLine] : [])
     );
     if (details) {
       details.replaceChildren(...nowDetails);
@@ -480,7 +483,7 @@
     const days = shown.map(i => {
       const date = forecast.daily.time[i];
       const day = el('a', 'kp-day city-day');
-      day.href = `${weatherPage()}/weather/?${box.dataset.query}&date=${date}`;
+      day.href = `${weatherPage()}/weather/?${height ? new URLSearchParams({ city: height.name, lat: height.lat, lon: height.lon, cc: 'BG' }) : box.dataset.query}&date=${date}`;
       day.title = text.hourly;
       const name = i === 0 ? text.today : i === 1 ? text.tomorrow
         : new Date(date + 'T12:00:00').toLocaleDateString(text.locale, { weekday: 'short', day: 'numeric' });
@@ -636,16 +639,23 @@
     else window.addEventListener('resize', fit, { passive: true });
   }
 
-  async function loadCity() {
-    loadWarnings();
-    const url = `${API}?latitude=${box.dataset.lat}&longitude=${box.dataset.lon}` +
+  // The address of the forecast; point: a height of the resort ({ lat, lon, elevation }), without it the place of the page
+  function forecastUrl(point) {
+    const { lat, lon, elevation } = point || box.dataset;
+    return `${API}?latitude=${lat}&longitude=${lon}${elevation ? `&elevation=${elevation}` : ''}` +
       '&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_gusts_10m,is_day' +
       '&hourly=wind_speed_10m,wind_gusts_10m,sunshine_duration,cloud_cover_low' +
       (document.getElementById('todayChart') ? ',temperature_2m,precipitation,precipitation_probability,cloud_cover' : '') +
       '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset,daylight_duration,sunshine_duration' +
       `&forecast_days=${Math.min(Math.max(+box.dataset.days || 7, 7), 16)}&timezone=auto`;
+  }
+
+  async function loadCity() {
+    loadWarnings();
     try {
-      forecast = await getJson(url, true);
+      ownForecast = await getJson(forecastUrl(), true);
+      if (height) return loadAir(); // a height was chosen meanwhile
+      forecast = ownForecast;
       setSky(forecast.current);
       renderCity();
       showChart();
@@ -661,6 +671,53 @@
       else if (now) now.replaceChildren(el('p', 'storm-now-status', t().error));
     }
   }
+
+  // --- The heights of a ski resort (#cityHeights, build-pages.js): the whole forecast for the chosen one ---
+  const HEIGHT_NOTE = {
+    en: 'The temperature is calculated for {m}. The wind up there is often stronger than shown.',
+    bg: 'Температурата е изчислена за {m}. Вятърът горе често е по-силен от показания.',
+    de: 'Die Temperatur ist für {m} berechnet. Der Wind ist dort oben oft stärker als angezeigt.',
+    it: 'La temperatura è calcolata per {m}. In quota il vento è spesso più forte di quanto indicato.',
+    es: 'La temperatura está calculada para {m}. Arriba el viento suele ser más fuerte de lo indicado.',
+    fr: 'La température est calculée pour {m}. Le vent y est souvent plus fort qu’indiqué.',
+    ro: 'Temperatura este calculată pentru {m}. Sus vântul este adesea mai puternic decât cel afișat.',
+    nl: 'De temperatuur is berekend voor {m}. Boven is de wind vaak sterker dan aangegeven.'
+  };
+  let ownForecast = null; // of the place of the page
+  let height = null;      // the chosen { name, label, lat, lon, elevation }; null: the place of the page
+  // The weather code is that of the model's grid, not of the height: with a frost all day the rain up there is snow
+  const SNOW_CODES = { 51: 71, 53: 71, 55: 73, 61: 71, 63: 73, 65: 75, 80: 85, 81: 85, 82: 86 };
+  function atHeight(data) {
+    const snow = (code, warmest) => (warmest <= 0 && SNOW_CODES[code]) || code;
+    return { ...data,
+      current: { ...data.current, weather_code: snow(data.current.weather_code, data.current.temperature_2m) },
+      daily: { ...data.daily, weather_code: data.daily.weather_code.map((code, i) => snow(code, data.daily.temperature_2m_max[i])) } };
+  }
+  const heights = box && document.getElementById('cityHeights');
+  let heightAsked = 0;
+  if (heights) heights.addEventListener('click', async event => {
+    const button = event.target.closest('button');
+    if (!button || button.getAttribute('aria-pressed') === 'true') return;
+    const asked = ++heightAsked;
+    const { lat, lon, elevation } = button.dataset;
+    const chosen = elevation ? { lat, lon, elevation, name: button.firstChild.textContent, label: button.querySelector('span').textContent } : null;
+    heights.setAttribute('aria-busy', 'true');
+    try {
+      const data = chosen ? atHeight(await getJson(forecastUrl(chosen), true)) : ownForecast || (ownForecast = await getJson(forecastUrl(), true));
+      if (asked !== heightAsked) return;
+      height = chosen;
+      forecast = data;
+      heights.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      renderCity();
+      const chart = document.getElementById('todayChart');
+      if (chart) chart.hidden = false;
+      showChart();
+    } catch (error) {
+      if (asked === heightAsked) document.getElementById('cityNow').append(el('p', 'storm-updated', t().error));
+    } finally {
+      if (asked === heightAsked) heights.removeAttribute('aria-busy');
+    }
+  });
 
   // A line under "now": the index now and its level, PM2.5 and PM10, and the worst level of the
   // next 48 hours when it is worse than now. Nothing when the air quality API does not answer.
@@ -696,6 +753,7 @@
         line.append(link);
       }
       const details = mobilePilot && document.getElementById('cityNowDetailsBody');
+      if (!details) airLine = line; // drawn again with "now" (another height or language)
       (details || nowBox).appendChild(line);
       if (details) details.parentElement.hidden = false;
     } catch (e) { /* the forecast is still shown */ } finally { chartAir(hourly); }

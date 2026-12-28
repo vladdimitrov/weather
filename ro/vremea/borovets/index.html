@@ -109,6 +109,13 @@
     <div data-share></div>
     <p class="storm-intro">Prognoza meteo pentru Borovets pe azi, mâine și următoarele 7 zile: temperatură, precipitații, vânt și probabilitatea de ploaie. Datele provin de la Open-Meteo și sunt actualizate la fiecare oră.</p>
 
+    <style>.height-choice{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:720px;margin:12px auto}.height-choice p{flex:1 0 100%;margin:0;text-align:center}.height-choice button{flex:1 1 90px;min-height:52px;padding:6px 8px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(10,25,60,.55);color:#fff;font-family:inherit;font-size:.95rem;font-weight:500;line-height:1.25;box-shadow:none;cursor:pointer}.height-choice button span{display:block;font-size:.85rem;opacity:.85}.height-choice button[aria-pressed="true"]{border-color:var(--gold,#ffd700);color:var(--gold,#ffd700)}.height-choice button:focus-visible{outline:2px solid var(--gold,#ffd700);outline-offset:2px}.height-choice[aria-busy="true"]{opacity:.6}@media print{.height-choice{display:none}}</style>
+    <div class="height-choice" id="cityHeights" role="group" aria-labelledby="cityHeightsTitle">
+      <p id="cityHeightsTitle">Alege altitudinea</p>
+      <button type="button" aria-pressed="true">Borovets<span>1350 m</span></button>
+      <button type="button" aria-pressed="false" data-lat="42.242" data-lon="23.575" data-elevation="1750">Sitnyakovo<span>1750 m</span></button>
+      <button type="button" aria-pressed="false" data-lat="42.23" data-lon="23.56" data-elevation="2300">Yastrebets<span>2300 m</span></button>
+    </div>
     <div class="city-forecast" id="cityForecast" data-name="Borovets" data-lat="42.2667" data-lon="23.6056" data-query="city=Borovets&lat=42.2667&lon=23.6056&cc=BG" data-warn="sofia-province">
       <div class="kp-forecast city-now" id="cityNow">
         <h2>luni, 28 decembrie</h2>
@@ -321,7 +328,7 @@
 <script src="/js/background-selector.js?v=9" defer></script>
 <script src="/js/weather-icons.js?v=16" defer></script>
 <script src="/js/moon.js?v=7" defer></script>
-<script src="/js/city-forecast.js?v=44" defer></script>
+<script src="/js/city-forecast.js?v=45" defer></script>
 <script src="/js/share.js?v=17" defer></script>
 <script src="/js/region-weather.js?v=9" defer></script>
 </body>

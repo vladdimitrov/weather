@@ -100,6 +100,13 @@
     <div data-share></div>
     <p class="storm-intro">Prévisions météo à Sept lacs de Rila pour aujourd’hui, demain et les 7 prochains jours : température, précipitations, vent et probabilité de pluie. Les données proviennent d’Open-Meteo et sont mises à jour toutes les heures.</p>
 
+    <style>.height-choice{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:720px;margin:12px auto}.height-choice p{flex:1 0 100%;margin:0;text-align:center}.height-choice button{flex:1 1 90px;min-height:52px;padding:6px 8px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(10,25,60,.55);color:#fff;font-family:inherit;font-size:.95rem;font-weight:500;line-height:1.25;box-shadow:none;cursor:pointer}.height-choice button span{display:block;font-size:.85rem;opacity:.85}.height-choice button[aria-pressed="true"]{border-color:var(--gold,#ffd700);color:var(--gold,#ffd700)}.height-choice button:focus-visible{outline:2px solid var(--gold,#ffd700);outline-offset:2px}.height-choice[aria-busy="true"]{opacity:.6}@media print{.height-choice{display:none}}</style>
+    <div class="height-choice" id="cityHeights" role="group" aria-labelledby="cityHeightsTitle">
+      <p id="cityHeightsTitle">Choisissez l’altitude</p>
+      <button type="button" aria-pressed="false" data-lat="42.213" data-lon="23.319" data-elevation="2100">Rila Lakes hut<span>2100 m</span></button>
+      <button type="button" aria-pressed="true">The Kidney lake<span>2280 m</span></button>
+      <button type="button" aria-pressed="false" data-lat="42.196" data-lon="23.311" data-elevation="2535">The Tear lake<span>2535 m</span></button>
+    </div>
     <div class="city-forecast" id="cityForecast" data-name="Sept lacs de Rila" data-lat="42.2025" data-lon="23.315" data-query="city=Sept+lacs+de+Rila&lat=42.2025&lon=23.3150&cc=BG" data-warn="kyustendil">
       <div class="city-alerts" id="cityAlerts" role="status">
         <p class="city-alert city-alert-ours" style="background:#eceff1;font-weight:500;border-left:4px solid #90a4ae">D’après les prévisions (pas une vigilance officielle): Rafales de vent fortes demain : jusqu’à 77 km/h</p>
@@ -356,7 +363,7 @@
 <script src="/js/background-selector.js?v=9" defer></script>
 <script src="/js/weather-icons.js?v=16" defer></script>
 <script src="/js/moon.js?v=7" defer></script>
-<script src="/js/city-forecast.js?v=44" defer></script>
+<script src="/js/city-forecast.js?v=45" defer></script>
 <script src="/js/share.js?v=17" defer></script>
 <script src="/js/region-weather.js?v=9" defer></script>
 </body>
