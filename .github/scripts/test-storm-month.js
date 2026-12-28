@@ -78,3 +78,22 @@ test('title: the day after the storm, also with the data of the day before; no d
   assert.equal(title(monthPage(make([]), '2027-01')), `Магнитни бури януари 2027 ${quiet}`);
   assert.equal(title(monthPage(data, '2026-11')), 'Магнитни бури ноември 2026 година – буря на 7 и 8 ноември');
 });
+test('the answer right under the H1: measured, expected and possible storms kept apart; none in the archive', () => {
+  const answer = html => (html.match(/<\/h1>\s*<p class="storm-intro month-answer">(.*?)<\/p>/) || [])[1];
+  const start = 'Магнитни бури през декември 2026 г. по дни: ';
+  const quiet = [day('2026-12-23', 2), day('2026-12-24', 2)];
+  assert.equal(answer(monthPage(make(quiet, { '2026-12-05': 5, '2026-12-06': 5.67 }), '2026-12')), start + 'измерени на 5 и 6 декември (Kp до 5.7). До 24 декември не се очаква буря.');
+  assert.equal(answer(monthPage(make(quiet), '2026-12')), start + 'не се очаква буря до 24 декември (прогноза на NOAA).');
+  const data = make([day('2026-12-23', 2), day('2026-12-24', 5)], { '2026-12-05': 5 });
+  data.outlook = [{ day: '2026-12-30', kp: 5, ap: 48 }];
+  const html = monthPage(data, '2026-12');
+  assert.equal(answer(html), start + 'очаква се буря на 24 декември (Kp до 5.0); възможна буря на 30 декември по 27-дневната прогноза на NOAA; измерена на 5 декември (Kp до 5.0).');
+  assert.equal(html.split('г. по дни:').length, 2); // said once, not again below the calendar
+  assert.match(html, /<p class="storm-intro">За изминалите дни/);
+  // the storm day is over, the data are of the day before: not "expected" any more
+  assert.doesNotMatch(answer(monthPage(make([day('2026-12-23', 5), day('2026-12-24', 2)]), '2026-12', '2026-12-24')), /очаква се|измерен/);
+  assert.match(answer(monthPage(make([]), '2027-01')), /още не стига дотук/);
+  const archive = monthPage(make(quiet, { '2026-11-07': 5 }), '2026-11');
+  assert.equal(answer(archive), undefined);
+  assert.match(archive, /<p class="storm-intro">Магнитни бури през ноември 2026 г\. по дни: магнитна буря \(Kp 5 и повече\) на 7 ноември/);
+});

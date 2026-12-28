@@ -669,7 +669,20 @@ function monthPage(data, month, today = data.issued.slice(0, 10)) {
   // The first sentence answers the search (Google showed it as the snippet, Dec 2026): sure storms and the
   // 27-day outlook kept apart, as in the title and description, and the date of the data
   const issuedText = date(data.issued, { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s*г\.$/, '');
-  const intro = nothing ? `Магнитни бури през ${name} г.: прогнозата на NOAA за този месец още не стига дотук. Тя се обновява всяка седмица и дните с буря (Kp 5 и повече) се отбелязват тук автоматично; Kp индексът за днес и утре е на <a href="/magnitni-buri/dnes/">страницата за днес</a>.` : `Магнитни бури през ${name} г. по дни: ${sure.length ? `магнитна буря (Kp 5 и повече) на ${stormDays}, Kp до ${kpText(maxKp)}.` : 'засега няма измерена буря и няма буря в 3-дневната прогноза.'}${maybe.length ? ` Възможна буря по 27-дневната прогноза на NOAA: ${dayList(maybe)}.` : ''}${!sure.length && outlookText ? ` ${outlookText.charAt(0).toUpperCase()}${outlookText.slice(1)}.` : ''} За изминалите дни – измереният Kp индекс, за предстоящите – прогнозата на NOAA (обновено на ${issuedText} г.).${month < thisMonth ? '' : ' Kp по часове: <a href="/magnitni-buri/dnes/">магнитни бури днес</a> и <a href="/magnitni-buri/utre/">утре</a>.'} „Опасни дни“ наричат дните с магнитна буря (Kp 5 и повече); изследванията за здравето показват слаба връзка – <a href="/magnitni-buri/zdrave/">какво е известно</a>.`;
+  const introRest = `За изминалите дни – измереният Kp индекс, за предстоящите – прогнозата на NOAA (обновено на ${issuedText} г.).${month < thisMonth ? '' : ' Kp по часове: <a href="/magnitni-buri/dnes/">магнитни бури днес</a> и <a href="/magnitni-buri/utre/">утре</a>.'} „Опасни дни“ наричат дните с магнитна буря (Kp 5 и повече); изследванията за здравето показват слаба връзка – <a href="/magnitni-buri/zdrave/">какво е известно</a>.`;
+  const intro = nothing ? `Магнитни бури през ${name} г.: прогнозата на NOAA за този месец още не стига дотук. Тя се обновява всяка седмица и дните с буря (Kp 5 и повече) се отбелязват тук автоматично; Kp индексът за днес и утре е на <a href="/magnitni-buri/dnes/">страницата за днес</a>.` : `Магнитни бури през ${name} г. по дни: ${sure.length ? `магнитна буря (Kp 5 и повече) на ${stormDays}, Kp до ${kpText(maxKp)}.` : 'засега няма измерена буря и няма буря в 3-дневната прогноза.'}${maybe.length ? ` Възможна буря по 27-дневната прогноза на NOAA: ${dayList(maybe)}.` : ''}${!sure.length && outlookText ? ` ${outlookText.charAt(0).toUpperCase()}${outlookText.slice(1)}.` : ''} ${introRest}`;
+  // The answer in one short sentence right under the H1 (28 Dec 2026, owner): the mobile-first order of 22 Dec had moved
+  // the first sentence some 300 words down, below the calendar, and "магнитни бури декември 2026" went from position 2.1
+  // (15–21 Dec) to 3.7 (22–23 Dec). Same rules as the title: storms to come and measured ones kept apart.
+  const lastDay = ahead.length ? date(ahead[ahead.length - 1].day, { day: 'numeric', month: 'long' }) : '';
+  const answer = (() => {
+    const start = `Магнитни бури през ${name} г. по дни: `;
+    const done = measured.length ? `${measured.length > 1 ? 'измерени' : 'измерена'} на ${dayList(measured)} (Kp до ${maxOf(measured)})` : '';
+    const coming = [comingSure.length && `очаква се буря на ${dayList(comingSure)} (Kp до ${maxOf(comingSure)})`, comingMaybe.length && `възможна буря на ${dayList(comingMaybe)} по 27-дневната прогноза на NOAA`].filter(Boolean).join('; ');
+    if (coming) return `${start}${[coming, done].filter(Boolean).join('; ')}.`;
+    if (done) return `${start}${done}.${lastDay ? ` До ${lastDay} не се очаква буря.` : ''}`;
+    return start + (lastDay ? `не се очаква буря до ${lastDay} (прогноза на NOAA).` : 'няма измерена буря.');
+  })();
   const html = page({
     lang: 'bg',
     multi: true,
@@ -699,7 +712,8 @@ function monthPage(data, month, today = data.issued.slice(0, 10)) {
     <h1>Магнитни бури през ${name}</h1>${month < thisMonth ? `
     <section class="info-card">
       <p><strong>Това е архив за ${name}.</strong> Какво е сега: <a href="${monthUrl(thisMonth + '-01')}">магнитни бури през ${monthTitle(thisMonth + '-01')}</a> · <a href="/magnitni-buri/dnes/">магнитни бури днес</a> · <a href="/magnitni-buri/">Kp индекс в момента</a>.</p>
-    </section>` : ''}
+    </section>` : `
+    <p class="storm-intro month-answer">${nothing ? intro : answer}</p>`}
 ${month >= thisMonth ? monthForecastLead(data, days) + (updated ? `
     <!-- volatile --><p class="storm-updated" style="text-align:center;margin:0 12px 14px">Обновено: <time datetime="${updated.iso}">${updated.text}</time> по данни на NOAA</p><!-- /volatile -->` : '') : `
     <p class="storm-intro">${intro}</p>
@@ -716,8 +730,8 @@ ${days.map(d => `          <tr${Math.round(d.kp) >= 5 ? ' class="weekend"' : ''}
       </table>
       </div>
       <p class="storm-updated">Измерено: най-високият 3-часов Kp за деня (оценка на NOAA). Прогноза: 3-дневната и 27-дневната прогноза на NOAA SWPC от ${date(data.issued, { day: 'numeric', month: 'long', year: 'numeric' })} Прогнозата за повече от 3 дни напред се основава на въртенето на Слънцето (27 дни) и е ориентировъчна.${notYet(data, month, days)}</p>
-    </section>`}${month >= thisMonth ? `
-    <p class="storm-intro">${intro}</p>${stormDaysSection(data, days, name)}${activeDaysSection(data, days, name)}
+    </section>`}${month >= thisMonth ? `${nothing ? '' : `
+    <p class="storm-intro">${introRest}</p>`}${stormDaysSection(data, days, name)}${activeDaysSection(data, days, name)}
     ${TodayPanel.panel({ lang: 'bg', topic: 'storm-month' })}${moonNote(data, month)}` : ''}
     <p class="city-actions">${monthsOf(data).includes(prev.slice(0, 7)) ? `<a class="btn" href="${monthUrl(prev)}">← ${monthTitle(prev)}</a> ` : ''}${monthsOf(data).includes(next) ? `<a class="btn" href="${monthUrl(next + '-01')}">${monthTitle(next + '-01')} →</a>` : ''}</p>
 ${month < thisMonth ? '' : '    ' + Photos.figure('aurora') + '\n'}${KP_WIDGET}
