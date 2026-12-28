@@ -56,6 +56,8 @@
 /* the pollen of the day, under the chart of the air */
 .chart-pollen { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.85rem; color: rgba(226, 234, 248, 0.92); }
 .chart-pollen-title { flex: 1 0 100%; text-align: center; font-size: 0.8rem; opacity: 0.85; }
+.chart-pollen-none { flex: 1 0 100%; text-align: center; }
+.chart-pollen a { color: var(--gold); white-space: nowrap; }
 .chart-pollen-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .chart-pollen-item > .legend-air { flex: none; width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(255, 255, 255, 0.35); }
 @media print { .chart-bar-air, .legend-air { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

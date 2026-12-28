@@ -2,6 +2,7 @@
 // (.github/scripts/build-health.js) and the browser (/js/health.js, live refresh). Open-Meteo.
 //   Health.uvUrls(cities)  / Health.uvRows(cities, answers)  / Health.uvBody(rows)  / Health.uvSummary(rows)
 //   Health.pollenUrls(cities) / Health.pollenRows(cities, answers) / Health.pollenBody(rows) / Health.pollenSummary(rows)
+//   Health.pollenHead(rows, '12 април') -> { title, description } of a day with pollen, or null
 (function (root) {
   'use strict';
 
@@ -57,12 +58,26 @@
   const hasPollen = rows => rows.some(r => r.values.some(v => v));
   const pollenBody = rows => rows.map(r => `<tr><td><a href="/vremeto/${r.slug}/">${r.name}</a></td>${r.values.map(v => `<td>${v == null ? '–' : v ? `${v} (${pollenLevel(v)})` : '0'}</td>`).join('')}</tr>`).join('\n');
   function pollenSummary(rows) {
-    if (!rows.length || !hasPollen(rows)) return 'В момента моделът не отчита полени във въздуха – извън сезона е. Данните се показват автоматично, щом започне цъфтежът.';
+    if (!rows.length || !hasPollen(rows)) return 'Днес моделът не отчита полени от видовете, които следи: елша, бреза, треви, пелин, амброзия и маслина. Числата по градове се появяват сами, щом започне цъфтежът.';
     const top = POLLEN.map((p, i) => [p[1], Math.max(...rows.map(r => r.values[i] || 0))]).sort((a, b) => b[1] - a[1])[0];
     return `Днес най-много полени има от ${top[0].toLowerCase()} – до ${top[1]} зърна на кубичен метър (ориентировъчно ниво: ${pollenLevel(top[1])}).`;
   }
 
-  const Health = { uvUrls, uvRows, uvBody, uvSummary, uvLevel, pollenUrls, pollenRows, pollenBody, pollenSummary, POLLEN, hasPollen };
+  // The title and description of the day from "умерен" (10 grains) up, null below it. words: "12 април"
+  function pollenHead(rows, words) {
+    const all = rows.flatMap(r => r.values.map((v, i) => ({ v: v || 0, i, name: r.name })));
+    const top = all.reduce((a, b) => (b.v > a.v ? b : a), { v: 0 });
+    if (top.v < 10) return null;
+    const level = v => ({ 'умерен': 'умерено', 'висок': 'високо', 'много висок': 'много високо' }[pollenLevel(v)]);
+    const kinds = POLLEN.map((p, i) => ({ name: p[1].toLowerCase(), max: Math.max(...rows.map(r => r.values[i] || 0)) }))
+      .filter(k => k.max >= 10).sort((a, b) => b.max - a.max);
+    return {
+      title: `Полени днес (${words}) – ${kinds[0].name}: ${level(top.v)} ниво, най-много ${inCity(top.name)}`,
+      description: `Полени във въздуха днес, ${words}: ${kinds.map(k => `${k.name} до ${k.max} зърна/м³ (${level(k.max)} ниво)`).join(', ')}. Стойности по градове и календар на цъфтежа по месеци.`
+    };
+  }
+
+  const Health = { uvUrls, uvRows, uvBody, uvSummary, uvLevel, pollenUrls, pollenRows, pollenBody, pollenSummary, pollenHead, POLLEN, hasPollen };
   if (typeof module !== 'undefined' && module.exports) module.exports = Health;
   else root.Health = Health;
 })(typeof window !== 'undefined' ? window : this);

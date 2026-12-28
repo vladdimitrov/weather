@@ -41,7 +41,7 @@ const links = items => `    <section class="info-card">
         ${items.map(([url, text]) => `<a href="${url}" class="recent-place">${text}</a>`).join('\n        ')}
       </div>
     </section>`;
-const SCRIPTS = '<script src="/js/health-core.js?v=1" defer></script>\n<script src="/js/health.js?v=1" defer></script>\n';
+const SCRIPTS = '<script src="/js/health-core.js?v=2" defer></script>\n<script src="/js/health.js?v=1" defer></script>\n';
 const issuedText = () => new Date().toLocaleDateString('bg-BG', { timeZone: 'Europe/Sofia', day: 'numeric', month: 'long', year: 'numeric' });
 
 function uvPage(rows) {
@@ -95,23 +95,41 @@ ${links([['/vremeto/utre/', 'Времето утре'], ['/vremeto/polen/', 'П�
   });
 }
 
+// The months: the forecasts of НЦЗПБ (August and September 2026) for mugwort and ragweed, Bulgarian pollen calendars for the
+// rest, studies from Spain, Italy and Greece for the olive and the cypress. Approximate on purpose. (*) not in the model.
+const CALENDAR = [
+  ['Леска *', 'януари – март', 'февруари'],
+  ['Елша', 'февруари – март', 'февруари – март'],
+  ['Бреза', 'март – април', 'април'],
+  ['Треви', 'май – юли', 'юни'],
+  ['Пелин', 'юли – септември', '1–15 август'],
+  ['Амброзия', 'август – септември', '15 август – 15 септември'],
+  ['Маслина **', 'април – юни', 'май'],
+  ['Кипарис * **', 'януари – март', 'февруари – март']
+];
+// The numbers of the day are no new content for the sitemap (build-sitemap.js)
+const V = text => `<!-- volatile -->${text}<!-- /volatile -->`;
+
 function pollenPage(rows) {
   const url = '/vremeto/polen/';
   const faq = [
-    ['Има ли полени днес?', rows.length ? Health.pollenSummary(rows) : 'Нивата по градове са в таблицата на тази страница.'],
-    ['Кога е сезонът на полените в България?', 'Ориентировъчно: дървета като елша и бреза – от края на зимата до пролетта, треви – от пролетта до началото на лятото, а пелин и амброзия – в края на лятото и началото на есента. Точните дати зависят от годината и времето.'],
+    ['Кога започва сезонът на полените в България?', 'Обикновено през февруари с леската и елшата, а в топла зима леската цъфти още през януари. Сезонът свършва през септември или началото на октомври с амброзията. Точните дати зависят от годината и времето.'],
+    ['Кога цъфти амброзията?', 'Обикновено от средата на август до средата на септември, по-силно в Северна България..'],
+    ['Кои полени следи прогнозата?', 'Шест вида: елша, бреза, треви, пелин, амброзия и маслина. Леска, кипарис, коноп и щирови не са в модела. Затова е възможно да имате симптоми и когато в таблицата има нули.'],
+    ['Има ли полени през зимата в Гърция, Италия и Испания?', 'Да. През зимата там цъфти кипарисът, обикновено от януари до март, а той не е сред видовете в тази прогноза. Маслината цъфти приблизително от април до юни, най-силно през май.'],
     ['Какво да правя при алергия към полени?', 'Следете нивата, проветрявайте при ниска концентрация (след дъжд), измивайте косата и дрехите след излизане и се посъветвайте с лекар или фармацевт за лечение.']
   ];
-  return page({
+  const head = Health.pollenHead(rows, new Date().toLocaleDateString('bg-BG', { timeZone: 'Europe/Sofia', day: 'numeric', month: 'long' }));
+  const html = page({
     url, lang: 'bg', multi: true, langs: ['bg'],
     title: 'Полени днес в България – прогноза за алергици',
-    description: 'Полени във въздуха днес в България: елша, бреза, треви, пелин, амброзия и маслина по градове. Ориентировъчни нива и календар на цъфтежа за хора с алергии.',
+    description: 'Полени във въздуха днес в България: елша, бреза, треви, пелин, амброзия и маслина по градове. Кога цъфтят по месеци и ориентировъчни нива за хора с алергии.',
     jsonLd: crumbs('Полени', url) + faqJson(faq),
     scripts: SCRIPTS,
     body: `    <p class="breadcrumbs"><a href="/vremeto/">Времето</a> › полени</p>
     <h1>Полени днес в България</h1>
     <section class="info-card">
-      <p class="storm-intro" id="healthSummary">${rows.length ? Health.pollenSummary(rows) : 'Данните се зареждат.'}</p>
+      <p class="storm-intro" id="healthSummary">${V(rows.length ? Health.pollenSummary(rows) : 'Данните се зареждат.')}</p>
     </section>
     <section class="info-card">
       <h2>Полени по градове (зърна на кубичен метър)</h2>
@@ -119,15 +137,31 @@ function pollenPage(rows) {
       <table class="kp-table" data-health="pollen" ${rows.length ? MARK + ' ' : ''}data-cities='${slim(POLLEN_CITIES)}'>
         <thead><tr><th>Град</th>${Health.POLLEN.map(p => `<th>${p[1]}</th>`).join('')}</tr></thead>
         <tbody>
-${Health.pollenBody(rows)}
+${V(Health.pollenBody(rows))}
         </tbody>
       </table>
       </div>
-      <p class="storm-updated">Най-високата стойност за следващите 24 часа по модел на Open-Meteo (CAMS Европа)${rows.length ? `, от ${issuedText()}` : ''}. „–“ означава, че няма данни за вида. Нивата в скоби са ориентировъчни и важат за всички видове едно и също; реалната чувствителност зависи от човека и от вида. Извън сезона стойностите са нули или липсват.</p>
+      <p class="storm-updated">Най-високата стойност за днес: прогноза на модела CAMS Европа (Open-Meteo), не е измерено.${V(rows.length ? ` Обновено на ${issuedText()}` : '')} „–“ означава, че няма данни за вида. Нивата в скоби са ориентировъчни и важат за всички видове едно и също; реалната чувствителност зависи от човека и от вида. Извън сезона стойностите са нули или липсват.</p>
+    </section>
+    <section class="info-card">
+      <h2>Календар на полените в България по месеци</h2>
+      <div class="table-scroll">
+      <table class="kp-table" style="min-width:0">
+        <thead><tr><th>Растение</th><th>Кога цъфти</th><th>Пик</th></tr></thead>
+        <tbody>
+${CALENDAR.map(row => `          <tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('\n')}
+        </tbody>
+      </table>
+      </div>
+      <p class="storm-updated">Месеците са ориентировъчни и се местят с времето през годината. * Не е в прогнозата по градове. ** Главно в Гърция, Италия и Испания. Измерванията и месечната прогноза за страната са на <a href="https://www.ncipd.org/" rel="noopener" target="_blank">Националния център по заразни и паразитни болести</a>.</p>
     </section>
 ${faqHtml(faq)}
 ${links([['/vremeto/utre/', 'Времето утре'], ['/vremeto/uv-indeks/', 'UV индекс'], ['/vremeto/kachestvo-na-vazduha/', 'Качество на въздуха'], ['/vremeto/', 'Времето в градовете']])}`
   });
+  // on a day with pollen: its title and description; those of the generator stay in data-title and data-description
+  return head ? html
+    .replace(/<title>([^<]*)<\/title>/, (m, usual) => `<title data-title="${usual}">${head.title}</title>`)
+    .replace(/<meta name="description" content="([^"]*)">/, (m, usual) => `<meta name="description" content="${head.description}" data-description="${usual}">`) : html;
 }
 
 async function build(file, urls, rowsOf, render) {
@@ -147,7 +181,8 @@ async function build(file, urls, rowsOf, render) {
   OmCache.report('build-health.js');
 }
 
-(async () => {
+if (require.main === module) (async () => {
   await build(path.join(ROOT, 'vremeto/uv-indeks/index.html'), Health.uvUrls(UV_CITIES), a => Health.uvRows(UV_CITIES, a), uvPage);
   await build(path.join(ROOT, 'vremeto/polen/index.html'), Health.pollenUrls(POLLEN_CITIES), a => Health.pollenRows(POLLEN_CITIES, a), pollenPage);
 })();
+module.exports = { pollenPage };
