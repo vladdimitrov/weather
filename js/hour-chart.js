@@ -350,42 +350,38 @@ window.HourChart = (function () {
     if (chartView === 'wind') {
       name = CHART_T.wind;
       const top = Math.max(20, Math.ceil(Math.max(...data.map(p => Math.max(p.wind || 0, p.gust || 0))) * 1.12 / 10) * 10);
-      const y = scale(0, top), step = every(28);
+      const y = scale(0, top);
       body = grid(y, [0, top / 2, top], speedText) + line(p => p.gust, y, 'chart-line-gust') + line(p => p.wind, y, 'chart-line-wind') + dots(p => p.gust, y, 'chart-dot-gust') + dots(p => p.wind, y, 'chart-dot-wind') +
-        data.map((p, i) => {
-          if (i % step) return '';
-          const wind = isNumber(p.wind), gust = isNumber(p.gust);
-          // the wind's number goes under its dot; at the bottom of the chart, where it does not fit, it is left to the axis
-          return (gust ? label(i, Math.max(11, y(p.gust) - 7), speedText(p.gust), 'is-gust') : '') +
-            (wind && y(p.wind) + 16 < base ? label(i, y(p.wind) + 16, speedText(p.wind), 'is-wind') : '');
-        }).join('');
+        peaks(data.map(p => p.gust), every(20)).map(i => label(i, Math.max(11, y(data[i].gust) - 7), speedText(data[i].gust), 'is-gust')).join('') +
+        // the wind's number goes under its dot; at the bottom of the chart, where it does not fit, it is left to the axis
+        peaks(data.map(p => p.wind), every(20)).filter(i => y(data[i].wind) + 16 < base).map(i => label(i, y(data[i].wind) + 16, speedText(data[i].wind), 'is-wind')).join('');
       keys = [['legend-line-wind', CHART_T.wind], ['legend-line-gust', CHART_T.gusts]];
     } else if (chartView === 'clouds' && data.some(p => isNumber(p.sun))) {
       // the sun grows up from the middle, the clouds down: the longer side wins the hour (28 Dec 2026, owner)
       name = CHART_T.sunClouds;
-      const middle = pad.top + plotHeight / 2, half = plotHeight / 2 - 12, step = every(28);
+      const middle = pad.top + plotHeight / 2, half = plotHeight / 2 - 12;
       const up = v => half * (v || 0) / 60, down = v => half * (v || 0) / 100;
       const bar = (i, from, size, cls) => (size > 0.5 ? `<rect x="${(x(i) - barWidth / 2).toFixed(1)}" y="${from.toFixed(1)}" width="${barWidth.toFixed(1)}" height="${size.toFixed(1)}" class="${cls}"/>` : '');
       body = grid(t => middle - half * t, [1, 0, -1], t => (t > 0 ? '☀' : t < 0 ? '☁' : '0')) +
         data.map((p, i) => bar(i, middle - 1 - up(p.sun), up(p.sun), 'chart-bar-sun') + bar(i, middle + 1, down(p.clouds), 'chart-bar-cloud')).join('') +
-        data.map((p, i) => (i % step ? '' : (p.sun >= 1 ? label(i, middle - up(p.sun) - 5, Math.round(p.sun), 'is-sun') : '') +
-          (p.clouds >= 1 ? label(i, middle + down(p.clouds) + 12, `${Math.round(p.clouds)}`, 'is-cloud') : ''))).join('');
+        peaks(data.map(p => (p.sun >= 1 ? p.sun : null)), every(20)).map(i => label(i, middle - up(data[i].sun) - 5, Math.round(data[i].sun), 'is-sun')).join('') +
+        peaks(data.map(p => (p.clouds >= 1 ? p.clouds : null)), every(20)).map(i => label(i, middle + down(data[i].clouds) + 12, Math.round(data[i].clouds), 'is-cloud')).join('');
       legendHtml = `<div class="chart-legend"><span class="chart-item"><span class="legend-bar-sun"></span>${pickText(CHART_T.sun)}</span><span class="chart-item"><span class="legend-bar-cloud"></span>${pickText(CHART_T.clouds)}</span></div>`;
     } else if (chartView === 'clouds') {
       name = CHART_T.clouds;
-      const y = scale(0, 100), step = every(28);
+      const y = scale(0, 100);
       body = grid(y, [0, 50, 100], t => `${t}%`) + bars(p => p.clouds, y, 'chart-bar-cloud') +
-        data.map((p, i) => (i % step === 0 && isNumber(p.clouds) ? label(i, Math.max(11, y(p.clouds) - 5), Math.round(p.clouds), 'is-cloud') : '')).join('');
+        peaks(data.map(p => p.clouds), every(20)).map(i => label(i, Math.max(11, y(data[i].clouds) - 5), Math.round(data[i].clouds), 'is-cloud')).join('');
       keys = [['legend-bar-cloud', CHART_T.clouds]];
     } else if (chartView === 'air') {
       name = CHART_T.air;
       const values = data.map(airOf), known = values.filter(isNumber);
       const top = Math.max(60, Math.ceil(Math.max(0, ...known) * 1.1 / 20) * 20);
-      const y = scale(0, top), step = every(28), words = pickText(AIR_LEVELS);
+      const y = scale(0, top), words = pickText(AIR_LEVELS);
       const ticks = [0, 20, 40, 60, 80, 100].filter(t => t <= top);
       body = grid(y, top > 200 ? [0, 100, top] : ticks, String) +
         values.map((v, i) => (isNumber(v) ? `<rect x="${(x(i) - barWidth / 2).toFixed(1)}" y="${y(v).toFixed(1)}" width="${barWidth.toFixed(1)}" height="${(base - y(v)).toFixed(1)}" fill="${AIR_COLORS[airLevel(v)]}" class="chart-bar-air"/>` : '')).join('') +
-        values.map((v, i) => (i % step === 0 && isNumber(v) ? label(i, Math.max(11, y(v) - 5), Math.round(v), 'is-air') : '')).join('') +
+        peaks(values, every(20)).map(i => label(i, Math.max(11, y(values[i]) - 5), Math.round(values[i]), 'is-air')).join('') +
         (known.length ? '' : `<text x="${(pad.left + plotWidth / 2).toFixed(1)}" y="${(pad.top + plotHeight / 2 - 12).toFixed(1)}" text-anchor="middle" class="chart-dry">${pickText(air ? CHART_T.noAir : CHART_T.loading)}</text>`);
       const levels = [...new Set(known.map(airLevel))].sort();
       legendHtml = `<div class="chart-legend">${levels.map(n => `<span class="chart-item"><span class="legend-air" style="background:${AIR_COLORS[n]}"></span>${words[n]}</span>`).join('')}<span class="chart-air-note">${pickText(CHART_T.airNote)}</span></div>${pollenHtml(data)}`;
