@@ -182,6 +182,7 @@
 - https://weatherpulse.eu/magnitni-buri/dekemvri-2026/
 - https://weatherpulse.eu/magnitni-buri/dnes/
 - https://weatherpulse.eu/nl/europa/spain/malaga/ (Google още показва стария адрес `/nl/europe/spain/malaga/`: 1 623 показвания за 24 часа на 27–28.12)
+- https://weatherpulse.eu/vremeto/polen/ (добавен 28.12.2026, собственикът: календар по месеци и нови въпроси от PR 495; целта е добра позиция преди сезона, който започва през февруари)
 
 Собственикът (14.12.2026): „всички да са приоритетни за индексиране“. Ежедневната задача „GSC: заявки за индексиране (weatherpulse.eu)“ (10:43) ги взема като **група 0Б**, след английските бури (група 0) и преди курортите (група 1). Всички адреси са `https://weatherpulse.eu` + пътя, в този ред:
 
