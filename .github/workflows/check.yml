@@ -41,3 +41,4 @@ jobs:
       - run: node --test .github/scripts/test-day-card-icons.js
       - run: node --test .github/scripts/test-hour-chart.js
       - run: node --test .github/scripts/test-pollen.js
+      - run: node --test .github/scripts/test-hazel.js

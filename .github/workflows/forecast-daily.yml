@@ -79,6 +79,16 @@ jobs:
       - name: Write tomorrow's weather
         continue-on-error: true
         run: node .github/scripts/build-tomorrow.js
+      # data/hazel.json: hazel pollen, only when a source is set (secret ADS_API_KEY, or the variable HAZEL_SOURCE=silam)
+      - name: Hazel pollen
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          ADS_API_KEY: ${{ secrets.ADS_API_KEY }}
+          HAZEL_SOURCE: ${{ vars.HAZEL_SOURCE }}
+        run: |
+          if [ -n "$ADS_API_KEY" ]; then pip install -q cdsapi netCDF4; fi
+          node .github/scripts/build-hazel.js
       # /vremeto/uv-indeks/ and /vremeto/polen/ (UV index and pollen of the Bulgarian cities)
       - name: Write UV index and pollen
         continue-on-error: true
@@ -121,7 +131,7 @@ jobs:
       - name: Commit
         id: commit
         run: |
-          git add index.html vremeto en/vremeto de/vremeto it/vremeto es/vremeto fr/meteo nl/weer ro/vremea europe en/europe de/europe it/europe es/europe fr/europe nl/europa magnitni-buri en/magnitni-buri de/magnitni-buri it/magnitni-buri es/magnitni-buri fr/tempetes-magnetiques nl/magnetische-stormen ro/furtuni-magnetice pl/burze-magnetyczne luna en/luna de/luna it/luna es/luna fr/luna fr/lune nl/luna nl/maan ro/luna pl/ksiezyc cs/mesic el/selini nebeto en/nebeto de/nebeto it/nebeto es/nebeto fr/ciel nl/hemel praznici holliday_calendar sitemap.xml .github/scripts/sitemap-hashes.json .github/scripts/storms-data.json .github/scripts/air-data.json .github/scripts/nimh-snow.json .github/scripts/accuracy-data.json
+          git add data/hazel.json index.html vremeto en/vremeto de/vremeto it/vremeto es/vremeto fr/meteo nl/weer ro/vremea europe en/europe de/europe it/europe es/europe fr/europe nl/europa magnitni-buri en/magnitni-buri de/magnitni-buri it/magnitni-buri es/magnitni-buri fr/tempetes-magnetiques nl/magnetische-stormen ro/furtuni-magnetice pl/burze-magnetyczne luna en/luna de/luna it/luna es/luna fr/luna fr/lune nl/luna nl/maan ro/luna pl/ksiezyc cs/mesic el/selini nebeto en/nebeto de/nebeto it/nebeto es/nebeto fr/ciel nl/hemel praznici holliday_calendar sitemap.xml .github/scripts/sitemap-hashes.json .github/scripts/storms-data.json .github/scripts/air-data.json .github/scripts/nimh-snow.json .github/scripts/accuracy-data.json
           if git diff --cached --quiet; then
             echo "Nothing changed."; exit 0
           fi
