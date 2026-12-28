@@ -130,7 +130,8 @@ window.HourChart = (function () {
   const POLLEN_COLORS = [1, 2, 3, 5].map(n => AIR_COLORS[n]);
   const POLLEN_T = {
     title: { en: 'Pollen, highest of the day (grains/m³)', bg: 'Полени, най-много за деня (зърна/м³)', de: 'Pollen, Tageshöchstwert (Körner/m³)', it: 'Pollini, massimo del giorno (granuli/m³)', es: 'Polen, máximo del día (granos/m³)', fr: 'Pollens, maximum du jour (grains/m³)', ro: 'Polen, maximul zilei (granule/m³)', nl: 'Pollen, hoogste van de dag (korrels/m³)' },
-    none: { en: 'Pollen: none expected', bg: 'Полени: не се очакват', de: 'Pollen: keine erwartet', it: 'Pollini: non previsti', es: 'Polen: no se espera', fr: 'Pollens : aucun prévu', ro: 'Polen: nu se așteaptă', nl: 'Pollen: niet verwacht' }
+    none: { en: 'none expected', bg: 'не се очакват', de: 'keine erwartet', it: 'non previsti', es: 'no se espera', fr: 'aucun prévu', ro: 'nu se așteaptă', nl: 'niet verwacht' },
+    missing: { en: 'The model does not include cypress or hazel.', bg: 'Моделът не следи кипарис и леска.', de: 'Zypresse und Hasel sind im Modell nicht enthalten.', it: 'Il modello non comprende cipresso e nocciolo.', es: 'El modelo no incluye ciprés ni avellano.', fr: 'Le modèle ne comprend pas le cyprès ni le noisetier.', ro: 'Modelul nu include chiparosul și alunul.', nl: 'Cipres en hazelaar zitten niet in het model.' }
   };
   const pollenLevel = v => (v >= 200 ? 3 : v >= 50 ? 2 : v >= 10 ? 1 : 0);
   let pollen = {}; // { birch_pollen: { "2026-04-10T14:00": 62, ... }, ... }
@@ -152,11 +153,15 @@ window.HourChart = (function () {
   function pollenHtml(points) {
     const list = pollenOf(points);
     if (!list) return '';
-    if (!list.length) return `<div class="chart-pollen">${pickText(POLLEN_T.none)}</div>`;
+    const bg = document.documentElement.lang === 'bg';
+    const note = `<span class="chart-pollen-title">${pickText(POLLEN_T.missing)}${bg ? ' <a href="/vremeto/polen/">Полени в България по градове и месеци →</a>' : ''}</span></div>`;
+    // which kinds: "none" for these six is not "no pollen" (the cypress of the Mediterranean winter is not in the model)
+    const names = Object.values(POLLEN).map(pickText).map(name => (document.documentElement.lang === 'de' ? name : name.toLowerCase())).join(', ');
+    if (!list.length) return `<div class="chart-pollen"><span class="chart-pollen-none">${pickText(POLLEN_T.title).split(',')[0]} – ${names}: ${pickText(POLLEN_T.none)}</span>${note}`;
     return `<div class="chart-pollen"><span class="chart-pollen-title">${pickText(POLLEN_T.title)}</span>` + list.map(({ key, max, time }) => {
       const n = pollenLevel(max);
       return `<span class="chart-pollen-item"><span class="legend-air" style="background:${POLLEN_COLORS[n]}"></span><b>${pickText(POLLEN[key])}</b> ${max} · ${pickText(POLLEN_LEVELS)[n]} · ${time}</span>`;
-    }).join('') + '</div>';
+    }).join('') + note;
   }
   let air = null; // { "2026-12-28T14:00": 35, ... }; null: not answered yet
   const airOf = p => { const v = air && air[`${p.date}T${p.time.slice(0, 2)}:00`]; return isNumber(v) ? v : null; };

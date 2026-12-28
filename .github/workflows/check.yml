@@ -40,3 +40,4 @@ jobs:
       - run: node --test .github/scripts/test-days-snippet.js
       - run: node --test .github/scripts/test-day-card-icons.js
       - run: node --test .github/scripts/test-hour-chart.js
+      - run: node --test .github/scripts/test-pollen.js

@@ -9,7 +9,7 @@ const path = require('path');
 const I18N = require('./i18n.js');
 
 const ROOT = process.cwd();
-const VERSION = { theme: 72, premium: 8, brand2: 7, brandHeader: 5, mobileNav: 35, languageSelector: 12, cityForecast: 38, moon: 7, lunaToday: 11, lunaLocal: 10, auroraKp: 4, placeContext: 5, skyLocal: 3, homeCities: 7, regionWeather: 9, passes: 4, share: 17, hero: 3, heroFit: 1, mobilePriority: 2 };
+const VERSION = { theme: 72, premium: 8, brand2: 7, brandHeader: 5, mobileNav: 35, languageSelector: 12, cityForecast: 39, moon: 7, lunaToday: 11, lunaLocal: 10, auroraKp: 4, placeContext: 5, skyLocal: 3, homeCities: 7, regionWeather: 9, passes: 4, share: 17, hero: 3, heroFit: 1, mobilePriority: 2 };
 
 const CITIES = require('./bg-cities.js');
 
@@ -641,7 +641,8 @@ ${snowSection(city, lang)}${hikeSection(city, lang)}${BG_SEA[city.slug] ? seaSec
       <a class="btn" href="/vremeto/${region}/">${BG_ONLY.regionLinks[region]} →</a>`).join('')}${nearPasses(city).map(pass => `
       <a class="btn" href="/prohodi/${pass.slug}/">${I18N.esc(pass.title[0].toUpperCase() + pass.title.slice(1))} →</a>`).join('')}` : ''}
       <a class="btn" href="/magnitni-buri/">${T.storms}</a>
-      <a class="btn" href="${L(lang, '/luna/')}">${T.moon}</a>
+      <a class="btn" href="${L(lang, '/luna/')}">${T.moon}</a>${lang === 'bg' && city.slug !== 'pernik' ? `
+      <a class="btn" href="/vremeto/polen/">Полени днес →</a>` : ''}
     </p>
 ${Agro.on(city.slug, lang) ? Agro.section(city, where) : ''}
 ${sunSection(city, lang)}
