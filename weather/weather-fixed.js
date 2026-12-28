@@ -169,7 +169,7 @@ function renderDayCards() {
     const chance = daily.precipitation_probability_max && daily.precipitation_probability_max[i];
     const amount = daily.precipitation_sum[i];
     const rain = typeof chance === "number"
-      ? `<span class="dc-line" title="${pickText({ en: "Chance of rain", bg: "Вероятност за валеж", de: "Regenwahrscheinlichkeit", it: "Probabilità di pioggia", es: "Probabilidad de lluvia", fr: "Probabilité de pluie", nl: "Kans op regen" })}">${window.WeatherIcons ? WeatherIcons.medal("rain", "", "sm") : "☔"} ${chance}%${amount >= 0.1 ? ` · ${amount.toFixed(1)} mm` : ""}</span>` : "";
+      ? `<span class="dc-line" title="${pickText({ en: "Chance of rain", bg: "Вероятност за валеж", de: "Regenwahrscheinlichkeit", it: "Probabilità di pioggia", es: "Probabilidad de lluvia", fr: "Probabilité de pluie", nl: "Kans op regen" })}">${window.WeatherIcons ? WeatherIcons.medal(dayPrecipitation(daily.weather_code[i], amount, daily.temperature_2m_mean[i]) || "rain", "", "sm") : "☔"} ${chance}%${amount >= 0.1 ? ` · ${amount.toFixed(1)} mm` : ""}</span>` : "";
     const gust = daily.wind_gusts_10m_max ? daily.wind_gusts_10m_max[i] : null;
     const wind = `<span class="dc-line${gust >= 60 ? " city-day-gusts" : ""}">${window.WeatherIcons ? WeatherIcons.medal("wind", "", "sm") : "💨"} ${Math.round(daily.windspeed_10m_max[i])} km/h${typeof gust === "number" ? ` · ${window.ForecastExtras ? ForecastExtras.gustLabel() : "gusts"} ${Math.round(gust)}` : ""}</span>`;
     const sunMoon = window.ForecastExtras ? ForecastExtras.sunMoonCell(date, daily.sunrise[i], daily.sunset[i]) : "";
@@ -211,18 +211,22 @@ function isThunderstorm(weatherCode) {
   return weatherCode === 95 || weatherCode === 96 || weatherCode === 99;
 }
 
+// 'snow', 'rain' or '' for the icons of a day card. The weather code decides, as in the text under the icons; the mean
+// temperature only when the code is dry (28 Dec 2026, owner: 29 Dec at −2°/2° said "Сняг" and showed the rain icon).
+const DAY_SNOW_CODES = [71, 73, 75, 77, 85, 86];
+function dayPrecipitation(weatherCode, precipitation, temperature) {
+  if (DAY_SNOW_CODES.includes(weatherCode)) return 'snow';
+  if (weatherCode >= 51) return 'rain';
+  return precipitation > 0 ? (temperature <= 0 ? 'snow' : 'rain') : '';
+}
+
 // sky: from the day's sunshine against its daylight (WeatherIcons.skyFromSun), or null
 function getDailyWeatherIcons(cloudcover, precipitation, temperature, weatherCode, sky) {
   let icons = [];
   
-  // Snow icon if there's precipitation and temperature is at or below 0°C
-  if (precipitation > 0 && temperature <= 0) {
-    icons.push(WeatherIcons.medal('snow', _t('iconSnow')));
-  }
-  // Rain icon if there's precipitation and temperature is above 0°C
-  else if (precipitation > 0 && temperature > 0) {
-    icons.push(WeatherIcons.medal('rain', _t('iconRain')));
-  }
+  const wet = dayPrecipitation(weatherCode, precipitation, temperature);
+  if (wet === 'snow') icons.push(WeatherIcons.medal('snow', _t('iconSnow')));
+  else if (wet === 'rain') icons.push(WeatherIcons.medal('rain', _t('iconRain')));
 
   // The sky: the same rule as the text under the day cards (WeatherIcons.skyKey)
   const skyKey = WeatherIcons.skyKey(cloudcover, precipitation, sky);
