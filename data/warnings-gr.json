@@ -1,20 +1,7 @@
 {
- "checked": "2026-12-28T05:07Z",
+ "checked": "2026-12-28T06:07Z",
  "regions": {
   "dodekanisa": [
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Κίτρινη Προειδοποίηση",
-     "en": "Yellow Warning"
-    },
-    "onset": "2026-12-27T22:00:00+00:00",
-    "expires": "2026-12-28T06:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
    {
     "level": "yellow",
     "type": "wind",
