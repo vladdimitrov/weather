@@ -46,11 +46,21 @@ const read = () => (fs.existsSync(DATA) ? JSON.parse(fs.readFileSync(DATA, 'utf8
 const output = (key, value) => process.env.GITHUB_OUTPUT && fs.appendFileSync(process.env.GITHUB_OUTPUT, `${key}=${value}\n`);
 
 const today = sofiaDay();
-const before = signature(read(), today);
+const saved = read();
+const before = signature(saved, today);
 execFileSync('node', [path.join(__dirname, 'build-storms.js')], { stdio: 'inherit' });
 const after = signature(read(), today);
 
 if (JSON.stringify(before) === JSON.stringify(after)) {
+  // The pages still have the forecast of an earlier day: publish them although no storm day changed (28 Dec 2026: NOAA's
+  // list had no forecast for the new day from 02:23 to 04:58 Sofia time, the morning run at 04:47 left the storm pages
+  // as they were, and /magnitni-buri/dnes/ kept "27 декември" the next morning). No issue and no new <lastmod>.
+  if (saved.issued && saved.issued < read().issued) {
+    console.log(`storm-watch: the same storm days, but the pages were of ${saved.issued}: written for ${read().issued}.`);
+    output('changed', 'true');
+    output('issue', 'false');
+    process.exit(0);
+  }
   console.log(`storm-watch: no change in the storm days (${JSON.stringify(after)}).`);
   output('changed', 'false');
   output('issue', 'false');
