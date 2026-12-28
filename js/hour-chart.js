@@ -183,10 +183,11 @@ window.HourChart = (function () {
     return `${p.time} · ${Math.round(p.temperature * 10) / 10}°${p.rainChance > 0 ? ` · ☔ ${p.rainChance}%` : ''}${p.rain >= 0.05 ? ` · ${Math.round(p.rain * 10) / 10} ${bg ? 'мм' : 'mm'}` : ''}`;
   }
 
-  // Which bars get a number when there is no room for all: the highest first, at least gap points apart; none for zeros
+  // Which bars get a number when there is no room for all: the highest first, at least gap points apart; the
+  // zeros fill the rest, so a dry day does not look like a chart without data (28 Dec 2026, owner)
   function peaks(values, gap) {
     const chosen = [];
-    values.map((v, i) => i).filter(i => values[i] > 0).sort((a, b) => values[b] - values[a] || a - b)
+    values.map((v, i) => i).filter(i => isNumber(values[i])).sort((a, b) => values[b] - values[a] || a - b)
       .forEach(i => { if (chosen.every(k => Math.abs(k - i) >= gap)) chosen.push(i); });
     return chosen.sort((a, b) => a - b);
   }
@@ -316,7 +317,7 @@ window.HourChart = (function () {
     const data = chartPoints, count = data.length;
     const width = Math.max(280, plot.clientWidth || 720), height = 240;
     // the amounts of rain get a row of their own over the hours
-    const amounts = chartView === 'temperature' && data.some(p => p.rain >= 0.05);
+    const amounts = chartView === 'temperature' && data.some(p => isNumber(p.rain));
     const pad = { left: 46, right: 16, top: 18, bottom: amounts ? 44 : 28 };
     const plotWidth = width - pad.left - pad.right, plotHeight = height - pad.top - pad.bottom;
     const base = height - pad.bottom;
@@ -394,7 +395,7 @@ window.HourChart = (function () {
       let min = Math.floor(Math.min(...temps)) - 1, max = Math.ceil(Math.max(...temps)) + 1;
       if (max - min < 4) { min -= 2; max += 2; }
       // with a chance of rain its bars get the bottom of the chart and the temperature the rest, so the numbers never meet
-      const chance = data.some(p => p.rainChance > 0), room = chance ? 74 : 0, step = every(22);
+      const chance = data.some(p => isNumber(p.rainChance)), room = chance ? 74 : 0, step = every(22);
       const y = v => pad.top + (max - v) * (plotHeight - room) / (max - min);
       const percent = v => base - v * 46 / 100;
       let labelled = 0;
@@ -408,9 +409,9 @@ window.HourChart = (function () {
         }).join('') +
         peaks(data.map(p => p.rainChance), every(32)).map(i => label(i, percent(data[i].rainChance) - 4, `${Math.round(data[i].rainChance)}%`, 'is-rain')).join('') +
         (amounts ? `<text x="${pad.left - 14}" y="${height - 24}" text-anchor="end">${imperial() ? 'in' : document.documentElement.lang === 'bg' ? 'мм' : 'mm'}</text>` +
-          peaks(data.map(p => (p.rain >= 0.05 ? p.rain : 0)), every(22)).map(i => label(i, height - 24, rainText(data[i].rain), 'is-rain')).join('') : '');
+          peaks(data.map(p => (p.rain >= 0.05 ? p.rain : isNumber(p.rain) ? 0 : null)), every(22)).map(i => label(i, height - 24, data[i].rain >= 0.05 ? rainText(data[i].rain) : '0', 'is-rain')).join('') : '');
       keys = [['legend-line', CHART_T.temperature], ['legend-rain', CHART_T.chance]];
-      if (!amounts && data.every(p => !(p.rainChance >= 30))) keys.push(['legend-none', CHART_T.dry]);
+      if (data.every(p => !(p.rainChance >= 30) && !(p.rain >= 0.05))) keys.push(['legend-none', CHART_T.dry]);
     }
     const hourStep = Math.max(every(46), Math.ceil(count / 8));
     const hours = data.map((p, i) => (i % hourStep === 0 ? `<text x="${x(i).toFixed(1)}" y="${height - 8}" text-anchor="middle">${p.time}</text>` : '')).join('');

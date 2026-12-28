@@ -374,7 +374,7 @@
       });
       chartPromise = Promise.all([
         add('link', { rel: 'stylesheet', href: '/css/hour-chart.css?v=5' }),
-        add('script', { src: '/js/hour-chart.js?v=5' })
+        add('script', { src: '/js/hour-chart.js?v=6' })
       ]);
     }
     return chartPromise;
