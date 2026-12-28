@@ -109,6 +109,12 @@
     <div data-share></div>
     <p class="storm-intro">Weather forecast for Chepelare for today, tomorrow and the next 7 days: temperature, precipitation, wind and chance of rain. The data come from Open-Meteo and are updated every hour.</p>
 
+    <style>.height-choice{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:720px;margin:12px auto}.height-choice p{flex:1 0 100%;margin:0;text-align:center}.height-choice button{flex:1 1 90px;min-height:52px;padding:6px 8px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(10,25,60,.55);color:#fff;font-family:inherit;font-size:.95rem;font-weight:500;line-height:1.25;box-shadow:none;cursor:pointer}.height-choice button span{display:block;font-size:.85rem;opacity:.85}.height-choice button[aria-pressed="true"]{border-color:var(--gold,#ffd700);color:var(--gold,#ffd700)}.height-choice button:focus-visible{outline:2px solid var(--gold,#ffd700);outline-offset:2px}.height-choice[aria-busy="true"]{opacity:.6}@media print{.height-choice{display:none}}</style>
+    <div class="height-choice" id="cityHeights" role="group" aria-labelledby="cityHeightsTitle">
+      <p id="cityHeightsTitle">Choose an elevation</p>
+      <button type="button" aria-pressed="true">Chepelare<span>1150 m</span></button>
+      <button type="button" aria-pressed="false" data-lat="41.705" data-lon="24.645" data-elevation="1700">Mechi Chal<span>1700 m</span></button>
+    </div>
     <div class="city-forecast" id="cityForecast" data-name="Chepelare" data-lat="41.7247" data-lon="24.6853" data-query="city=Chepelare&lat=41.7247&lon=24.6853&cc=BG" data-warn="smolyan">
       <div class="kp-forecast city-now" id="cityNow">
         <h2>Monday 28 December</h2>
@@ -375,7 +381,7 @@
 <script src="/js/background-selector.js?v=9" defer></script>
 <script src="/js/weather-icons.js?v=16" defer></script>
 <script src="/js/moon.js?v=7" defer></script>
-<script src="/js/city-forecast.js?v=44" defer></script>
+<script src="/js/city-forecast.js?v=45" defer></script>
 <script src="/js/share.js?v=17" defer></script>
 <script src="/js/region-weather.js?v=9" defer></script>
 </body>
