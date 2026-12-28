@@ -70,12 +70,13 @@ test('minutes of sun: per hour, never more than the clouds leave, unknown stays 
   assert.strictEqual(hours(day, '2026-12-28T13:01')[0].sun, 0);
 });
 
-test('the highest bars get the numbers, apart from each other, zeros none', () => {
+test('the highest bars get the numbers, apart from each other, zeros fill the rest', () => {
   const context = { window: {}, document: {}, localStorage: { getItem: () => 'rain' } }; // the old choice "Валежи" is no error
   vm.runInNewContext(chart, context);
   const { peaks } = context.window.HourChart;
-  assert.deepStrictEqual([...peaks([0, 20, 90, 60, 0, 40, 0], 3)], [2, 5]);
-  assert.deepStrictEqual([...peaks([0, 0, undefined], 1)], []);
+  assert.deepStrictEqual([...peaks([0, 20, 90, 60, 0, 40, 0, 0, 0], 3)], [2, 5, 8]);
+  assert.deepStrictEqual([...peaks([0, 0, 0, 0, undefined], 2)], [0, 2]);
+  assert.deepStrictEqual([...peaks([null, undefined], 1)], []);
   assert.doesNotMatch(chart, /key: 'rain'/);
 });
 
