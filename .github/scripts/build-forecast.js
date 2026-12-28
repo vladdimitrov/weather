@@ -273,7 +273,7 @@ function snapshot(page, data, today, official = []) {
         <p class="storm-now-status">${esc(describe(0))}${typeof rainToday === 'number' ? ` · ${esc(text.rain)} ${Math.round(rainToday)}%` : ''}</p>
         <p class="storm-updated">${ISSUED[lang]} ${esc(date(today, lang === 'ro' ? { day: '2-digit', month: '2-digit', year: 'numeric' } : { day: 'numeric', month: 'long', year: 'numeric' }))}</p>
       </div>
-      <div class="kp-forecast" id="cityDays">
+${page.days === 7 && !page.weekend ? TODAY_CHART : ''}      <div class="kp-forecast" id="cityDays">
         <h3>${esc(heading)}</h3>
         <p class="city-summary">${isDays(page) ? noSnippet(summary) : esc(summary)}</p>
         <div class="city-days">
@@ -282,6 +282,9 @@ ${days}
         <p class="forecast-note">${esc(note)}</p>` : ''}
       </div>`;
 }
+
+// The place of today's chart (js/hour-chart.js draws it); not on the 10-/14-day and weekend pages, where the days come first
+const TODAY_CHART = '      <div class="hourly-chart" id="todayChart" style="min-height:364px"></div>\n';
 
 // The description of a city page starts with the numbers of today and tomorrow (search results show
 // them under the title); the description written by the generator follows. build-pages.js keeps this

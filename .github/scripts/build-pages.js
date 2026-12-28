@@ -9,7 +9,7 @@ const path = require('path');
 const I18N = require('./i18n.js');
 
 const ROOT = process.cwd();
-const VERSION = { theme: 72, premium: 8, brand2: 7, brandHeader: 5, mobileNav: 35, languageSelector: 12, cityForecast: 37, moon: 7, lunaToday: 11, lunaLocal: 10, auroraKp: 4, placeContext: 5, skyLocal: 3, homeCities: 7, regionWeather: 9, passes: 4, share: 17, hero: 3, heroFit: 1, mobilePriority: 2 };
+const VERSION = { theme: 72, premium: 8, brand2: 7, brandHeader: 5, mobileNav: 35, languageSelector: 12, cityForecast: 38, moon: 7, lunaToday: 11, lunaLocal: 10, auroraKp: 4, placeContext: 5, skyLocal: 3, homeCities: 7, regionWeather: 9, passes: 4, share: 17, hero: 3, heroFit: 1, mobilePriority: 2 };
 
 const CITIES = require('./bg-cities.js');
 
@@ -614,6 +614,7 @@ ${pilot ? '' : `    <div data-share></div>
 
 `}    <div class="city-forecast" id="cityForecast" data-name="${name}" data-lat="${city.lat}" data-lon="${city.lon}" data-query="${params}" data-warn="${provinceOf(city.slug)}">
       <div class="kp-forecast city-now" id="cityNow"><p class="storm-loading">${T.loading}</p></div>
+      <div class="hourly-chart" id="todayChart" style="min-height:364px"></div>
       <div class="kp-forecast" id="cityDays" hidden></div>
     </div>${pilot ? `
     <section class="info-card city-now-details" id="cityNowDetails" hidden aria-labelledby="cityNowDetailsTitle">

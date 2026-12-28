@@ -1,0 +1,61 @@
+/* The chart above the hours: the buttons choose what it shows (js/hour-chart.js; /weather/ and the city pages).
+   It is drawn for the width of the screen, so the sizes here are the real ones. */
+.chart-plot { position: relative; min-width: 0; }
+/* today's chart under the "now" panel */
+#todayChart { max-width: 720px; box-sizing: border-box; margin: 12px auto; min-height: 364px; }
+.hourly-chart[hidden] { display: none !important; }
+#todayChart .chart-title { margin: 2px 0 10px !important; font-size: 1.05rem !important; text-align: center; }
+.chart-views { display: flex; gap: 2px; margin: 0 0 10px; overflow-x: auto; scrollbar-width: none; }
+.chart-views button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 4px 2px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: none;
+  color: rgba(226, 234, 248, 0.86);
+  font: 500 clamp(0.72rem, 3.2vw, 0.95rem)/1.2 var(--font-text);
+  white-space: nowrap;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+.chart-views button:hover { color: #fff; }
+.chart-views button:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.chart-views button[aria-pressed="true"] { border-color: var(--gold); background: rgba(234, 199, 107, 0.12); color: var(--gold); font-weight: 600; }
+:is(#hourlyChart, #todayChart) svg text { font-size: 12px; }
+:is(#hourlyChart, #todayChart) svg .chart-value { font-size: 11px; font-weight: 700; paint-order: stroke; stroke: rgba(10, 25, 60, 0.85); stroke-width: 3px; stroke-linejoin: round; }
+:is(#hourlyChart, #todayChart) .is-temp { fill: var(--gold); }
+:is(#hourlyChart, #todayChart) .is-rain { fill: #a9d8ff; }
+:is(#hourlyChart, #todayChart) .is-chance { fill: #8fb6e0; font-weight: 500; }
+:is(#hourlyChart, #todayChart) .is-wind { fill: #7fe0cd; }
+:is(#hourlyChart, #todayChart) .is-gust { fill: #ffc59a; }
+:is(#hourlyChart, #todayChart) .is-cloud { fill: #dbe4f5; }
+:is(#hourlyChart, #todayChart) svg .chart-dry { font-size: 15px; fill: rgba(226, 234, 248, 0.86); paint-order: stroke; stroke: rgb(10, 22, 50); stroke-width: 6px; }
+.chart-bar-rain, .legend-bar-rain { fill: #4aa3e8; background: #4aa3e8; }
+.chart-bar-cloud, .legend-bar-cloud { fill: rgba(178, 194, 222, 0.6); background: rgba(178, 194, 222, 0.6); }
+.chart-line-wind { fill: none; stroke: #4fcab3; stroke-width: 2.5; }
+.chart-line-gust { fill: none; stroke: #ff9f5c; stroke-width: 2; stroke-dasharray: 5 4; }
+.chart-dot-wind { fill: #4fcab3; }
+.chart-dot-gust { fill: #ff9f5c; }
+.chart-item { display: inline-flex; align-items: center; gap: 7px; }
+.chart-item > span { display: inline-block; flex: none; width: 18px; margin: 0; }
+.legend-bar-rain, .legend-bar-cloud { height: 10px; border-radius: 2px; }
+.legend-line-wind { height: 3px; background: #4fcab3; }
+.legend-line-gust { height: 0; border-top: 2px dashed #ff9f5c; }
+.chart-item > .legend-percent { width: auto; color: #8fb6e0; font-weight: 600; }
+.legend-percent::before { content: "%"; }
+@media print {
+  .chart-views { display: none; }
+  :is(#hourlyChart, #todayChart) svg .chart-value { stroke: none; }
+  .chart-bar-rain, .chart-bar-cloud, .legend-bar-rain, .legend-bar-cloud { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+.chart-bar-air { stroke: rgba(255, 255, 255, 0.35); stroke-width: 0.5; }
+:is(#hourlyChart, #todayChart) .is-air { fill: #e6eefb; }
+.chart-item > .legend-air { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(255, 255, 255, 0.35); }
+.chart-air-note { flex: 1 0 100%; text-align: center; opacity: 0.85; }
+/* the pollen of the day, under the chart of the air */
+.chart-pollen { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.85rem; color: rgba(226, 234, 248, 0.92); }
+.chart-pollen-title { flex: 1 0 100%; text-align: center; font-size: 0.8rem; opacity: 0.85; }
+.chart-pollen-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.chart-pollen-item > .legend-air { flex: none; width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(255, 255, 255, 0.35); }
+@media print { .chart-bar-air, .legend-air { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

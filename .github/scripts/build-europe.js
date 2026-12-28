@@ -179,7 +179,8 @@ function cityPage(lang, country, city) {
 
     <div class="city-forecast" id="cityForecast" data-name="${esc(name)}" data-lat="${lat}" data-lon="${lon}" data-query="${params}"${warnGr}${long ? ' data-days="14"' : ''}>
       <div class="kp-forecast city-now" id="cityNow"><p class="storm-loading">${T.loading}</p></div>
-      <div class="kp-forecast" id="cityDays" hidden></div>
+${long ? '' : `      <div class="hourly-chart" id="todayChart" style="min-height:364px"></div>
+`}      <div class="kp-forecast" id="cityDays" hidden></div>
     </div>
 
     <p class="city-actions">
