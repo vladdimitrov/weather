@@ -86,7 +86,6 @@ window.HourChart = (function () {
   const CHART_T = {
     sunClouds: { en: 'Sun against clouds', bg: 'Слънце срещу облаци', de: 'Sonne gegen Wolken', it: 'Sole contro nuvole', es: 'Sol contra nubes', fr: 'Soleil contre nuages', ro: 'Soare contra nori', nl: 'Zon tegen wolken' },
     sun: { en: 'Sun (minutes per hour)', bg: 'Слънце (минути в часа)', de: 'Sonne (Minuten pro Stunde)', it: 'Sole (minuti all’ora)', es: 'Sol (minutos por hora)', fr: 'Soleil (minutes par heure)', ro: 'Soare (minute pe oră)', nl: 'Zon (minuten per uur)' },
-    thin: { en: 'Thin high clouds let the sun through.', bg: 'Тънките високи облаци пропускат слънцето.', de: 'Dünne hohe Wolken lassen die Sonne durch.', it: 'Le nubi alte e sottili lasciano passare il sole.', es: 'Las nubes altas y finas dejan pasar el sol.', fr: 'Les nuages fins d’altitude laissent passer le soleil.', ro: 'Norii înalți și subțiri lasă soarele să treacă.', nl: 'Dunne hoge wolken laten de zon door.' },
     temperature: { en: 'Temperature (°C)', bg: 'Температура (°C)', de: 'Temperatur (°C)', it: 'Temperatura (°C)', es: 'Temperatura (°C)', fr: 'Température (°C)', nl: 'Temperatuur (°C)', ro: 'Temperatură (°C)' },
     chance: { en: 'Chance of rain', bg: 'Вероятност за валеж', de: 'Regenwahrscheinlichkeit', it: 'Probabilità di pioggia', es: 'Probabilidad de lluvia', fr: 'Probabilité de pluie', nl: 'Kans op regen', ro: 'Probabilitate de ploaie' },
     today: { en: 'Today by the hour', bg: 'Днес по часове', de: 'Heute stündlich', it: 'Oggi ora per ora', es: 'Hoy por horas', fr: 'Aujourd’hui heure par heure', nl: 'Vandaag per uur', ro: 'Astăzi pe ore' },
@@ -244,11 +243,12 @@ window.HourChart = (function () {
     drawDay();
   }
 
-  // Minutes of sun in an hour from the seconds of sunshine in a period; under thick low cloud the sunshine of the models is
-  // not believed, by the same rule as the icons (skyFromSun in js/weather-icons.js, LOW_CLOUD_MAX)
-  function sunMinutes(seconds, period, lowCloud) {
+  // Minutes of sun in an hour from the seconds of sunshine in a period, never more than the clouds leave: the sunshine of the
+  // models counts a grey sky as full sun (28 Dec 2026, owner: 60 minutes of sun under 100 % cloud and "Облачно" above it)
+  function sunMinutes(seconds, period, cloud, lowCloud) {
     if (!isNumber(seconds)) return null;
-    return isNumber(lowCloud) && lowCloud > 70 ? 0 : Math.min(60, seconds / period * 60);
+    const covered = Math.min(100, Math.max(isNumber(cloud) ? cloud : 0, isNumber(lowCloud) ? lowCloud : 0));
+    return Math.min(seconds / period * 60, 60 * (100 - covered) / 100);
   }
 
   // Today's hours (local time of the place) from the "hourly" of Open-Meteo; now: its current.time
@@ -259,7 +259,7 @@ window.HourChart = (function () {
     return (hours.time || []).map((time, i) => ({ date: time.slice(0, 10), time: time.slice(11, 16), temperature: at('temperature_2m', i),
       rainChance: at(cloud, i) === 0 ? 0 : (at('precipitation_probability', i) || 0), rain: at('precipitation', i),
       wind: at('wind_speed_10m', i), gust: at('wind_gusts_10m', i), clouds: at(cloud, i),
-      sun: sunMinutes(at('sunshine_duration', i), 3600, at('cloud_cover_low', i)) }))
+      sun: sunMinutes(at('sunshine_duration', i), 3600, at(cloud, i), at('cloud_cover_low', i)) }))
       .filter(point => point.date === today && typeof point.temperature === 'number');
   }
 
@@ -369,8 +369,7 @@ window.HourChart = (function () {
         data.map((p, i) => bar(i, middle - 1 - up(p.sun), up(p.sun), 'chart-bar-sun') + bar(i, middle + 1, down(p.clouds), 'chart-bar-cloud')).join('') +
         data.map((p, i) => (i % step ? '' : (p.sun >= 1 ? label(i, middle - up(p.sun) - 5, Math.round(p.sun), 'is-sun') : '') +
           (p.clouds >= 1 ? label(i, middle + down(p.clouds) + 12, `${Math.round(p.clouds)}`, 'is-cloud') : ''))).join('');
-      legendHtml = `<div class="chart-legend"><span class="chart-item"><span class="legend-bar-sun"></span>${pickText(CHART_T.sun)}</span><span class="chart-item"><span class="legend-bar-cloud"></span>${pickText(CHART_T.clouds)}</span>` +
-        `${data.some(p => p.sun >= 30 && p.clouds >= 70) ? `<span class="chart-air-note">${pickText(CHART_T.thin)}</span>` : ''}</div>`;
+      legendHtml = `<div class="chart-legend"><span class="chart-item"><span class="legend-bar-sun"></span>${pickText(CHART_T.sun)}</span><span class="chart-item"><span class="legend-bar-cloud"></span>${pickText(CHART_T.clouds)}</span></div>`;
     } else if (chartView === 'clouds') {
       name = CHART_T.clouds;
       const y = scale(0, 100), step = every(28);

@@ -259,7 +259,7 @@ function updateHourlyForecast(selectedDate) {
      // The chart for the same hours (js/hour-chart.js)
      if (window.HourChart) {
        const chartPoints = allTimes
-         .map((time, i) => ({ date: time.substring(0, 10), time: time.substring(11, 16), temperature: allTemperatures[i], rainChance: allCloudcovers[i] === 0 ? 0 : (allPrecipitationProbabilities[i] || 0), rain: allPrecipitations[i], wind: allWindspeeds[i], gust: allGusts[i], clouds: allCloudcovers[i], sun: HourChart.sunMinutes(allSunshines[i], stepMinutes <= 30 ? 900 : 3600, allLowClouds[i]) }))
+         .map((time, i) => ({ date: time.substring(0, 10), time: time.substring(11, 16), temperature: allTemperatures[i], rainChance: allCloudcovers[i] === 0 ? 0 : (allPrecipitationProbabilities[i] || 0), rain: allPrecipitations[i], wind: allWindspeeds[i], gust: allGusts[i], clouds: allCloudcovers[i], sun: HourChart.sunMinutes(allSunshines[i], stepMinutes <= 30 ? 900 : 3600, allCloudcovers[i], allLowClouds[i]) }))
          .filter(point => !selectedDate || point.date === selectedDate);
        HourChart.day(chartPoints);
      }
