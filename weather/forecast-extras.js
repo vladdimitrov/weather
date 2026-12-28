@@ -110,12 +110,13 @@ window.ForecastExtras = (function () {
 
   // ---- Hourly temperature chart ----
   let chartPoints = null;
+  let todayPoints = null; // the hours of today, for the chart under "now"
 
   const NOW_TEXT = { en: 'now', bg: 'сега', de: 'jetzt', it: 'ora', es: 'ahora', fr: 'maintenant', nl: 'nu' };
 
   // The hour you point at: a line, and a small box with the time and the values of the chosen chart.
   // If the chart is for today (in the place's time), a dashed line marks the current hour.
-  function decorateChart(chart, width, pad) {
+  function decorateChart(chart, width, pad, chartPoints) {
     const svg = chart.querySelector('svg');
     if (!svg || !chartPoints) return;
     const count = chartPoints.length;
@@ -184,6 +185,7 @@ window.ForecastExtras = (function () {
     { key: 'clouds', text: { en: 'Clouds', bg: 'Облачност', de: 'Bewölkung', it: 'Nuvole', es: 'Nubes', fr: 'Nuages', nl: 'Bewolking' } }
   ];
   const CHART_T = {
+    today: { en: 'Today by the hour', bg: 'Днес по часове', de: 'Heute stündlich', it: 'Oggi ora per ora', es: 'Hoy por horas', fr: 'Aujourd’hui heure par heure', nl: 'Vandaag per uur' },
     choose: { en: 'What the chart shows', bg: 'Какво показва графиката', de: 'Was das Diagramm zeigt', it: 'Cosa mostra il grafico', es: 'Qué muestra el gráfico', fr: 'Ce que montre le graphique', nl: 'Wat de grafiek toont' },
     rain: { en: 'Precipitation (mm)', bg: 'Валежи (мм)', de: 'Niederschlag (mm)', it: 'Precipitazioni (mm)', es: 'Precipitación (mm)', fr: 'Précipitations (mm)', nl: 'Neerslag (mm)' },
     dry: { en: 'No precipitation expected', bg: 'Не се очакват валежи', de: 'Kein Niederschlag erwartet', it: 'Nessuna precipitazione prevista', es: 'No se esperan precipitaciones', fr: 'Pas de précipitations prévues', nl: 'Geen neerslag verwacht' },
@@ -221,35 +223,75 @@ window.ForecastExtras = (function () {
       button.addEventListener('click', () => {
         chartView = view.key;
         try { localStorage.setItem(VIEW_KEY, chartView); } catch (e) { /* no storage */ }
-        renderHourlyChart();
+        redrawCharts();
       });
       row.appendChild(button);
     });
     chart.appendChild(row);
   }
 
+  // Two charts with the same buttons (28 Dec 2026, owner): today's under the "now" panel (#todayChart, the hours come
+  // with the request of ui-extras.js) and the chosen day's above its hours (#hourlyChart). Today is drawn only once,
+  // under "now": the one above the hours is hidden then.
   function renderHourlyChart(points) {
     if (points) chartPoints = points;
     const block = document.getElementById('hourlyTableBlock');
-    if (!block || !chartPoints || chartPoints.length < 2) return;
+    if (!block) return;
+    const heading = block.querySelector('h2');
+    drawChart('hourlyChart', chartPoints, chart => (heading || block.firstChild).insertAdjacentElement(heading ? 'afterend' : 'beforebegin', chart));
+    hideRepeated();
+  }
 
-    let chart = document.getElementById('hourlyChart');
+  // points: the hours of today (null: none, the chart goes away); anchor: the element it stands under
+  function renderTodayChart(points, anchor) {
+    todayPoints = points && points.length > 1 ? points : null;
+    const old = document.getElementById('todayChart');
+    if (old) old.hidden = !todayPoints;
+    if (todayPoints) drawChart('todayChart', todayPoints, chart => anchor.insertAdjacentElement('afterend', chart));
+    hideRepeated();
+  }
+
+  function hideRepeated() {
+    const chart = document.getElementById('hourlyChart');
+    if (!chart || !chartPoints || !chartPoints.length) return;
+    const repeated = !!todayPoints && chartPoints[0].date === todayPoints[0].date;
+    const shown = chart.hidden && !repeated;
+    chart.hidden = repeated;
+    if (shown) drawChart('hourlyChart', chartPoints); // it had no width while it was hidden
+  }
+
+  function redrawCharts() {
+    if (todayPoints) drawChart('todayChart', todayPoints);
+    renderHourlyChart();
+  }
+
+  function drawChart(id, chartPoints, place) {
+    if (!chartPoints || chartPoints.length < 2) return;
+
+    let chart = document.getElementById(id);
+    if (!chart && !place) return;
     if (!chart) {
       chart = document.createElement('div');
-      chart.id = 'hourlyChart';
+      chart.id = id;
       chart.className = 'hourly-chart';
+      if (id === 'todayChart') {
+        const title = document.createElement('h2');
+        title.className = 'chart-title';
+        chart.appendChild(title);
+      }
       buildSwitch(chart);
       const plot = document.createElement('div');
       plot.className = 'chart-plot';
       chart.appendChild(plot);
-      const heading = block.querySelector('h2');
-      (heading || block.firstChild).insertAdjacentElement(heading ? 'afterend' : 'beforebegin', chart);
+      place(chart);
       // drawn for the width it has, so the numbers keep their size on a phone; again when the phone is turned
       if (window.ResizeObserver) new ResizeObserver(() => {
-        if (chart.dataset.width && plot.clientWidth && Math.abs(plot.clientWidth - chart.dataset.width) > 8) renderHourlyChart();
+        if (chart.dataset.width && plot.clientWidth && Math.abs(plot.clientWidth - chart.dataset.width) > 8) redrawCharts();
       }).observe(plot);
     }
     const plot = chart.querySelector('.chart-plot');
+    const title = chart.querySelector('.chart-title');
+    if (title) title.textContent = pickText(CHART_T.today);
     chart.dataset.view = chartView;
     chart.dataset.width = plot.clientWidth || '';
     const group = chart.querySelector('.chart-views');
@@ -340,7 +382,7 @@ window.ForecastExtras = (function () {
     const hours = data.map((p, i) => (i % hourStep === 0 ? `<text x="${x(i).toFixed(1)}" y="${height - 8}" text-anchor="middle">${p.time}</text>` : '')).join('');
 
     plot.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeAttribute(pickText(name))}">${body}${hours}</svg>${legend(keys)}`;
-    decorateChart(plot, width, pad);
+    decorateChart(plot, width, pad, chartPoints);
   }
 
   // ---- Local time of the selected place, kept current ----
@@ -378,7 +420,7 @@ window.ForecastExtras = (function () {
   // Re-render the texts when the language changes
   function onLanguageChange() {
     renderClock();
-    renderHourlyChart();
+    redrawCharts();
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -394,5 +436,5 @@ window.ForecastExtras = (function () {
     return GUSTS[lang] || GUSTS[document.documentElement.lang] || GUSTS.en;
   }
 
-  return { sunMoonCell, dayWarnings, hourWarnings, renderHourlyChart, startLocalClock, gustLabel };
+  return { sunMoonCell, dayWarnings, hourWarnings, renderHourlyChart, renderTodayChart, startLocalClock, gustLabel };
 })();

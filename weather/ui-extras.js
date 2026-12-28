@@ -210,17 +210,42 @@
     note.hidden = false;
   }
 
+  // Today's hours (local time of the place) as points of the chart in forecast-extras.js
+  function todayHours(hours, now) {
+    const today = (now || '').slice(0, 10);
+    const at = (key, i) => (hours[key] || [])[i];
+    return (hours.time || []).map((time, i) => ({ date: time.slice(0, 10), time: time.slice(11, 16), temperature: at('temperature_2m', i),
+      rainChance: at('cloudcover', i) === 0 ? 0 : (at('precipitation_probability', i) || 0), rain: at('precipitation', i),
+      wind: at('wind_speed_10m', i), gust: at('wind_gusts_10m', i), clouds: at('cloudcover', i) }))
+      .filter(point => point.date === today && typeof point.temperature === 'number');
+  }
+
+  // Opened for one day (?date=..., from the day card of a city page): "now" and today's chart arrive after the page has
+  // scrolled to the hours of that day and push them down, so it goes back to them, once, unless the visitor has moved
+  let moved = false;
+  ['wheel', 'touchmove', 'keydown'].forEach(type => addEventListener(type, () => { moved = true; }, { once: true, passive: true }));
+  function backToOpenDay() {
+    const block = el('hourlyTableBlock');
+    if (moved || !window.dayFromUrlShown || !block || !block.offsetHeight) return;
+    moved = true;
+    block.scrollIntoView({ block: 'start' });
+  }
+
   const shown = {};
   async function loadNow(lat, lon) {
     Object.assign(shown, { lat: Number(lat), lon: Number(lon) });
     renderMountain(shown.lat, shown.lon);
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
       '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,relative_humidity_2m,pressure_msl' +
+      // the hours are for today's chart under this block; most of them are asked for the median of "now" anyway
+      '&hourly=temperature_2m,precipitation,precipitation_probability,cloudcover,wind_speed_10m,wind_gusts_10m' +
       '&daily=sunrise,sunset&forecast_days=2&timezone=auto';
+    let hours = null;
     try {
       // the same median of three models as the day cards and the home page
       const data = window.ForecastCore ? await ForecastCore.load(url) : await (await fetch(url)).json();
       current = data.current || null;
+      hours = data.hourly || null;
       // today's sunrise and sunset of the place (local time of the place, timezone=auto)
       if (current && data.daily) {
         current.sunrise = (data.daily.sunrise || [])[0];
@@ -231,7 +256,10 @@
       console.error('Error loading current weather:', err);
       current = null;
     }
+    if (shown.lat !== Number(lat) || shown.lon !== Number(lon)) return; // another place was chosen meanwhile
     renderNow();
+    if (window.ForecastExtras) ForecastExtras.renderTodayChart(current && hours ? todayHours(hours, current.time) : null, el('mountainNote') || nowBlock());
+    backToOpenDay();
   }
 
   // ---- the form that folds into one line ----
