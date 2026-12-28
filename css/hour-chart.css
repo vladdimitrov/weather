@@ -33,13 +33,15 @@
 :is(#hourlyChart, #todayChart) svg .chart-dry { font-size: 15px; fill: rgba(226, 234, 248, 0.86); paint-order: stroke; stroke: rgb(10, 22, 50); stroke-width: 6px; }
 .chart-bar-rain, .legend-bar-rain { fill: #4aa3e8; background: #4aa3e8; }
 .chart-bar-cloud, .legend-bar-cloud { fill: rgba(178, 194, 222, 0.6); background: rgba(178, 194, 222, 0.6); }
+.chart-bar-sun, .legend-bar-sun { fill: #ffd54f; background: #ffd54f; }
+:is(#hourlyChart, #todayChart) .is-sun { fill: #ffe48a; }
 .chart-line-wind { fill: none; stroke: #4fcab3; stroke-width: 2.5; }
 .chart-line-gust { fill: none; stroke: #ff9f5c; stroke-width: 2; stroke-dasharray: 5 4; }
 .chart-dot-wind { fill: #4fcab3; }
 .chart-dot-gust { fill: #ff9f5c; }
 .chart-item { display: inline-flex; align-items: center; gap: 7px; }
 .chart-item > span { display: inline-block; flex: none; width: 18px; margin: 0; }
-.legend-bar-rain, .legend-bar-cloud { height: 10px; border-radius: 2px; }
+.legend-bar-rain, .legend-bar-cloud, .legend-bar-sun { height: 10px; border-radius: 2px; }
 .legend-line-wind { height: 3px; background: #4fcab3; }
 .legend-line-gust { height: 0; border-top: 2px dashed #ff9f5c; }
 .chart-item > .legend-percent { width: auto; color: #8fb6e0; font-weight: 600; }
@@ -47,7 +49,7 @@
 @media print {
   .chart-views { display: none; }
   :is(#hourlyChart, #todayChart) svg .chart-value { stroke: none; }
-  .chart-bar-rain, .chart-bar-cloud, .legend-bar-rain, .legend-bar-cloud { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .chart-bar-sun, .legend-bar-sun, .chart-bar-rain, .chart-bar-cloud, .legend-bar-rain, .legend-bar-cloud { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 .chart-bar-air { stroke: rgba(255, 255, 255, 0.35); stroke-width: 0.5; }
 :is(#hourlyChart, #todayChart) .is-air { fill: #e6eefb; }

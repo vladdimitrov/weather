@@ -1,4 +1,4 @@
-// The chart of the hours of a day: temperature, precipitation, wind, clouds or air quality with pollen, chosen with the buttons above
+// The chart of the hours of a day: temperature, precipitation, wind, sun against clouds or air quality with pollen, chosen with the buttons above
 // it. Used by /weather/ (forecast-extras.js) and the city pages (city-forecast.js loads it). Styles: css/hour-chart.css.
 //   HourChart.today(points, anchor)  today's chart (#todayChart), under anchor or in the box the page has for it
 //   HourChart.day(points)            the chart of the chosen day of /weather/ (#hourlyChart)
@@ -81,10 +81,13 @@ window.HourChart = (function () {
     { key: 'temperature', text: { en: 'Temperature', bg: 'Температура', de: 'Temperatur', it: 'Temperatura', es: 'Temperatura', fr: 'Température', nl: 'Temperatuur', ro: 'Temperatură' } },
     { key: 'rain', text: { en: 'Precipitation', bg: 'Валежи', de: 'Niederschlag', it: 'Precipitazioni', es: 'Precipitación', fr: 'Précipitations', nl: 'Neerslag', ro: 'Precipitații' } },
     { key: 'wind', text: { en: 'Wind', bg: 'Вятър', de: 'Wind', it: 'Vento', es: 'Viento', fr: 'Vent', nl: 'Wind', ro: 'Vânt' } },
-    { key: 'clouds', text: { en: 'Clouds', bg: 'Облаци', de: 'Wolken', it: 'Nuvole', es: 'Nubes', fr: 'Nuages', nl: 'Bewolking', ro: 'Nori' } },
+    { key: 'clouds', text: { en: 'Sun', bg: 'Слънце', de: 'Sonne', it: 'Sole', es: 'Sol', fr: 'Soleil', nl: 'Zon', ro: 'Soare' } },
     { key: 'air', text: { en: 'Air', bg: 'Въздух', de: 'Luft', it: 'Aria', es: 'Aire', fr: 'Air', nl: 'Lucht', ro: 'Aer' } }
   ];
   const CHART_T = {
+    sunClouds: { en: 'Sun against clouds', bg: 'Слънце срещу облаци', de: 'Sonne gegen Wolken', it: 'Sole contro nuvole', es: 'Sol contra nubes', fr: 'Soleil contre nuages', ro: 'Soare contra nori', nl: 'Zon tegen wolken' },
+    sun: { en: 'Sun (minutes per hour)', bg: 'Слънце (минути в часа)', de: 'Sonne (Minuten pro Stunde)', it: 'Sole (minuti all’ora)', es: 'Sol (minutos por hora)', fr: 'Soleil (minutes par heure)', ro: 'Soare (minute pe oră)', nl: 'Zon (minuten per uur)' },
+    thin: { en: 'Thin high clouds let the sun through.', bg: 'Тънките високи облаци пропускат слънцето.', de: 'Dünne hohe Wolken lassen die Sonne durch.', it: 'Le nubi alte e sottili lasciano passare il sole.', es: 'Las nubes altas y finas dejan pasar el sol.', fr: 'Les nuages fins d’altitude laissent passer le soleil.', ro: 'Norii înalți și subțiri lasă soarele să treacă.', nl: 'Dunne hoge wolken laten de zon door.' },
     temperature: { en: 'Temperature (°C)', bg: 'Температура (°C)', de: 'Temperatur (°C)', it: 'Temperatura (°C)', es: 'Temperatura (°C)', fr: 'Température (°C)', nl: 'Temperatuur (°C)', ro: 'Temperatură (°C)' },
     chance: { en: 'Chance of rain', bg: 'Вероятност за валеж', de: 'Regenwahrscheinlichkeit', it: 'Probabilità di pioggia', es: 'Probabilidad de lluvia', fr: 'Probabilité de pluie', nl: 'Kans op regen', ro: 'Probabilitate de ploaie' },
     today: { en: 'Today by the hour', bg: 'Днес по часове', de: 'Heute stündlich', it: 'Oggi ora per ora', es: 'Hoy por horas', fr: 'Aujourd’hui heure par heure', nl: 'Vandaag per uur', ro: 'Astăzi pe ore' },
@@ -181,7 +184,7 @@ window.HourChart = (function () {
     if (chartView === 'rain') return `${p.time} · ${Math.round((p.rain || 0) * 10) / 10} ${bg ? 'мм' : 'mm'}${chance}`;
     if (chartView === 'wind') return `${p.time} · ${Math.round(p.wind)} ${bg ? 'км/ч' : 'km/h'}${isNumber(p.gust) ? ` (${pickText(GUSTS)} ${Math.round(p.gust)} ${bg ? 'км/ч' : 'km/h'})` : ''}`;
     if (chartView === 'air') { const a = airOf(p); return a === null ? `${p.time} · –` : `${p.time} · ${Math.round(a)} · ${pickText(AIR_LEVELS)[airLevel(a)]}`; }
-    if (chartView === 'clouds') return `${p.time} · ${Math.round(p.clouds)}%`;
+    if (chartView === 'clouds') return `${p.time} · ${isNumber(p.sun) ? `☀ ${Math.round(p.sun)} ${bg ? 'мин' : 'min'} · ` : ''}☁ ${Math.round(p.clouds)}%`;
     return `${p.time} · ${Math.round(p.temperature * 10) / 10}°${chance ? ` · ☔ ${p.rainChance}%` : ''}`;
   }
 
@@ -237,6 +240,13 @@ window.HourChart = (function () {
     drawDay();
   }
 
+  // Minutes of sun in an hour from the seconds of sunshine in a period; under thick low cloud the sunshine of the models is
+  // not believed, by the same rule as the icons (skyFromSun in js/weather-icons.js, LOW_CLOUD_MAX)
+  function sunMinutes(seconds, period, lowCloud) {
+    if (!isNumber(seconds)) return null;
+    return isNumber(lowCloud) && lowCloud > 70 ? 0 : Math.min(60, seconds / period * 60);
+  }
+
   // Today's hours (local time of the place) from the "hourly" of Open-Meteo; now: its current.time
   function hoursOf(hours, now) {
     const today = (now || '').slice(0, 10);
@@ -244,7 +254,8 @@ window.HourChart = (function () {
     const cloud = hours.cloud_cover ? 'cloud_cover' : 'cloudcover';
     return (hours.time || []).map((time, i) => ({ date: time.slice(0, 10), time: time.slice(11, 16), temperature: at('temperature_2m', i),
       rainChance: at(cloud, i) === 0 ? 0 : (at('precipitation_probability', i) || 0), rain: at('precipitation', i),
-      wind: at('wind_speed_10m', i), gust: at('wind_gusts_10m', i), clouds: at(cloud, i) }))
+      wind: at('wind_speed_10m', i), gust: at('wind_gusts_10m', i), clouds: at(cloud, i),
+      sun: sunMinutes(at('sunshine_duration', i), 3600, at('cloud_cover_low', i)) }))
       .filter(point => point.date === today && typeof point.temperature === 'number');
   }
 
@@ -353,6 +364,18 @@ window.HourChart = (function () {
             (wind && y(p.wind) + 16 < base ? label(i, y(p.wind) + 16, speedText(p.wind), 'is-wind') : '');
         }).join('');
       keys = [['legend-line-wind', CHART_T.wind], ['legend-line-gust', CHART_T.gusts]];
+    } else if (chartView === 'clouds' && data.some(p => isNumber(p.sun))) {
+      // the sun grows up from the middle, the clouds down: the longer side wins the hour (28 Dec 2026, owner)
+      name = CHART_T.sunClouds;
+      const middle = pad.top + plotHeight / 2, half = plotHeight / 2 - 12, step = every(28);
+      const up = v => half * (v || 0) / 60, down = v => half * (v || 0) / 100;
+      const bar = (i, from, size, cls) => (size > 0.5 ? `<rect x="${(x(i) - barWidth / 2).toFixed(1)}" y="${from.toFixed(1)}" width="${barWidth.toFixed(1)}" height="${size.toFixed(1)}" class="${cls}"/>` : '');
+      body = grid(t => middle - half * t, [1, 0, -1], t => (t > 0 ? '☀' : t < 0 ? '☁' : '0')) +
+        data.map((p, i) => bar(i, middle - 1 - up(p.sun), up(p.sun), 'chart-bar-sun') + bar(i, middle + 1, down(p.clouds), 'chart-bar-cloud')).join('') +
+        data.map((p, i) => (i % step ? '' : (p.sun >= 1 ? label(i, middle - up(p.sun) - 5, Math.round(p.sun), 'is-sun') : '') +
+          (p.clouds >= 1 ? label(i, middle + down(p.clouds) + 12, `${Math.round(p.clouds)}`, 'is-cloud') : ''))).join('');
+      legendHtml = `<div class="chart-legend"><span class="chart-item"><span class="legend-bar-sun"></span>${pickText(CHART_T.sun)}</span><span class="chart-item"><span class="legend-bar-cloud"></span>${pickText(CHART_T.clouds)}</span>` +
+        `${data.some(p => p.sun >= 30 && p.clouds >= 70) ? `<span class="chart-air-note">${pickText(CHART_T.thin)}</span>` : ''}</div>`;
     } else if (chartView === 'clouds') {
       name = CHART_T.clouds;
       const y = scale(0, 100), step = every(28);
@@ -394,5 +417,5 @@ window.HourChart = (function () {
     decorateChart(plot, width, pad, chartPoints);
   }
 
-  return { today: drawToday, day: drawDay, hours: hoursOf, setAir, setZone: zone => { clockZone = zone; }, redraw: redrawCharts };
+  return { today: drawToday, day: drawDay, hours: hoursOf, sunMinutes, setAir, setZone: zone => { clockZone = zone; }, redraw: redrawCharts };
 })();
