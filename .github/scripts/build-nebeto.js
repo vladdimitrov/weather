@@ -101,7 +101,7 @@ function solsticeSentence(now) {
 function meteorLink(html, now) {
   const sofiaDay = date => { const p = parts(date); return Date.UTC(p.year, p.month - 1, p.day); };
   const next = EVENTS.meteors.filter(m => sofiaDay(m.max) >= sofiaDay(now)).sort((a, b) => new Date(a.max) - new Date(b.max))[0];
-  const text = next ? `Метеорни потоци – ${esc(next.name.bg)} на ${dateText('bg', next.max).replace(/ \d{4}.*$/, '')}` : 'Метеорни потоци';
+  const text = next ? `Метеори: ${esc(next.name.bg)} – ${dateText('bg', next.max).replace(/ \d{4}.*$/, '')}` : 'Метеорни потоци';
   return html.replace(/(<!-- next-meteor:start[^>]*-->)[\s\S]*?(<!-- next-meteor:end -->)/,
     `$1<a href="/nebeto/#meteorni-potoci" class="recent-place">${text}</a>$2`);
 }
