@@ -1,7 +1,7 @@
 // node --test .github/scripts/test-storm-month.js
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const { monthPage } = require('./build-storm-pages.js');
+const { monthPage, comingMonth } = require('./build-storm-pages.js');
 
 const slots = (kp, at) => Array.from({ length: 8 }, (_, i) => { const h = n => String((2 + n * 3) % 24).padStart(2, '0') + ':00'; return [h(i), h(i + 1), i === at ? kp : 1]; });
 const day = (d, kp, at = 1) => ({ day: d, kp, slots: slots(kp, at) });
@@ -96,4 +96,21 @@ test('the answer right under the H1: measured, expected and possible storms kept
   const archive = monthPage(make(quiet, { '2026-11-07': 5 }), '2026-11');
   assert.equal(answer(archive), undefined);
   assert.match(archive, /<p class="storm-intro">Магнитни бури през ноември 2026 г\. по дни: магнитна буря \(Kp 5 и повече\) на 7 ноември/);
+});
+// 29 Dec 2026, owner: the CTR of the month page fell while its impressions stayed
+test('only a possible storm: the days to watch and what the page has, no "not measured" for a month not begun', () => {
+  const data = make([day('2026-12-29', 2), day('2026-12-30', 2)]);
+  data.issued = '2026-12-29';
+  data.outlook = [['2027-01-19', 4], ['2027-01-20', 6]].map(([d, kp]) => ({ day: d, kp, ap: 20 }));
+  const text = description(monthPage(data, '2027-01'));
+  assert.equal(text, 'Опасни дни (магнитни бури) през януари 2027: възможна буря на 20 януари, повишена активност на 19 януари (прогноза на NOAA). Вижте очакваната сила за всеки ден, а за днес и утре – и по часове.');
+  data.history = { '2027-01-02': 5 };
+  assert.match(description(monthPage(data, '2027-01')), /възможна буря на 20 януари.*Измерена буря: 2 януари/);
+});
+test('the month for the hub: the next one only in the last 5 days', () => {
+  const at = issued => comingMonth({ issued, days: [], outlook: [] });
+  assert.equal(at('2026-12-26'), '');
+  assert.equal(at('2026-12-27'), '2027-01');
+  assert.equal(at('2027-01-01'), '');
+  assert.equal(at('2027-02-24'), '2027-03');
 });

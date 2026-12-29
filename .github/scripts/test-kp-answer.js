@@ -26,3 +26,8 @@ test('the block is the first thing under the H1, on the Bulgarian page only', ()
   assert.match(fs.readFileSync('magnitni-buri/index.html', 'utf8'), /<\/h1>\n\s*<!-- kp-now:start -->/);
   for (const page of ['en/magnitni-buri', 'de/magnitni-buri', 'pl/burze-magnetyczne']) assert.doesNotMatch(fs.readFileSync(`${page}/index.html`, 'utf8'), /kp-now|kp-answer/);
 });
+test('the month page: under the page of today, only when it is given', () => {
+  const html = block(days, null, { url: '/magnitni-buri/yanuari-2027/', title: 'януари 2027' });
+  assert.match(html, /днес по часове →<\/a><\/p>\n\s*<p><a href="\/magnitni-buri\/yanuari-2027\/">Магнитни бури януари 2027 по дни →<\/a><\/p>/);
+  assert.doesNotMatch(block(days, null), /по дни →|undefined/);
+});
