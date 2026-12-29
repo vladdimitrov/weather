@@ -96,6 +96,16 @@ function solsticeSentence(now) {
   return '';
 }
 
+// The home page block "Актуално" (index.html, Bulgarian only): the next meteor shower, between the next-meteor marks, so
+// the name changes by itself the day after a peak (29 Dec 2026: "Геминиди" stayed two weeks after 14 December)
+function meteorLink(html, now) {
+  const sofiaDay = date => { const p = parts(date); return Date.UTC(p.year, p.month - 1, p.day); };
+  const next = EVENTS.meteors.filter(m => sofiaDay(m.max) >= sofiaDay(now)).sort((a, b) => new Date(a.max) - new Date(b.max))[0];
+  const text = next ? `Метеори: ${esc(next.name.bg)} – ${dateText('bg', next.max).replace(/ \d{4}.*$/, '')}` : 'Метеорни потоци';
+  return html.replace(/(<!-- next-meteor:start[^>]*-->)[\s\S]*?(<!-- next-meteor:end -->)/,
+    `$1<a href="/nebeto/#meteorni-potoci" class="recent-place">${text}</a>$2`);
+}
+
 function skyAnswer(now) {
   const sofiaDay = date => { const p = parts(date); return Date.UTC(p.year, p.month - 1, p.day); };
   const today = sofiaDay(now);
@@ -350,6 +360,10 @@ ${supermoonRows}
     shower = i >= 0 && j > i ? old.slice(i, j + CLOUD_END.length) : '';
   }
   I18N.LANGS.forEach(lang => write(L(lang, '/nebeto/').slice(1), nebetoPage(lang, shower)));
+  const home = path.join(ROOT, 'index.html');
+  const html = fs.readFileSync(home, 'utf8');
+  const updated = meteorLink(html, new Date());
+  if (updated !== html) fs.writeFileSync(home, updated);
   console.log(`Wrote /nebeto/ in ${I18N.LANGS.length} languages (${EVENTS.meteors.length} meteor showers, ${EVENTS.eclipses.length} eclipse, ${EVENTS.supermoons.length} supermoons)${shower ? ', with the cloud block of the next meteor shower' : ''}.`);
   OmCache.report && OmCache.report('build-nebeto.js');
 })();
