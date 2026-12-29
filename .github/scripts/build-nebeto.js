@@ -54,6 +54,14 @@ const activeText = (lang, [from, to]) => {
 
 const zhrText = (T, zhr) => [T[zhr.prefix], zhr.value].filter(Boolean).join(' ') + (zhr.range ? ` (${zhr.range})` : '');
 
+// "Лунен календар 2027" (29 Dec 2026, owner): the year in 30 days, so in December the link is already to the next one
+function moonYearLink() {
+  const year = new Date(Date.now() + 30 * 86400000).getUTCFullYear();
+  return fs.existsSync(path.join(__dirname, '..', '..', 'luna', String(year), 'index.html'))
+    ? `
+        <a href="/luna/${year}/" class="recent-place">Лунен календар ${year}</a>` : '';
+}
+
 function moonCondition(T, date) {
   const lit = Math.round(Moon.state(new Date(date)).fraction * 100);
   const verdict = T.moonVerdicts[lit < 25 ? 0 : lit < 60 ? 1 : 2];
@@ -314,7 +322,7 @@ ${supermoonRows}
     <section class="info-card">
       <h2>${T.more}</h2>
       <div class="city-links">
-        <a href="${L(lang, '/luna/')}" class="recent-place">${T.cal}</a>
+        <a href="${L(lang, '/luna/')}" class="recent-place">${T.cal}</a>${lang === 'bg' ? moonYearLink() : ''}
         <a href="/magnitni-buri/" class="recent-place">${T.storms}</a>
         <a href="${L(lang, '/vremeto/')}" class="recent-place" id="skyWeatherLink">${T.weather}</a>
         <a href="${L(lang, '/vremeto/sofia/')}" class="recent-place" id="skySunLink">${T.sunSofia}</a>

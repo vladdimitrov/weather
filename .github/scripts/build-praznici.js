@@ -338,7 +338,7 @@ function yearPage(data, years) {
   const title = `Официални почивни дни ${year} – по месеци и дълги уикенди`;
   const description = `Официални почивни дни ${year} по месеци: 3 март, Великден, май, септември и Коледа. ${long.length} ${long.length === 1 ? 'дълъг уикенд' : 'дълги уикенда'} и какво време да очаквате тогава.`;
   if (description.length > 155) throw new Error(`description of ${url} has ${description.length} characters`);
-  const links = `    <p class="city-actions">${years.map(y => `<a class="btn" href="${y === CURRENT ? '/praznici/' : `/praznici/${y}/`}"${y === year ? ' aria-current="page"' : ''}>Почивни дни ${y}</a>`).join(' ')} <a class="btn" href="/praznici/prazdnici-${year}.ics" download>Добави в календара (.ics)</a> <a class="btn" href="/praznici/darzhavi/">Празници в други държави →</a></p>`;
+  const links = `    <p class="city-actions">${years.map(y => `<a class="btn" href="${y === CURRENT ? '/praznici/' : `/praznici/${y}/`}"${y === year ? ' aria-current="page"' : ''}>Почивни дни ${y}</a>`).join(' ')} <a class="btn" href="/praznici/prazdnici-${year}.ics" download>Добави в календара (.ics)</a>${fs.existsSync(path.join(ROOT, `luna/${year}/index.html`)) ? ` <a class="btn" href="/luna/${year}/">Лунен календар ${year}</a>` : ''} <a class="btn" href="/praznici/darzhavi/">Празници в други държави →</a></p>`;
   const teaser = next ? `
     <section class="info-card" id="nextYear">
       <h2><a href="/praznici/${nextYear}/">Почивни дни ${nextYear} →</a></h2>
