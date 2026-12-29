@@ -268,7 +268,7 @@ function nebetoPage(lang, shower = '') {
     body: `    <h1>${T.h1}<span id="skyH1Place"> – ${new Intl.DisplayNames([I18N.LOCALE[lang]], { type: 'region' }).of('BG')}</span></h1>
     ${lang === 'bg' ? skyAnswer(new Date()) + '\n    ' : lang === 'en' && skyAnswerEn(new Date()) ? skyAnswerEn(new Date()) + '\n    ' : ''}<p class="storm-intro">${T.intro}</p>
     <p id="skyPlace" class="storm-updated" style="margin:6px auto 14px;max-width:900px;padding:0 16px;text-align:center"></p>
-    <p class="city-actions"><a class="btn" href="${L(lang, '/luna/')}">${T.calBtn}</a> <a class="btn" href="/magnitni-buri/">${T.stormsBtn}</a></p>
+    <p class="city-actions"><a class="btn" href="${L(lang, '/luna/')}">${T.calBtn}</a> <a class="btn" href="${lang === 'bg' ? '/magnitni-buri/dnes/' : '/magnitni-buri/'}">${T.stormsBtn}</a></p>
 ${lang === 'bg' && shower ? shower + '\n' : ''}
     <section class="info-card" id="meteorni-potoci">
       ${head('meteor', T.meteorH)}
@@ -308,7 +308,7 @@ ${supermoonRows}
       <p data-bg-only>${T.aurora1}</p>
       <p id="skyAuroraGeneric" data-other-only hidden></p>
       <p data-bg-only>${T.aurora2(link('https://www.bta.bg/en/news/bulgaria/759233-strong-solar-flare-makes-northern-lights-visible-from-bulgaria', T.btaText))}</p>
-      <p>${T.aurora3(`<a href="/magnitni-buri/">${T.stormsLink}</a>`, link('https://www.swpc.noaa.gov/', 'NOAA SWPC'))}</p>
+      <p>${T.aurora3(`<a href="${lang === 'bg' ? '/magnitni-buri/dnes/' : '/magnitni-buri/'}">${T.stormsLink}</a>`, link('https://www.swpc.noaa.gov/', 'NOAA SWPC'))}</p>
     </section>
 
     <section class="info-card">

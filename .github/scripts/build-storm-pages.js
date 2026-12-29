@@ -652,6 +652,13 @@ function monthPage(data, month, today = data.issued.slice(0, 10)) {
   })();
   const outlookText = !active.length && !maybe.length && outlookTop.length ? `най-активни дни по 27-дневната прогноза на NOAA – ${dayList(outlookTop)} (Kp 4, без буря)` : '';
   const quietDescription = () => {
+    // Only a possible storm (29 Dec 2026, owner): "магнитни бури декември 2026" kept its impressions while the CTR fell
+    // from 38 % to 20 %, and the snippet of January ended with "засега без измерена буря" before the month had begun.
+    // So it names the days to watch (also the Kp 4 days of the outlook) and says what the page has for each day.
+    if (comingMaybe.length && !measured.length) {
+      const watch = active.length ? active : outlookTop;
+      return `Опасни дни (магнитни бури) през ${name}: възможна буря на ${dayList(comingMaybe)}${watch.length ? `, повишена активност на ${dayList(watch)}` : ''} (прогноза на NOAA). Вижте очакваната сила за всеки ден, а за днес и утре – и по часове.`;
+    }
     const lead = [active.length && `Повишена активност (Kp 4) на ${dayList(active)}`, comingMaybe.length && `възможна буря на ${dayList(comingMaybe)} по 27-дневната прогноза`, outlookText].filter(Boolean).join(', ');
     const none = measured.length ? (ahead.length && !comingMaybe.length ? `без очаквана буря до ${date(ahead[ahead.length - 1].day, { day: 'numeric', month: 'long' })}` : '') : 'засега без измерена буря';
     const text = [lead && `${lead.charAt(0).toLowerCase()}${lead.slice(1)}`, none].filter(Boolean).join('; ');
@@ -1110,10 +1117,14 @@ function build() {
 // with the month, so in its last 5 days it points to the page of the next month, high on the page (between
 // volatile marks: it comes and goes with the date). The month after links back through its archive card.
 const NEXT_MONTH = { bg: 'прогнозата за новия месец', en: 'the forecast for the new month', de: 'die Vorhersage für den neuen Monat', pl: 'prognoza na nowy miesiąc' };
-function nextMonthNote(data, month, lang) {
+function comingMonth(data) {
   const today = data.issued.slice(0, 10);
-  const next = addDays(month + '-28', 5).slice(0, 7);
-  if (today.slice(0, 7) !== month || addDays(today, 5).slice(0, 7) === month || !monthsOf(data).includes(next)) return '';
+  const next = addDays(today, 5).slice(0, 7);
+  return next !== today.slice(0, 7) && monthsOf(data).includes(next) ? next : '';
+}
+function nextMonthNote(data, month, lang) {
+  const next = comingMonth(data);
+  if (!next || data.issued.slice(0, 7) !== month) return '';
   const href = lang === 'bg' ? monthUrl(next + '-01') : L(lang, monthUrl(next + '-01'));
   const text = lang === 'bg' ? `Магнитни бури през ${monthTitle(next + '-01')}` : MONTH_TEXT[lang].h1(monthTitleIn(lang, next + '-01'));
   return `\n    <!-- volatile --><p class="storm-intro"><strong><a href="${href}">${text} – ${NEXT_MONTH[lang]} →</a></strong></p><!-- /volatile -->`;
@@ -1139,7 +1150,7 @@ function moonNote(data, month) {
   return `\n    <!-- volatile --><p class="storm-updated">${superMoon ? 'Суперлуна' : 'Пълнолуние'} на ${date(day, { day: 'numeric', month: 'long' })} в ${parts.hour}:${parts.minute} ч. – <a href="/luna/pylnolunie/${superMoon ? '#superluna' : ''}">кога да я гледаме от България →</a> Луната не предизвиква магнитни бури: те идват от Слънцето.</p><!-- /volatile -->`;
 }
 
-module.exports = { build, monthPage, monthUrl, monthTitle, monthTitleEn, monthTitleIn, daysIn, cetDays };
+module.exports = { build, comingMonth, monthPage, monthUrl, monthTitle, monthTitleEn, monthTitleIn, daysIn, cetDays };
 if (require.main === module) {
   const { months } = build();
   console.log(`Wrote /magnitni-buri/dnes/, /utre/, /vchera/, /tazi-sedmitsa/, /kp-indeks/, /zdrave/ and ${months.length} month page(s).`);

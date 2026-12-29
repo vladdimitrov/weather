@@ -168,7 +168,7 @@ ${tableRows}
 // (the page was at position 9–14 for the general queries, the month page at 3–4).
 // Between <!-- volatile --> marks (the lastmod does not move every day); build-main.js takes the marks
 // out when it makes the translations from this page.
-function hubHead(html, days, now) {
+function hubHead(html, days, now, month) {
   // No number of the day in the title and the description (9 Dec 2026, owner): Google crawls this page about every
   // 1-2 weeks and showed "днес Kp до 2.0" of 30 Nov on 9 Dec. The numbers stay in the page, the day pages
   // (/dnes/, /utre/: their date in the title says which day) and the month pages.
@@ -186,7 +186,7 @@ function hubHead(html, days, now) {
   set(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(description)}">`, 'og:description');
   // the numbers of the day are in the block above (kp-answer.js), inside data-nosnippet: Google keeps its copy for days
   if (!KpAnswer.MARKS.test(html)) throw new Error('magnitni-buri/index.html: the kp-now block was not found');
-  html = html.replace(KpAnswer.MARKS, () => KpAnswer.block(days, now));
+  html = html.replace(KpAnswer.MARKS, () => KpAnswer.block(days, now, month));
   const intro = esc('Буря има при Kp 5 и повече. Текущият Kp индекс се обновява всяка минута, а прогнозата за 3 дни е по-долу.');
   const introTag = /(<p class="storm-intro" data-i18n="intro">)(?:<!-- volatile -->)?[\s\S]*?(?:<!-- \/volatile -->)?(<\/p>)/;
   if (!introTag.test(html)) throw new Error('magnitni-buri/index.html: the intro was not found');
@@ -208,6 +208,9 @@ function hubHead(html, days, now) {
   try { longRange = await outlook(); } catch (error) { console.warn(error.message); }
   let now = saved.now || null;
   try { now = await lastKp(); } catch (error) { console.warn(error.message); }
+  // the month page to show on the hub: this month, in its last 5 days the next one
+  const monthDay = `${StormPages.comingMonth({ issued: today, days, outlook: longRange }) || today.slice(0, 7)}-01`;
+  const monthLink = { url: StormPages.monthUrl(monthDay), title: StormPages.monthTitle(monthDay) };
   const urls = [];
   I18N.langsFor('/magnitni-buri/').forEach(lang => {
     const url = I18N.localUrl(lang, '/magnitni-buri/');
@@ -218,7 +221,7 @@ function hubHead(html, days, now) {
     if (marked.test(html)) html = html.replace(marked, () => block);
     else if (html.includes(EMPTY)) html = html.replace(EMPTY, () => block);
     else throw new Error(`${url}index.html: the #stormForecast block was not found`);
-    if (lang === 'bg') html = hubHead(html, days, now);
+    if (lang === 'bg') html = hubHead(html, days, now, monthLink);
     // de, nl: the aurora question while a strong storm is forecast (aurora-head.js)
     const ogTitle = word(PAGE, 'title', lang === 'bg' ? 'en' : lang).replace(/ \| Weather Pulse$/, '');
     html = Aurora.hub(html, lang, StormPages.cetDays(days), { title: I18N.withBrand(ogTitle), ogTitle, description: word(PAGE, 'description', lang === 'bg' ? 'en' : lang) });

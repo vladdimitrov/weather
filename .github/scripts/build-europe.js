@@ -185,7 +185,7 @@ ${long ? '' : `      <div class="hourly-chart" id="todayChart" style="min-height
 
     <p class="city-actions">
       <a class="btn" href="/weather/?${params}">${T.hourly}</a>
-      <a class="btn" href="/magnitni-buri/">${T.storms}</a>${lang === 'bg' ? abroadButtons(abroadOf(country.slug, slug)) : ''}
+      <a class="btn" href="${lang === 'bg' ? '/magnitni-buri/dnes/' : '/magnitni-buri/'}">${T.storms}</a>${lang === 'bg' ? abroadButtons(abroadOf(country.slug, slug)) : ''}
     </p>${lang === 'bg' ? abroadBlock(country, slug, name) : ''}
 ${about ? `
     <section class="info-card">
