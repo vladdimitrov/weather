@@ -675,7 +675,7 @@ ${dayRows}
 ${INDEXED_CAL.includes(lang) && !past ? '    ' + Photos.figure('moon', lang) + '\n' : ''}${moreLinks(lang, [
     `<a href="${calUrl}" class="recent-place">${T.today}</a>`,
     `<a href="${L(lang, '/vremeto/')}" class="recent-place">${T.weather}</a>`,
-    `<a href="/magnitni-buri/" class="recent-place">${T.storms}</a>`,
+    `<a href="${lang === 'bg' ? '/magnitni-buri/dnes/' : '/magnitni-buri/'}" class="recent-place">${T.storms}</a>`,
     `<a href="${L(lang, '/nebeto/')}" class="recent-place">${T.skyLink}</a>`
   ])}`
   });
@@ -805,7 +805,7 @@ ${T.about.map(paragraph => `      <p>${paragraph}</p>`).join('\n')}
 ${faq.html}
 ${INDEXED_CAL.includes(lang) ? '    ' + Photos.figure('moon', lang) + '\n' : ''}${moreLinks(lang, [
     `<a href="${L(lang, '/vremeto/')}" class="recent-place">${T.weather}</a>`,
-    `<a href="/magnitni-buri/" class="recent-place">${T.storms}</a>`,
+    `<a href="${lang === 'bg' ? '/magnitni-buri/dnes/' : '/magnitni-buri/'}" class="recent-place">${T.storms}</a>`,
     `<a href="${L(lang, '/nebeto/')}" class="recent-place">${T.skyLink}</a>`,
     `<a href="${L(lang, '/praznici/')}" class="recent-place">${T.holidays}</a>`
   ])}`,

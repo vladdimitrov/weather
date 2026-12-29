@@ -660,7 +660,7 @@ ${snowSection(city, lang)}${hikeSection(city, lang)}${BG_SEA[city.slug] ? seaSec
       <a class="btn" href="${PLACES.weekendUrl(city.slug)}">${BG_ONLY.weekendLink}</a>` : ''}${(REGION_OF[city.slug] || []).map(region => `
       <a class="btn" href="/vremeto/${region}/">${BG_ONLY.regionLinks[region]} →</a>`).join('')}${nearPasses(city).map(pass => `
       <a class="btn" href="/prohodi/${pass.slug}/">${I18N.esc(pass.title[0].toUpperCase() + pass.title.slice(1))} →</a>`).join('')}` : ''}
-      <a class="btn" href="/magnitni-buri/">${T.storms}</a>
+      <a class="btn" href="${lang === 'bg' ? '/magnitni-buri/dnes/' : '/magnitni-buri/'}">${T.storms}</a>
       <a class="btn" href="${L(lang, '/luna/')}">${T.moon}</a>${lang === 'bg' && city.slug !== 'pernik' ? `
       <a class="btn" href="/vremeto/polen/">Полени днес →</a>` : ''}
     </p>
