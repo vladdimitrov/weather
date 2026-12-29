@@ -343,15 +343,16 @@ const STORM_STYLE = `  <style>
 `;
 
 // The German pages give the hours in Central European time, one hour behind the Sofia time of the data
-const hourBack = hhmm => `${String((Number(hhmm.slice(0, 2)) + 23) % 24).padStart(2, '0')}${hhmm.slice(2)}`;
+const hourBack = (hhmm, hours = 1) => `${String((Number(hhmm.slice(0, 2)) + 24 - hours) % 24).padStart(2, '0')}${hhmm.slice(2)}`;
 // The days of the German and Polish pages in Central European time (19 Dec 2026, after an outside audit): the slots of
 // the data are Sofia time, one hour later. In winter every NOAA slot (00, 03 … 21 UTC) starts on the same calendar day
 // in Sofia and in Berlin, so only the hours move. In summer (EEST, UTC+3) the slot of 21 UTC starts at 00:00 in Sofia
 // (the next day) but at 23:00 in Berlin (the day before): it goes back to its Central European day, and that day's
 // highest Kp is taken again from its slots.
 const CET_LANGS = ['de', 'pl'];
-function cetDays(days) {
-  const back = ([from, to, kp]) => [hourBack(from), hourBack(to), kp];
+// hours: 2 for UK time, where the summer slot of 21 UTC (22:00) also belongs to the day before
+function cetDays(days, hours = 1) {
+  const back = ([from, to, kp]) => [hourBack(from, hours), hourBack(to, hours), kp];
   return days.map((day, i) => {
     if (!day || !day.slots || !day.slots.length) return day;
     const own = day.slots.filter(slot => slot[0] !== '00:00').map(back);
@@ -361,6 +362,8 @@ function cetDays(days) {
     return slots.length ? { ...day, slots, kp: Math.max(...slots.map(slot => slot[2])) } : { ...day, slots: [] };
   });
 }
+// the days for the aurora question of the storm hubs (aurora-head.js)
+const auroraDays = (lang, days) => cetDays(days, lang === 'en' ? 2 : 1);
 const daysIn = (data, lang) => (CET_LANGS.includes(lang) ? cetDays(data.days || []) : data.days || []);
 const dateIn = (lang, iso, options) => new Date(iso + 'T12:00:00Z').toLocaleDateString(DAY[lang].locale, { timeZone: 'UTC', ...options });
 const dayUrl = (lang, index) => L(lang, index === 0 ? '/magnitni-buri/dnes/' : '/magnitni-buri/utre/');
@@ -1150,7 +1153,7 @@ function moonNote(data, month) {
   return `\n    <!-- volatile --><p class="storm-updated">${superMoon ? 'Суперлуна' : 'Пълнолуние'} на ${date(day, { day: 'numeric', month: 'long' })} в ${parts.hour}:${parts.minute} ч. – <a href="/luna/pylnolunie/${superMoon ? '#superluna' : ''}">кога да я гледаме от България →</a> Луната не предизвиква магнитни бури: те идват от Слънцето.</p><!-- /volatile -->`;
 }
 
-module.exports = { build, comingMonth, monthPage, monthUrl, monthTitle, monthTitleEn, monthTitleIn, daysIn, cetDays };
+module.exports = { build, comingMonth, monthPage, monthUrl, monthTitle, monthTitleEn, monthTitleIn, daysIn, cetDays, auroraDays };
 if (require.main === module) {
   const { months } = build();
   console.log(`Wrote /magnitni-buri/dnes/, /utre/, /vchera/, /tazi-sedmitsa/, /kp-indeks/, /zdrave/ and ${months.length} month page(s).`);
