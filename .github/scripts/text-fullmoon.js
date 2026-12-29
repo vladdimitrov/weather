@@ -66,9 +66,10 @@ module.exports = {
       prev: 'Voriger Vollmond', next: 'Nächster Vollmond', all: y => `Alle Vollmonde ${y}`
     },
     it: {
-      title: c => `Luna piena del ${c.date}${c.super ? ' (superluna)' : ''}: orario, sorgere e dove guardarla`,
+      // the moonrise in the title, as in Dutch (29 Dec 2026, owner): people asked "a che ora sorge la luna il 24 dicembre 2026"
+      title: c => `Luna piena ${c.date}: sorge alle ${c.rise}${c.super ? ' (superluna)' : ''}`,
       h1: c => `Luna piena del ${c.date}`,
-      description: c => `La luna piena è il ${c.date} alle ${c.time}, ora italiana (${c.utc} UTC). Sorgere alle ${c.rise}, distanza ${c.km} km${c.super ? ', una superluna' : ''}.`,
+      description: c => `La luna piena è il ${c.date} alle ${c.time}, ora italiana (${c.utc} UTC). Sorgere a Roma alle ${c.rise}, distanza ${c.km} km${c.super ? ', una superluna' : ''}.`,
       intro: c => `La luna piena cade ${c.weekday} ${c.date} alle ${c.time}, ora italiana (${c.utc} UTC). In quel momento la Luna è esattamente opposta al Sole e illuminata quasi al 100%. Dista ${c.km} km dalla Terra.`,
       superText: 'È una superluna: una luna piena in cui la Luna è tra le più vicine alla Terra. Il disco appare un po’ più grande e luminoso, ma la differenza si nota poco a occhio nudo.',
       blueText: 'È una luna blu: la seconda luna piena nello stesso mese. La Luna non diventa blu.',
