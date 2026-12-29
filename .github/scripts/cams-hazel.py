@@ -43,7 +43,7 @@ def download(day, folder):
     client.retrieve("cams-europe-air-quality-forecasts", {
         "variable": ["hazel_pollen"], "model": ["ensemble"], "level": ["0"], "date": [f"{day}/{day}"], "type": ["forecast"],
         "time": ["00:00"], "leadtime_hour": [str(h) for h in range(97)], "data_format": "netcdf_zip",
-        "area": [72, -25, 27, 45]}, target)
+        "area": [72, -25, 30, 45]}, target)  # the edges of the data: beyond them ADS refuses the whole request
     with zipfile.ZipFile(target) as archive:
         name = next(n for n in archive.namelist() if n.endswith(".nc"))
         with open(os.path.join(folder, "hazel.nc"), "wb") as file:
