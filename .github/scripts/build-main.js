@@ -276,8 +276,8 @@ function storms() {
     const file = path.join(ROOT, I18N.localUrl(lang, '/magnitni-buri/'), 'index.html');
     const written = fs.existsSync(file) ? read(path.join(I18N.localUrl(lang, '/magnitni-buri/').slice(1), 'index.html')).match(KP_BLOCK) : null;
     if (written) html = once(html, KP_EMPTY, written[0], 'forecast block');
-    // de, nl: the aurora question while a strong storm is forecast (aurora-head.js; build-storms.js writes the same)
-    html = Aurora.hub(html, lang, StormPages.cetDays(STORMS.days || []), { title, ogTitle, description: text(PAGE, 'description', lang) });
+    // de, nl, en: the aurora question while a strong storm is forecast (aurora-head.js; build-storms.js writes the same)
+    html = Aurora.hub(html, lang, StormPages.auroraDays(lang, STORMS.days || []), { title, ogTitle, description: text(PAGE, 'description', lang) });
     write('/magnitni-buri/', lang, html);
   });
 }

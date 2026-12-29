@@ -459,11 +459,11 @@ function listPage(lang, year, kind, years) {
     scripts: SCRIPTS,
     image: ogImage(lang),
     title: esc(nn ? ANSWERS[lang].newTitle(nn) : L2.title(year)),
-    description: esc(L2.description(year, events.length, first).replace(/г\.\./g, 'г.')),
+    description: esc(L2.description(year, events.length, first, hhmm(events[0].time)).replace(/г\.\./g, 'г.')),
     jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/'], [`${T.cal} ${year}`, `/luna/${year}/`], [listName + ' ' + year, url]]) + (photo ? Photos.webPageJson('moonCal', L(lang, url), L2.h1(year), lang) : ''),
     body: `    <p class="breadcrumbs"><a href="${L(lang, '/luna/')}">${T.cal}</a> › <a href="${L(lang, `/luna/${year}/`)}">${year}</a> › ${listName}</p>
     <h1>${L2.h1(year)}</h1>
-    <p class="storm-intro">${isNext ? `<!-- volatile -->${ANSWERS[lang].newLead(nn)}<!-- /volatile --> ` : ''}${L2.intro({ year, n: events.length, first, last, blue: blue.length ? fullDate(lang, blue[0].time, true) : '', super: supers.map(event => fullDate(lang, event.time, true)).join(', ') }).replace(/г\.\./g, 'г.')}</p>
+    <p class="storm-intro">${isNext ? `<!-- volatile -->${ANSWERS[lang].newLead(nn)}<!-- /volatile --> ` : ''}${L2.intro({ year, n: events.length, first, firstTime: hhmm(events[0].time), last, blue: blue.length ? fullDate(lang, blue[0].time, true) : '', super: supers.map(event => fullDate(lang, event.time, true)).join(', ') }).replace(/г\.\./g, 'г.')}</p>
 
     <section class="info-card">
       <h2>${L2.sub} ${year}</h2>
