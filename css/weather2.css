@@ -68,12 +68,10 @@ html.wx2 .quick-days button:hover { color: #fff !important; }
 html.wx2 .quick-days button[aria-pressed="true"] { background: rgba(234, 199, 107, 0.1) !important; color: var(--h2-gold) !important; box-shadow: var(--h2-glow) !important; }
 html.wx2 .quick-days .qd-share { color: var(--h2-gold) !important; }
 
-/* "Share" as a round icon in the top bar, as on the home page (headerShare in weather/ui-extras.js) */
-html.wx2 .nav-header .nav-share { display: flex; align-items: center; margin: 0 0 0 auto; }
-html.wx2 .nav-header .nav-share + .nav-menu-toggle { margin-left: 8px !important; }
-html.wx2 .nav-header .nav-share .share-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: 0; padding: 0; border-radius: 50%; cursor: pointer; }
-html.wx2 .nav-header .nav-share .share-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-html.wx2 .nav-header .nav-share .share-btn.copied { color: var(--h2-gold) !important; border-color: var(--h2-gold) !important; }
+/* "Share" beside "Add to favorites" under the place (shareButton in weather/ui-extras.js) */
+html.wx2 #nowBlock .now-fav { display: flex; align-items: center; justify-content: center; gap: 10px; }
+html.wx2 #nowBlock .now-share { display: inline-flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; width: 44px; height: 44px; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: rgba(234, 199, 107, 0.12); box-shadow: none; color: var(--h2-gold); font: inherit; cursor: pointer; }
+html.wx2 #nowBlock .now-share svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
 /* pills and buttons: the thin edge, gold on hover */
 html.wx2 .recent-place, html.wx2 .city-links a, html.wx2 .btn { background: rgba(20, 45, 100, 0.35) !important; border-color: var(--h2-edge) !important; }

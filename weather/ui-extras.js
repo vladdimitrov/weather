@@ -153,6 +153,7 @@
         const same = start && Math.abs(start.latitude - at.lat) < 0.01 && Math.abs(start.longitude - at.lon) < 0.01;
         return same ? start : { name: place, latitude: at.lat, longitude: at.lon };
       }, true));
+      box.appendChild(shareButton());
       nodes.push(box);
     }
     // The "now" values come from the forecast model, not from a measurement: a shower the models
@@ -424,29 +425,20 @@
     }
   }
 
-  // The round button in the top bar, beside the menu, as on the home page (29 Dec 2026, owner: "no sharing on this
-  // page?"): the one in the row of the periods is far down on a phone
-  function headerShare() {
-    const header = document.querySelector('.nav-header');
-    if (!header) return;
-    let button = header.querySelector('.nav-share .share-btn');
-    if (!button) {
-      const box = document.createElement('div');
-      box.className = 'nav-share';
-      button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'share-btn';
-      button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4"/></svg>';
-      button.addEventListener('click', () => sharePage(button, () => {
-        button.classList.add('copied');
-        button.title = pick(T.copied);
-        setTimeout(() => { button.classList.remove('copied'); headerShare(); }, 2000);
-      }));
-      box.appendChild(button);
-      header.insertBefore(box, header.querySelector('.nav-menu-toggle'));
-    }
+  // The round button beside "Add to favorites" (29 Dec 2026, owner): the one in the row of the periods is far down on a phone
+  function shareButton() {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'now-share';
     button.title = pick(T.share);
     button.setAttribute('aria-label', pick(T.share));
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4"/></svg>';
+    button.addEventListener('click', () => sharePage(button, () => {
+      button.replaceChildren(document.createTextNode('✓'));
+      button.title = pick(T.copied);
+      setTimeout(() => button.isConnected && button.replaceWith(shareButton()), 2000);
+    }));
+    return button;
   }
 
   // ---- quick choice of 3 / 7 / 14 days and a share button ----
@@ -541,14 +533,12 @@
       if (form() && form().classList.contains('collapsed')) renderSummary();
       applyDetails();
       renderQuick();
-      headerShare();
       renderNote();
     }, 0);
   });
 
   document.addEventListener('DOMContentLoaded', () => {
     setTitle();
-    headerShare();
     // the form starts folded (weather/index.html): its line works before the forecast arrives
     renderSummary();
   });
