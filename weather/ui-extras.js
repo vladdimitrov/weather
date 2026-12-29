@@ -20,7 +20,7 @@
   const conditionOf = code => conditions.find(c => c.codes.includes(code)) || null;
 
   const T = {
-    now: { en: 'Now in {place}', bg: 'Сега {in} {place}', de: 'Jetzt in {place}', it: 'Adesso a {place}', es: 'Ahora en {place}' },
+    now: { en: 'Now in {place}', bg: 'Сега {in} {place}', de: 'Jetzt in {place}', it: 'Adesso a {place}', es: 'Ahora en {place}', fr: 'Maintenant à {place}', nl: 'Nu in {place}' },
     model: { en: 'From forecast models, not measured on site', bg: 'По прогнозни модели, не е измерено на място', de: 'Aus Vorhersagemodellen, nicht vor Ort gemessen', it: 'Da modelli di previsione, non misurato sul posto', es: 'Según modelos de predicción, no medido en el lugar', fr: 'D’après des modèles de prévision, non mesuré sur place', nl: 'Uit weermodellen, niet ter plaatse gemeten' },
     // {w}: the official warnings, {r}: the mountain rescue service
     mountain: {
@@ -392,6 +392,63 @@
   }
 
 
+  // ---- share: the place, the temperature now and the address with the place ----
+  async function sharePage(button, onCopied) {
+    const url = location.href;
+    const place = document.querySelector('#nowBlock .now-place');
+    const temp = document.querySelector('#nowBlock .now-temp');
+    const now = place && temp ? `${place.textContent}: ${temp.textContent}` : '';
+    // on a computer: the menu with the social networks (js/share-menu.js); phones have their own share sheet
+    if (!navigator.share || matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      try {
+        if (!window.ShareMenu) await new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = '/js/share-menu.js?v=1';
+          script.onload = resolve;
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+        ShareMenu.open(button, { title: document.title, text: now ? `${document.title}\n${now}` : '', url });
+        return;
+      } catch (e) { /* the menu did not load: copy the address as before */ }
+    } else {
+      // the address inside the text, as in js/share.js: an app that keeps only one field still gets both
+      try { await navigator.share({ title: document.title, text: `${now || document.title}\n${url}` }); } catch (e) { /* cancelled */ }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      onCopied();
+    } catch (e) {
+      window.prompt('', url);
+    }
+  }
+
+  // The round button in the top bar, beside the menu, as on the home page (29 Dec 2026, owner: "no sharing on this
+  // page?"): the one in the row of the periods is far down on a phone
+  function headerShare() {
+    const header = document.querySelector('.nav-header');
+    if (!header) return;
+    let button = header.querySelector('.nav-share .share-btn');
+    if (!button) {
+      const box = document.createElement('div');
+      box.className = 'nav-share';
+      button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'share-btn';
+      button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4"/></svg>';
+      button.addEventListener('click', () => sharePage(button, () => {
+        button.classList.add('copied');
+        button.title = pick(T.copied);
+        setTimeout(() => { button.classList.remove('copied'); headerShare(); }, 2000);
+      }));
+      box.appendChild(button);
+      header.insertBefore(box, header.querySelector('.nav-menu-toggle'));
+    }
+    button.title = pick(T.share);
+    button.setAttribute('aria-label', pick(T.share));
+  }
+
   // ---- quick choice of 3 / 7 / 14 days and a share button ----
   const QUICK_DAYS = [3, 7, 14];
   function currentDays() { return parseInt((el('days') || {}).value, 10) || 3; }
@@ -433,37 +490,11 @@
     const share = document.createElement('button');
     share.type = 'button';
     share.className = 'qd-share';
-    share.addEventListener('click', async () => {
-      const url = location.href;
-      // on a computer: the menu with the social networks (js/share-menu.js); phones have their own share sheet
-      if (!navigator.share || matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        try {
-          if (!window.ShareMenu) await new Promise((resolve, reject) => {
-            const script = document.createElement('script');
-            script.src = '/js/share-menu.js?v=1';
-            script.onload = resolve;
-            script.onerror = reject;
-            document.head.appendChild(script);
-          });
-          const place = document.querySelector('#nowBlock .now-place');
-          const temp = document.querySelector('#nowBlock .now-temp');
-          const now = place && temp ? `${place.textContent}: ${temp.textContent}` : '';
-          ShareMenu.open(share, { title: document.title, text: now ? `${document.title}\n${now}` : '', url });
-          return;
-        } catch (e) { /* the menu did not load: copy the address as before */ }
-      } else if (navigator.share) {
-        try { await navigator.share({ title: document.title, url }); } catch (e) { /* cancelled */ }
-        return;
-      }
-      try {
-        await navigator.clipboard.writeText(url);
-        share.dataset.busy = '1';
-        share.textContent = `✓ ${pick(T.copied)}`;
-        setTimeout(() => { delete share.dataset.busy; renderQuick(); }, 2000);
-      } catch (e) {
-        window.prompt('', url);
-      }
-    });
+    share.addEventListener('click', () => sharePage(share, () => {
+      share.dataset.busy = '1';
+      share.textContent = `✓ ${pick(T.copied)}`;
+      setTimeout(() => { delete share.dataset.busy; renderQuick(); }, 2000);
+    }));
     row.appendChild(share);
     const toggle = el('dayDetailsToggle');
     (toggle || box).insertAdjacentElement('beforebegin', row);
@@ -510,12 +541,14 @@
       if (form() && form().classList.contains('collapsed')) renderSummary();
       applyDetails();
       renderQuick();
+      headerShare();
       renderNote();
     }, 0);
   });
 
   document.addEventListener('DOMContentLoaded', () => {
     setTitle();
+    headerShare();
     // the form starts folded (weather/index.html): its line works before the forecast arrives
     renderSummary();
   });
