@@ -490,6 +490,7 @@ ${photo ? '    ' + Photos.figure('moonCal', lang) + '\n' : ''}
 
 // --- The answer first: German, Dutch, French and Polish (24 Dec 2026, owner; text-moon-answers.js) -------------
 const { ANSWERS, MONTH_BG, moonName } = require('./text-moon-answers.js');
+const { TEXT: SUPER_TODAY, supermoonState } = require('./supermoon-today.js');
 const { FULLMOON_INTL } = require('./text-fullmoon-intl.js');
 const HEAD_TAGS = /<title>[^<]*<\/title>|<meta (?:name="description"|property="og:(?:title|description)") content="[^"]*">/g;
 // the title and the descriptions that change with the date: between volatile marks (build-sitemap.js)
@@ -762,6 +763,26 @@ function hubAnswer(now) {
   return `<!-- volatile --><p class="storm-intro" id="lunaAnswer">${first}${second ? ` ${second.charAt(0).toUpperCase()}${second.slice(1)}${/\.$/.test(second) ? '' : '.'}` : ''} Часовете са по българско време.</p><!-- /volatile -->`;
 }
 
+// "Is it a supermoon today?" (supermoon-today.js; Dutch and Italian): changes every day, so between the volatile marks
+function supermoonToday(lang, now) {
+  const T = SUPER_TODAY[lang];
+  if (!T) return '';
+  const dayNo = s => Math.round(Date.UTC(s.year, s.month, s.day) / 86400000);
+  const s = sofia(now);
+  const fulls = Moon.phaseEvents(new Date(now.getTime() - 3 * 86400000), new Date(now.getTime() + 500 * 86400000))
+    .filter(event => event.type === 2).map(event => ({ event, day: dayNo(sofia(event.time)), hour: sofia(event.time).hour, isSuper: isSuperMoon(event) }));
+  const state = supermoonState(dayNo(s), fulls);
+  const long = time => { const d = sofia(time); return `${weekdayOf(lang, d.year, d.month, d.day)} ${fullDate(lang, time, true)}`; };
+  const rise = Moon.riseSet(noon(s.year, s.month, s.day), ...homeAt(lang)).rise;
+  const c = {
+    today: `${weekdayOf(lang, s.year, s.month, s.day)} ${dayMonth(lang, s.year, s.month, s.day)}`, rise: rise ? hhmm(rise) : '', days: state.days,
+    date: state.next ? long(state.next.event.time) : '', time: state.next ? hhmm(state.next.event.time) : '',
+    lastDate: state.last ? long(state.last.event.time) : '', lastTime: state.last ? hhmm(state.last.event.time) : ''
+  };
+  return `<!-- volatile --><p class="storm-intro" id="supermoonToday"><strong>${T.ask}</strong> ${T[state.kind](c)}</p><!-- /volatile -->
+    `;
+}
+
 function hubPage(lang, years, now) {
   const T = LUNA[lang];
   const P = PROMO[lang];
@@ -781,7 +802,7 @@ function hubPage(lang, years, now) {
     image: ogImage(lang),
     jsonLd: breadcrumbsJson(lang, [['Weather Pulse', '/'], [T.cal, '/luna/']]) + faq.json + (INDEXED_CAL.includes(lang) ? Photos.webPageJson('moon', L(lang, '/luna/'), T.hubH1, lang) : ''),
     body: `    <h1>${T.hubH1}</h1>
-    ${lang === 'bg' ? hubAnswer(now) + '\n    ' : ''}<p class="storm-intro">${T.hubIntro}</p>
+    ${lang === 'bg' ? hubAnswer(now) + '\n    ' : ''}${supermoonToday(lang, now)}<p class="storm-intro">${T.hubIntro}</p>
     <p id="lunaPlace" class="storm-updated" style="margin:6px auto 14px;max-width:900px;padding:0 16px;text-align:center"></p>
 
     ${todayBlock(lang, now)}
@@ -1265,7 +1286,7 @@ ${rows}
     body: `    <p class="breadcrumbs"><a href="${L(lang, '/luna/')}">${T.cal}</a> › ${X.crumb}</p>
     <h1>${A ? `<!-- volatile -->${A.pageH1(af)}<!-- /volatile -->` : X.h1(c)}</h1>
     <p class="storm-intro"><!-- volatile -->${A ? `<strong>${A.ask}</strong> ` : ''}${X.answer(c)}${A ? ` ${A.left(af)}${af.name ? A.called(af) : ''}` : ''}<!-- /volatile --> ${X.intro(c)}</p>
-    ${PANEL(lang)}
+    ${supermoonToday(lang, now)}${PANEL(lang)}
     ${nextBlock}
     ${Photos.figure('moon', lang)}
 ${years.map(yearSection).join('\n')}
