@@ -9,7 +9,7 @@ const path = require('path');
 const I18N = require('./i18n.js');
 
 const ROOT = process.cwd();
-const VERSION = { theme: 72, premium: 8, brand2: 7, brandHeader: 5, mobileNav: 35, languageSelector: 12, cityForecast: 40, moon: 7, lunaToday: 11, lunaLocal: 10, auroraKp: 4, placeContext: 5, skyLocal: 3, homeCities: 7, regionWeather: 9, passes: 4, share: 17, hero: 3, heroFit: 1, mobilePriority: 2 };
+const VERSION = { theme: 72, premium: 8, brand2: 7, brandHeader: 5, mobileNav: 35, languageSelector: 12, cityForecast: 46, moon: 7, lunaToday: 11, lunaLocal: 10, auroraKp: 4, placeContext: 5, skyLocal: 3, homeCities: 7, regionWeather: 9, passes: 4, share: 17, hero: 3, heroFit: 1, mobilePriority: 2 };
 
 const CITIES = require('./bg-cities.js');
 
@@ -62,6 +62,26 @@ const SKI_POINTS = {
 const HIKE_POINTS = {
   'rilski-ezera': [['Хижа Рилски езера', 'Rila Lakes hut', 42.2130, 23.3190, 2100], ['Бъбрека', 'The Kidney lake', 42.2010, 23.3090, 2280], ['Сълзата', 'The Tear lake', 42.1960, 23.3110, 2535]]
 };
+// The page's own forecast is for the height of the terrain at the coordinates; those of Panichishte are up on the slope
+// (2 218 m by the model, the resort is at 1 350 m), so its forecast asks for the height of the resort
+const FORECAST_ELEVATION = { panichishte: 1350 };
+const elevationAttr = slug => (FORECAST_ELEVATION[slug] ? ` data-elevation="${FORECAST_ELEVATION[slug]}"` : '');
+// The choice of a height over the forecast (28 Dec 2026, owner): the resort and the points of its snow table;
+// js/city-forecast.js loads the forecast for the chosen one. Not where there is only one height. The Seven Lakes start
+// from the lake at the height of the page's own forecast.
+const HEIGHT_TEXT = { bg: 'Изберете надморска височина', en: 'Choose an elevation', de: 'Höhe wählen', it: 'Scegli l’altitudine', es: 'Elige la altitud', fr: 'Choisissez l’altitude', ro: 'Alege altitudinea', nl: 'Kies een hoogte' };
+const HEIGHT_CSS = '<style>.height-choice{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:720px;margin:12px auto}.height-choice p{flex:1 0 100%;margin:0;text-align:center}.height-choice button{flex:1 1 90px;min-height:52px;padding:6px 8px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(10,25,60,.55);color:#fff;font-family:inherit;font-size:.95rem;font-weight:500;line-height:1.25;box-shadow:none;cursor:pointer}.height-choice button span{display:block;font-size:.85rem;opacity:.85}.height-choice button[aria-pressed="true"]{border-color:var(--gold,#ffd700);color:var(--gold,#ffd700)}.height-choice button:focus-visible{outline:2px solid var(--gold,#ffd700);outline-offset:2px}.height-choice[aria-busy="true"]{opacity:.6}@media print{.height-choice{display:none}}</style>';
+function heightChoice(slug, lang) {
+  const points = SKI_POINTS[slug] || HIKE_POINTS[slug] || [];
+  if (points.length < 2) return '';
+  const own = HIKE_POINTS[slug] ? 1 : 0;
+  return `    ${HEIGHT_CSS}
+    <div class="height-choice" id="cityHeights" role="group" aria-labelledby="cityHeightsTitle">
+      <p id="cityHeightsTitle">${HEIGHT_TEXT[lang]}</p>
+${points.map(([bg, latin, lat, lon, elevation], i) => `      <button type="button" aria-pressed="${i === own}"${i === own ? '' : ` data-lat="${lat}" data-lon="${lon}" data-elevation="${elevation}"`}>${lang === 'bg' ? bg : latin}<span>${elevation} ${TXT[lang].m}</span></button>`).join('\n')}
+    </div>
+`;
+}
 // Seaside towns: a ski-like title about the sea and a live sea table (data-mode="sea") for a point in the
 // sea off the beach (the same points as /vremeto/morska-voda/, build-extra.js)
 const BG_SEA = {
@@ -612,7 +632,7 @@ function cityPage(city, lang) {
 ${pilot ? '' : `    <div data-share></div>
     <p class="storm-intro">${T.intro(where)}</p>
 
-`}    <div class="city-forecast" id="cityForecast" data-name="${name}" data-lat="${city.lat}" data-lon="${city.lon}" data-query="${params}" data-warn="${provinceOf(city.slug)}">
+`}${heightChoice(city.slug, lang)}    <div class="city-forecast" id="cityForecast" data-name="${name}" data-lat="${city.lat}" data-lon="${city.lon}" data-query="${params}" data-warn="${provinceOf(city.slug)}"${elevationAttr(city.slug)}>
       <div class="kp-forecast city-now" id="cityNow"><p class="storm-loading">${T.loading}</p></div>
       <div class="hourly-chart" id="todayChart" style="min-height:364px"></div>
       <div class="kp-forecast" id="cityDays" hidden></div>
@@ -640,7 +660,7 @@ ${snowSection(city, lang)}${hikeSection(city, lang)}${BG_SEA[city.slug] ? seaSec
       <a class="btn" href="${PLACES.weekendUrl(city.slug)}">${BG_ONLY.weekendLink}</a>` : ''}${(REGION_OF[city.slug] || []).map(region => `
       <a class="btn" href="/vremeto/${region}/">${BG_ONLY.regionLinks[region]} →</a>`).join('')}${nearPasses(city).map(pass => `
       <a class="btn" href="/prohodi/${pass.slug}/">${I18N.esc(pass.title[0].toUpperCase() + pass.title.slice(1))} →</a>`).join('')}` : ''}
-      <a class="btn" href="/magnitni-buri/">${T.storms}</a>
+      <a class="btn" href="${lang === 'bg' ? '/magnitni-buri/dnes/' : '/magnitni-buri/'}">${T.storms}</a>
       <a class="btn" href="${L(lang, '/luna/')}">${T.moon}</a>${lang === 'bg' && city.slug !== 'pernik' ? `
       <a class="btn" href="/vremeto/polen/">Полени днес →</a>` : ''}
     </p>
@@ -898,7 +918,7 @@ ${tables}
 }
 
 // Used by build-climate.js (the city list); the pages are built only when run directly
-module.exports = { CITIES, cityPage, FIXED, heroOf, daysOff, page, write, redirect, VERSION, placeJson, climateSection, sunSection, bestTimeSection, nearbySection, joinList, seaSection };
+module.exports = { CITIES, cityPage, FIXED, heroOf, daysOff, page, write, redirect, VERSION, placeJson, climateSection, sunSection, bestTimeSection, nearbySection, joinList, seaSection, heightChoice, elevationAttr };
 if (require.main === module) (async function main() {
   const firstYear = Number(process.argv[2]) || new Date().getFullYear();
   const years = [firstYear, firstYear + 1];

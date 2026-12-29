@@ -241,7 +241,7 @@
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
       '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,relative_humidity_2m,pressure_msl' +
       // the hours are for today's chart under this block; most of them are asked for the median of "now" anyway
-      '&hourly=temperature_2m,precipitation,precipitation_probability,cloudcover,wind_speed_10m,wind_gusts_10m' +
+      '&hourly=temperature_2m,precipitation,precipitation_probability,cloudcover,cloud_cover_low,sunshine_duration,wind_speed_10m,wind_gusts_10m' +
       '&daily=sunrise,sunset&forecast_days=2&timezone=auto';
     let hours = null;
     try {

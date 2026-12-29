@@ -133,6 +133,7 @@ function cityPages(folders) {
     return {
       file, html, lang: (html.match(/<html lang="(\w+)"/) || [])[1], name: box[1], lat: box[2], lon: box[3], query: box[4],
       days: Math.min(Math.max(days, 7), 16), weekend: box[5].includes('data-weekend'),
+      elevation: (box[5].match(/ data-elevation="(\d+)"/) || [])[1],
       warn: (box[5].match(/ data-warn="([a-z-]+)"/) || [])[1]
     };
   }).filter(Boolean);
@@ -172,6 +173,8 @@ async function forecasts(places) {
   });
   for (const chunk of chunks) {
     const url = `${API}?latitude=${chunk.map(p => p.lat).join(',')}&longitude=${chunk.map(p => p.lon).join(',')}` +
+      // nan: the height of the terrain at the coordinates
+      (chunk.some(p => p.elevation) ? `&elevation=${chunk.map(p => p.elevation || 'nan').join(',')}` : '') +
       `&daily=${DAILY}&forecast_days=${chunk[0].days}&timezone=auto&models=${Core.GUST_MODELS.join(',')}`;
     const json = await OmCache.json(url, async () => (await fetchWithRetry(url)).json());
     const answers = Array.isArray(json) ? json : [json];
