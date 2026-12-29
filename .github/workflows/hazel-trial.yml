@@ -22,8 +22,8 @@ jobs:
           B = "https://ads.atmosphere.copernicus.eu/api/retrieve/v1"; H = {"PRIVATE-TOKEN": os.environ["ADS_API_KEY"]}
           D = "2026-12-28"; L = ["0", "12", "24"]
           base = dict(variable=["hazel_pollen"], model=["ensemble"], level=["0"], date=[f"{D}/{D}"], type=["forecast"], time=["00:00"], leadtime_hour=L, data_format="netcdf_zip")
-          V = {"area27": {**base, "area": [72, -25, 27, 45]}, "area30": {**base, "area": [72, -25, 30, 45]}, "noarea": base,
-               "small": {**base, "area": [45, 20, 40, 30]}, "birch30": {**base, "variable": ["birch_pollen"], "area": [72, -25, 30, 45]}}
+          V = {"area30": {**base, "area": [72, -25, 30, 45]}, "area27": {**base, "area": [72, -25, 27, 45]},
+               "small": {**base, "area": [45, 20, 40, 30]}}
           def run(item):
               n, q = item; t = time.time()
               r = requests.post(f"{B}/processes/cams-europe-air-quality-forecasts/execution", json={"inputs": q}, headers=H, timeout=60)
@@ -43,6 +43,6 @@ jobs:
                   la, lo = d.variables["latitude"][:], d.variables["longitude"][:]
                   a = [np.ma.asarray(x[:]) for k, x in d.variables.items() if "latitude" in x.dimensions and x.ndim > 1][0]
                   return f"TRIAL {n} OK {time.time()-t:.0f}s {z.namelist()} lat {la[0]}..{la[-1]} lon {lo[0]}..{lo[-1]} max {a.max()} masked {np.ma.count_masked(a)} {v}"
-          with cf.ThreadPoolExecutor(5) as e:
-              for x in e.map(run, V.items()): print(x)
+          with cf.ThreadPoolExecutor(1) as e:
+              for x in e.map(run, V.items()): print(x, flush=True)
           PY
