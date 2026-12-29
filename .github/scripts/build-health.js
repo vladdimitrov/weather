@@ -41,7 +41,7 @@ const links = items => `    <section class="info-card">
         ${items.map(([url, text]) => `<a href="${url}" class="recent-place">${text}</a>`).join('\n        ')}
       </div>
     </section>`;
-const SCRIPTS = '<script src="/js/health-core.js?v=2" defer></script>\n<script src="/js/health.js?v=1" defer></script>\n';
+const SCRIPTS = '<script src="/js/health-core.js?v=3" defer></script>\n<script src="/js/health.js?v=2" defer></script>\n';
 const issuedText = () => new Date().toLocaleDateString('bg-BG', { timeZone: 'Europe/Sofia', day: 'numeric', month: 'long', year: 'numeric' });
 
 function uvPage(rows) {
@@ -110,12 +110,23 @@ const CALENDAR = [
 // The numbers of the day are no new content for the sitemap (build-sitemap.js)
 const V = text => `<!-- volatile -->${text}<!-- /volatile -->`;
 
-function pollenPage(rows) {
+const HAZEL_SOURCE = {
+  cams: 'Леската е от същия модел, взета направо от Copernicus (Generated using Copernicus Atmosphere Monitoring Service information).',
+  silam: 'Леската е от модела SILAM на Финландския метеорологичен институт (FMI).'
+};
+function hazelData() {
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hazel.json'), 'utf8')); } catch (error) { return null; }
+}
+
+// hazel: data/hazel.json; without a source or without data for today the page is the one with six kinds
+function pollenPage(six, hazel = null) {
+  const rows = Health.withHazel(six, POLLEN_CITIES, hazel, new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Sofia' }));
+  const nut = rows !== six;
   const url = '/vremeto/polen/';
   const faq = [
     ['Кога започва сезонът на полените в България?', 'Обикновено през февруари с леската и елшата, а в топла зима леската цъфти още през януари. Сезонът свършва през септември или началото на октомври с амброзията. Точните дати зависят от годината и времето.'],
     ['Кога цъфти амброзията?', 'Обикновено от средата на август до средата на септември, по-силно в Северна България..'],
-    ['Кои полени следи прогнозата?', 'Шест вида: елша, бреза, треви, пелин, амброзия и маслина. Леска, кипарис, коноп и щирови не са в модела. Затова е възможно да имате симптоми и когато в таблицата има нули.'],
+    ['Кои полени следи прогнозата?', `${nut ? 'Седем' : 'Шест'} вида: ${Health.kindNames(rows)}. ${nut ? 'Кипарис' : 'Леска, кипарис'}, коноп и щирови не са в модела. Затова е възможно да имате симптоми и когато в таблицата има нули.`],
     ['Има ли полени през зимата в Гърция, Италия и Испания?', 'Да. През зимата там цъфти кипарисът, обикновено от януари до март, а той не е сред видовете в тази прогноза. Маслината цъфти приблизително от април до юни, най-силно през май.'],
     ['Какво да правя при алергия към полени?', 'Следете нивата, проветрявайте при ниска концентрация (след дъжд), измивайте косата и дрехите след излизане и се посъветвайте с лекар или фармацевт за лечение.']
   ];
@@ -134,14 +145,14 @@ function pollenPage(rows) {
     <section class="info-card">
       <h2>Полени по градове (зърна на кубичен метър)</h2>
       <div class="table-scroll">
-      <table class="kp-table" data-health="pollen" ${rows.length ? MARK + ' ' : ''}data-cities='${slim(POLLEN_CITIES)}'>
-        <thead><tr><th>Град</th>${Health.POLLEN.map(p => `<th>${p[1]}</th>`).join('')}</tr></thead>
+      <table class="kp-table" data-health="pollen" ${nut ? 'data-hazel="1" ' : ''}${rows.length ? MARK + ' ' : ''}data-cities='${slim(POLLEN_CITIES)}'>
+        <thead><tr><th>Град</th>${Health.kindsOf(rows).map(p => `<th>${p[1]}</th>`).join('')}</tr></thead>
         <tbody>
 ${V(Health.pollenBody(rows))}
         </tbody>
       </table>
       </div>
-      <p class="storm-updated">Най-високата стойност за днес: прогноза на модела CAMS Европа (Open-Meteo), не е измерено.${V(rows.length ? ` Обновено на ${issuedText()}` : '')} „–“ означава, че няма данни за вида. Нивата в скоби са ориентировъчни и важат за всички видове едно и също; реалната чувствителност зависи от човека и от вида. Извън сезона стойностите са нули или липсват.</p>
+      <p class="storm-updated">Най-високата стойност за днес: прогноза на модела CAMS Европа (Open-Meteo), не е измерено.${V(rows.length ? ` Обновено на ${issuedText()}` : '')} „–“ означава, че няма данни за вида. Нивата в скоби са ориентировъчни и важат за всички видове едно и също; реалната чувствителност зависи от човека и от вида. Извън сезона стойностите са нули или липсват.${nut ? ` ${HAZEL_SOURCE[hazel.source]}` : ''}</p>
     </section>
     <section class="info-card">
       <h2>Календар на полените в България по месеци</h2>
@@ -149,7 +160,7 @@ ${V(Health.pollenBody(rows))}
       <table class="kp-table" style="min-width:0">
         <thead><tr><th>Растение</th><th>Кога цъфти</th><th>Пик</th></tr></thead>
         <tbody>
-${CALENDAR.map(row => `          <tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('\n')}
+${CALENDAR.map(row => `          <tr>${row.map(cell => `<td>${nut && cell === 'Леска *' ? 'Леска' : cell}</td>`).join('')}</tr>`).join('\n')}
         </tbody>
       </table>
       </div>
@@ -183,6 +194,6 @@ async function build(file, urls, rowsOf, render) {
 
 if (require.main === module) (async () => {
   await build(path.join(ROOT, 'vremeto/uv-indeks/index.html'), Health.uvUrls(UV_CITIES), a => Health.uvRows(UV_CITIES, a), uvPage);
-  await build(path.join(ROOT, 'vremeto/polen/index.html'), Health.pollenUrls(POLLEN_CITIES), a => Health.pollenRows(POLLEN_CITIES, a), pollenPage);
+  await build(path.join(ROOT, 'vremeto/polen/index.html'), Health.pollenUrls(POLLEN_CITIES), a => Health.pollenRows(POLLEN_CITIES, a), rows => pollenPage(rows, hazelData()));
 })();
 module.exports = { pollenPage };

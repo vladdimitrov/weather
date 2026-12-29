@@ -230,7 +230,7 @@
       const response = await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&hourly=european_aqi,alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,ragweed_pollen,olive_pollen&forecast_days=5&timezone=auto`);
       if (response.ok) hourly = (await response.json()).hourly || false;
     } catch (err) { /* the chart says that there is no forecast of the air */ }
-    if (shown.lat === lat && shown.lon === lon) HourChart.setAir(hourly);
+    if (shown.lat === lat && shown.lon === lon) HourChart.setAir(hourly, { lat, lon });
   }
 
   const shown = {};
