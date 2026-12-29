@@ -222,9 +222,9 @@ function hubHead(html, days, now, month) {
     else if (html.includes(EMPTY)) html = html.replace(EMPTY, () => block);
     else throw new Error(`${url}index.html: the #stormForecast block was not found`);
     if (lang === 'bg') html = hubHead(html, days, now, monthLink);
-    // de, nl: the aurora question while a strong storm is forecast (aurora-head.js)
+    // de, nl, en: the aurora question while a strong storm is forecast (aurora-head.js)
     const ogTitle = word(PAGE, 'title', lang === 'bg' ? 'en' : lang).replace(/ \| Weather Pulse$/, '');
-    html = Aurora.hub(html, lang, StormPages.cetDays(days), { title: I18N.withBrand(ogTitle), ogTitle, description: word(PAGE, 'description', lang === 'bg' ? 'en' : lang) });
+    html = Aurora.hub(html, lang, StormPages.auroraDays(lang, days), { title: I18N.withBrand(ogTitle), ogTitle, description: word(PAGE, 'description', lang === 'bg' ? 'en' : lang) });
     fs.writeFileSync(file, html);
     urls.push(url);
   });
