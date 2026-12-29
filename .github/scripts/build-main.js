@@ -298,7 +298,8 @@ function apps() {
     '/holliday_calendar/': dictionary('language-switcher.js', 'holidayCalendarTitle')
   };
   Object.keys(HEADING).forEach(url => {
-    const template = holidaysLinkBack(read(TEMPLATE_FILE[url] || `${url.slice(1)}index.html`));
+    const template = holidaysLinkBack(read(TEMPLATE_FILE[url] || `${url.slice(1)}index.html`))
+      .replace(/[ \t]*<!-- bg-only:start[\s\S]*?<!-- bg-only:end -->\n\n?/g, '');
     TARGETS.forEach(lang => {
       const T = APP_TEXT[url][lang];
       if (!T || !T.title || !T.description) throw new Error(`text-main.js: no texts for ${url} in ${lang}`);

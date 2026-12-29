@@ -25,6 +25,7 @@ module.exports = {
       ['Климат по месеци на градските страници', `${link('https://open-meteo.com/en/docs/historical-weather-api', 'Open-Meteo Historical Weather API')}: реанализа ERA5, средни стойности за 2015–2024 г.`],
       ['Търсене на места', `${link('https://open-meteo.com/en/docs/geocoding-api', 'Open-Meteo Geocoding API')}, а за „текущо местоположение“ ${link('https://nominatim.openstreetmap.org/', 'OpenStreetMap Nominatim')}; върхове и хижи: ${link('https://www.openstreetmap.org/copyright', '© OpenStreetMap contributors')}`],
       ['Магнитни бури, Kp индекс, слънчев вятър', link('https://www.swpc.noaa.gov/', 'NOAA Space Weather Prediction Center')],
+      ['Качество на въздуха и полени', `${link('https://atmosphere.copernicus.eu/', 'Copernicus CAMS')} чрез ${link('https://open-meteo.com/en/docs/air-quality-api', 'Open-Meteo Air Quality API')}; полените на леската са направо от ${link('https://ads.atmosphere.copernicus.eu/', 'Atmosphere Data Store')}. Generated using Copernicus Atmosphere Monitoring Service information.`],
       ['Официални празници', link('https://date.nager.at/', 'Nager.Date')],
       ['Карти (вятър, валежи, облаци, температура)', link('https://www.windy.com/', 'Windy')],
       ['Фаза на Луната', 'Изчислява се в сайта по средния лунен месец (29,53 дни) от известна нова луна, без заявка към външен източник. Подходяща е за ориентир, не за астрономически точни моменти.']
@@ -62,6 +63,7 @@ module.exports = {
       ['Monthly climate on the city pages', `${link('https://open-meteo.com/en/docs/historical-weather-api', 'Open-Meteo Historical Weather API')}: ERA5 reanalysis, averages for 2015–2024`],
       ['Place search', `${link('https://open-meteo.com/en/docs/geocoding-api', 'Open-Meteo Geocoding API')}, and for “current location” ${link('https://nominatim.openstreetmap.org/', 'OpenStreetMap Nominatim')}; peaks and huts: ${link('https://www.openstreetmap.org/copyright', '© OpenStreetMap contributors')}`],
       ['Geomagnetic storms, Kp index, solar wind', link('https://www.swpc.noaa.gov/', 'NOAA Space Weather Prediction Center')],
+      ['Air quality and pollen', `${link('https://atmosphere.copernicus.eu/', 'Copernicus CAMS')} through ${link('https://open-meteo.com/en/docs/air-quality-api', 'Open-Meteo Air Quality API')}; hazel pollen directly from ${link('https://ads.atmosphere.copernicus.eu/', 'Atmosphere Data Store')}. Generated using Copernicus Atmosphere Monitoring Service information.`],
       ['Public holidays', link('https://date.nager.at/', 'Nager.Date')],
       ['Maps (wind, rain, clouds, temperature)', link('https://www.windy.com/', 'Windy')],
       ['Moon phase', 'Calculated on the site from the mean lunar month (29.53 days) counted from a known new moon, with no request to an outside source. Good as a guide, not for astronomically exact moments.']
@@ -99,6 +101,7 @@ module.exports = {
       ['Monatsklima auf den Stadtseiten', `${link('https://open-meteo.com/en/docs/historical-weather-api', 'Open-Meteo Historical Weather API')}: ERA5-Reanalyse, Mittelwerte 2015–2024`],
       ['Ortssuche', `${link('https://open-meteo.com/en/docs/geocoding-api', 'Open-Meteo Geocoding API')}, für „aktueller Standort“ ${link('https://nominatim.openstreetmap.org/', 'OpenStreetMap Nominatim')}; Gipfel und Hütten: ${link('https://www.openstreetmap.org/copyright', '© OpenStreetMap contributors')}`],
       ['Magnetstürme, Kp-Index, Sonnenwind', link('https://www.swpc.noaa.gov/', 'NOAA Space Weather Prediction Center')],
+      ['Luftqualität und Pollen', `${link('https://atmosphere.copernicus.eu/', 'Copernicus CAMS')} über ${link('https://open-meteo.com/en/docs/air-quality-api', 'Open-Meteo Air Quality API')}; Haselpollen direkt vom ${link('https://ads.atmosphere.copernicus.eu/', 'Atmosphere Data Store')}. Generated using Copernicus Atmosphere Monitoring Service information.`],
       ['Gesetzliche Feiertage', link('https://date.nager.at/', 'Nager.Date')],
       ['Karten (Wind, Niederschlag, Wolken, Temperatur)', link('https://www.windy.com/', 'Windy')],
       ['Mondphase', 'Wird auf der Seite aus dem mittleren Mondmonat (29,53 Tage) ab einem bekannten Neumond berechnet, ohne Anfrage an eine externe Quelle. Als Anhaltspunkt geeignet, nicht für astronomisch genaue Zeitpunkte.']
@@ -136,6 +139,7 @@ module.exports = {
       ['Clima mensile nelle pagine delle città', `${link('https://open-meteo.com/en/docs/historical-weather-api', 'Open-Meteo Historical Weather API')}: rianalisi ERA5, medie 2015–2024`],
       ['Ricerca dei luoghi', `${link('https://open-meteo.com/en/docs/geocoding-api', 'Open-Meteo Geocoding API')}, e per «posizione attuale» ${link('https://nominatim.openstreetmap.org/', 'OpenStreetMap Nominatim')}; cime e rifugi: ${link('https://www.openstreetmap.org/copyright', '© OpenStreetMap contributors')}`],
       ['Tempeste magnetiche, indice Kp, vento solare', link('https://www.swpc.noaa.gov/', 'NOAA Space Weather Prediction Center')],
+      ['Qualità dell’aria e pollini', `${link('https://atmosphere.copernicus.eu/', 'Copernicus CAMS')} tramite ${link('https://open-meteo.com/en/docs/air-quality-api', 'Open-Meteo Air Quality API')}; il polline di nocciolo direttamente da ${link('https://ads.atmosphere.copernicus.eu/', 'Atmosphere Data Store')}. Generated using Copernicus Atmosphere Monitoring Service information.`],
       ['Giorni festivi', link('https://date.nager.at/', 'Nager.Date')],
       ['Mappe (vento, pioggia, nuvole, temperatura)', link('https://www.windy.com/', 'Windy')],
       ['Fase lunare', 'Calcolata nel sito dal mese lunare medio (29,53 giorni) a partire da una luna nuova nota, senza richiesta a una fonte esterna. Adatta come indicazione, non per momenti astronomicamente esatti.']
@@ -173,6 +177,7 @@ module.exports = {
       ['Clima mensual en las páginas de ciudades', `${link('https://open-meteo.com/en/docs/historical-weather-api', 'Open-Meteo Historical Weather API')}: reanálisis ERA5, medias de 2015–2024`],
       ['Búsqueda de lugares', `${link('https://open-meteo.com/en/docs/geocoding-api', 'Open-Meteo Geocoding API')}, y para «ubicación actual» ${link('https://nominatim.openstreetmap.org/', 'OpenStreetMap Nominatim')}; picos y refugios: ${link('https://www.openstreetmap.org/copyright', '© OpenStreetMap contributors')}`],
       ['Tormentas geomagnéticas, índice Kp, viento solar', link('https://www.swpc.noaa.gov/', 'NOAA Space Weather Prediction Center')],
+      ['Calidad del aire y polen', `${link('https://atmosphere.copernicus.eu/', 'Copernicus CAMS')} a través de ${link('https://open-meteo.com/en/docs/air-quality-api', 'Open-Meteo Air Quality API')}; el polen de avellano directamente de ${link('https://ads.atmosphere.copernicus.eu/', 'Atmosphere Data Store')}. Generated using Copernicus Atmosphere Monitoring Service information.`],
       ['Festivos oficiales', link('https://date.nager.at/', 'Nager.Date')],
       ['Mapas (viento, lluvia, nubes, temperatura)', link('https://www.windy.com/', 'Windy')],
       ['Fase lunar', 'Se calcula en el sitio a partir del mes lunar medio (29,53 días) contado desde una luna nueva conocida, sin consultar una fuente externa. Sirve como referencia, no para momentos astronómicamente exactos.']
@@ -209,6 +214,7 @@ module.exports = {
       ['Climat mensuel des pages de villes', `${link('https://open-meteo.com/en/docs/historical-weather-api', 'Open-Meteo Historical Weather API')} : réanalyse ERA5, moyennes 2015–2024`],
       ['Recherche de lieux', `${link('https://open-meteo.com/en/docs/geocoding-api', 'Open-Meteo Geocoding API')}, et pour « position actuelle » ${link('https://nominatim.openstreetmap.org/', 'OpenStreetMap Nominatim')} ; sommets et refuges : ${link('https://www.openstreetmap.org/copyright', '© OpenStreetMap contributors')}`],
       ['Tempêtes géomagnétiques, indice Kp, vent solaire', link('https://www.swpc.noaa.gov/', 'NOAA Space Weather Prediction Center')],
+      ['Qualité de l’air et pollens', `${link('https://atmosphere.copernicus.eu/', 'Copernicus CAMS')} via ${link('https://open-meteo.com/en/docs/air-quality-api', 'Open-Meteo Air Quality API')}; le pollen de noisetier directement depuis ${link('https://ads.atmosphere.copernicus.eu/', 'Atmosphere Data Store')}. Generated using Copernicus Atmosphere Monitoring Service information.`],
       ['Jours fériés', link('https://date.nager.at/', 'Nager.Date')],
       ['Cartes (vent, pluie, nuages, température)', link('https://www.windy.com/', 'Windy')],
       ['Phase de la Lune', 'Calculée sur le site à partir du mois lunaire moyen (29,53 jours) compté depuis une nouvelle lune connue, sans requête à une source externe. Utile comme repère, pas pour des instants astronomiquement exacts.']
@@ -245,6 +251,7 @@ module.exports = {
       ['Klimaat per maand op de stadspagina’s', `${link('https://open-meteo.com/en/docs/historical-weather-api', 'Open-Meteo Historical Weather API')}: ERA5-heranalyse, gemiddelden 2015–2024`],
       ['Plaatsen zoeken', `${link('https://open-meteo.com/en/docs/geocoding-api', 'Open-Meteo Geocoding API')}, en voor "huidige locatie" ${link('https://nominatim.openstreetmap.org/', 'OpenStreetMap Nominatim')}; toppen en hutten: ${link('https://www.openstreetmap.org/copyright', '© OpenStreetMap contributors')}`],
       ['Geomagnetische stormen, Kp-index, zonnewind', link('https://www.swpc.noaa.gov/', 'NOAA Space Weather Prediction Center')],
+      ['Luchtkwaliteit en pollen', `${link('https://atmosphere.copernicus.eu/', 'Copernicus CAMS')} via ${link('https://open-meteo.com/en/docs/air-quality-api', 'Open-Meteo Air Quality API')}; hazelaarpollen rechtstreeks uit ${link('https://ads.atmosphere.copernicus.eu/', 'Atmosphere Data Store')}. Generated using Copernicus Atmosphere Monitoring Service information.`],
       ['Officiële feestdagen', link('https://date.nager.at/', 'Nager.Date')],
       ['Kaarten (wind, regen, bewolking, temperatuur)', link('https://www.windy.com/', 'Windy')],
       ['Maanfase', 'Op de site berekend uit de gemiddelde maanmaand (29,53 dagen), geteld vanaf een bekende nieuwe maan, zonder verzoek aan een externe bron. Goed als indicatie, niet voor astronomisch exacte momenten.']

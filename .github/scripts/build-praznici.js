@@ -300,6 +300,31 @@ ${questions.map(([qq, a]) => `      <h3>${esc(qq)}</h3>\n      <p>${esc(a)}</p>`
   };
 }
 
+// "Почивни дни през март / април / май / септември" (29 Dec 2026, owner, Google Trends): the days off of each month in one
+// line, first on the page. A run that crosses a month is named in the month where it begins.
+function monthsBlock(data) {
+  const { year, list, runs } = data;
+  const rows = [], none = [];
+  for (let m = 0; m < 12; m++) {
+    const dates = [...new Set(list.map(h => h.date))].filter(date => parse(date).getUTCMonth() === m);
+    const name = I18N.monthName('bg', m);
+    if (!dates.length) { none.push(name); continue; }
+    const long = runs.filter(run => run.length >= 3 && run.some(day => day.holiday) && parse(run[0].date).getUTCMonth() === m);
+    const text = dates.map(date => `${dm(date)} (${wd(date)})`).join(', ')
+      + (long.length ? `. Подред: ${long.map(run => `${dm(run[0].date)} – ${dm(run[run.length - 1].date)}, ${days(run.length)}`).join('; ')}` : '');
+    rows.push(`        <li><strong>${name[0].toUpperCase()}${name.slice(1)}:</strong> ${text}.</li>`);
+  }
+  return `
+    <section class="info-card" id="po-mesetsi">
+      <h2>Почивни дни ${year} по месеци</h2>
+      <ul>
+${rows.join('\n')}
+      </ul>
+      <p>Великден ${year} е на ${dm(data.easter)}. Без официални празници: ${none.join(', ').replace(/, ([^,]+)$/, ' и $1')}.</p>
+    </section>
+`;
+}
+
 function yearPage(data, years) {
   const { year, long } = data;
   const main = year === CURRENT;
@@ -309,10 +334,11 @@ function yearPage(data, years) {
   const next = nextYear && yearData(nextYear);
   // Nov 2026: the pages had almost no impressions; the title starts with the most searched words ("почивни дни 2027")
   // and adds what the big sites do not have: the weather in the resorts on the long weekends
-  const title = `Почивни дни ${year} – празници, дълги уикенди и времето в курортите`;
-  const description = `Почивни дни ${year} в България: всички официални празници, ${long.length} ${long.length === 1 ? 'дълъг уикенд' : 'дълги уикенда'} и какво време да очаквате тогава в планината, на морето и в Гърция.`;
+  // 29 Dec 2026 (owner, Google Trends): "официални почивни дни" is searched as much as "почивни дни 2027", then by month
+  const title = `Официални почивни дни ${year} – по месеци и дълги уикенди`;
+  const description = `Официални почивни дни ${year} по месеци: 3 март, Великден, май, септември и Коледа. ${long.length} ${long.length === 1 ? 'дълъг уикенд' : 'дълги уикенда'} и какво време да очаквате тогава.`;
   if (description.length > 155) throw new Error(`description of ${url} has ${description.length} characters`);
-  const links = `    <p class="city-actions">${years.map(y => `<a class="btn" href="${y === CURRENT ? '/praznici/' : `/praznici/${y}/`}"${y === year ? ' aria-current="page"' : ''}>Почивни дни ${y}</a>`).join(' ')} <a class="btn" href="/praznici/prazdnici-${year}.ics" download>Добави в календара (.ics)</a> <a class="btn" href="/praznici/darzhavi/">Празници в други държави →</a></p>`;
+  const links = `    <p class="city-actions">${years.map(y => `<a class="btn" href="${y === CURRENT ? '/praznici/' : `/praznici/${y}/`}"${y === year ? ' aria-current="page"' : ''}>Почивни дни ${y}</a>`).join(' ')} <a class="btn" href="/praznici/prazdnici-${year}.ics" download>Добави в календара (.ics)</a>${fs.existsSync(path.join(ROOT, `luna/${year}/index.html`)) ? ` <a class="btn" href="/luna/${year}/">Лунен календар ${year}</a>` : ''} <a class="btn" href="/praznici/darzhavi/">Празници в други държави →</a></p>`;
   const teaser = next ? `
     <section class="info-card" id="nextYear">
       <h2><a href="/praznici/${nextYear}/">Почивни дни ${nextYear} →</a></h2>
@@ -346,7 +372,7 @@ function yearPage(data, years) {
     body: `${main ? '' : `    <p class="breadcrumbs"><a href="/praznici/">Официални празници</a> › Почивни дни ${year}</p>\n`}    <h1>Официални празници и почивни дни в България през ${year} г.</h1>
     <p class="storm-intro">${intro}</p>
 ${links}
-${body.html}
+${monthsBlock(data)}${body.html}
 ${teaser}
 ${featured}`,
     scripts: `<script src="/js/forecast-core.js?v=9" defer></script>

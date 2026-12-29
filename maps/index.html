@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="/css/fonts.css?v=1">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Интерактивни карти за времето | Weather Pulse</title>
+  <title>Радар за времето и карти: вали ли сега, вятър, облаци</title>
   <link rel="canonical" href="https://weatherpulse.eu/maps/" />
   <link rel="alternate" hreflang="bg" href="https://weatherpulse.eu/maps/" />
   <link rel="alternate" hreflang="en" href="https://weatherpulse.eu/en/maps/" />
@@ -16,14 +16,14 @@
   <link rel="alternate" hreflang="nl" href="https://weatherpulse.eu/nl/weerkaarten/" />
   <link rel="alternate" hreflang="x-default" href="https://weatherpulse.eu/en/maps/" />
 <meta name="robots" content="max-image-preview:large">
-<meta name="description" content="Интерактивни карти за дъжд, вятър, температура, облаци и гръмотевици за целия свят, с любими места.">
+<meta name="description" content="Радар за времето: къде вали в момента. Интерактивни карти за дъжд, вятър, температура, облаци и гръмотевици, с любими места.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Weather Pulse">
 <meta property="og:locale" content="bg_BG">
-<meta property="og:title" content="Интерактивни карти за времето | Weather Pulse">
-<meta property="og:description" content="Интерактивни карти за дъжд, вятър, температура, облаци и гръмотевици за целия свят, с любими места.">
+<meta property="og:title" content="Радар за времето и карти: вали ли сега, вятър, облаци">
+<meta property="og:description" content="Радар за времето: къде вали в момента. Интерактивни карти за дъжд, вятър, температура, облаци и гръмотевици, с любими места.">
 <meta property="og:url" content="https://weatherpulse.eu/maps/">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Интерактивни карти за времето", "url": "https://weatherpulse.eu/maps/", "inLanguage": "bg", "isPartOf": {"@type": "WebSite", "name": "Weather Pulse", "url": "https://weatherpulse.eu/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Weather Pulse", "item": "https://weatherpulse.eu/"}, {"@type": "ListItem", "position": 2, "name": "Интерактивни карти за времето", "item": "https://weatherpulse.eu/maps/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Радар за времето и карти", "url": "https://weatherpulse.eu/maps/", "inLanguage": "bg", "isPartOf": {"@type": "WebSite", "name": "Weather Pulse", "url": "https://weatherpulse.eu/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Weather Pulse", "item": "https://weatherpulse.eu/"}, {"@type": "ListItem", "position": 2, "name": "Радар за времето и карти", "item": "https://weatherpulse.eu/maps/"}]}]}</script>
 <meta property="og:image" content="https://weatherpulse.eu/images/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -200,7 +200,7 @@
   </div>
 
   <div id="main-content" role="main" class="container" style="margin-top: calc(var(--header-height) + 20px);">
-    <h1 style="text-align: center;" id="page-title">Карти за времето: дъжд, вятър, температура и мълнии</h1>
+    <h1 style="text-align: center;" id="page-title">Радар и карти за времето: дъжд, вятър, температура и мълнии</h1>
 
     <div class="form-container">
       <div class="form-group city">
@@ -254,6 +254,15 @@
       </div>
       <iframe id="windyMap" style="visibility: hidden;"></iframe>
     </div>
+
+    <!-- bg-only:start (build-main.js leaves this block out of the translations) -->
+    <section class="info-card" id="radar">
+      <h2>Радар за времето: вали ли сега?</h2>
+      <p>Слоят „Радар – валежи сега“ показва валежите, които метеорологичните радари са измерили през последните минути. Другите слоеве – дъжд, вятър, температура, облаци – са прогноза.</p>
+      <p class="city-actions"><a class="btn" href="/maps/?layer=radar">Отвори радара →</a> <a class="btn" href="/weather/">Прогноза по часове →</a></p>
+      <p class="storm-updated">Където няма радар наблизо, картата остава празна. Това не значи, че там не вали.</p>
+    </section>
+    <!-- bg-only:end -->
 
     <!-- Favorites Section -->
     <div class="favorites-section" id="favoritesSection">
@@ -596,7 +605,7 @@
 <script src="/js/brand-header.js?v=5" defer></script>
 <script src="/js/language-selector.js?v=12"></script>
 <script src="/js/city-search.js?v=19"></script>
-<script src="/maps/js/language-switcher.js?v=17"></script>
+<script src="/maps/js/language-switcher.js?v=18"></script>
 <script src="/js/background-selector.js?v=9"></script>
 <script src="/maps/js/map-autocomplete.js?v=8"></script>
 <script src="/maps/js/map-fullscreen.js?v=3"></script>

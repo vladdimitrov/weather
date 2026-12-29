@@ -3,7 +3,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>1.0</priority>
   </url>
 
@@ -21,7 +21,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/maps/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
 
@@ -45,7 +45,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/praznici/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
   </url>
 
@@ -2331,7 +2331,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/de/iztochnici/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
   </url>
 
@@ -2379,7 +2379,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/en/iztochnici/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
   </url>
 
@@ -2391,7 +2391,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/es/iztochnici/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
   </url>
 
@@ -2409,13 +2409,13 @@
 
   <url>
     <loc>https://weatherpulse.eu/it/iztochnici/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/iztochnici/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
   </url>
 
@@ -4077,7 +4077,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/vremeto/polen/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.6</priority>
   </url>
 
@@ -4095,7 +4095,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/praznici/2027/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
 
@@ -4275,7 +4275,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/fr/sources/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
   </url>
 
@@ -4299,7 +4299,7 @@
 
   <url>
     <loc>https://weatherpulse.eu/nl/bronnen/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
   </url>
 
@@ -6411,79 +6411,79 @@
 
   <url>
     <loc>https://weatherpulse.eu/it/luna/pylnolunie/2026-12-24/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/it/luna/pylnolunie/2027-01-22/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/it/luna/pylnolunie/2027-02-21/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/it/luna/pylnolunie/2027-03-22/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/it/luna/pylnolunie/2027-04-21/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/it/luna/pylnolunie/2027-05-20/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/it/luna/pylnolunie/2027-06-19/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/it/luna/pylnolunie/2027-07-18/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/it/luna/pylnolunie/2027-08-17/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/it/luna/pylnolunie/2027-09-16/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/it/luna/pylnolunie/2027-10-15/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/it/luna/pylnolunie/2027-11-14/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://weatherpulse.eu/it/luna/pylnolunie/2027-12-13/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.5</priority>
   </url>
 

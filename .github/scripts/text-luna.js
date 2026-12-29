@@ -10,7 +10,7 @@ const elGen = month => EL_GEN[month] || month;
 const frDe = n => (/^[ao]/i.test(n) ? `d’${n}` : `de ${n}`);
 const LUNA = {
   bg: {
-    cal: 'Лунен календар', today: 'Луната днес', thisMonth: 'Този месец', wholeYear: y => `Цялата ${y} г.`, joiner: ' и ',
+    cal: 'Лунен календар', today: 'Луната днес', thisMonth: 'Този месец', wholeYear: y => `Лунен календар ${y}`, joiner: ' и ',
     when: (d, t) => `${d} в ${t} ч.`, clock: t => `${t} ч.`, on: d => `на ${d}`,
     lit: 'осветена част', waxing: 'Луната расте', waning: 'Луната намалява', nextFull: 'Следващо пълнолуние', nextNew: 'Следващо новолуние',
     // when: "24 декември, 03:28 ч." – the date and hour of the full moon in the title (the query "пълнолуние декември 2026")

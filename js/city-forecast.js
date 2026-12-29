@@ -374,7 +374,7 @@
       });
       chartPromise = Promise.all([
         add('link', { rel: 'stylesheet', href: '/css/hour-chart.css?v=5' }),
-        add('script', { src: '/js/hour-chart.js?v=7' })
+        add('script', { src: '/js/hour-chart.js?v=8' })
       ]);
     }
     return chartPromise;
@@ -390,7 +390,7 @@
   }
   // the air of the hours, when both the chart and the air quality have come (false: no answer)
   function chartAir(hourly) {
-    if (document.getElementById('todayChart')) loadChart().then(() => HourChart.setAir(hourly)).catch(() => {});
+    if (document.getElementById('todayChart')) loadChart().then(() => HourChart.setAir(hourly, { lat: +box.dataset.lat, lon: +box.dataset.lon })).catch(() => {});
   }
 
   async function getJson(url, consensus) {

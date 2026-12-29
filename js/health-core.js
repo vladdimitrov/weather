@@ -55,11 +55,23 @@
       return { slug: city.slug, name: city.name, values };
     }).filter(Boolean);
   }
+  // Hazel comes from another file (data/hazel.json, build-hazel.js): with it every row gets a first value more and the kinds
+  // are seven. Without it (no source, or no data for this day) the rows stay as they are.
+  const HAZEL = ['hazel_pollen', 'Леска'];
+  function withHazel(rows, cities, hazel, date) {
+    const day = hazel && hazel.source && hazel.days ? hazel.days.indexOf(date) : -1;
+    if (day < 0) return rows;
+    const at = Object.fromEntries(cities.map(c => [c.slug, hazel.places.find(p => p[0] === c.lat && p[1] === c.lon)]));
+    if (!rows.some(r => at[r.slug] && at[r.slug][2 + day])) return rows;
+    return rows.map(r => ({ ...r, values: [at[r.slug] && at[r.slug][2 + day] ? at[r.slug][2 + day][0] : null, ...r.values] }));
+  }
+  const kindsOf = rows => (rows.length && rows[0].values.length > POLLEN.length ? [HAZEL, ...POLLEN] : POLLEN);
   const hasPollen = rows => rows.some(r => r.values.some(v => v));
   const pollenBody = rows => rows.map(r => `<tr><td><a href="/vremeto/${r.slug}/">${r.name}</a></td>${r.values.map(v => `<td>${v == null ? '–' : v ? `${v} (${pollenLevel(v)})` : '0'}</td>`).join('')}</tr>`).join('\n');
+  const kindNames = rows => kindsOf(rows).map(p => p[1].toLowerCase()).join(', ').replace(/, ([^,]+)$/, ' и $1');
   function pollenSummary(rows) {
-    if (!rows.length || !hasPollen(rows)) return 'Днес моделът не отчита полени от видовете, които следи: елша, бреза, треви, пелин, амброзия и маслина. Числата по градове се появяват сами, щом започне цъфтежът.';
-    const top = POLLEN.map((p, i) => [p[1], Math.max(...rows.map(r => r.values[i] || 0))]).sort((a, b) => b[1] - a[1])[0];
+    if (!rows.length || !hasPollen(rows)) return 'Днес моделът не отчита полени от видовете, които следи: ' + kindNames(rows) + '. Числата по градове се появяват сами, щом започне цъфтежът.';
+    const top = kindsOf(rows).map((p, i) => [p[1], Math.max(...rows.map(r => r.values[i] || 0))]).sort((a, b) => b[1] - a[1])[0];
     return `Днес най-много полени има от ${top[0].toLowerCase()} – до ${top[1]} зърна на кубичен метър (ориентировъчно ниво: ${pollenLevel(top[1])}).`;
   }
 
@@ -69,7 +81,7 @@
     const top = all.reduce((a, b) => (b.v > a.v ? b : a), { v: 0 });
     if (top.v < 10) return null;
     const level = v => ({ 'умерен': 'умерено', 'висок': 'високо', 'много висок': 'много високо' }[pollenLevel(v)]);
-    const kinds = POLLEN.map((p, i) => ({ name: p[1].toLowerCase(), max: Math.max(...rows.map(r => r.values[i] || 0)) }))
+    const kinds = kindsOf(rows).map((p, i) => ({ name: p[1].toLowerCase(), max: Math.max(...rows.map(r => r.values[i] || 0)) }))
       .filter(k => k.max >= 10).sort((a, b) => b.max - a.max);
     return {
       title: `Полени днес (${words}) – ${kinds[0].name}: ${level(top.v)} ниво, най-много ${inCity(top.name)}`,
@@ -77,7 +89,7 @@
     };
   }
 
-  const Health = { uvUrls, uvRows, uvBody, uvSummary, uvLevel, pollenUrls, pollenRows, pollenBody, pollenSummary, pollenHead, POLLEN, hasPollen };
+  const Health = { uvUrls, uvRows, uvBody, uvSummary, uvLevel, pollenUrls, pollenRows, pollenBody, pollenSummary, pollenHead, withHazel, kindsOf, kindNames, POLLEN, hasPollen };
   if (typeof module !== 'undefined' && module.exports) module.exports = Health;
   else root.Health = Health;
 })(typeof window !== 'undefined' ? window : this);

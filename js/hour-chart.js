@@ -133,11 +133,35 @@ window.HourChart = (function () {
     none: { en: 'none expected', bg: 'не се очакват', de: 'keine erwartet', it: 'non previsti', es: 'no se espera', fr: 'aucun prévu', ro: 'nu se așteaptă', nl: 'niet verwacht' },
     missing: { en: 'The model does not include cypress or hazel.', bg: 'Моделът не следи кипарис и леска.', de: 'Zypresse und Hasel sind im Modell nicht enthalten.', it: 'Il modello non comprende cipresso e nocciolo.', es: 'El modelo no incluye ciprés ni avellano.', fr: 'Le modèle ne comprend pas le cyprès ni le noisetier.', ro: 'Modelul nu include chiparosul și alunul.', nl: 'Cipres en hazelaar zitten niet in het model.' }
   };
+  // Hazel is not in the answers of Open-Meteo: data/hazel.json (build-hazel.js), the highest value and hour of each day at
+  // our places, asked only when the air is shown. No file or no source: no hazel, and the note says so.
+  const HAZEL = { en: 'Hazel', bg: 'Леска', de: 'Hasel', it: 'Nocciolo', es: 'Avellano', fr: 'Noisetier', ro: 'Alun', nl: 'Hazelaar' };
+  const HAZEL_SOURCES = { cams: 'CAMS, Copernicus', silam: 'SILAM, FMI' };
+  const NO_CYPRESS = { en: 'The model does not include cypress.', bg: 'Моделът не следи кипарис.', de: 'Zypresse ist im Modell nicht enthalten.', it: 'Il modello non comprende il cipresso.', es: 'El modelo no incluye el ciprés.', fr: 'Le modèle ne comprend pas le cyprès.', ro: 'Modelul nu include chiparosul.', nl: 'Cipres zit niet in het model.' };
+  let hazel = null, hazelAsked = false, place = null;
+  function loadHazel() {
+    if (hazelAsked) return;
+    hazelAsked = true;
+    fetch('/data/hazel.json').then(r => (r.ok ? r.json() : null)).then(data => {
+      if (!data || !HAZEL_SOURCES[data.source] || !(data.places || []).length) return;
+      hazel = data;
+      if (chartView === 'air') redrawCharts();
+    }).catch(() => { /* no hazel */ });
+  }
+  // [max, hour] on this date at the nearest of our places, up to 25 km away; null: not known
+  function hazelOf(date) {
+    const day = hazel && place ? hazel.days.indexOf(date) : -1;
+    if (day < 0) return null;
+    const km = p => Math.hypot((p[0] - place.lat) * 111, (p[1] - place.lon) * 111 * Math.cos(place.lat * Math.PI / 180));
+    const near = hazel.places.reduce((a, b) => (km(b) < km(a) ? b : a));
+    return km(near) <= 25 ? near[2 + day] : null;
+  }
   const pollenLevel = v => (v >= 200 ? 3 : v >= 50 ? 2 : v >= 10 ? 1 : 0);
   let pollen = {}; // { birch_pollen: { "2026-04-10T14:00": 62, ... }, ... }
   // [{ key, max, time }] of the day, the most first; null: the model has no pollen for this place or day
   function pollenOf(points) {
-    let known = false;
+    const nut = hazelOf(points[0].date);
+    let known = !!nut;
     const list = Object.keys(POLLEN).map(key => {
       let max = 0, time = '';
       points.forEach(p => {
@@ -147,20 +171,20 @@ window.HourChart = (function () {
         if (v > max) { max = v; time = p.time; }
       });
       return { key, max: Math.round(max), time };
-    }).filter(item => item.max >= 1).sort((a, b) => b.max - a.max);
+    }).concat(nut ? [{ key: 'hazel', max: nut[0], time: `${String(nut[1]).padStart(2, '0')}:00` }] : []).filter(item => item.max >= 1).sort((a, b) => b.max - a.max);
     return known ? list : null;
   }
   function pollenHtml(points) {
     const list = pollenOf(points);
     if (!list) return '';
-    const bg = document.documentElement.lang === 'bg';
-    const note = `<span class="chart-pollen-title">${pickText(POLLEN_T.missing)}${bg ? ' <a href="/vremeto/polen/">Полени в България по градове и месеци →</a>' : ''}</span></div>`;
-    // which kinds: "none" for these six is not "no pollen" (the cypress of the Mediterranean winter is not in the model)
-    const names = Object.values(POLLEN).map(pickText).map(name => (document.documentElement.lang === 'de' ? name : name.toLowerCase())).join(', ');
+    const bg = document.documentElement.lang === 'bg', nut = hazelOf(points[0].date);
+    const note = `<span class="chart-pollen-title">${nut ? `${pickText(NO_CYPRESS)} ${pickText(HAZEL)}: ${HAZEL_SOURCES[hazel.source]}.` : pickText(POLLEN_T.missing)}${bg ? ' <a href="/vremeto/polen/">Полени в България по градове и месеци →</a>' : ''}</span></div>`;
+    // which kinds: "none" for these is not "no pollen" (the cypress of the Mediterranean winter is not in the model)
+    const names = [...(nut ? [HAZEL] : []), ...Object.values(POLLEN)].map(pickText).map(name => (document.documentElement.lang === 'de' ? name : name.toLowerCase())).join(', ');
     if (!list.length) return `<div class="chart-pollen"><span class="chart-pollen-none">${pickText(POLLEN_T.title).split(',')[0]} – ${names}: ${pickText(POLLEN_T.none)}</span>${note}`;
     return `<div class="chart-pollen"><span class="chart-pollen-title">${pickText(POLLEN_T.title)}</span>` + list.map(({ key, max, time }) => {
       const n = pollenLevel(max);
-      return `<span class="chart-pollen-item"><span class="legend-air" style="background:${POLLEN_COLORS[n]}"></span><b>${pickText(POLLEN[key])}</b> ${max} · ${pickText(POLLEN_LEVELS)[n]} · ${time}</span>`;
+      return `<span class="chart-pollen-item"><span class="legend-air" style="background:${POLLEN_COLORS[n]}"></span><b>${pickText(key === 'hazel' ? HAZEL : POLLEN[key])}</b> ${max} · ${pickText(POLLEN_LEVELS)[n]} · ${time}</span>`;
     }).join('') + note;
   }
   let air = null; // { "2026-12-28T14:00": 35, ... }; null: not answered yet
@@ -203,6 +227,7 @@ window.HourChart = (function () {
       button.addEventListener('click', () => {
         chartView = view.key;
         try { localStorage.setItem(VIEW_KEY, chartView); } catch (e) { /* no storage */ }
+        if (chartView === 'air') loadHazel();
         redrawCharts();
       });
       row.appendChild(button);
@@ -265,7 +290,9 @@ window.HourChart = (function () {
   }
 
   // hourly: { time, european_aqi, alder_pollen, ... } of the air quality API; false: no answer; null: another place, not asked yet
-  function setAir(hourly) {
+  // at: { lat, lon } of the place, for the hazel
+  function setAir(hourly, at) {
+    place = at || null;
     air = hourly === null ? null : {};
     if (hourly) (hourly.time || []).forEach((time, i) => { air[time] = (hourly.european_aqi || [])[i]; });
     pollen = {};
@@ -273,7 +300,7 @@ window.HourChart = (function () {
       pollen[key] = {};
       (hourly[key] || []).forEach((value, i) => { pollen[key][hourly.time[i]] = value; });
     });
-    if (chartView === 'air') redrawCharts();
+    if (chartView === 'air') { loadHazel(); redrawCharts(); }
   }
 
   function drawChart(id, chartPoints, place) {
