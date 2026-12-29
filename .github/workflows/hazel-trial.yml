@@ -16,11 +16,33 @@ jobs:
           ADS_API_KEY: ${{ secrets.ADS_API_KEY }}
         run: |
           if [ -z "$ADS_API_KEY" ]; then echo "TRIAL no secret"; exit 1; fi
-          pip install -q cdsapi netCDF4
-          time node .github/scripts/build-hazel.js
-          head -c 1500 data/hazel.json
-          node -e '
-            const h=require("./data/hazel.json"),near=(a,b)=>h.places.find(p=>Math.abs(p[0]-a)<.1&&Math.abs(p[1]-b)<.1);
-            console.log("TRIAL",h.source,h.run,h.days.join(" "),h.places.length);
-            for(const [n,a,b] of [["Sofia",42.6977,23.3219],["Varna",43.2141,27.9147],["Athens",37.98,23.73],["London",51.5,-0.12],["Rome",41.9,12.5],["Paris",48.85,2.35]])console.log("TRIAL",n,JSON.stringify(near(a,b)));
-            for(const i in h.days){const v=h.places.map(p=>p[2+ +i]&&p[2+ +i][0]).filter(x=>x!==null);console.log("TRIAL",h.days[i],"n",v.length,"max",Math.max(...v),"above0",v.filter(x=>x>0).length)}'
+          pip install -q requests netCDF4
+          python3 - <<'PY'
+          import os, time, requests, concurrent.futures as cf, zipfile, io, netCDF4, numpy as np
+          B = "https://ads.atmosphere.copernicus.eu/api/retrieve/v1"; H = {"PRIVATE-TOKEN": os.environ["ADS_API_KEY"]}
+          D = "2026-12-28"; L = ["0", "12", "24"]
+          base = dict(variable=["hazel_pollen"], model=["ensemble"], level=["0"], date=[f"{D}/{D}"], type=["forecast"], time=["00:00"], leadtime_hour=L, data_format="netcdf_zip")
+          V = {"area27": {**base, "area": [72, -25, 27, 45]}, "area30": {**base, "area": [72, -25, 30, 45]}, "noarea": base,
+               "small": {**base, "area": [45, 20, 40, 30]}, "birch30": {**base, "variable": ["birch_pollen"], "area": [72, -25, 30, 45]}}
+          def run(item):
+              n, q = item; t = time.time()
+              r = requests.post(f"{B}/processes/cams-europe-air-quality-forecasts/execution", json={"inputs": q}, headers=H, timeout=60)
+              if not r.ok: return f"TRIAL {n} submit {r.status_code} {r.text[:300]}"
+              j = r.json()["jobID"]; s = "?"
+              while time.time() - t < 240:
+                  time.sleep(4); s = requests.get(f"{B}/jobs/{j}", headers=H, timeout=60).json()["status"]
+                  if s in ("successful", "failed", "rejected"): break
+              if s != "successful":
+                  log = requests.get(f"{B}/jobs/{j}", params={"log": "true"}, headers=H, timeout=60).json()
+                  res = requests.get(f"{B}/jobs/{j}/results", headers=H, timeout=60).text
+                  return f"TRIAL {n} {s} {time.time()-t:.0f}s RES {res[:500]} LOG {str(log.get('metadata', log))[:900]}"
+              u = requests.get(f"{B}/jobs/{j}/results", headers=H, timeout=60).json()["asset"]["value"]["href"]
+              z = zipfile.ZipFile(io.BytesIO(requests.get(u, timeout=120).content)); f = [x for x in z.namelist() if x.endswith(".nc")]
+              with netCDF4.Dataset("m", memory=z.read(f[0])) as d:
+                  v = {k: (x.dimensions, x.shape, getattr(x, "units", "")) for k, x in d.variables.items()}
+                  la, lo = d.variables["latitude"][:], d.variables["longitude"][:]
+                  a = [np.ma.asarray(x[:]) for k, x in d.variables.items() if "latitude" in x.dimensions and x.ndim > 1][0]
+                  return f"TRIAL {n} OK {time.time()-t:.0f}s {z.namelist()} lat {la[0]}..{la[-1]} lon {lo[0]}..{lo[-1]} max {a.max()} masked {np.ma.count_masked(a)} {v}"
+          with cf.ThreadPoolExecutor(5) as e:
+              for x in e.map(run, V.items()): print(x)
+          PY
