@@ -92,8 +92,8 @@ module.exports = {
       listNew: {
         title: y => `Neumond ${y} – Termine und Uhrzeiten`,
         h1: y => `Neumond-Termine ${y}`,
-        description: (y, n, first) => `Alle Neumonde ${y}: ${n} Termine mit genauer Uhrzeit in mitteleuropäischer Zeit. Der erste ist am ${first}.`,
-        intro: c => `${c.year} gibt es ${c.n} Neumonde. Der erste ist am ${c.first}, der letzte am ${c.last}. Der Neumond ist die dunkelste Nacht des Monats und die beste zum Beobachten von Sternen und Nebeln. Die Zeiten gelten in mitteleuropäischer Zeit.`,
+        description: (y, n, first, time) => `Der erste Neumond ${y} ist am ${first} um ${time} Uhr. Alle ${n} Neumonde ${y} mit Datum und genauer Uhrzeit in mitteleuropäischer Zeit.`,
+        intro: c => `Der erste Neumond ${c.year} ist am ${c.first} um ${c.firstTime} Uhr, der letzte am ${c.last}. Insgesamt hat das Jahr ${c.n} Neumonde. Der Neumond ist die dunkelste Nacht des Monats und die beste zum Beobachten von Sternen und Nebeln. Die Zeiten gelten in mitteleuropäischer Zeit.`,
         sub: 'Neumond'
       },
       cols: { n: 'Nr.', date: 'Datum', day: 'Tag', time: 'Uhrzeit', distance: 'Entfernung', note: 'Hinweis' },
