@@ -136,6 +136,13 @@
     <div data-share></div>
     <p class="storm-intro" data-i18n="intro"><!-- volatile -->Буря има при Kp 5 и повече. Текущият Kp индекс се обновява всяка минута, а прогнозата за 3 дни е по-долу.<!-- /volatile --></p>
 
+    <!-- kp-gauge:start -->
+    <div class="kp-forecast storm-now" id="stormGauge" data-nosnippet>
+      <h2>Kp индекс сега</h2>
+      <p class="storm-loading">Зареждане…</p>
+    </div>
+    <!-- kp-gauge:end -->
+
     <!-- today-panel:start -->
     <link rel="stylesheet" href="/css/today-panel.css?v=3">
     <section class="today-panel" id="todayPanel" aria-labelledby="todayPanelTitle" data-tiles="4">
@@ -305,7 +312,7 @@
 <script src="/js/background-selector.js?v=9"></script>
 <script src="/js/share.js?v=17" defer></script>
 <script src="/js/kp-current.js?v=2"></script>
-<script src="/js/storm-page.js?v=22"></script>
+<script src="/js/storm-page.js?v=23"></script>
 <script src="/js/forecast-core.js?v=9" defer></script>
 <script src="/js/moon.js?v=7" defer></script>
 <script src="/js/today-panel.js?v=11" defer></script>

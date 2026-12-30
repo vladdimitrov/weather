@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const fs = require('fs');
-const { MARKS, block, answerText } = require('./kp-answer.js');
+const { MARKS, GAUGE, block, answerText } = require('./kp-answer.js');
 const days = [{ day: '2026-12-27', kp: 3.67 }, { day: '2026-12-28', kp: 5 }];
 
 test('the big line never answers: the HTML is read hours later; the sentence for Google has its date and hour', () => {
@@ -36,4 +36,15 @@ test('the month page: under the page of today, only when it is given', () => {
   const html = block(days, null, { url: '/magnitni-buri/yanuari-2027/', title: 'януари 2027' });
   assert.match(html, /днес по часове →<\/a><\/p>\n\s*<p><a href="\/magnitni-buri\/yanuari-2027\/">Магнитни бури януари 2027 по дни →<\/a><\/p>/);
   assert.doesNotMatch(block(days, null), /по дни →|undefined/);
+});
+test('the arc stays on the Bulgarian page, in a box of its own; the translations keep one Kp box', () => {
+  const bg = fs.readFileSync('magnitni-buri/index.html', 'utf8');
+  assert.match(bg, GAUGE);
+  assert.equal(bg.match(/id="stormGauge"/g).length, 1);
+  assert.match(fs.readFileSync('js/storm-page.js', 'utf8'), /\$\('stormGauge'\)/);
+  for (const page of ['en/magnitni-buri', 'de/magnitni-buri', 'pl/burze-magnetyczne']) {
+    const html = fs.readFileSync(`${page}/index.html`, 'utf8');
+    assert.doesNotMatch(html, /kp-gauge|stormGauge/);
+    assert.equal(html.match(/id="stormNow"/g).length, 1);
+  }
 });
