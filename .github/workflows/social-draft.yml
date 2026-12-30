@@ -39,6 +39,9 @@ jobs:
       ACTION: ${{ inputs.action }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # main of now, not of the moment the run was asked for: a run can wait half an hour for a machine
+          ref: main
 
       - name: Move or delete the draft
         run: |
@@ -58,8 +61,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "social: draft $NAME: $ACTION"
-          # another workflow may push between the pull and the push: try again (9 Dec 2026)
-          for try in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && break; [ "$try" = 4 ] && exit 1; sleep $((try * 5)); done
+          # another workflow may push meanwhile: see push-main.sh
+          bash "$GITHUB_WORKSPACE/.github/scripts/push-main.sh" mine
 
       - name: Close the issue of the draft
         run: |
@@ -83,8 +86,8 @@ jobs:
           git add -A queue
           if ! git diff --cached --quiet; then
             git commit -m "social: queue item published"
-            git pull --rebase origin main
-            git push
+            # another workflow may push meanwhile: see push-main.sh
+            bash "$GITHUB_WORKSPACE/.github/scripts/push-main.sh" mine
           fi
         env:
           WP_PAGE_ID: ${{ secrets.WP_PAGE_ID }}
