@@ -486,7 +486,7 @@ ${dayCard(data, 1 - index, false, lang)}
       <p>${W.about}</p>
     </section>
 <!-- volatile -->${slots}${ahead}
-<!-- /volatile -->
+<!-- /volatile -->${lang === 'bg' && index === 0 ? fullMoonLine(data.issued.slice(0, 10)) : ''}
     ${Photos.figure('aurora', lang)}
 ${kpWidget(lang)}
 ${links(here, data, lang)}`,
@@ -742,7 +742,7 @@ ${days.map(d => `          <tr${Math.round(d.kp) >= 5 ? ' class="weekend"' : ''}
       <p class="storm-updated">Измерено: най-високият 3-часов Kp за деня (оценка на NOAA). Прогноза: 3-дневната и 27-дневната прогноза на NOAA SWPC от ${date(data.issued, { day: 'numeric', month: 'long', year: 'numeric' })} Прогнозата за повече от 3 дни напред се основава на въртенето на Слънцето (27 дни) и е ориентировъчна.${notYet(data, month, days)}</p>
     </section>`}${month >= thisMonth ? `${nothing ? '' : `
     <p class="storm-intro">${introRest}</p>`}${stormDaysSection(data, days, name)}${activeDaysSection(data, days, name)}
-    ${TodayPanel.panel({ lang: 'bg', topic: 'storm-month' })}${moonNote(data, month)}` : ''}
+    ${TodayPanel.panel({ lang: 'bg', topic: 'storm-month' })}${fullMoonLine(today)}` : ''}
     <p class="city-actions">${monthsOf(data).includes(prev.slice(0, 7)) ? `<a class="btn" href="${monthUrl(prev)}">← ${monthTitle(prev)}</a> ` : ''}${monthsOf(data).includes(next) ? `<a class="btn" href="${monthUrl(next + '-01')}">${monthTitle(next + '-01')} →</a>` : ''}</p>
 ${month < thisMonth ? '' : '    ' + Photos.figure('aurora') + '\n'}${KP_WIDGET}
 ${links(url, data)}`,
@@ -1133,27 +1133,29 @@ function nextMonthNote(data, month, lang) {
   return `\n    <!-- volatile --><p class="storm-intro"><strong><a href="${href}">${text} – ${NEXT_MONTH[lang]} →</a></strong></p><!-- /volatile -->`;
 }
 
-// "Пълнолуние (суперлуна) на 24 декември" on the storm page of this month while the full moon is at most 10
-// days ahead (13 Dec 2026, owner: the full moon/supermoon of 24 Dec and the possible storm of 25 Dec bring
-// searches on the same days; both pages are one-visit pages, so each points to the other). Says plainly that
-// the Moon does not cause storms. Changes with the day: between volatile marks.
+// The next full moon on the Bulgarian storm pages: /magnitni-buri/ (build-storms.js), /dnes/, this month and the next
+// (30 Dec 2026, owner: the storm pages bring over 70 % of the clicks and had no direct link to /luna/pylnolunie/, the
+// page with the most to gain after them). In its last 10 days it asks when to watch and says plainly that the Moon
+// does not cause storms (13 Dec 2026, owner; then only on the page of this month). Between volatile marks.
 const Moon = require('../../js/moon.js');
 const MoonView = require('../../js/moon-view.js');
 const SUPERMOON_KM = 363400; // same definition as build-luna.js
-function moonNote(data, month) {
-  const today = data.issued.slice(0, 10);
-  if (today.slice(0, 7) !== month) return '';
-  const from = new Date(`${today}T00:00:00Z`);
-  const full = Moon.phaseEvents(from, new Date(from.getTime() + 11 * 86400000)).find(event => event.type === 2);
+function fullMoonLine(today) {
+  const from = new Date(`${addDays(today, -1)}T21:00:00Z`); // midnight in Sofia (or an hour after it)
+  const sofia = time => Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Sofia', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(time).map(p => [p.type, p.value]));
+  const dayOf = parts => `${parts.year}-${parts.month}-${parts.day}`;
+  const full = Moon.phaseEvents(from, new Date(from.getTime() + 32 * 86400000)).find(event => event.type === 2 && dayOf(sofia(event.time)) >= today);
   if (!full) return '';
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Sofia', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(full.time).map(p => [p.type, p.value]));
-  const day = `${parts.year}-${parts.month}-${parts.day}`;
-  if (day > addDays(today, 10)) return '';
+  const parts = sofia(full.time);
+  const day = dayOf(parts);
   const superMoon = MoonView.distance(full.time) <= SUPERMOON_KM;
-  return `\n    <!-- volatile --><p class="storm-updated">${superMoon ? 'Суперлуна' : 'Пълнолуние'} на ${date(day, { day: 'numeric', month: 'long' })} в ${parts.hour}:${parts.minute} ч. – <a href="/luna/pylnolunie/${superMoon ? '#superluna' : ''}">кога да я гледаме от България →</a> Луната не предизвиква магнитни бури: те идват от Слънцето.</p><!-- /volatile -->`;
+  const text = day <= addDays(today, 10)
+    ? `${superMoon ? 'Суперлуна' : 'Пълнолуние'} на ${date(day, { day: 'numeric', month: 'long' })} в ${parts.hour}:${parts.minute} ч. – <a href="/luna/pylnolunie/${superMoon ? '#superluna' : ''}">кога да я гледаме от България →</a> Луната не предизвиква магнитни бури: те идват от Слънцето.`
+    : `<a href="/luna/pylnolunie/">Следващо пълнолуние: ${date(day, { day: 'numeric', month: 'long' })} ${parts.year} г., ${parts.hour}:${parts.minute} ч.${superMoon ? ' (суперлуна)' : ''} →</a>`;
+  return `\n    <!-- volatile --><p class="storm-updated full-moon-line" style="text-align:center;margin:14px 12px;opacity:1">${text}</p><!-- /volatile -->`;
 }
 
-module.exports = { build, comingMonth, monthPage, monthUrl, monthTitle, monthTitleEn, monthTitleIn, daysIn, cetDays, auroraDays };
+module.exports = { build, comingMonth, fullMoonLine, dayPage, monthPage, monthUrl, monthTitle, monthTitleEn, monthTitleIn, daysIn, cetDays, auroraDays };
 if (require.main === module) {
   const { months } = build();
   console.log(`Wrote /magnitni-buri/dnes/, /utre/, /vchera/, /tazi-sedmitsa/, /kp-indeks/, /zdrave/ and ${months.length} month page(s).`);
