@@ -2,18 +2,24 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const fs = require('fs');
-const { MARKS, block } = require('./kp-answer.js');
+const { MARKS, block, answerText } = require('./kp-answer.js');
 const days = [{ day: '2026-12-27', kp: 3.67 }, { day: '2026-12-28', kp: 5 }];
 
-test('the last measurement with its hour in Sofia, never an answer: the HTML is read hours later', () => {
+test('the big line never answers: the HTML is read hours later; the sentence for Google has its date and hour', () => {
   for (const kp of [2, 6]) {
     const html = block(days, { kp, time: '2026-12-27T09:26:00.000Z' });
     assert.match(html, /<h2>Има ли магнитна буря в момента\?<\/h2>/);
     assert.match(html, /Последно измерване</);
-    assert.match(html, /27 декември, 11:26 ч\./);
+    assert.match(html, kp === 6 ? /Към 27 декември, 11:26 ч\.: има умерена магнитна буря \(G2\)\. Kp индексът е/ : /Към 27 декември, 11:26 ч\.: няма магнитна буря, спокойно е\. Kp индексът е/);
+    assert.match(html, /<div data-nosnippet><p class="kp-answer-word"/);
     assert.match(html, new RegExp(`data-kp="${kp}\\.0" data-time="2026-12-27T09:26:00\\.000Z"`));
     assert.doesNotMatch(html, />(Да|Не)[ ,<]/);
   }
+});
+test('the sentence is the same in the browser (js/storm-page.js)', () => {
+  const js = fs.readFileSync('js/storm-page.js', 'utf8');
+  for (const kp of [1, 4.4, 5, 6, 7, 8, 9]) for (const part of answerText(kp).replace(/^има /, '').split(', ')) assert.ok(js.includes(part), part);
+  assert.match(answerText(4.67), /има слаба/); assert.match(answerText(3.67), /но активността е повишена/);
 });
 test('the highest Kp of today and tomorrow, a link to the page of today; no made-up value without a measurement', () => {
   const html = block(days, null);

@@ -43,6 +43,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # main of now, not of the moment the run was asked for: a run can wait half an hour for a machine
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -102,8 +105,8 @@ jobs:
           git add -A state/forecast-channels.json
           if ! git diff --cached --quiet; then
             git commit -m "social: forecast sent to the channels"
-            git pull --rebase origin main
-            git push
+            # another workflow may push meanwhile: see push-main.sh
+            bash "$GITHUB_WORKSPACE/.github/scripts/push-main.sh" mine
           fi
 
       - name: Save queue progress
@@ -114,8 +117,8 @@ jobs:
           git add -A queue
           if ! git diff --cached --quiet; then
             git commit -m "social: queue item published"
-            git pull --rebase origin main
-            git push
+            # another workflow may push meanwhile: see push-main.sh
+            bash "$GITHUB_WORKSPACE/.github/scripts/push-main.sh" mine
           fi
 
       - name: Upload log and image

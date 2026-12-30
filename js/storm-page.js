@@ -375,6 +375,9 @@
   // Да/Не only while the measurement is at most ANSWER_MS old; an older one is shown with its hour, without an answer
   const ANSWER_MS = 3 * 60 * 60 * 1000;
   const answerHtml = $('stormNow') && $('stormNow').classList.contains('kp-answer') ? $('stormNow').innerHTML : '';
+  // the same words as answerText in .github/scripts/kp-answer.js; with the date, because Google may keep a copy of it
+  const STORM_BG = { 5: 'слаба магнитна буря (G1)', 6: 'умерена магнитна буря (G2)', 7: 'силна магнитна буря (G3)', 8: 'много силна магнитна буря (G4)', 9: 'изключителна магнитна буря (G5)' };
+  const answerText = kp => (Math.round(kp) >= 5 ? `има ${STORM_BG[Math.min(9, Math.round(kp))]}` : Math.round(kp) >= 4 ? 'няма магнитна буря, но активността е повишена' : 'няма магнитна буря, спокойно е');
   function renderAnswer(box) {
     if (!$('kpAnswerWord')) box.innerHTML = answerHtml;
     const fixed = kp => (Math.round(kp * 10) / 10).toFixed(1);
@@ -389,7 +392,7 @@
       const status = statusText(kp).charAt(0).toLowerCase() + statusText(kp).slice(1);
       const storm = Math.round(kp) >= 5;
       $('kpAnswerWord').innerHTML = !fresh ? 'Последно измерване' : storm ? `Да – ${status}` : Math.round(kp) >= 4 ? 'Не, но активността е повишена' : 'Не, спокойно е';
-      $('kpAnswerKp').innerHTML = `Kp ${strong(kp)}${gBadge(kp)} · ${fresh ? `измерено в ${at.split(', ')[1]}` : at}`;
+      $('kpAnswerKp').innerHTML = `Към ${at}: ${answerText(kp)}. Kp индексът е ${strong(kp)}.`;
     }
     const days = data.forecast ? data.forecast.days : [];
     if (days.length) {

@@ -28,6 +28,9 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # main of now, not of the moment the run was asked for: a run can wait half an hour for a machine
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -43,8 +46,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Weather warnings of $(date -u '+%F %H:%M')"
-          # another workflow may push between the pull and the push: try again (9 Dec 2026)
-          for try in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && break; [ "$try" = 4 ] && exit 1; sleep $((try * 5)); done
+          # another workflow may push meanwhile: see push-main.sh
+          bash "$GITHUB_WORKSPACE/.github/scripts/push-main.sh" main
           echo "pushed=true" >> "$GITHUB_OUTPUT"
       # A push made by Actions may not start the Pages build by itself: ask for it
       - name: Publish
@@ -70,8 +73,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "social: draft post for a warning of NIMH"
-          # another workflow may push between the pull and the push: try again (9 Dec 2026)
-          for try in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && break; [ "$try" = 4 ] && exit 1; sleep $((try * 5)); done
+          # another workflow may push meanwhile: see push-main.sh
+          bash "$GITHUB_WORKSPACE/.github/scripts/push-main.sh" mine
           echo "pushed=true" >> "$GITHUB_OUTPUT"
       # The issue tells the owner (GitHub e-mails it); its number goes into the state
       - name: Open an issue for each new draft
@@ -83,8 +86,8 @@ jobs:
           git add tools/social/state
           if ! git diff --cached --quiet; then
             git commit -m "social: issues of the drafts"
-            # another workflow may push between the pull and the push: try again (9 Dec 2026)
-            for try in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && break; [ "$try" = 4 ] && exit 1; sleep $((try * 5)); done
+            # another workflow may push meanwhile: see push-main.sh
+            bash "$GITHUB_WORKSPACE/.github/scripts/push-main.sh" mine
           fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
