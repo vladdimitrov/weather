@@ -1,0 +1,44 @@
+/* The city widget (widget/city.html), on top of premium.css: one compact layout for every size */
+.city-widget { --art: url('/images/home/sky-cloud-m.webp'); --art-position: right top; }
+.city-widget [hidden] { display: none !important; }
+.city-widget .card { padding: 11px 14px 9px; gap: 7px; border-radius: 16px; }
+.city-widget .card::before { height: 50%; }
+.city-widget .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.city-widget .card .title { font-size: 18px; line-height: 1.15; max-width: none; min-width: 0; }
+/* the visible words, and over them the real select, so the list opens as on every phone and works with the keyboard */
+.city-widget .menu {
+  position: relative; flex: none; padding: 4px 8px; border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); font-size: 11px; line-height: 1.35; white-space: nowrap;
+}
+.city-widget .menu > span::after { content: " ▾"; }
+.city-widget .menu:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
+.city-widget .menu select { position: absolute; inset: -6px 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.city-widget .menu option { color: #111; background: #fff; }
+.city-widget .card .now { min-height: 58px; gap: 12px; max-width: none; }
+.city-widget .now > .icon {
+  flex: 0 0 58px; width: 58px; height: 58px; display: grid; place-items: center;
+  border: 1px solid var(--border); border-radius: 50%; background: var(--surface); font-size: 30px;
+}
+.city-widget .now b { display: block; font: 25px/1.15 var(--serif); white-space: nowrap; }
+.city-widget .now .reading small { margin-top: 1px; font-size: 12px; }
+.city-widget .now .reading .day { color: var(--gold); }
+.city-widget .next { font-size: 13px; gap: 6px; }
+.city-widget .next div { padding: 5px 4px; }
+.city-widget .next .name { font-size: 11px; }
+.city-widget .next .name::first-letter { text-transform: uppercase; }
+.city-widget .next .icon { font-size: 17px; margin-right: 5px; }
+.city-widget .facts { display: grid; gap: 4px; font-size: 13px; }
+.city-widget .facts a { display: flex; justify-content: space-between; gap: 8px; padding-top: 4px; border-top: 1px solid var(--track); }
+.city-widget .facts a[href]:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.city-widget .facts span { color: var(--muted); }
+.city-widget .facts b { font-weight: 600; text-align: right; }
+.city-widget .facts .calm { color: var(--calm); }
+.city-widget .facts .active { color: var(--active); }
+.city-widget .facts .storm { color: var(--storm); }
+.city-widget .footer { font-size: 11px; }
+@media (max-width: 280px) {
+  .city-widget .card { padding: 9px 12px; }
+  .city-widget .card .title { font-size: 17px; }
+  .city-widget .now b { font-size: 22px; }
+  .city-widget .facts { font-size: 12px; }
+}
