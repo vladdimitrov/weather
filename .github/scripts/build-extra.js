@@ -8,7 +8,7 @@
 //   /europe/greece/belomorie/, /europe/greece/halkidiki/, /europe/greece/more/, /europe/turkey/more/
 //                                    resorts abroad: 7 days and sea water (Bulgarian only)
 //   (the holiday pages /praznici/, /praznici/<year>/ are written by build-praznici.js)
-//   /uidzhet/                        the free "weather in [city]" widget (/widget/weather.html) for other sites
+//   /uidzhet/                        the free widgets for other sites (/widget/city.html, weather.html, kp.html, moon.html)
 //   /prohodi/, /prohodi/<slug>/      the mountain passes (Bulgarian only, bg-passes.js); live: /js/passes.js
 // Texts: text-extra.js. Run from the repository root after build-pages.js (it refreshes
 // holidays-BG.json): node .github/scripts/build-extra.js, then build-forecast.js and build-sitemap.js.
@@ -448,13 +448,46 @@ ${R.sections.map(([h, p]) => `
 }
 
 // ---- /uidzhet/ ----
+// The background of a widget (widget/theme.js): dark, light, auto, or the colour of the site (custom, transparent).
+// Until 30 Dec 2026 these choices were only in the published /uidzhet/, and a run of this script would have removed them.
+// These functions are also put into the script of /uidzhet/ (toString()).
+function hasOwnColor(theme) { return theme === 'custom' || theme === 'transparent'; }
+function themedSrc(src, theme, color) {
+  const url = new URL(src, 'https://weatherpulse.eu');
+  if (theme !== 'dark') url.searchParams.set('theme', theme);
+  if (hasOwnColor(theme)) url.searchParams.set('bg', color.replace(/^#/, ''));
+  return url.pathname + url.search;
+}
+function previewBackground(theme, color) {
+  return hasOwnColor(theme) ? color : theme === 'light' ? '#fffaf0' : '';
+}
+// color-scheme of the frame, the same as inside it: otherwise the browser paints an opaque background under the card
+// (black corners of a dark card on a white site, no transparency). A colour is dark when white text reads better on it.
+function frameScheme(theme, color) {
+  if (!hasOwnColor(theme)) return theme === 'auto' ? 'light dark' : theme;
+  const light = color.replace(/^#/, '').match(/../g).map(c => parseInt(c, 16) / 255).map(n => n <= 0.04045 ? n / 12.92 : Math.pow((n + 0.055) / 1.055, 2.4));
+  return 0.2126 * light[0] + 0.7152 * light[1] + 0.0722 * light[2] <= 0.17912 ? 'dark' : 'light';
+}
+const themeChoice = (id, wrap, T) => `<select id="${id}"><option value="dark">${T.dark}</option><option value="light">${T.light}</option><option value="auto">${T.auto}</option><option value="custom">${T.custom}</option><option value="transparent">${T.transparent}</option></select>
+            <span id="${wrap}-wrap" hidden><label for="${wrap}">${T.color}</label> <input type="color" id="${wrap}" value="#0d1830"></span>`;
 // The code a site pastes: the widget (iframe) and under it a plain link "Прогноза: WeatherPulse" to the page of the
 // place, without nofollow. Self-contained: its source is also put into the script of /uidzhet/ (embedCode.toString()).
-function embedCode(lat, lon, name, page, lang) {
-  const src = '/widget/weather.html?' + new URLSearchParams({ lat: lat, lon: lon, name: name, page: page, lang: lang });
+function embedCode(lat, lon, name, page, lang, theme, color) {
+  const src = themedSrc('/widget/weather.html?' + new URLSearchParams({ lat: lat, lon: lon, name: name, page: page, lang: lang }), theme, color);
   const text = lang === 'bg' ? 'Прогноза: WeatherPulse' : 'Forecast: WeatherPulse';
   return '<div style="max-width:320px">\n  <iframe src="https://weatherpulse.eu' + src.replace(/&/g, '&amp;') + '" width="320" height="230" style="border:0;max-width:100%" title="Weather Pulse" loading="lazy"></iframe>\n'
     + '  <p style="margin:4px 0 0;font:12px/1.4 sans-serif"><a href="https://weatherpulse.eu' + page + '">' + text + '</a></p>\n</div>';
+}
+// The city widget: weather, air and magnetic storms of a Bulgarian city from our own ready data (data/widget-bg.json).
+// The code a site pastes; also put into the script of /uidzhet/ (toString()). o: { key, lang, theme, color, size, menu }
+function cityFrame(o) {
+  return themedSrc('/widget/city.html?city=' + o.key + (o.lang === 'en' ? '&lang=en' : '') + (o.menu ? '' : '&menu=off'), o.theme, o.color);
+}
+function citySize(size) { return size === 'narrow' ? [250, 290] : [size === 'premium' ? 540 : 320, 270]; }
+function cityEmbed(o) {
+  const size = citySize(o.size);
+  return '<div style="max-width:' + size[0] + 'px">\n  <iframe src="https://weatherpulse.eu' + cityFrame(o).replace(/&/g, '&amp;') + '" width="' + size[0] + '" height="' + size[1] + '" style="border:0;max-width:100%;color-scheme:' + frameScheme(o.theme, o.color) + '" title="Weather Pulse" loading="lazy"></iframe>\n'
+    + '  <p style="margin:4px 0 0;font:12px/1.4 sans-serif"><a href="https://weatherpulse.eu' + (o.lang === 'en' ? '/en' : '') + '/vremeto/' + o.key + '/">' + (o.lang === 'en' ? 'Forecast: WeatherPulse' : 'Прогноза: WeatherPulse') + '</a></p>\n</div>';
 }
 // The sky widgets (Kp from NOAA, the Moon computed in the browser): free data, so any site may embed them.
 // The same code as on /magnitni-buri/; the link under the frame is the brand name, to the page of its language.
@@ -477,9 +510,9 @@ const SKY_WIDGETS = {
 };
 const SKY_WIDTH = { wide: 320, narrow: 250 };
 // The code a site pastes for a sky widget; also put into the script of /uidzhet/ (skyEmbed.toString()),
-// so the page and the generator write the same code. o: { src, title, word, url, light, width, height }
+// so the page and the generator write the same code. o: { src, title, word, url, theme, color, width, height }
 function skyEmbed(o) {
-  const src = o.src + (o.light ? (o.src.indexOf('?') < 0 ? '?' : '&') + 'theme=light' : '');
+  const src = themedSrc(o.src, o.theme, o.color);
   return '<div style="max-width:' + o.width + 'px"><iframe src="https://weatherpulse.eu' + src.replace(/&/g, '&amp;') + '" width="' + o.width + '" height="' + o.height
     + '" style="border:0;max-width:100%" title="' + o.title + '" loading="lazy"></iframe>'
     + '<p style="margin:4px 0 0;font:12px/1.4 sans-serif">' + o.word + ': <a href="https://weatherpulse.eu' + o.url + '">WeatherPulse</a></p></div>';
@@ -491,7 +524,7 @@ function skyOptions(key, lang) {
 }
 function skyBlock(key, T) {
   const w = SKY_WIDGETS[key];
-  const first = { ...skyOptions(key, 'bg'), light: false, width: SKY_WIDTH.wide, height: w.height.wide };
+  const first = { ...skyOptions(key, 'bg'), theme: 'dark', width: SKY_WIDTH.wide, height: w.height.wide };
   return `      <h3>${T[key + 'H']}</h3>
       <p>${T[key + 'Text']}</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;align-items:start">
@@ -502,9 +535,9 @@ function skyBlock(key, T) {
               ${w.langs.map(lang => `<option value="${lang}" data-o="${esc(JSON.stringify(skyOptions(key, lang)))}">${KP_NAMES[lang]}</option>`).join('\n              ')}
             </select>
             <label for="sky-${key}-theme">${T.theme}</label>
-            <select id="sky-${key}-theme"><option value="dark">${T.dark}</option><option value="light">${T.light}</option></select>
+            ${themeChoice(`sky-${key}-theme`, `sky-${key}-color`, T)}
             <label for="sky-${key}-size">${T.size}</label>
-            <select id="sky-${key}-size"><option value="wide">${T.wide}</option><option value="narrow">${T.narrow}</option></select></p>
+            <select id="sky-${key}-size"><option value="wide">${T.wide}</option><option value="narrow">${T.narrow}</option><option value="premium">${T.premium}</option></select></p>
           <textarea id="sky-${key}" rows="6" style="width:100%;font-family:monospace;font-size:12px" readonly>${esc(skyEmbed(first))}</textarea>
           <p><button type="button" class="btn" data-copy="sky-${key}">${T.copy}</button></p>
         </div>
@@ -516,9 +549,14 @@ const HOTEL_RESORTS = ['bansko', 'borovets', 'pamporovo', 'chepelare', 'dobrinis
 
 function widgetPage() {
   const T = BG.widget;
-  const options = PLACES.PLACES.map(place => {
+  const bulgarian = PLACES.PLACES.filter(place => place.country === 'BG').map(place => {
     const key = place.url.split('/').filter(Boolean).pop();
-    return `<option value="${place.url}" data-key="${key}" data-lat="${place.lat}" data-lon="${place.lon}" data-name-bg="${esc(place.name.bg)}" data-name-en="${esc(place.name.en)}">${esc(place.name.bg)}${place.country === 'BG' ? '' : ` (${place.country})`}</option>`;
+    return `<option value="${key}"${key === 'sofia' ? ' selected' : ''}>${esc(place.name.bg)}</option>`;
+  }).join('\n            ');
+  const first = { key: 'sofia', lang: 'bg', theme: 'dark', color: '', size: 'wide', menu: true };
+  // the weather widget for the cities abroad
+  const options = PLACES.PLACES.filter(place => place.country !== 'BG').map(place => {
+    return `<option value="${place.url}" data-lat="${place.lat}" data-lon="${place.lon}" data-name-bg="${esc(place.name.bg)}" data-name-en="${esc(place.name.en)}">${esc(place.name.bg)} (${place.country})</option>`;
   }).join('\n          ');
   return page({
     ...ONLY_BG,
@@ -526,22 +564,31 @@ function widgetPage() {
     title: T.title,
     description: T.description,
     jsonLd: breadcrumbs('bg', [['Weather Pulse', '/'], [T.h1, '/uidzhet/']]),
-    body: `    <h1>${T.h1}</h1>
+    body: `    <style>.info-card select{max-width:100%}</style>
+    <h1>${T.h1}</h1>
     <p class="storm-intro">${T.intro}</p>
 
-    <section class="info-card">
-      <p><label for="widgetCity">${T.city}</label>
-        <select id="widgetCity">
-          ${options}
-        </select>
-        <label for="widgetLang">${T.language}</label>
-        <select id="widgetLang"><option value="bg">Български</option><option value="en">English</option></select>
-      </p>
-      <h2>${T.code}</h2>
-      <textarea id="widgetCode" rows="4" style="width:100%;font-family:monospace" readonly></textarea>
-      <p><button type="button" class="btn" id="copyWidget">${T.copy}</button></p>
-      <h2>${T.preview}</h2>
-      <iframe id="widgetPreview" src="/widget/weather.html?lat=42.6977&amp;lon=23.3219&amp;name=%D0%A1%D0%BE%D1%84%D0%B8%D1%8F&amp;page=%2Fvremeto%2Fsofia%2F" width="320" height="230" style="border:0" title="${T.h1}" loading="lazy"></iframe>
+    <section class="info-card" id="grad">
+      <h2>${T.oneH}</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;align-items:start">
+        <div id="cityBox" style="padding:10px;border-radius:12px"><iframe id="cityPreview" src="${cityFrame(first)}" width="320" height="270" style="color-scheme:dark;border:0;max-width:100%;display:block;margin:0 auto" title="${T.h1}"></iframe></div>
+        <div>
+          <p><label for="cityKey">${T.city}</label>
+            <select id="cityKey">
+            ${bulgarian}
+            </select>
+            <label for="cityLang">${T.language}</label>
+            <select id="cityLang"><option value="bg">Български</option><option value="en">English</option></select>
+            <label for="cityTheme">${T.theme}</label>
+            ${themeChoice('cityTheme', 'city-color', T)}
+            <label for="citySize">${T.size}</label>
+            <select id="citySize"><option value="wide">${T.wide}</option><option value="narrow">${T.narrow}</option><option value="premium">${T.premium}</option></select></p>
+          <p><label><input type="checkbox" id="cityMenu" checked> ${T.menu}</label></p>
+          <textarea id="cityCode" rows="8" aria-label="${T.code}" style="width:100%;font-family:monospace;font-size:12px" readonly>${esc(cityEmbed(first))}</textarea>
+          <p><button type="button" class="btn" data-copy="cityCode">${T.copy}</button></p>
+        </div>
+      </div>
+      <p class="storm-updated">${T.colorNote}</p>
       <p class="storm-updated">${T.note}</p>
     </section>
 
@@ -553,12 +600,12 @@ ${HOTEL_RESORTS.map(slug => {
   const place = PLACES.PLACES.find(p => p.url === `/vremeto/${slug}/`);
   if (!place) throw new Error(`widgetPage: no place ${slug}`);
   const name = place.name.bg;
-  const src = '/widget/weather.html?' + new URLSearchParams({ lat: place.lat, lon: place.lon, name, page: place.url, lang: 'bg' });
+  const o = { key: slug, lang: 'bg', theme: 'dark', color: '', size: 'wide', menu: true };
   return `      <h3>${esc(name)}</h3>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;align-items:start">
-        <iframe src="${esc(src)}" width="320" height="230" style="border:0;max-width:100%" title="${esc(name)}" loading="lazy"></iframe>
+        <iframe src="${esc(cityFrame(o))}" width="320" height="270" style="color-scheme:dark;border:0;max-width:100%" title="${esc(name)}" loading="lazy"></iframe>
         <div>
-          <textarea id="hotel-${slug}" rows="8" style="width:100%;font-family:monospace;font-size:12px" readonly>${esc(embedCode(place.lat, place.lon, name, place.url, 'bg'))}</textarea>
+          <textarea id="hotel-${slug}" rows="8" style="width:100%;font-family:monospace;font-size:12px" readonly>${esc(cityEmbed(o))}</textarea>
           <p><button type="button" class="btn" data-copy="hotel-${slug}">${T.copy}</button></p>
         </div>
       </div>`;
@@ -569,31 +616,76 @@ ${HOTEL_RESORTS.map(slug => {
     <section class="info-card" id="nebe">
       <h2>${T.skyH}</h2>
       <p>${T.skyIntro}</p>
+      <p class="storm-updated">${T.colorNote}</p>
 ${skyBlock('kp', T)}
 ${skyBlock('luna', T)}
       <p class="storm-updated">${T.skyNote}</p>
+    </section>
+
+    <section class="info-card" id="chuzhbina">
+      <h2>${T.abroadH}</h2>
+      <p>${T.abroadIntro}</p>
+      <p><label for="widgetCity">${T.city}</label>
+        <select id="widgetCity">
+          ${options}
+        </select>
+        <label for="widgetLang">${T.language}</label>
+        <select id="widgetLang"><option value="bg">Български</option><option value="en">English</option></select>
+        <label for="widgetTheme">${T.theme}</label>
+        ${themeChoice('widgetTheme', 'widget-color', T)}
+      </p>
+      <h3>${T.code}</h3>
+      <textarea id="widgetCode" rows="4" style="width:100%;font-family:monospace" readonly></textarea>
+      <p><button type="button" class="btn" id="copyWidget">${T.copy}</button></p>
+      <h3>${T.preview}</h3>
+      <div id="widgetPreviewBox" style="padding:10px;border-radius:12px"><iframe id="widgetPreview" width="320" height="230" style="border:0;max-width:100%;display:block;margin:0 auto" title="${T.h1}" loading="lazy"></iframe></div>
     </section>`,
     scripts: `<script>
-  ${embedCode.toString()}
+  ${[hasOwnColor, themedSrc, previewBackground, frameScheme, citySize, embedCode].map(String).join('\n  ')}
+  ${cityFrame.toString()}
+  ${cityEmbed.toString()}
   ${skyEmbed.toString()}
-  // The embed code of the chosen city (the widget is /widget/weather.html)
+  // The city widget: every choice changes the preview and the code
+  (function () {
+    const field = id => document.getElementById(id);
+    // ?grad=bansko: the link of the city page
+    const wanted = new URLSearchParams(location.search).get('grad');
+    if (wanted && [...field('cityKey').options].some(option => option.value === wanted)) field('cityKey').value = wanted;
+    function show() {
+      const o = { key: field('cityKey').value, lang: field('cityLang').value, theme: field('cityTheme').value, color: field('city-color').value, size: field('citySize').value, menu: field('cityMenu').checked };
+      field('cityCode').value = cityEmbed(o);
+      field('city-color-wrap').hidden = !hasOwnColor(o.theme);
+      const preview = field('cityPreview');
+      if (preview.getAttribute('src') !== cityFrame(o)) preview.src = cityFrame(o);
+      [preview.width, preview.height] = citySize(o.size);
+      preview.style.colorScheme = frameScheme(o.theme, o.color);
+      field('cityBox').style.background = previewBackground(o.theme, o.color);
+    }
+    ['cityKey', 'cityLang', 'cityTheme', 'city-color', 'citySize', 'cityMenu'].forEach(id => field(id).addEventListener('change', show));
+    show();
+  })();
+  // The embed code of the chosen city abroad (the widget is /widget/weather.html)
   (function () {
     const city = document.getElementById('widgetCity');
     const lang = document.getElementById('widgetLang');
     const code = document.getElementById('widgetCode');
     const preview = document.getElementById('widgetPreview');
-    const wanted = new URLSearchParams(location.search).get('grad');
-    if (wanted) { const option = [...city.options].find(o => o.dataset.key === wanted); if (option) city.value = option.value; }
+    let first = true;
+    const weatherTheme = document.getElementById('widgetTheme');
+    const weatherColor = document.getElementById('widget-color');
     function update() {
       const option = city.selectedOptions[0];
       const page = (lang.value === 'bg' ? '' : '/' + lang.value) + option.value;
       const query = new URLSearchParams({ lat: option.dataset.lat, lon: option.dataset.lon, name: option.dataset['name' + (lang.value === 'bg' ? 'Bg' : 'En')], page, lang: lang.value });
-      const src = '/widget/weather.html?' + query;
-      preview.src = src;
-      code.value = embedCode(option.dataset.lat, option.dataset.lon, option.dataset['name' + (lang.value === 'bg' ? 'Bg' : 'En')], page, lang.value);
+      if (!first) preview.loading = 'eager';
+      first = false;
+      preview.src = themedSrc('/widget/weather.html?' + query, weatherTheme.value, weatherColor.value);
+      document.getElementById('widget-color-wrap').hidden = !hasOwnColor(weatherTheme.value);
+      document.getElementById('widgetPreviewBox').style.background = previewBackground(weatherTheme.value, weatherColor.value);
+      code.value = embedCode(option.dataset.lat, option.dataset.lon, option.dataset['name' + (lang.value === 'bg' ? 'Bg' : 'En')], page, lang.value, weatherTheme.value, weatherColor.value);
     }
     city.addEventListener('change', update);
-    lang.addEventListener('change', update);
+    [lang, weatherTheme, weatherColor].forEach(input => input.addEventListener('change', update));
     document.getElementById('copyWidget').addEventListener('click', event => {
       code.select();
       (navigator.clipboard ? navigator.clipboard.writeText(code.value) : Promise.reject()).catch(() => document.execCommand('copy'));
@@ -613,17 +705,20 @@ ${skyBlock('luna', T)}
       const lang = document.getElementById('sky-' + key + '-lang');
       const theme = document.getElementById('sky-' + key + '-theme');
       const size = document.getElementById('sky-' + key + '-size');
+      const color = document.getElementById('sky-' + key + '-color');
       function show() {
-        const narrow = size.value === 'narrow';
-        const o = Object.assign(JSON.parse(lang.selectedOptions[0].dataset.o), { light: theme.value === 'light', width: narrow ? ${SKY_WIDTH.narrow} : ${SKY_WIDTH.wide}, height: heights[narrow ? 1 : 0] });
+        const narrow = size.value === 'narrow', wide = size.value === 'premium';
+        const o = Object.assign(JSON.parse(lang.selectedOptions[0].dataset.o), { theme: theme.value, color: color.value, width: wide ? 540 : narrow ? ${SKY_WIDTH.narrow} : ${SKY_WIDTH.wide}, height: wide ? 290 : heights[narrow ? 1 : 0] });
         document.getElementById('sky-' + key).value = skyEmbed(o);
         const preview = document.getElementById('sky-' + key + '-preview');
-        preview.src = o.src + (o.light ? (o.src.indexOf('?') < 0 ? '?' : '&') + 'theme=light' : '');
+        preview.loading = 'eager';
+        preview.src = themedSrc(o.src, o.theme, o.color);
+        document.getElementById('sky-' + key + '-color-wrap').hidden = !hasOwnColor(o.theme);
         preview.width = o.width;
         preview.height = o.height;
-        document.getElementById('sky-' + key + '-box').style.background = o.light ? '#ffffff' : '';
+        document.getElementById('sky-' + key + '-box').style.background = previewBackground(o.theme, o.color);
       }
-      [lang, theme, size].forEach(select => select.addEventListener('change', show));
+      [lang, theme, size, color].forEach(select => select.addEventListener('change', show));
     });
   })();
 </script>\n`

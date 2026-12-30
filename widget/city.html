@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="bg" class="city-widget">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Времето — Weather Pulse</title>
+  <!-- Embeddable card for other sites: weather, air and magnetic storms of one Bulgarian city (the code is made on /uidzhet/):
+       <iframe src="https://weatherpulse.eu/widget/city.html?city=bansko" width="320" height="270">
+       city: the last part of the address of its page on weatherpulse.eu; menu=off: the visitor cannot choose another city;
+       lang: bg (default) or en; theme: light, auto, custom or transparent (theme.js). From 250 px wide (then 290 px high).
+       Data: /data/widget-bg.json, our own forecast written twice a day. No geolocation, cookies or analytics. -->
+  <link rel="stylesheet" href="/widget/premium.css?v=3">
+  <link rel="stylesheet" href="/widget/city.css?v=1">
+  <script>
+    const widgetTheme = new URLSearchParams(location.search).get('theme');
+    if (widgetTheme === 'light' || widgetTheme === 'auto') document.documentElement.classList.add(widgetTheme);
+  </script>
+  <script src="/widget/theme.js?v=1" defer></script>
+  <script src="/widget/city.js?v=1" defer></script>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="head">
+      <a class="title" id="title" href="https://weatherpulse.eu/" target="_blank" rel="noopener">Времето</a>
+      <span class="menu" id="menu" hidden><span id="menuText" aria-hidden="true">друг град</span><select id="city"></select></span>
+    </div>
+    <div class="now" id="now"><span class="wp-pulse" aria-hidden="true"></span></div>
+    <div class="next" id="days" hidden></div>
+    <div class="facts" id="facts" hidden>
+      <a id="air" target="_blank" rel="noopener" hidden><span id="airName">Въздух</span> <b id="airValue"></b></a>
+      <a id="kp" target="_blank" rel="noopener" hidden><span id="kpName">Магнитни бури</span> <b id="kpValue"></b></a>
+    </div>
+    <a class="footer" id="footer" href="https://weatherpulse.eu/" target="_blank" rel="noopener">Прогноза: WeatherPulse →</a>
+  </div>
+</body>
+</html>
