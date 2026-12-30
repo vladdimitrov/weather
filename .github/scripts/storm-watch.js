@@ -6,6 +6,8 @@
 // Nothing changed: it says so and the workflow throws the rewritten files away (no commit on quiet hours).
 // Changed: it refreshes sitemap.xml (build-sitemap.js) and sets today's <lastmod> on the storm hub, the day pages and
 // the month pages of the storm days (a new storm in the forecast is new content), and the workflow commits.
+// Nothing changed, but the measured Kp on /magnitni-buri/ is REFRESH_HOURS old (30 Dec 2026, owner: "магнитни бури в
+// момента"): the pages are published with the new one, without an issue and without IndexNow (quiet=true).
 // A storm day that is new (in any of the three lists): it writes storm-watch-issue.md, which the workflow turns
 // into a GitHub issue (an e-mail to the owner) with the addresses to submit in Search Console ("Request indexing").
 // Writes changed=true|false and issue=true|false to $GITHUB_OUTPUT.
@@ -42,6 +44,8 @@ function signature(data, today) {
     measured: Object.entries(data.history || {}).filter(([day, kp]) => day >= addDays(today, -3) && storm(kp)).map(([day, kp]) => entry(day, kp)).sort()
   };
 }
+const REFRESH_HOURS = 3;
+const measuredAt = data => Date.parse((data.now && data.now.time) || '') || 0;
 const read = () => (fs.existsSync(DATA) ? JSON.parse(fs.readFileSync(DATA, 'utf8')) : {});
 const output = (key, value) => process.env.GITHUB_OUTPUT && fs.appendFileSync(process.env.GITHUB_OUTPUT, `${key}=${value}\n`);
 
@@ -58,6 +62,16 @@ if (JSON.stringify(before) === JSON.stringify(after)) {
   if (saved.issued && saved.issued < read().issued) {
     console.log(`storm-watch: the same storm days, but the pages were of ${saved.issued}: written for ${read().issued}.`);
     output('changed', 'true');
+    output('issue', 'false');
+    process.exit(0);
+  }
+  // ten minutes less than the hours: the runs do not start on the same minute
+  if (measuredAt(read()) - measuredAt(saved) >= REFRESH_HOURS * 3600000 - 600000) {
+    const hub = /(<loc>https:\/\/weatherpulse\.eu\/magnitni-buri\/<\/loc>\s*<lastmod>)[^<]*/;
+    fs.writeFileSync(SITEMAP, fs.readFileSync(SITEMAP, 'utf8').replace(hub, (all, open) => open + today));
+    console.log(`storm-watch: the same storm days; the measured Kp was of ${(saved.now || {}).time || 'never'}: written again.`);
+    output('changed', 'true');
+    output('quiet', 'true');
     output('issue', 'false');
     process.exit(0);
   }
