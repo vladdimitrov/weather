@@ -6,6 +6,7 @@
   python main.py alerts   [--dry-run] [--sample] [--today]               # magnetic storm / phase of the Moon tomorrow
   python main.py cards    [--sample] [--static] [--force]         # share cards (og:image) of passes, storms, air
   python main.py warnings [--dry-run] [--sample] [--notify]       # DRAFTS for orange/red warnings of NIMH (nothing is posted)
+  python main.py ski-weekend [--dry-run] [--sample]              # DRAFT for the weekend at the ski resorts (nothing is posted)
   python main.py channels --test                                 # a test message to every Telegram/Viber channel with a token
   python main.py check                                           # verify token, page and IG account
   python main.py serve                                           # run forever on the schedule in config.yaml
@@ -22,6 +23,7 @@ from wp_social.config import ROOT, load_config
 from wp_social.alerts import run_alerts
 from wp_social.cards import run_cards
 from wp_social.jobs import make_client, run_forecast, run_queue
+from wp_social.ski_weekend import run_ski_weekend
 from wp_social.warnings import notify, run_warnings
 
 log = logging.getLogger("weatherpulse")
@@ -90,6 +92,9 @@ def main():
     wd.add_argument("--dry-run", action="store_true", help="only the cards in output/ and the texts on the screen; no state, no drafts")
     wd.add_argument("--sample", action="store_true", help="invented warnings (no data file)")
     wd.add_argument("--notify", action="store_true", help="a GitHub issue for every draft that has none (needs GITHUB_TOKEN)")
+    sw = sub.add_parser("ski-weekend", help="draft (card + text in queue/drafts/) for the weekend at the ski resorts; nothing is posted")
+    sw.add_argument("--dry-run", action="store_true", help="only the card and the text in output/; no state, no draft")
+    sw.add_argument("--sample", action="store_true", help="invented numbers (no internet)")
     ch = sub.add_parser("channels", help="Telegram/Viber channels")
     ch.add_argument("--test", action="store_true", help="send 'WeatherPulse: проверка на канала' to every channel with a token")
     ch.add_argument("--viber-webhook", action="store_true", help="one-time setup: without it Viber refuses the posts (webhookNotSet)")
@@ -112,6 +117,8 @@ def main():
             notify(cfg, dry_run=a.dry_run)
         else:
             run_warnings(cfg, dry_run=a.dry_run, sample=a.sample)
+    elif a.cmd == "ski-weekend":
+        run_ski_weekend(cfg, dry_run=a.dry_run, use_sample=a.sample)
     elif a.cmd == "channels" and a.viber_webhook:
         if "viber" not in channels.enabled():
             raise SystemExit("WP_VIBER_TOKEN is missing")
