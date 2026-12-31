@@ -8,7 +8,7 @@
 // Moon, the approved orange and red codes of NIMH, the morning forecast and the evening picture.
 const CHANNELS = {
   telegram: 'https://t.me/weatherpulse_bg',
-  viber: ''       // empty until the posts arrive there (since 25 Dec 2026 or earlier each fails with "webhookNotSet"); e.g. 'https://invite.viber.com/?g2=<code>' or 'viber://pa?chatURI=<uri>'
+  viber: 'https://invite.viber.com/?g2=AQB2g6fjA%2Bk%2FZ1eIzMo%2BfNX50XO%2BDr%2BRMo8DiDMoAB8hYN0atma0Vz7%2FeS9u59ms'
 };
 const NAME = { telegram: 'Telegram', viber: 'Viber' };
 const LABEL = { telegram: 'Канал в Telegram →', viber: 'Канал във Viber →' };
