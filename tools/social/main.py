@@ -17,7 +17,7 @@ from datetime import datetime, timedelta
 from logging.handlers import RotatingFileHandler
 from zoneinfo import ZoneInfo
 
-from wp_social import channels
+from wp_social import channels, viber_webhook
 from wp_social.config import ROOT, load_config
 from wp_social.alerts import run_alerts
 from wp_social.cards import run_cards
@@ -92,6 +92,7 @@ def main():
     wd.add_argument("--notify", action="store_true", help="a GitHub issue for every draft that has none (needs GITHUB_TOKEN)")
     ch = sub.add_parser("channels", help="Telegram/Viber channels")
     ch.add_argument("--test", action="store_true", help="send 'WeatherPulse: проверка на канала' to every channel with a token")
+    ch.add_argument("--viber-webhook", action="store_true", help="one-time setup: without it Viber refuses the posts (webhookNotSet)")
     sub.add_parser("check")
     sub.add_parser("serve")
     a = p.parse_args()
@@ -111,9 +112,13 @@ def main():
             notify(cfg, dry_run=a.dry_run)
         else:
             run_warnings(cfg, dry_run=a.dry_run, sample=a.sample)
+    elif a.cmd == "channels" and a.viber_webhook:
+        if "viber" not in channels.enabled():
+            raise SystemExit("WP_VIBER_TOKEN is missing")
+        viber_webhook.register()
     elif a.cmd == "channels":
         if not a.test:
-            raise SystemExit("Use: python main.py channels --test")
+            raise SystemExit("Use: python main.py channels --test or --viber-webhook")
         results = channels.test()
         if not results:
             log.warning("No channel has its token (WP_TELEGRAM_TOKEN + WP_TELEGRAM_CHAT, WP_VIBER_TOKEN).")

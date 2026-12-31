@@ -20,11 +20,11 @@ on:
   workflow_dispatch:            # ръчно пускане от таб Actions
     inputs:
       job:
-        description: "forecast, queue, alerts или channels-test (проба на каналите)"
+        description: "forecast, queue, alerts, channels-test (проба на каналите) или viber-webhook (еднократна настройка на Viber, нищо не публикува)"
         required: true
         default: queue
         type: choice
-        options: [forecast, queue, alerts, channels-test]
+        options: [forecast, queue, alerts, channels-test, viber-webhook]
 
 permissions:
   contents: write               # качва картинките в social/ и мести публикуваните файлове
@@ -70,6 +70,8 @@ jobs:
         run: |
           if [ "${{ steps.pick.outputs.job }}" = "channels-test" ]; then
             python main.py channels --test
+          elif [ "${{ steps.pick.outputs.job }}" = "viber-webhook" ]; then
+            python main.py channels --viber-webhook
           else
             python main.py ${{ steps.pick.outputs.job }}
           fi
