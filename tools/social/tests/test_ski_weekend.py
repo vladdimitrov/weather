@@ -40,3 +40,15 @@ def test_trial_writes_no_draft(tmp_path, monkeypatch):
     img = ski.run_ski_weekend(cfg, use_sample=True)
     assert img.exists() and not (tmp_path / "queue").exists()
     assert "utm_campaign=ski-weekend" in img.with_suffix(".txt").read_text(encoding="utf-8")
+
+
+def test_models_as_on_the_site():
+    daily = {"time": ["2027-01-02", "2027-01-03"]}
+    values = {"ecmwf_ifs": (3, 61, 40), "icon_seamless": (5, 3, 50), "gfs_seamless": (9, 63, None), "meteofrance_seamless": (99, 0, 70)}
+    for model, (t, code, gusts) in values.items():
+        for base in ski.DAILY.split(","):
+            daily[f"{base}_{model}"] = [code if base == "weather_code" else gusts if "gusts" in base else t, None]
+    one = ski.collapse(daily)
+    assert one["temperature_2m_max"] == [5, None] and one["wind_gusts_10m_max"] == [70, None]
+    assert one["weather_code"] == [61, None]
+    assert ski.one_code([0, 45, 63]) == 45

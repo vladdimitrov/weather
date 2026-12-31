@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/ski-weekend]
-    paths: ["tools/social/wp_social/ski_weekend.py", ".github/workflows/ski-weekend.yml"]
+    paths: ["tools/social/wp_social/ski_weekend.py"]
 
 permissions:
   contents: write

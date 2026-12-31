@@ -10,6 +10,7 @@ import time
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from pathlib import Path
+from statistics import median
 from zoneinfo import ZoneInfo
 
 import requests
@@ -29,6 +30,10 @@ RESORTS = [
     {"name": "Пампорово", "place": "Снежанка", "lat": 41.645, "lon": 24.68, "elevation": 1900, "url": "/vremeto/pamporovo/"},
 ]
 DAILY = "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_gusts_10m_max"
+# the method of the site (js/forecast-core.js): the median of three models, the strongest gust of four; so the post says
+# the same as the resort page it links to
+MODELS = ["ecmwf_ifs", "icon_seamless", "gfs_seamless"]
+GUST_MODELS = MODELS + ["meteofrance_seamless"]
 WINDY = 60  # km/h: gusts from here on are named, lifts may stop
 
 
@@ -77,14 +82,36 @@ def read(data, today):
     return out
 
 
+def one_code(codes):
+    """The weather code most models agree on (by icon); without agreement the middle one."""
+    codes = sorted(codes)
+    icons = [WMO.get(c, ("", "cloud"))[1] for c in codes]
+    return next((c for c, icon in zip(codes, icons) if icons.count(icon) > 1), codes[len(codes) // 2])
+
+
+def collapse(daily):
+    """The answer for several models (temperature_2m_max_icon_seamless, ...) as one, with the usual names."""
+    out = {"time": daily["time"]}
+    for base in DAILY.split(","):
+        gusts = base.startswith("wind_gusts")
+        series = [daily[f"{base}_{m}"] for m in (GUST_MODELS if gusts else MODELS) if f"{base}_{m}" in daily]
+        pick = max if gusts else one_code if base == "weather_code" else median
+        out[base] = []
+        for i in range(len(daily["time"])):
+            values = [v[i] for v in series if v[i] is not None]
+            out[base].append(pick(values) if values else None)
+    return out
+
+
 def fetch(timezone):
     params = {"latitude": ",".join(str(r["lat"]) for r in RESORTS), "longitude": ",".join(str(r["lon"]) for r in RESORTS),
-              "elevation": ",".join(str(r["elevation"]) for r in RESORTS), "daily": DAILY, "timezone": timezone, "forecast_days": 9}
+              "elevation": ",".join(str(r["elevation"]) for r in RESORTS), "daily": DAILY, "timezone": timezone, "forecast_days": 9,
+              "models": ",".join(GUST_MODELS)}
     for attempt in range(1, 5):  # as in weather.py: Open-Meteo is sometimes slow from CI runners
         try:
             r = requests.get(OPEN_METEO, params=params, timeout=60)
             r.raise_for_status()
-            return r.json()
+            return [{"daily": collapse(d["daily"])} for d in r.json()]
         except requests.RequestException as e:
             if attempt == 4:
                 raise
