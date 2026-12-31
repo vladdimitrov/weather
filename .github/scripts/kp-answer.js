@@ -6,6 +6,9 @@
 // js/storm-page.js has the same sentence (answerText): change both.
 const { kpColor } = require('./kp-colors.js');
 const MARKS = /[ \t]*<!-- kp-now:start -->[\s\S]*?<!-- kp-now:end -->\n\n?/;
+// the arc 0–9 in a box of its own under the intro (30 Dec 2026, owner), drawn by renderGauge in js/storm-page.js;
+// Bulgarian page only: build-main.js takes it out, the translations have the arc in their Kp box
+const GAUGE = /[ \t]*<!-- kp-gauge:start -->[\s\S]*?<!-- kp-gauge:end -->\n\n?/;
 const kpText = kp => (Math.round(kp * 10) / 10).toFixed(1);
 const dayText = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('bg-BG', { timeZone: 'UTC', day: 'numeric', month: 'long' });
 const timeText = iso => {
@@ -37,4 +40,4 @@ function block(days, now, month) {
 
 `;
 }
-module.exports = { MARKS, block, answerText };
+module.exports = { MARKS, GAUGE, block, answerText };

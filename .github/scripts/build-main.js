@@ -228,8 +228,8 @@ function storms() {
   const bgPage = read(bgFile).replace(TodayPanel.MARKS, () => TodayPanel.panel({ lang: 'bg', topic: 'storms' }));
   if (bgPage !== read(bgFile)) fs.writeFileSync(path.join(ROOT, bgFile), bgPage);
   // (the Bulgarian title and description with the Kp of the day sit between volatile marks: build-storms.js)
-  const template = holidaysLinkBack(read(bgFile)).replace(/[ \t]*<!-- storm-date:start -->[\s\S]*?<!-- storm-date:end -->\n/, '').replace(TodayPanel.MARKS, '<!--TODAY-PANEL-->').replace(Channels.MARKS, '').replace(KP_BLOCK, KP_EMPTY)
-    .replace(KpAnswer.MARKS, '').replace(/(<p class="storm-intro" data-i18n="intro">[\s\S]*?<\/p>\n\n)/, (m, intro) => intro + KP_NOW)
+  const template = holidaysLinkBack(read(bgFile)).replace(/[ \t]*<!-- storm-date:start -->[\s\S]*?<!-- storm-date:end -->\n/, '').replace(/\n *<!-- full-moon:start -->[\s\S]*?<!-- full-moon:end -->/, '').replace(TodayPanel.MARKS, '<!--TODAY-PANEL-->').replace(Channels.MARKS, '').replace(KP_BLOCK, KP_EMPTY)
+    .replace(KpAnswer.MARKS, '').replace(KpAnswer.GAUGE, '').replace(/(<p class="storm-intro" data-i18n="intro">[\s\S]*?<\/p>\n\n)/, (m, intro) => intro + KP_NOW)
     .replace(/<!-- volatile -->(<title>[^<]*<\/title>|<meta (?:name="description"|property="og:(?:title|description)") content="[^"]*">)<!-- \/volatile -->/g, '$1');
   if (!KpAnswer.MARKS.test(read(bgFile))) throw new Error('magnitni-buri/index.html: the kp-now block was not found');
   const script = read('js/storm-page.js');

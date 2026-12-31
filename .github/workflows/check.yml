@@ -45,3 +45,5 @@ jobs:
       - run: node --test .github/scripts/test-hazel.js
       - run: node --test .github/scripts/test-heights.js
       - run: node --test .github/scripts/test-push-main.js
+      - run: node --test .github/scripts/test-full-moon-line.js
+      - run: node --test .github/scripts/test-city-widget.js

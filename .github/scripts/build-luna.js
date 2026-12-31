@@ -995,7 +995,7 @@ function superMoonBlock(next, all, afterLast) {
 
 // "Възможна магнитна буря на 25 декември" on /luna/pylnolunie/ while a storm day (Kp 5+, rounded) of the NOAA
 // forecast is at most 10 days ahead (13 Dec 2026, owner: the supermoon of 24 Dec and the possible storm of
-// 25 Dec; see moonNote in build-storm-pages.js for the other way). A day of the 3-day forecast is a storm "по
+// 25 Dec; see fullMoonLine in build-storm-pages.js for the other way). A day of the 3-day forecast is a storm "по
 // прогнозата", one of the 27-day outlook only "възможна"; and the Moon is not the cause.
 function stormNote(now) {
   let data;

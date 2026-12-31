@@ -18,7 +18,7 @@ Static site hosted on **GitHub Pages**.
 | `maps/` | Interactive weather maps with favourite locations |
 | `holliday_calendar/` | Public holiday calendar by country |
 | `magnitni-buri/` | Geomagnetic storms (Kp index) |
-| `widget/` | Embeddable Kp widget |
+| `widget/` | Embeddable widgets for other sites: city (weather, air, Kp), weather, Kp, Moon |
 
 ### Generated (do not edit by hand)
 

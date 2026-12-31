@@ -400,22 +400,32 @@
       $('kpAnswerTop').innerHTML = `Най-висок очакван Kp:<br>${top('днес', days[0])}${days[1] ? ` · ${top('утре', days[1])}` : ''}`;
     }
   }
+  // the arc, the level and the hour of the measurement
+  const nowHtml = (kp, time) =>
+    (premium ? gauge(kp) :
+    `<div class="storm-now-value kp-${level(kp)}">${kp}</div>` +
+    `<div>${kpScale(kp)}${gBadge(kp)}</div>`) +
+    `<div class="storm-now-status"${premium ? ` style="color:${levelColor(Math.round(kp))}"` : ''}>${statusText(kp)}${premium ? gBadge(kp) : ''}</div>` +
+    `<div class="storm-updated">${t('updated')}: ${time.toLocaleString(locale(), { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}${data.nowStale ? ' · ' + t('noData') : ''}</div>`;
+  // The Bulgarian page has the arc in a box of its own (#stormGauge) under the answer, with the same measurement
+  // as the answer; without any measurement the box stays hidden
+  function renderGauge(box) {
+    const answer = $('stormNow');
+    const written = answer.dataset.time ? { kp: Number(answer.dataset.kp), time: new Date(answer.dataset.time) } : null;
+    const last = data.now && (!written || data.now.time >= written.time) ? data.now : written;
+    box.hidden = lang() !== 'bg' || !last;
+    if (!box.hidden) box.innerHTML = `<h2>${Date.now() - last.time.getTime() <= ANSWER_MS ? t('kpNow') : 'Последно измерен Kp индекс'}</h2>${nowHtml(last.kp, last.time)}`;
+  }
   function renderNow() {
     const box = $('stormNow');
+    if ($('stormGauge')) renderGauge($('stormGauge'));
     if (answerHtml && lang() === 'bg') return renderAnswer(box);
     if (data.nowFailed) {
       box.innerHTML = `<h2>${t('kpNow')}</h2><p>${t('noData')}</p>`;
       return;
     }
     if (!data.now) return;
-    const { kp, time } = data.now;
-    box.innerHTML =
-      `<h2>${t('kpNow')}</h2>` +
-      (premium ? gauge(kp) :
-      `<div class="storm-now-value kp-${level(kp)}">${kp}</div>` +
-      `<div>${kpScale(kp)}${gBadge(kp)}</div>`) +
-      `<div class="storm-now-status"${premium ? ` style="color:${levelColor(kp)}"` : ''}>${statusText(kp)}${premium ? gBadge(kp) : ''}</div>` +
-      `<div class="storm-updated">${t('updated')}: ${time.toLocaleString(locale(), { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}${data.nowStale ? ' · ' + t('noData') : ''}</div>`;
+    box.innerHTML = `<h2>${t('kpNow')}</h2>` + nowHtml(data.now.kp, data.now.time);
   }
 
   function startLiveKp() {

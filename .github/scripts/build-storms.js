@@ -191,6 +191,11 @@ function hubHead(html, days, now, month) {
   const introTag = /(<p class="storm-intro" data-i18n="intro">)(?:<!-- volatile -->)?[\s\S]*?(?:<!-- \/volatile -->)?(<\/p>)/;
   if (!introTag.test(html)) throw new Error('magnitni-buri/index.html: the intro was not found');
   html = html.replace(introTag, (m, open, close) => `${open}<!-- volatile -->${intro}<!-- /volatile -->${close}`);
+  // the next full moon, under the panel of today (build-main.js leaves the block out of the translations)
+  const moonTag = /\n *<!-- full-moon:start -->[\s\S]*?<!-- full-moon:end -->/;
+  const panelEnd = '<!-- today-panel:end -->';
+  if (!html.includes(panelEnd)) throw new Error('magnitni-buri/index.html: the end of the panel of today was not found');
+  html = html.replace(moonTag, '').replace(panelEnd, () => `${panelEnd}\n    <!-- full-moon:start -->${StormPages.fullMoonLine(days[0].day)}\n    <!-- full-moon:end -->`);
   // the date of the data, as on the month pages (between volatile marks: the sitemap does not count it)
   const page = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: 'https://weatherpulse.eu/magnitni-buri/', inLanguage: 'bg', dateModified: now && now.time > days[0].day ? now.time : days[0].day, primaryImageOfPage: Photos.imageObject('aurora') };
   const dated = `<!-- storm-date:start --><!-- volatile --><script type="application/ld+json">${JSON.stringify(page)}</script><!-- /volatile --><!-- storm-date:end -->`;
