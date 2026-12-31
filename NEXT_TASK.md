@@ -245,16 +245,22 @@
 
 **Заявени на 30.12.2026 (собственикът, на ръка):** `/magnitni-buri/`, `/magnitni-buri/dekemvri-2026/`, `/magnitni-buri/dnes/`, `/magnitni-buri/yanuari-2027/`, `/de/luna/2027/novolunie/`, `/luna/2027/`. Сутрешната задача в 6:40 вече беше заявила 6: `/pl/burze-magnetyczne/grudzien-2026/`, `/de/magnitni-buri/yanuari-2027/`, `/de/luna/2027/yanuari/`, `/ro/statiuni/`, `/ro/vremea/borovets/`, `/ro/vremea/pamporovo/`. Квотата свърши след общо 12: ръчните заявки и задачата делят една квота.
 
-**ПЪРВО, преди всички останали групи (от 31.12.2026; взема ги сутрешната задача в 6:40).** Остават от същия списък, в този ред; заявеният адрес се изтрива оттук и от номерата по-долу:
+**Заявени на 31.12.2026 (собственикът, на ръка):** `/magnitni-buri/yanuari-2027/`, `/magnitni-buri/utre/`, `/pl/burze-magnetyczne/styczen-2027/`, `/ro/vremea/dobrinishte/`, `/ro/vremea/chepelare/`, `/de/magnitni-buri/dnes/`. Не се заявяват отново, и от issue #528.
 
-- https://weatherpulse.eu/ro/vremea/chepelare/
-- https://weatherpulse.eu/ro/vremea/dobrinishte/
-- https://weatherpulse.eu/de/magnitni-buri/dnes/
+**ПЪРВО, преди всички останали групи (обновен на 31.12.2026; взема ги сутрешната задача в 6:40).** В този ред; заявеният адрес се изтрива оттук и от номерата по-долу:
+
+- https://weatherpulse.eu/magnitni-buri/dnes/ (само на 1.01.2027, ако заглавието ѝ е с буря, Kp 5 или повече)
+- https://weatherpulse.eu/praznici/ (от 1.01.2027, когато заглавието ѝ вече е за 2027 г.)
+- https://weatherpulse.eu/vremeto/yanuari/
+- https://weatherpulse.eu/luna/2027/yanuari/
+- https://weatherpulse.eu/en/magnitni-buri/yanuari-2027/
+- https://weatherpulse.eu/de/magnitni-buri/utre/
+- https://weatherpulse.eu/nl/europa/finland/rovaniemi/
+- https://weatherpulse.eu/nl/europa/norway/tromso/
 
 Собственикът (14.12.2026): „всички да са приоритетни за индексиране“. Задачата, която ги вземаше като **група 0Б** („GSC: заявки за индексиране“), е спряна на 28.12.2026; сутрешната задача чете само списъка „ПЪРВО“ по-горе, затова адрес оттук се премества там, когато стане важен. Всички адреси са `https://weatherpulse.eu` + пътя, в този ред:
 
 1. `/de/luna/pylnolunie/` (суперлуната е на 24 декември)
-5. `/de/magnitni-buri/dnes/`
 6. `/de/magnitni-buri/utre/`
 7. `/de/luna/`
 8. `/de/magnitni-buri/` (вече е в Google, но има нови линкове)
@@ -263,8 +269,6 @@
 13. `/de/luna/2027/fevruari/`
 14. `/de/luna/2027/mart/`
 16. `/de/luna/2026/novolunie/` (добавен 14.12.2026)
-21. `/ro/vremea/chepelare/` (21 и 22 добавени 21.12.2026: румънските ски страници)
-22. `/ro/vremea/dobrinishte/`
 26. `/nl/europa/finland/rovaniemi/` (26 и 27 остават от 25.12.2026: квотата свърши; 23 и 25 вече са в Google, 24 е заявен)
 27. `/nl/europa/norway/tromso/`
 
