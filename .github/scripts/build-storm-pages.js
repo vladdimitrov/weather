@@ -721,7 +721,7 @@ function monthPage(data, month, today = data.issued.slice(0, 10)) {
     body: `    <p class="breadcrumbs"><a href="/magnitni-buri/">Магнитни бури</a> › ${name}</p>
     <h1>Магнитни бури през ${name}</h1>${month < thisMonth ? `
     <section class="info-card">
-      <p><strong>Това е архив за ${name}.</strong> Какво е сега: <a href="${monthUrl(thisMonth + '-01')}">магнитни бури през ${monthTitle(thisMonth + '-01')}</a> · <a href="/magnitni-buri/dnes/">магнитни бури днес</a> · <a href="/magnitni-buri/">Kp индекс в момента</a>.</p>
+      <p><strong>Това е архив за ${name}.</strong> Какво е сега: <a href="/magnitni-buri/">магнитни бури в момента</a> · <a href="/magnitni-buri/dnes/">магнитни бури днес</a> · <a href="${monthUrl(thisMonth + '-01')}">магнитни бури през ${monthTitle(thisMonth + '-01')}</a>.</p>
     </section>` : `
     <p class="storm-intro month-answer">${nothing ? intro : answer}</p>`}
 ${month >= thisMonth ? monthForecastLead(data, days) + (updated ? `
