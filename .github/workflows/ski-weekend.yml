@@ -6,9 +6,6 @@ name: Ski weekend draft
 # By hand only until the owner approves the first one (31 Dec 2026); then a schedule for Fridays can be added.
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/ski-weekend]
-    paths: ["tools/social/wp_social/ski_weekend.py"]
 
 permissions:
   contents: write
