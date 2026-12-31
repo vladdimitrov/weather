@@ -84,6 +84,7 @@ queue/
 - **Изключване на прогнозата от каналите:** в `config.yaml` сложете `channels: {forecast: false}`. Бурите, Луната и предупрежденията продължават да ходят в каналите.
 - **Проба:** `python main.py channels --test` праща „WeatherPulse: проверка на канала“ до всеки канал с токен и в лога показва кой е минал и кой не (код за изход 1, ако някой е паднал или няма токени). В GitHub: Actions → „Social posts“ → Run workflow → `channels-test`.
 - **Viber** (най-използваният в България): създайте канал в приложението → Информация за канала → **Developer Tools** → копирайте токена на Post API → secret **WP_VIBER_TOKEN**. Публикува се от името на собственика (superadmin). Картинката изисква `hosting`, иначе отива само текстът.
+- **Viber: „webhookNotSet“.** Viber отказва всички публикации, докато каналът няма регистриран адрес, който отговаря на POST с 200 (GitHub Pages връща 405). Еднократно: Actions → „Social posts“ → Run workflow → `viber-webhook`. То отваря временен адрес (Cloudflare quick tunnel), регистрира го и го затваря; нищо не публикува. Ако грешката се появи отново, пуска се пак.
 - **Telegram**: създайте бот при @BotFather (токен → **WP_TELEGRAM_TOKEN**), направете го администратор на канала, а името на канала (`@weatherpulse_bg`) или числовото му id сложете в **WP_TELEGRAM_CHAT**.
 
 Secrets се добавят в GitHub: Settings → Secrets and variables → Actions → New repository secret.
