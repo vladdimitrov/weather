@@ -603,9 +603,10 @@ function updatedAt(data) {
 
 // The next storm of the 3-day forecast in the description of the month page: its peak hours and the day after it.
 // `single`: it is the only storm day named before it, so its date is not repeated.
-function stormDetail(data, single) {
+// Only a storm of this month: on 31 Dec 2026 the January page named the peak of the storm of 31 December.
+function stormDetail(data, month, single) {
   const today = data.issued.slice(0, 10);
-  const next = data.days.findIndex(d => d.day >= today && Math.round(d.kp) >= 5);
+  const next = data.days.findIndex(d => d.day >= today && d.day.startsWith(month) && Math.round(d.kp) >= 5);
   if (next < 0) return '';
   const long = iso => date(iso, { day: 'numeric', month: 'long' });
   const top = peak(data.days[next]);
@@ -674,7 +675,7 @@ function monthPage(data, month, today = data.issued.slice(0, 10)) {
   const thisMonth = data.issued.slice(0, 7);
   const prev = addDays(month + '-01', -1), next = addDays(month + '-28', 5).slice(0, 7);
   const updated = month >= thisMonth ? updatedAt(data) : null;
-  const detail = month >= thisMonth && comingSure.length ? stormDetail(data, comingSure.length === 1) : '';
+  const detail = month >= thisMonth && comingSure.length ? stormDetail(data, month, comingSure.length === 1) : '';
   const parts = [past.length && 'за изминалите дни – измереният най-висок Kp индекс по данни на NOAA', future.length && 'за предстоящите – прогнозата на NOAA'].filter(Boolean);
   // The first sentence answers the search (Google showed it as the snippet, Dec 2026): sure storms and the
   // 27-day outlook kept apart, as in the title and description, and the date of the data
