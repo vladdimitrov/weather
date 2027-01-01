@@ -22,6 +22,13 @@ test('an earlier storm too: the peak says which day; no day after: no double ful
 test('two storm days in a row: the first day without a storm after them', () => {
   assert.match(description(monthPage(make([day('2026-12-23', 5), day('2026-12-24', 5), day('2026-12-25', 2)]), '2026-12')), /пик на 23 декември 5–8 ч\.; 25 декември – без буря\./);
 });
+test('storms on both sides of the turn of the month: each page names the peak of its own storm', () => {
+  const data = { ...make([day('2026-12-31', 5, 7), day('2027-01-01', 5, 1), day('2027-01-02', 2)]), issued: '2026-12-31' };
+  const january = monthPage(data, '2027-01');
+  assert.match(description(january), /: 1 януари \(Kp до 5\.0\), пик 5–8 ч\.; 2 януари – без буря\./);
+  assert.match(january, /Пик: 05:00–08:00 ч\./);
+  assert.match(description(monthPage(data, '2026-12')), /: 31 декември \(Kp до 5\.0\), пик 23–2 ч\./);
+});
 test('a measured storm only: named as measured, nothing to come in the title', () => {
   const html = monthPage(make([day('2026-12-23', 2), day('2026-12-24', 2)], { '2026-12-05': 5 }), '2026-12');
   assert.equal(description(html), 'Опасни дни (магнитни бури) през декември 2026: без очаквана буря до 24 декември. Измерена буря: 5 декември (Kp до 5.0). Kp индекс по дни от NOAA.');
