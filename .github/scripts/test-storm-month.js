@@ -29,6 +29,12 @@ test('storms on both sides of the turn of the month: each page names the peak of
   assert.match(january, /Пик: 05:00–08:00 ч\./);
   assert.match(description(monthPage(data, '2026-12')), /: 31 декември \(Kp до 5\.0\), пик 23–2 ч\./);
 });
+test('a month that is not over links to the page of now with the words of the search; the archive has them in its card', () => {
+  const data = make([day('2026-12-23', 2), day('2026-12-24', 5), day('2026-12-25', 2)], { '2026-11-05': 5 });
+  const link = /<a href="\/magnitni-buri\/">магнитни бури в момента<\/a>/g;
+  assert.equal(monthPage(data, '2026-12').match(link).length, 1);
+  assert.equal(monthPage(data, '2026-11').match(link).length, 1);
+});
 test('a measured storm only: named as measured, nothing to come in the title', () => {
   const html = monthPage(make([day('2026-12-23', 2), day('2026-12-24', 2)], { '2026-12-05': 5 }), '2026-12');
   assert.equal(description(html), 'Опасни дни (магнитни бури) през декември 2026: без очаквана буря до 24 декември. Измерена буря: 5 декември (Kp до 5.0). Kp индекс по дни от NOAA.');
