@@ -1,4 +1,80 @@
 {
- "checked": "2026-12-31T09:37Z",
- "regions": {}
+ "checked": "2027-01-01T02:07Z",
+ "regions": {
+  "epirus": [
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "el": "Κίτρινη Προειδοποίηση",
+     "en": "Yellow Warning"
+    },
+    "onset": "2027-01-01T09:59:00+00:00",
+    "expires": "2027-01-01T22:00:00+00:00",
+    "types": [
+     "rain"
+    ]
+   }
+  ],
+  "ionian-islands": [
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "el": "Κίτρινη Προειδοποίηση",
+     "en": "Yellow Warning"
+    },
+    "onset": "2027-01-01T09:59:00+00:00",
+    "expires": "2027-01-01T22:00:00+00:00",
+    "types": [
+     "rain"
+    ]
+   }
+  ],
+  "ne-aegean": [
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "el": "Κίτρινη Προειδοποίηση",
+     "en": "Yellow Warning"
+    },
+    "onset": "2027-01-01T09:59:00+00:00",
+    "expires": "2027-01-01T22:00:00+00:00",
+    "types": [
+     "rain"
+    ]
+   }
+  ],
+  "west-peloponnisos": [
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "el": "Κίτρινη Προειδοποίηση",
+     "en": "Yellow Warning"
+    },
+    "onset": "2027-01-01T09:59:00+00:00",
+    "expires": "2027-01-01T22:00:00+00:00",
+    "types": [
+     "rain"
+    ]
+   }
+  ],
+  "west-sterea": [
+   {
+    "level": "yellow",
+    "type": "rain",
+    "event": {
+     "el": "Κίτρινη Προειδοποίηση",
+     "en": "Yellow Warning"
+    },
+    "onset": "2027-01-01T09:59:00+00:00",
+    "expires": "2027-01-01T22:00:00+00:00",
+    "types": [
+     "rain"
+    ]
+   }
+  ]
+ }
 }
