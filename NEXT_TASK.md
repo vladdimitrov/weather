@@ -247,12 +247,11 @@
 
 **Заявени на 31.12.2026 (собственикът, на ръка):** `/magnitni-buri/yanuari-2027/`, `/magnitni-buri/utre/`, `/pl/burze-magnetyczne/styczen-2027/`, `/ro/vremea/dobrinishte/`, `/ro/vremea/chepelare/`, `/de/magnitni-buri/dnes/`, `/vremeto/yanuari/`, `/luna/2027/yanuari/`, `/en/magnitni-buri/yanuari-2027/`, `/de/magnitni-buri/utre/`, `/nl/europa/finland/rovaniemi/` (11 за деня, `/nl/europa/norway/tromso/` беше отказан). Не се заявяват отново, и от issue #528.
 
-**Заявени на 1.01.2027 (собственикът, на ръка):** `/magnitni-buri/dnes/`, `/praznici/`, `/magnitni-buri/dekemvri-2026/`, `/magnitni-buri/`, `/luna/`, `/vremeto/bansko/`, `/vremeto/borovets/`, `/pl/burze-magnetyczne/dzis/`, `/vremeto/10-dni/` (не беше в Google), `/nl/europa/norway/tromso/`. Не се заявяват отново.
+**Заявени на 1.01.2027 (собственикът, на ръка):** `/magnitni-buri/dnes/`, `/praznici/`, `/magnitni-buri/dekemvri-2026/`, `/magnitni-buri/`, `/luna/`, `/vremeto/bansko/`, `/vremeto/borovets/`, `/pl/burze-magnetyczne/dzis/`, `/vremeto/10-dni/` (не беше в Google), `/nl/europa/norway/tromso/`, `/vremeto/fevruari/` (11 за деня, после квотата свърши). Не се заявяват отново.
 
 **ПЪРВО, преди всички останали групи (обновен на 1.01.2027; взема ги сутрешната задача в 6:40).** В този ред; заявеният адрес се изтрива оттук и от номерата по-долу:
 
-- https://weatherpulse.eu/vremeto/fevruari/
-- https://weatherpulse.eu/nebeto/zatamnenie/
+- https://weatherpulse.eu/nebeto/zatamnenie/ (на 1.01.2027 не беше в Google)
 - https://weatherpulse.eu/europe/turkey/istanbul/
 - https://weatherpulse.eu/europe/greece/thessaloniki/
 - https://weatherpulse.eu/magnitni-buri/tazi-sedmitsa/
