@@ -10,7 +10,7 @@ test('the big line never answers: the HTML is read hours later; the sentence for
     const html = block(days, { kp, time: '2026-12-27T09:26:00.000Z' });
     assert.match(html, /<h2>Има ли магнитна буря в момента\?<\/h2>/);
     assert.match(html, /Последно измерване</);
-    assert.match(html, kp === 6 ? /Към 27 декември, 11:26 ч\.: има умерена магнитна буря \(G2\)\. Kp индексът е/ : /Към 27 декември, 11:26 ч\.: няма магнитна буря, спокойно е\. Kp индексът е/);
+    assert.match(html, kp === 6 ? /Към 27 декември 2026 г\., 11:26 ч\.: има умерена магнитна буря \(G2\)\. Kp индексът е/ : /Към 27 декември 2026 г\., 11:26 ч\.: няма магнитна буря, спокойно е\. Kp индексът е/);
     assert.match(html, /<div data-nosnippet><p class="kp-answer-word"/);
     assert.match(html, new RegExp(`data-kp="${kp}\\.0" data-time="2026-12-27T09:26:00\\.000Z"`));
     assert.doesNotMatch(html, />(Да|Не)[ ,<]/);
@@ -18,6 +18,7 @@ test('the big line never answers: the HTML is read hours later; the sentence for
 });
 test('the sentence is the same in the browser (js/storm-page.js)', () => {
   const js = fs.readFileSync('js/storm-page.js', 'utf8');
+  assert.match(js, /day: 'numeric', month: 'long', year: 'numeric' \}\)\.format\(time\)/);
   for (const kp of [1, 4.4, 5, 6, 7, 8, 9]) for (const part of answerText(kp).replace(/^има /, '').split(', ')) assert.ok(js.includes(part), part);
   assert.match(answerText(4.67), /има слаба/); assert.match(answerText(3.67), /но активността е повишена/);
 });
