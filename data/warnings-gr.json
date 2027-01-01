@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01T21:07Z",
+ "checked": "2027-01-01T22:07Z",
  "regions": {
   "dodekanisa": [
    {
@@ -16,48 +16,7 @@
     ]
    }
   ],
-  "epirus": [
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Κίτρινη Προειδοποίηση",
-     "en": "Yellow Warning"
-    },
-    "onset": "2027-01-01T09:59:00+00:00",
-    "expires": "2027-01-01T22:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   }
-  ],
   "ionian-islands": [
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Κίτρινη Προειδοποίηση",
-     "en": "Yellow Warning"
-    },
-    "onset": "2027-01-01T09:59:00+00:00",
-    "expires": "2027-01-01T22:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "thunderstorm",
-    "event": {
-     "el": "Προειδοποίηση για Καταιγίδες",
-     "en": "Moderate Thunderstorm warning"
-    },
-    "onset": "2027-01-01T18:00:00+00:00",
-    "expires": "2027-01-01T22:00:00+00:00",
-    "types": [
-     "thunderstorm"
-    ]
-   },
    {
     "level": "yellow",
     "type": "thunderstorm",
@@ -90,19 +49,6 @@
   "ne-aegean": [
    {
     "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Κίτρινη Προειδοποίηση",
-     "en": "Yellow Warning"
-    },
-    "onset": "2027-01-01T09:59:00+00:00",
-    "expires": "2027-01-01T22:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
-   {
-    "level": "yellow",
     "type": "thunderstorm",
     "event": {
      "el": "Κίτρινη Προειδοποίηση",
@@ -118,32 +64,6 @@
   "west-peloponnisos": [
    {
     "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Κίτρινη Προειδοποίηση",
-     "en": "Yellow Warning"
-    },
-    "onset": "2027-01-01T09:59:00+00:00",
-    "expires": "2027-01-01T22:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "thunderstorm",
-    "event": {
-     "el": "Προειδοποίηση για Καταιγίδες",
-     "en": "Moderate Thunderstorm warning"
-    },
-    "onset": "2027-01-01T18:00:00+00:00",
-    "expires": "2027-01-01T22:00:00+00:00",
-    "types": [
-     "thunderstorm"
-    ]
-   },
-   {
-    "level": "yellow",
     "type": "thunderstorm",
     "event": {
      "el": "Προειδοποίηση για Καταιγίδες",
@@ -157,32 +77,6 @@
    }
   ],
   "west-sterea": [
-   {
-    "level": "yellow",
-    "type": "rain",
-    "event": {
-     "el": "Κίτρινη Προειδοποίηση",
-     "en": "Yellow Warning"
-    },
-    "onset": "2027-01-01T09:59:00+00:00",
-    "expires": "2027-01-01T22:00:00+00:00",
-    "types": [
-     "rain"
-    ]
-   },
-   {
-    "level": "yellow",
-    "type": "thunderstorm",
-    "event": {
-     "el": "Προειδοποίηση για Καταιγίδες",
-     "en": "Moderate Thunderstorm warning"
-    },
-    "onset": "2027-01-01T18:00:00+00:00",
-    "expires": "2027-01-01T22:00:00+00:00",
-    "types": [
-     "thunderstorm"
-    ]
-   },
    {
     "level": "yellow",
     "type": "thunderstorm",
