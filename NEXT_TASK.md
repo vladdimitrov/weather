@@ -247,11 +247,17 @@
 
 **Заявени на 31.12.2026 (собственикът, на ръка):** `/magnitni-buri/yanuari-2027/`, `/magnitni-buri/utre/`, `/pl/burze-magnetyczne/styczen-2027/`, `/ro/vremea/dobrinishte/`, `/ro/vremea/chepelare/`, `/de/magnitni-buri/dnes/`, `/vremeto/yanuari/`, `/luna/2027/yanuari/`, `/en/magnitni-buri/yanuari-2027/`, `/de/magnitni-buri/utre/`, `/nl/europa/finland/rovaniemi/` (11 за деня, `/nl/europa/norway/tromso/` беше отказан). Не се заявяват отново, и от issue #528.
 
-**ПЪРВО, преди всички останали групи (обновен на 31.12.2026; взема ги сутрешната задача в 6:40).** В този ред; заявеният адрес се изтрива оттук и от номерата по-долу:
+**Заявени на 1.01.2027 (собственикът, на ръка):** `/magnitni-buri/dnes/`, `/praznici/`, `/magnitni-buri/dekemvri-2026/`, `/magnitni-buri/`, `/luna/`, `/vremeto/bansko/`, `/vremeto/borovets/`, `/pl/burze-magnetyczne/dzis/`, `/vremeto/10-dni/` (не беше в Google), `/nl/europa/norway/tromso/`, `/vremeto/fevruari/` (11 за деня, после квотата свърши). Не се заявяват отново.
 
-- https://weatherpulse.eu/magnitni-buri/dnes/ (само на 1.01.2027, ако заглавието ѝ е с буря, Kp 5 или повече)
-- https://weatherpulse.eu/praznici/ (от 1.01.2027, когато заглавието ѝ вече е за 2027 г.)
-- https://weatherpulse.eu/nl/europa/norway/tromso/
+**ПЪРВО, преди всички останали групи (обновен на 1.01.2027; взема ги сутрешната задача в 6:40).** В този ред; заявеният адрес се изтрива оттук и от номерата по-долу:
+
+- https://weatherpulse.eu/nebeto/zatamnenie/ (на 1.01.2027 не беше в Google)
+- https://weatherpulse.eu/europe/turkey/istanbul/
+- https://weatherpulse.eu/europe/greece/thessaloniki/
+- https://weatherpulse.eu/magnitni-buri/tazi-sedmitsa/
+- https://weatherpulse.eu/vremeto/aleko/
+- https://weatherpulse.eu/de/europe/spain/palma/
+- https://weatherpulse.eu/de/europe/spain/tenerife/
 
 Собственикът (14.12.2026): „всички да са приоритетни за индексиране“. Задачата, която ги вземаше като **група 0Б** („GSC: заявки за индексиране“), е спряна на 28.12.2026; сутрешната задача чете само списъка „ПЪРВО“ по-горе, затова адрес оттук се премества там, когато стане важен. Всички адреси са `https://weatherpulse.eu` + пътя, в този ред:
 
@@ -263,14 +269,12 @@
 13. `/de/luna/2027/fevruari/`
 14. `/de/luna/2027/mart/`
 16. `/de/luna/2026/novolunie/` (добавен 14.12.2026)
-27. `/nl/europa/norway/tromso/` (остава от 25.12.2026: квотата свърши и на 31.12)
 
 **Правило:**
 - **Номера 2, 3, 4 и 25а** са махнати на 28.12.2026: немските страници за декември свършват, а Малага е заявена на 29.12.2026, както и номер 17 (`/ro/vremea/bansko/`). Номерата на останалите не се сменят.
 - **Адреси 1, 5 и 6:** данните им се сменят всеки ден. Заявява се, ако страницата е „URL is not on Google“ или последното ѝ обхождане е отпреди повече от 7 дни.
 - **Адреси 7–16:** заявява се само ако страницата е „URL is not on Google“.
 - **Адреси 18–22 (румънските ски страници, 21.12.2026):** като 1, 5 и 6 – заглавието и описанието им се сменят всяка сутрин (нов сняг, температура). Причина: Google още показва старите адреси `/ro/vremeto/bansko/` и `/ro/kurorti/` (пренасочват към новите), а румънското търсене на „bansko“ е най-силно в последната седмица на декември (Google Trends). Старите адреси `/ro/vremeto/…` и `/ro/kurorti/` не се заявяват (пренасочвания). Проверка около 10.01.2027: дали новите адреси са „URL is on Google“ и дали Search Console ги показва вместо старите.
-- **Адреси 26–27 (25.12.2026, одобрени от собственика):** заявяват се веднъж, в този ред, когато има квота; заявеният адрес се изтрива оттук.
 - **Следващият месец:** от средата на всеки месец по същия начин и немските страници на следващия месец (`/de/magnitni-buri/<месец>-<година>/`, `/de/luna/<година>/<месец>/`). Минали месеци не се заявяват.
 
 Bing и Yandex ги получават автоматично през IndexNow при всяко пускане на промени.
