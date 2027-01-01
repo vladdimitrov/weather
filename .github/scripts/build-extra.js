@@ -200,7 +200,8 @@ ${tip}${weekend}
     <p class="city-actions">
       <a class="btn" href="/vremeto/${city.slug}/">${T.back(city.name)}</a>
       ${other}
-      <a class="btn" href="/weather/?${params}">${TXT.bg.hourly}</a>
+      <a class="btn" href="/weather/?${params}">${TXT.bg.hourly}</a>${kind === 'tenDays' && !KEEP_TEXT.includes(city.slug) ? `
+      <a class="btn" href="/vremeto/10-dni/">Времето за 10 дни в България →</a>` : ''}
     </p>
 
     <section class="info-card">
