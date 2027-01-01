@@ -241,6 +241,8 @@
 
 ## 13. Заявки за индексиране на новите немски и нидерландска страници (14.12.2026)
 
+**От 28.12.2026 (собственикът) дългите ежедневни списъци са спрени.** Сутрешната проверка на позициите заявява след себе си само най-належащото (до 6 адреса): страницата на паднала заявка, отворените issue-та за индексиране и списъка „ПЪРВО“ тук. Номерираните групи по-долу вече не се заявяват автоматично.
+
 **Заявени на 29.12.2026 (собственикът, на ръка):** `/magnitni-buri/yanuari-2027/`, `/magnitni-buri/`, `/magnitni-buri/dnes/`, `/magnitni-buri/dekemvri-2026/`, `/nl/europa/spain/malaga/`, `/vremeto/polen/`, `/ro/vremea/bansko/`. Не се заявяват отново. На `/ro/vremea/borovets/` Search Console отказа заявката.
 
 **Заявени на 30.12.2026 (собственикът, на ръка):** `/magnitni-buri/`, `/magnitni-buri/dekemvri-2026/`, `/magnitni-buri/dnes/`, `/magnitni-buri/yanuari-2027/`, `/de/luna/2027/novolunie/`, `/luna/2027/`. Сутрешната задача в 6:40 вече беше заявила 6: `/pl/burze-magnetyczne/grudzien-2026/`, `/de/magnitni-buri/yanuari-2027/`, `/de/luna/2027/yanuari/`, `/ro/statiuni/`, `/ro/vremea/borovets/`, `/ro/vremea/pamporovo/`. Квотата свърши след общо 12: ръчните заявки и задачата делят една квота.

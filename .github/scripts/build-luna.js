@@ -489,7 +489,7 @@ ${photo ? '    ' + Photos.figure('moonCal', lang) + '\n' : ''}
 }
 
 // --- The answer first: German, Dutch, French and Polish (24 Dec 2026, owner; text-moon-answers.js) -------------
-const { ANSWERS, moonName } = require('./text-moon-answers.js');
+const { ANSWERS, MONTH_BG, moonName } = require('./text-moon-answers.js');
 const { TEXT: SUPER_TODAY, supermoonState } = require('./supermoon-today.js');
 const { FULLMOON_INTL } = require('./text-fullmoon-intl.js');
 const HEAD_TAGS = /<title>[^<]*<\/title>|<meta (?:name="description"|property="og:(?:title|description)") content="[^"]*">/g;
@@ -509,7 +509,7 @@ function answerFacts(lang, event) {
     s, m: s.month, y: s.year, month: monthName(lang, s.month), date: dayMonth(lang, s.year, s.month, s.day), dateY: fullDate(lang, event.time, true),
     weekday: weekdayOf(lang, s.year, s.month, s.day), time: hhmm(event.time), tz: tzName(event.time), isSuper: event.type === 2 && isSuperMoon(event),
     // the second full moon of a month is a blue moon and has no name of its own
-    name: event.type === 2 && !second ? moonName(lang, s.month, s.day) : '',
+    name: event.type === 2 && !second ? (lang === 'bg' ? MOON_NAMES[s.month] : moonName(lang, s.month, s.day)) : '',
     blue: same.length > 1 && !second ? dayMonth(lang, s.year, s.month, sofia(same[1].time).day) : '',
     // before noon the full moon belongs to the night after the evening before
     early: s.hour < 12, eveDay: eve, eve: dayMonth(lang, eve.year, eve.month, eve.day), day: dayMonth(lang, s.year, s.month, s.day),
@@ -519,11 +519,13 @@ function answerFacts(lang, event) {
   };
 }
 // "Wann ist der Vollmond am besten zu sehen?" on a month page: the evening, the name, the distance, the moonrise by city
+// Bulgarian (28 Dec 2026, owner): the month pages only (MONTH_BG), the first 8 of RISE_CITIES
 function watchSection(lang, c) {
-  const A = ANSWERS[lang];
+  const A = lang === 'bg' ? MONTH_BG : ANSWERS[lang];
+  const cities = lang === 'bg' ? RISE_CITIES.slice(0, 8).map(city => [`<a href="${city.url}">${city.name}</a>`, city.lat, city.lon]) : FULLMOON_INTL[lang].cities;
   const days = c.early ? [c.eveDay, addDays(c.s, 0)] : [addDays(c.s, 0), addDays(c.s, 1)];
   return `
-    <section class="info-card" id="vollmond">
+    <section class="info-card" id="${lang === 'bg' ? 'palnolunie' : 'vollmond'}">
       <h2>${A.watchH}</h2>
       <p>${A.watch(c)}</p>
       <ul>${c.name ? `
@@ -535,7 +537,7 @@ function watchSection(lang, c) {
       <table class="kp-table">
         <thead><tr><th>${A.city}</th>${days.map(d => `<th>${dayMonth(lang, d.year, d.month, d.day)}</th>`).join('')}</tr></thead>
         <tbody>
-${FULLMOON_INTL[lang].cities.map(([name, la, lo]) => `          <tr><td>${name}</td>${days.map(d => `<td>${riseAt(d, la, lo)}</td>`).join('')}</tr>`).join('\n')}
+${cities.map(([name, la, lo]) => `          <tr><td>${name}</td>${days.map(d => `<td>${riseAt(d, la, lo)}</td>`).join('')}</tr>`).join('\n')}
         </tbody>
       </table>
       </div>
@@ -607,7 +609,7 @@ function monthPage(lang, year, month, years) {
   const noteHtml = noteParts ? `<span id="dayNoteTz">${noteParts[1]}</span> ${noteParts[2]}` : T.daysNote;
   const calUrl = L(lang, '/luna/');
   // the full moon first (24 Dec 2026), on the months that are not over
-  const A = !past && firstFullEvent && ANSWERS[lang];
+  const A = !past && firstFullEvent && (lang === 'bg' ? MONTH_BG : ANSWERS[lang]);
   const af = A && { ...answerFacts(lang, firstFullEvent), newDate: firstNew, newTime: firstNewEvent ? hhmm(firstNewEvent.time) : '' };
   const html = page({
     head: HEAD,

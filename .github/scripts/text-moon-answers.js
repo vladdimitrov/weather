@@ -25,6 +25,22 @@ const itIl = d => (/^(8|11) /.test(d) ? `l’${d}` : `il ${d}`);
 const itDel = d => (/^(8|11) /.test(d) ? `dell’${d}` : `del ${d}`);
 const roDays = n => (n % 100 === 0 || n % 100 > 19 ? `${n} de zile` : `${n} zile`);
 
+// Bulgarian, the month pages only (28 Dec 2026, owner): "пълнолуние януари 2027" went from position 1.9 to 5–6 behind pages
+// whose H1 is the query, while ours was "Лунен календар за януари 2027". Not in ANSWERS: /luna/pylnolunie/ and the lists of new
+// moons keep their own Bulgarian texts. What changes once the full moon is over is volatile (build-sitemap.js).
+const MONTH_BG = {
+  h1: c => `Пълнолуние ${c.month} ${c.y} – ${c.isSuper ? 'суперлуна на ' : ''}${c.date}, ${c.time} ч.`,
+  lead: c => `<strong><!-- volatile -->${c.days < 0 ? `Пълнолунието през ${c.month} ${c.y} г. беше` : `Пълнолунието през ${c.month} ${c.y} г. е`}<!-- /volatile --> на ${c.date}, ${c.weekday}, в ${c.time} ч.</strong>${c.isSuper || c.name ? ` ${c.isSuper ? 'Това е суперлуна' : 'Наричат го още'}${c.name ? `${c.isSuper ? ', наричана още' : ''} ${c.name}` : ''}.` : ''}${c.blue ? ` Второто пълнолуние в месеца е на ${c.blue} („синя луна“).` : ''}${c.newDate ? ` Новолунието е на ${c.newDate} в ${c.newTime} ч.` : ''} По-долу е лунният календар за ${c.month} ${c.y} ден по ден.`,
+  zone: 'Часовете са по българско време.',
+  watchH: 'Кога се вижда най-добре пълнолунието?',
+  watch: c => `<!-- volatile -->${c.days < 0 ? 'Пълнолунието мина; таблицата остава за справка.'
+    : (c.early ? `Вечерта на ${c.eve} (изгрев на Луната в София в ${c.riseEve} ч.) и вечерта на ${c.day} (в ${c.riseDay} ч.).` : `Вечерта на ${c.day}: в София Луната изгрява в ${c.riseDay} ч.`) + ' Малко след изгрева тя е ниско на изток и изглежда особено голяма.'}<!-- /volatile -->`,
+  nameLi: c => `<strong>Името.</strong> „${c.name}“ идва от северноамериканските алманаси, в които пълнолунието на всеки месец има име. Цветът на Луната не се променя.`,
+  kmLi: c => `<strong>Разстоянието.</strong> При пълнолунието Луната е на около ${c.km} км от Земята.${c.isSuper ? ` Под ${c.limit} км говорим за суперлуна; с просто око разликата почти не се забелязва.` : ''}`,
+  tableH: 'Изгрев на Луната по градове', city: 'Град',
+  next: y => `Пълнолуние ${y} – всички дати`, newMoons: y => `Новолуние ${y}`
+};
+
 const ANSWERS = {
   de: {
     h1: c => `Vollmond ${c.month} ${c.y} – ${c.isSuper ? 'Supermond am ' : ''}${c.date}, ${c.time} Uhr`,
@@ -172,4 +188,4 @@ const ANSWERS = {
     newLead: c => `<strong>La próxima luna nueva es el ${c.weekday} ${c.dateY} a las ${c.time}.</strong>`
   }
 };
-module.exports = { ANSWERS, moonName };
+module.exports = { ANSWERS, MONTH_BG, moonName };
