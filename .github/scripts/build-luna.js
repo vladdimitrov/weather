@@ -212,6 +212,10 @@ ${cards.map(card => `        <a class="sky-card" href="${L(lang, card.href.split
     </section>`;
 }
 
+// The page of the solar eclipse of 2 August 2027, until it is over (1 Jan 2027, owner: new pages need links from ours). Bulgarian only.
+const eclipseLink = (lang, cls, now = new Date()) => (lang === 'bg' && now < new Date('2027-08-03T00:00:00+03:00')
+  ? `<a href="/nebeto/zatamnenie/" class="${cls}">Слънчево затъмнение на 2 август 2027</a>` : '');
+
 // The hub page's share image, one per language (images/og-luna-<lang>.png)
 const ogImage = lang => `/images/og-luna-${lang}.png?v=3`;
 const ICS_URL = lang => L(lang, '/luna/moon-phases.ics');
@@ -734,7 +738,8 @@ ${photo ? '    ' + Photos.figure('moonCal', lang) + '\n' : ''}
     <p class="city-actions">
       <a class="btn" href="${fullListLink(lang, year)}">${PROMO[lang].otherKind.new} ${year}</a>
       <a class="btn" href="${L(lang, `/luna/${year}/novolunie/`)}">${PROMO[lang].otherKind.full} ${year}</a>
-      ${years.filter(y => y !== year).map(y => `<a class="btn" href="${L(lang, `/luna/${y}/`)}">${T.cal} ${y}</a>`).join('\n      ')}
+      ${years.filter(y => y !== year).map(y => `<a class="btn" href="${L(lang, `/luna/${y}/`)}">${T.cal} ${y}</a>`).join('\n      ')}${year === 2027 && eclipseLink(lang, 'btn') ? `
+      ${eclipseLink(lang, 'btn')}` : ''}
       <a class="btn" href="${L(lang, '/luna/')}">${T.today} →</a>
     </p>`
   });
@@ -830,6 +835,7 @@ ${INDEXED_CAL.includes(lang) ? '    ' + Photos.figure('moon', lang) + '\n' : ''}
     `<a href="${L(lang, '/vremeto/')}" class="recent-place">${T.weather}</a>`,
     `<a href="${lang === 'bg' ? '/magnitni-buri/dnes/' : '/magnitni-buri/'}" class="recent-place">${T.storms}</a>`,
     `<a href="${L(lang, '/nebeto/')}" class="recent-place">${T.skyLink}</a>`,
+    ...[eclipseLink(lang, 'recent-place')].filter(Boolean),
     `<a href="${L(lang, '/praznici/')}" class="recent-place">${T.holidays}</a>`
   ])}`,
     scripts: SCRIPTS + PANEL_SCRIPTS

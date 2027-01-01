@@ -294,7 +294,8 @@ ${months.map(({ m, work: w, off }) => `          <tr><td>${I18N.monthName('bg', 
 ${questions.map(([qq, a]) => `      <h3>${esc(qq)}</h3>\n      <p>${esc(a)}</p>`).join('\n')}
     </section>
 
-    <p class="storm-updated">Източник на празниците: <a href="https://date.nager.at/" target="_blank" rel="noopener">Nager.Date</a><!-- volatile -->, проверено на ${NOW.getDate()}.${String(NOW.getMonth() + 1).padStart(2, '0')}.${NOW.getFullYear()}<!-- /volatile -->.</p>`,
+${NOW < new Date('2027-08-03T00:00:00+03:00') ? `    <p class="city-actions"><a class="btn" href="/nebeto/zatamnenie/">Слънчево затъмнение на 2 август 2027 →</a></p>
+` : ''}    <p class="storm-updated">Източник на празниците: <a href="https://date.nager.at/" target="_blank" rel="noopener">Nager.Date</a><!-- volatile -->, проверено на ${NOW.getDate()}.${String(NOW.getMonth() + 1).padStart(2, '0')}.${NOW.getFullYear()}<!-- /volatile -->.</p>`,
     questions,
     other
   };
