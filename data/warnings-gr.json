@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-02T15:37Z",
+ "checked": "2027-01-02T16:07Z",
  "regions": {
   "epirus": [
    {
@@ -13,6 +13,19 @@
     "expires": "2027-01-03T22:00:00+00:00",
     "types": [
      "rain"
+    ]
+   },
+   {
+    "level": "orange",
+    "type": "thunderstorm",
+    "event": {
+     "el": "Προειδοποίηση για Καταιγίδες",
+     "en": "Severe Thunderstorm warning"
+    },
+    "onset": "2027-01-03T09:00:00+00:00",
+    "expires": "2027-01-03T22:00:00+00:00",
+    "types": [
+     "thunderstorm"
     ]
    }
   ],
@@ -28,6 +41,19 @@
     "expires": "2027-01-03T22:00:00+00:00",
     "types": [
      "rain"
+    ]
+   },
+   {
+    "level": "orange",
+    "type": "thunderstorm",
+    "event": {
+     "el": "Προειδοποίηση για Καταιγίδες",
+     "en": "Severe Thunderstorm warning"
+    },
+    "onset": "2027-01-03T09:00:00+00:00",
+    "expires": "2027-01-03T22:00:00+00:00",
+    "types": [
+     "thunderstorm"
     ]
    }
   ],
@@ -57,7 +83,8 @@
     "onset": "2027-01-03T15:00:00+00:00",
     "expires": "2027-01-03T22:00:00+00:00",
     "types": [
-     "rain"
+     "rain",
+     "thunderstorm"
     ]
    }
   ],
@@ -66,13 +93,26 @@
     "level": "orange",
     "type": "rain",
     "event": {
-     "el": "Πορτοκαλί Προειδοποίηση",
-     "en": "Orange Warning"
+     "el": "Προειδοποίηση για έντονα φαινόμενα βροχής",
+     "en": "Severe Rain warning"
     },
-    "onset": "2027-01-03T15:00:00+00:00",
+    "onset": "2027-01-03T12:00:00+00:00",
     "expires": "2027-01-03T22:00:00+00:00",
     "types": [
      "rain"
+    ]
+   },
+   {
+    "level": "orange",
+    "type": "thunderstorm",
+    "event": {
+     "el": "Προειδοποίηση για καταγίδιες",
+     "en": "Severe Thunderstorm warning"
+    },
+    "onset": "2027-01-03T12:00:00+00:00",
+    "expires": "2027-01-03T22:00:00+00:00",
+    "types": [
+     "thunderstorm"
     ]
    }
   ]
