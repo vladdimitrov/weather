@@ -114,5 +114,5 @@
 "rilski-ezera":[["2027-01-02","drizzle",-1,4,35],["2027-01-03","rain",1,4,68],["2027-01-04","snow",-7,2,100],["2027-01-05","snow",-8,-5,81]]
 },
 "air":{"day":"2027-01-02","aqi":{"sofia":55,"plovdiv":72,"varna":28,"burgas":25,"ruse":41,"stara-zagora":47,"pleven":36,"sliven":46,"dobrich":29,"shumen":42,"pernik":32,"haskovo":47,"yambol":40,"pazardzhik":56,"blagoevgrad":36,"veliko-tarnovo":41,"vratsa":31,"gabrovo":35,"asenovgrad":52,"vidin":42,"kazanlak":49,"kardzhali":31,"kyustendil":30,"montana":41,"dimitrovgrad":50,"lovech":39,"silistra":31,"targovishte":35,"razgrad":35,"smolyan":33,"bansko":31,"borovets":33,"pamporovo":34,"sozopol":26,"nesebar":25,"slanchev-bryag":25,"zlatni-pyasatsi":28,"albena":28,"primorsko":28,"kiten":28,"obzor":23,"pomorie":26,"balchik":28,"chepelare":33,"dobrinishte":30,"aleko":32,"kartala":32,"uzana":38,"malyovitsa":34,"panichishte":33,"semkovo":32,"tsigov-chark":32,"osogovo":30,"samokov":34,"rilski-ezera":33}},
-"kp":{"2027-01-02":3.7,"2027-01-03":2.7,"2027-01-04":2.7}
+"kp":{"2027-01-02":3.7,"2027-01-03":3,"2027-01-04":2.7}
 }
