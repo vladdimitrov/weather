@@ -13,7 +13,7 @@
 - [ ] Един ред под графиката „Въздух“ с най-високата стойност на PM2.5 за деня. Предложено, не е одобрено.
 
 **По дати:**
-- [ ] 2.01, 10:20: проверка на `data/hazel.json` (насрочена): правдоподобни ли са стойностите за леската и има ли рязък скок на 1 януари.
+- [x] 2.01: `data/hazel.json` е проверен: 0 навсякъде на 1 и 2 януари, до 1 зрънце/m³ на 3-ти и до 2 на 4-ти (Ловеч). Няма рязък скок.
 - [ ] 4–5.01: нов 7-дневен експорт от Search Console, и с файла Pages. Гледа се: януарската страница за бурите (новото описание от PR 505), „магнитни бури в момента“, „магнитни бури днес“ (връзките от PR 506; може още да е рано), полените, новите заглавия.
 
 **При следващата нова версия на `js/mobile-nav.js`:**
@@ -249,17 +249,13 @@
 
 **Заявени на 31.12.2026 (собственикът, на ръка):** `/magnitni-buri/yanuari-2027/`, `/magnitni-buri/utre/`, `/pl/burze-magnetyczne/styczen-2027/`, `/ro/vremea/dobrinishte/`, `/ro/vremea/chepelare/`, `/de/magnitni-buri/dnes/`, `/vremeto/yanuari/`, `/luna/2027/yanuari/`, `/en/magnitni-buri/yanuari-2027/`, `/de/magnitni-buri/utre/`, `/nl/europa/finland/rovaniemi/` (11 за деня, `/nl/europa/norway/tromso/` беше отказан). Не се заявяват отново, и от issue #528.
 
-**Заявени на 1.01.2027 (собственикът, на ръка):** `/magnitni-buri/dnes/`, `/praznici/`, `/magnitni-buri/dekemvri-2026/`, `/magnitni-buri/`, `/luna/`, `/vremeto/bansko/`, `/vremeto/borovets/`, `/pl/burze-magnetyczne/dzis/`, `/vremeto/10-dni/` (не беше в Google), `/nl/europa/norway/tromso/`, `/vremeto/fevruari/` (11 за деня, после квотата свърши). Не се заявяват отново.
+**Заявени на 1.01.2027 (собственикът, на ръка):** `/magnitni-buri/dnes/`, `/praznici/`, `/magnitni-buri/dekemvri-2026/`, `/magnitni-buri/` (преди промяната от 19:00, затова е и в списъка долу), `/luna/`, `/vremeto/bansko/`, `/vremeto/borovets/`, `/pl/burze-magnetyczne/dzis/`, `/vremeto/10-dni/` (не беше в Google), `/nl/europa/norway/tromso/`, `/vremeto/fevruari/` (11 за деня, после квотата свърши). Не се заявяват отново.
 
-**ПЪРВО, преди всички останали групи (обновен на 1.01.2027; взема ги сутрешната задача в 6:40).** В този ред; заявеният адрес се изтрива оттук и от номерата по-долу:
+**Заявени на 2.01.2027 (собственикът, на ръка):** `/magnitni-buri/`, `/magnitni-buri/yanuari-2027/`, `/nebeto/zatamnenie/`, `/europe/turkey/istanbul/`, `/europe/greece/thessaloniki/`, `/vremeto/aleko/`, `/de/europe/spain/palma/`, `/de/europe/spain/tenerife/`, `/magnitni-buri/tazi-sedmitsa/`, `/nl/europa/portugal/faro/` (10, после квотата свърши). Не се заявяват отново, освен след промяна.
 
-- https://weatherpulse.eu/nebeto/zatamnenie/ (на 1.01.2027 не беше в Google)
-- https://weatherpulse.eu/europe/turkey/istanbul/
-- https://weatherpulse.eu/europe/greece/thessaloniki/
-- https://weatherpulse.eu/magnitni-buri/tazi-sedmitsa/
-- https://weatherpulse.eu/vremeto/aleko/
-- https://weatherpulse.eu/de/europe/spain/palma/
-- https://weatherpulse.eu/de/europe/spain/tenerife/
+**ПЪРВО, преди всички останали групи (обновен на 2.01.2027; взема ги сутрешната задача в 6:40).** В този ред; заявеният адрес се изтрива оттук и от номерата по-долу:
+
+- https://weatherpulse.eu/luna/2027/novolunie/ (на 2.01.2027 квотата свърши на нея; новолунието е на 7.01)
 
 Собственикът (14.12.2026): „всички да са приоритетни за индексиране“. Задачата, която ги вземаше като **група 0Б** („GSC: заявки за индексиране“), е спряна на 28.12.2026; сутрешната задача чете само списъка „ПЪРВО“ по-горе, затова адрес оттук се премества там, когато стане важен. Всички адреси са `https://weatherpulse.eu` + пътя, в този ред:
 
