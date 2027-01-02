@@ -118,6 +118,9 @@
     <p class="storm-intro">Previsioni del tempo a Tiraspol, Moldavia, per oggi, domani e i prossimi 7 giorni: temperatura, pioggia, vento e probabilità di precipitazioni. Dati di Open-Meteo, aggiornati ogni ora.</p>
 
     <div class="city-forecast" id="cityForecast" data-name="Tiraspol" data-lat="46.8403" data-lon="29.6433" data-query="city=Tiraspol&lat=46.8403&lon=29.6433&cc=MD">
+      <div class="city-alerts" id="cityAlerts" role="status">
+        <p class="city-alert city-alert-ours" style="background:#eceff1;font-weight:500;border-left:4px solid #90a4ae">Secondo le previsioni (non è un'allerta ufficiale): Raffiche di vento forti domani: fino a 61 km/h</p>
+      </div>
       <div class="kp-forecast city-now" id="cityNow">
         <h2>sabato 2 gennaio</h2>
         <span class="storm-now-value" style="font-size: 1.5rem; white-space: nowrap;">5° / 12°</span>
@@ -127,7 +130,7 @@
       <div class="hourly-chart" id="todayChart" style="min-height:364px"></div>
       <div class="kp-forecast" id="cityDays">
         <h3>Previsioni a 7 giorni</h3>
-        <p class="city-summary">Nei prossimi 7 giorni il giorno più caldo sarà domenica 3 gennaio (fino a 14°) e il più freddo giovedì 7 gennaio (fino a 1°). Sono previste precipitazioni in 4 dei giorni. Le massime sono sopra la media di gennaio (in media 3°). I modelli concordano fino a lunedì 4 gennaio, poi la previsione è meno certa (fino a 5° di differenza nella temperatura e un modello prevede pioggia, un altro tempo asciutto).</p>
+        <p class="city-summary">Nei prossimi 7 giorni il giorno più caldo sarà domenica 3 gennaio (fino a 14°) e il più freddo venerdì 8 gennaio (fino a 0°). Sono previste precipitazioni in 3 dei giorni. Le massime sono sopra la media di gennaio (in media 3°). I modelli ECMWF, ICON e GFS concordano su tutti questi giorni, la previsione è abbastanza affidabile.</p>
         <div class="city-days">
           <a class="kp-day city-day" href="/weather/?city=Tiraspol&lat=46.8403&lon=29.6433&cc=MD&date=2027-01-02" title="Ora per ora →">
             <span class="kp-day-name">sab 2</span>
@@ -135,8 +138,8 @@
             <span class="city-day-date">02.01</span>
             <span class="city-day-temp">5° / 12°</span>
             <span class="kp-day-status">Pioggia</span>
-            <span class="city-day-rain" title="probabilità di pioggia">90% · 1.4 mm</span>
-            <span class="city-day-wind">Vento 15 km/h · raffiche 42</span>
+            <span class="city-day-rain" title="probabilità di pioggia">90% · 1.6 mm</span>
+            <span class="city-day-wind">Vento 13 km/h · raffiche 46</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Tiraspol&lat=46.8403&lon=29.6433&cc=MD&date=2027-01-03" title="Ora per ora →">
             <span class="kp-day-name">dom 3</span>
@@ -145,60 +148,52 @@
             <span class="city-day-temp">7° / 14°</span>
             <span class="kp-day-status">Nuvoloso</span>
             <span class="city-day-rain" title="probabilità di pioggia">0%</span>
-            <span class="city-day-wind">Vento 22 km/h · raffiche 56</span>
+            <span class="city-day-wind city-day-gusts">Vento 23 km/h · raffiche 61</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Tiraspol&lat=46.8403&lon=29.6433&cc=MD&date=2027-01-04" title="Ora per ora →">
             <span class="kp-day-name">lun 4</span>
             <span class="city-day-icon" aria-hidden="true">🌧️</span>
             <span class="city-day-date">04.01</span>
-            <span class="city-day-temp">8° / 12°</span>
+            <span class="city-day-temp">7° / 12°</span>
             <span class="kp-day-status">Pioggia</span>
-            <span class="city-day-rain" title="probabilità di pioggia">37% · 0.1 mm</span>
-            <span class="city-day-wind">Vento 21 km/h · raffiche 60</span>
+            <span class="city-day-rain" title="probabilità di pioggia">35% · 0.3 mm</span>
+            <span class="city-day-wind city-day-gusts">Vento 21 km/h · raffiche 61</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Tiraspol&lat=46.8403&lon=29.6433&cc=MD&date=2027-01-05" title="Ora per ora →">
             <span class="kp-day-name">mar 5</span>
             <span class="city-day-icon" aria-hidden="true">🌧️</span>
             <span class="city-day-date">05.01</span>
-            <span class="city-day-temp">5° / 11°</span>
+            <span class="city-day-temp">6° / 10°</span>
             <span class="kp-day-status">Pioggia</span>
-            <span class="city-day-rain" title="probabilità di pioggia">49% · 3.0 mm</span>
-            <span class="city-day-wind">Vento 19 km/h · raffiche 42</span>
-            <span class="city-day-conf" title="Quanto differiscono i modelli ECMWF, ICON e GFS per questo giorno" style="font-size:0.8rem;color:#ffd54f">● meno certo</span>
-            <span class="city-day-range" title="Quanto differiscono i modelli ECMWF, ICON e GFS per questo giorno" style="font-size:0.8rem;opacity:0.85">modelli: 2…6° / 8…11°</span>
+            <span class="city-day-rain" title="probabilità di pioggia">61% · 0.9 mm</span>
+            <span class="city-day-wind">Vento 19 km/h · raffiche 44</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Tiraspol&lat=46.8403&lon=29.6433&cc=MD&date=2027-01-06" title="Ora per ora →">
             <span class="kp-day-name">mer 6</span>
             <span class="city-day-icon" aria-hidden="true">🌦️</span>
             <span class="city-day-date">06.01</span>
-            <span class="city-day-temp">3° / 6°</span>
+            <span class="city-day-temp">4° / 6°</span>
             <span class="kp-day-status">Pioviggine</span>
-            <span class="city-day-rain" title="probabilità di pioggia">55% · 4.7 mm</span>
-            <span class="city-day-wind">Vento 15 km/h · raffiche 41</span>
-            <span class="city-day-conf" title="Quanto differiscono i modelli ECMWF, ICON e GFS per questo giorno" style="font-size:0.8rem;color:#ffd54f">● meno certo</span>
-            <span class="city-day-range" title="Quanto differiscono i modelli ECMWF, ICON e GFS per questo giorno" style="font-size:0.8rem;opacity:0.85">modelli: 2…5° / 6…7°, 0–9 mm</span>
+            <span class="city-day-rain" title="probabilità di pioggia">57% · 3.3 mm</span>
+            <span class="city-day-wind">Vento 16 km/h · raffiche 41</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Tiraspol&lat=46.8403&lon=29.6433&cc=MD&date=2027-01-07" title="Ora per ora →">
             <span class="kp-day-name">gio 7</span>
-            <span class="city-day-icon" aria-hidden="true">🌧️</span>
+            <span class="city-day-icon" aria-hidden="true">☁️</span>
             <span class="city-day-date">07.01</span>
-            <span class="city-day-temp">1° / 5°</span>
-            <span class="kp-day-status">Pioggia</span>
-            <span class="city-day-rain" title="probabilità di pioggia">38% · 0.3 mm</span>
-            <span class="city-day-wind">Vento 13 km/h · raffiche 33</span>
-            <span class="city-day-conf" title="Quanto differiscono i modelli ECMWF, ICON e GFS per questo giorno" style="font-size:0.8rem;color:#ffd54f">● meno certo</span>
-            <span class="city-day-range" title="Quanto differiscono i modelli ECMWF, ICON e GFS per questo giorno" style="font-size:0.8rem;opacity:0.85">modelli: -1…4° / 3…5°</span>
+            <span class="city-day-temp">1° / 4°</span>
+            <span class="kp-day-status">Nuvoloso</span>
+            <span class="city-day-rain" title="probabilità di pioggia">35%</span>
+            <span class="city-day-wind">Vento 14 km/h · raffiche 37</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Tiraspol&lat=46.8403&lon=29.6433&cc=MD&date=2027-01-08" title="Ora per ora →">
             <span class="kp-day-name">ven 8</span>
-            <span class="city-day-icon" aria-hidden="true">❄️</span>
+            <span class="city-day-icon" aria-hidden="true">🌦️</span>
             <span class="city-day-date">08.01</span>
-            <span class="city-day-temp">1° / 6°</span>
-            <span class="kp-day-status">Neve</span>
-            <span class="city-day-rain" title="probabilità di pioggia">19% · 3.0 mm</span>
-            <span class="city-day-wind">Vento 15 km/h · raffiche 26</span>
-            <span class="city-day-conf" title="Quanto differiscono i modelli ECMWF, ICON e GFS per questo giorno" style="font-size:0.8rem;color:#ffd54f">● meno certo</span>
-            <span class="city-day-range" title="Quanto differiscono i modelli ECMWF, ICON e GFS per questo giorno" style="font-size:0.8rem;opacity:0.85">modelli: -2…4° / 5…7°, 0–6 mm</span>
+            <span class="city-day-temp">0° / 6°</span>
+            <span class="kp-day-status">Pioviggine</span>
+            <span class="city-day-rain" title="probabilità di pioggia">15% · 0.3 mm</span>
+            <span class="city-day-wind">Vento 12 km/h · raffiche 25</span>
           </a>
         </div>
         <p class="forecast-note">Mediana dei modelli ECMWF, ICON e GFS · altitudine 35 m</p>

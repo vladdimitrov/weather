@@ -118,6 +118,9 @@
     <p class="storm-intro">Prévisions météo à Helsinki (Finlande) pour aujourd’hui, demain et les 7 prochains jours : température, pluie, vent et probabilité de précipitations. Données d’Open-Meteo, mises à jour toutes les heures.</p>
 
     <div class="city-forecast" id="cityForecast" data-name="Helsinki" data-lat="60.1699" data-lon="24.9384" data-query="city=Helsinki&lat=60.1699&lon=24.9384&cc=FI">
+      <div class="city-alerts" id="cityAlerts" role="status">
+        <p class="city-alert city-alert-ours" style="background:#eceff1;font-weight:500;border-left:4px solid #90a4ae">D’après les prévisions (pas une vigilance officielle): Rafales de vent fortes aujourd’hui : jusqu’à 61 km/h</p>
+      </div>
       <div class="kp-forecast city-now" id="cityNow">
         <h2>samedi 2 janvier</h2>
         <span class="storm-now-value" style="font-size: 1.5rem; white-space: nowrap;">2° / 3°</span>
@@ -127,7 +130,7 @@
       <div class="hourly-chart" id="todayChart" style="min-height:364px"></div>
       <div class="kp-forecast" id="cityDays">
         <h3>Prévisions à 7 jours</h3>
-        <p class="city-summary">Dans les 7 prochains jours, le jour le plus chaud sera samedi 2 janvier (jusqu’à 3°) et le plus froid mardi 5 janvier (jusqu’à −2°). Des précipitations sont attendues sur 5 des jours. Les maximales sont supérieures aux normales de janvier (moyenne −1°). Les modèles ECMWF, ICON et GFS concordent pour tous ces jours : la prévision est assez sûre.</p>
+        <p class="city-summary">Dans les 7 prochains jours, le jour le plus chaud sera samedi 2 janvier (jusqu’à 3°) et le plus froid mardi 5 janvier (jusqu’à −2°). Des précipitations sont attendues sur 6 des jours. Les maximales sont supérieures aux normales de janvier (moyenne −1°). Les modèles ECMWF, ICON et GFS concordent pour tous ces jours : la prévision est assez sûre.</p>
         <div class="city-days">
           <a class="kp-day city-day" href="/weather/?city=Helsinki&lat=60.1699&lon=24.9384&cc=FI&date=2027-01-02" title="Heure par heure →">
             <span class="kp-day-name">sam. 2</span>
@@ -135,8 +138,8 @@
             <span class="city-day-date">02.01</span>
             <span class="city-day-temp">2° / 3°</span>
             <span class="kp-day-status">Neige</span>
-            <span class="city-day-rain" title="probabilité de pluie">100% · 3.4 mm</span>
-            <span class="city-day-wind">Vent 25 km/h · rafales 56</span>
+            <span class="city-day-rain" title="probabilité de pluie">100% · 3.7 mm</span>
+            <span class="city-day-wind city-day-gusts">Vent 24 km/h · rafales 61</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Helsinki&lat=60.1699&lon=24.9384&cc=FI&date=2027-01-03" title="Heure par heure →">
             <span class="kp-day-name">dim. 3</span>
@@ -144,17 +147,17 @@
             <span class="city-day-date">03.01</span>
             <span class="city-day-temp">1° / 3°</span>
             <span class="kp-day-status">Neige</span>
-            <span class="city-day-rain" title="probabilité de pluie">100% · 8.1 mm</span>
-            <span class="city-day-wind">Vent 21 km/h · rafales 54</span>
+            <span class="city-day-rain" title="probabilité de pluie">100% · 9.6 mm</span>
+            <span class="city-day-wind">Vent 21 km/h · rafales 51</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Helsinki&lat=60.1699&lon=24.9384&cc=FI&date=2027-01-04" title="Heure par heure →">
             <span class="kp-day-name">lun. 4</span>
             <span class="city-day-icon" aria-hidden="true">☁️</span>
             <span class="city-day-date">04.01</span>
-            <span class="city-day-temp">−1° / 2°</span>
+            <span class="city-day-temp">0° / 3°</span>
             <span class="kp-day-status">Nuageux</span>
-            <span class="city-day-rain" title="probabilité de pluie">27%</span>
-            <span class="city-day-wind">Vent 16 km/h · rafales 34</span>
+            <span class="city-day-rain" title="probabilité de pluie">56%</span>
+            <span class="city-day-wind">Vent 17 km/h · rafales 48</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Helsinki&lat=60.1699&lon=24.9384&cc=FI&date=2027-01-05" title="Heure par heure →">
             <span class="kp-day-name">mar. 5</span>
@@ -162,8 +165,8 @@
             <span class="city-day-date">05.01</span>
             <span class="city-day-temp">−2° / 0°</span>
             <span class="kp-day-status">Nuageux</span>
-            <span class="city-day-rain" title="probabilité de pluie">19%</span>
-            <span class="city-day-wind">Vent 12 km/h · rafales 28</span>
+            <span class="city-day-rain" title="probabilité de pluie">5%</span>
+            <span class="city-day-wind">Vent 9 km/h · rafales 27</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Helsinki&lat=60.1699&lon=24.9384&cc=FI&date=2027-01-06" title="Heure par heure →">
             <span class="kp-day-name">mer. 6</span>
@@ -171,26 +174,26 @@
             <span class="city-day-date">06.01</span>
             <span class="city-day-temp">−2° / 1°</span>
             <span class="kp-day-status">Neige</span>
-            <span class="city-day-rain" title="probabilité de pluie">48% · 1.2 mm</span>
-            <span class="city-day-wind">Vent 20 km/h · rafales 53</span>
+            <span class="city-day-rain" title="probabilité de pluie">59% · 2.4 mm</span>
+            <span class="city-day-wind">Vent 14 km/h · rafales 50</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Helsinki&lat=60.1699&lon=24.9384&cc=FI&date=2027-01-07" title="Heure par heure →">
             <span class="kp-day-name">jeu. 7</span>
             <span class="city-day-icon" aria-hidden="true">❄️</span>
             <span class="city-day-date">07.01</span>
-            <span class="city-day-temp">0° / 3°</span>
+            <span class="city-day-temp">1° / 3°</span>
             <span class="kp-day-status">Neige</span>
-            <span class="city-day-rain" title="probabilité de pluie">65% · 5.1 mm</span>
-            <span class="city-day-wind city-day-gusts">Vent 28 km/h · rafales 62</span>
+            <span class="city-day-rain" title="probabilité de pluie">68% · 4.5 mm</span>
+            <span class="city-day-wind city-day-gusts">Vent 27 km/h · rafales 74</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Helsinki&lat=60.1699&lon=24.9384&cc=FI&date=2027-01-08" title="Heure par heure →">
             <span class="kp-day-name">ven. 8</span>
             <span class="city-day-icon" aria-hidden="true">❄️</span>
             <span class="city-day-date">08.01</span>
-            <span class="city-day-temp">1° / 3°</span>
+            <span class="city-day-temp">1° / 2°</span>
             <span class="kp-day-status">Neige</span>
-            <span class="city-day-rain" title="probabilité de pluie">68% · 2.9 mm</span>
-            <span class="city-day-wind">Vent 21 km/h · rafales 48</span>
+            <span class="city-day-rain" title="probabilité de pluie">72% · 2.7 mm</span>
+            <span class="city-day-wind city-day-gusts">Vent 28 km/h · rafales 65</span>
           </a>
         </div>
         <p class="forecast-note">Médiane des modèles ECMWF, ICON et GFS · altitude 8 m</p>
