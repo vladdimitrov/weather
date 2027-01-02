@@ -251,11 +251,11 @@
 
 **Заявени на 1.01.2027 (собственикът, на ръка):** `/magnitni-buri/dnes/`, `/praznici/`, `/magnitni-buri/dekemvri-2026/`, `/magnitni-buri/` (преди промяната от 19:00, затова е и в списъка долу), `/luna/`, `/vremeto/bansko/`, `/vremeto/borovets/`, `/pl/burze-magnetyczne/dzis/`, `/vremeto/10-dni/` (не беше в Google), `/nl/europa/norway/tromso/`, `/vremeto/fevruari/` (11 за деня, после квотата свърши). Не се заявяват отново.
 
-**Заявени на 2.01.2027 (собственикът, на ръка):** `/magnitni-buri/`, `/magnitni-buri/yanuari-2027/`, `/nebeto/zatamnenie/`, `/europe/turkey/istanbul/`, `/europe/greece/thessaloniki/`, `/vremeto/aleko/`, `/de/europe/spain/palma/`, `/de/europe/spain/tenerife/`, `/magnitni-buri/tazi-sedmitsa/` (9). Не се заявяват отново, освен след промяна.
+**Заявени на 2.01.2027 (собственикът, на ръка):** `/magnitni-buri/`, `/magnitni-buri/yanuari-2027/`, `/nebeto/zatamnenie/`, `/europe/turkey/istanbul/`, `/europe/greece/thessaloniki/`, `/vremeto/aleko/`, `/de/europe/spain/palma/`, `/de/europe/spain/tenerife/`, `/magnitni-buri/tazi-sedmitsa/`, `/nl/europa/portugal/faro/` (10, после квотата свърши). Не се заявяват отново, освен след промяна.
 
 **ПЪРВО, преди всички останали групи (обновен на 2.01.2027; взема ги сутрешната задача в 6:40).** В този ред; заявеният адрес се изтрива оттук и от номерата по-долу:
 
-- (празен: всичко до 2.01.2027 е заявено)
+- https://weatherpulse.eu/luna/2027/novolunie/ (на 2.01.2027 квотата свърши на нея; новолунието е на 7.01)
 
 Собственикът (14.12.2026): „всички да са приоритетни за индексиране“. Задачата, която ги вземаше като **група 0Б** („GSC: заявки за индексиране“), е спряна на 28.12.2026; сутрешната задача чете само списъка „ПЪРВО“ по-горе, затова адрес оттук се премества там, когато стане важен. Всички адреси са `https://weatherpulse.eu` + пътя, в този ред:
 
