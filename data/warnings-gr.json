@@ -1,6 +1,36 @@
 {
- "checked": "2027-01-02T15:07Z",
+ "checked": "2027-01-02T15:37Z",
  "regions": {
+  "epirus": [
+   {
+    "level": "orange",
+    "type": "rain",
+    "event": {
+     "el": "Προειδοποίηση για Βροχές",
+     "en": "Severe Rain warning"
+    },
+    "onset": "2027-01-03T09:00:00+00:00",
+    "expires": "2027-01-03T22:00:00+00:00",
+    "types": [
+     "rain"
+    ]
+   }
+  ],
+  "ionian-islands": [
+   {
+    "level": "orange",
+    "type": "rain",
+    "event": {
+     "el": "Προειδοποίηση για Βροχές",
+     "en": "Severe Rain warning"
+    },
+    "onset": "2027-01-03T09:00:00+00:00",
+    "expires": "2027-01-03T22:00:00+00:00",
+    "types": [
+     "rain"
+    ]
+   }
+  ],
   "ne-aegean": [
    {
     "level": "yellow",
@@ -13,6 +43,36 @@
     "expires": "2027-01-02T22:00:00+00:00",
     "types": [
      "thunderstorm"
+    ]
+   }
+  ],
+  "west-peloponnisos": [
+   {
+    "level": "orange",
+    "type": "rain",
+    "event": {
+     "el": "Πορτοκαλί Προειδοποίηση",
+     "en": "Orange Warning"
+    },
+    "onset": "2027-01-03T15:00:00+00:00",
+    "expires": "2027-01-03T22:00:00+00:00",
+    "types": [
+     "rain"
+    ]
+   }
+  ],
+  "west-sterea": [
+   {
+    "level": "orange",
+    "type": "rain",
+    "event": {
+     "el": "Πορτοκαλί Προειδοποίηση",
+     "en": "Orange Warning"
+    },
+    "onset": "2027-01-03T15:00:00+00:00",
+    "expires": "2027-01-03T22:00:00+00:00",
+    "types": [
+     "rain"
     ]
    }
   ]
