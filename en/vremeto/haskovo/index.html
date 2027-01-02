@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="en" href="https://weatherpulse.eu/en/vremeto/haskovo/" />
   <link rel="alternate" hreflang="x-default" href="https://weatherpulse.eu/en/vremeto/haskovo/" />
   <meta name="robots" content="max-image-preview:large">
-  <meta name="description" content="Today: 1° / 8°, rain. Tomorrow: 3° / 16°, fog. Weather in Haskovo today: forecast for tomorrow and 7 days, temperature, rain and wind. Sunrise and sunset. Climate by month: average temperatures and rainfall." data-description="Weather in Haskovo today: forecast for tomorrow and 7 days, temperature, rain and wind. Sunrise and sunset. Climate by month: average temperatures and rainfall.">
+  <meta name="description" content="Today: 4° / 16°, fog. Tomorrow: 10° / 15°, drizzle (74%). Weather in Haskovo today: forecast for tomorrow and 7 days, temperature, rain and wind. Sunrise and sunset. Climate by month: average temperatures and rainfall." data-description="Weather in Haskovo today: forecast for tomorrow and 7 days, temperature, rain and wind. Sunrise and sunset. Climate by month: average temperatures and rainfall.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Weather Pulse">
   <meta property="og:locale" content="en_GB">
@@ -101,38 +101,28 @@
     <p class="storm-intro">Weather forecast for Haskovo for today, tomorrow and the next 7 days: temperature, precipitation, wind and chance of rain. The data come from Open-Meteo and are updated every hour.</p>
 
     <div class="city-forecast" id="cityForecast" data-name="Haskovo" data-lat="41.9344" data-lon="25.5554" data-query="city=Haskovo&lat=41.9344&lon=25.5554&cc=BG" data-warn="haskovo">
+      <div class="city-alerts" id="cityAlerts" role="status">
+        <p class="city-alert city-alert-ours" style="background:#eceff1;font-weight:500;border-left:4px solid #90a4ae">From the forecast (not an official warning): Strong wind gusts tomorrow: up to 61 km/h</p>
+      </div>
       <div class="kp-forecast city-now" id="cityNow">
-        <h2>Friday 1 January</h2>
-        <span class="storm-now-value" style="font-size: 1.5rem; white-space: nowrap;">1° / 8°</span>
-        <p class="storm-now-status">Rain · chance of rain 8%</p>
-        <p class="storm-updated">Forecast issued on 1 January 2027</p>
+        <h2>Saturday 2 January</h2>
+        <span class="storm-now-value" style="font-size: 1.5rem; white-space: nowrap;">4° / 16°</span>
+        <p class="storm-now-status">Fog · chance of rain 15%</p>
+        <p class="storm-updated">Forecast issued on 2 January 2027</p>
       </div>
       <div class="hourly-chart" id="todayChart" style="min-height:364px"></div>
       <div class="kp-forecast" id="cityDays">
         <h3>7-day forecast</h3>
-        <p class="city-summary">Over the next 7 days the warmest day is Saturday 2 January (up to 16°) and the coldest Thursday 7 January (down to −1°). Rain or snow is expected on 4 of the days. Daytime temperatures are above normal for January (average high 7°). The models already disagree for today (up to 6° apart in temperature and one model gives rain, another a dry day), so check the forecast again later.</p>
+        <p class="city-summary">Over the next 7 days the warmest day is Saturday 2 January (up to 16°) and the coldest Friday 8 January (down to −3°). Rain or snow is expected on 5 of the days. Daytime temperatures are close to normal for January (average high 7°). The models agree up to Wednesday 6 January; after that the forecast is less certain (up to 7° apart in temperature).</p>
         <div class="city-days">
-          <a class="kp-day city-day" href="/weather/?city=Haskovo&lat=41.9344&lon=25.5554&cc=BG&date=2027-01-01" title="Hourly forecast →">
-            <span class="kp-day-name">Fri 1</span>
-            <span class="city-day-icon" aria-hidden="true">🌧️</span>
-            <span class="city-day-date">01.01</span>
-            <span class="city-day-temp">1° / 8°</span>
-            <span class="kp-day-status">Rain</span>
-            <span class="city-day-rain" title="chance of rain">8%</span>
-            <span class="city-day-wind">Wind 8 km/h · gusts 35</span>
-            <span class="city-day-conf" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;color:#ff8a65">● uncertain</span>
-            <span class="city-day-range" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;opacity:0.85">models: -1…4° / 5…12°</span>
-          </a>
           <a class="kp-day city-day" href="/weather/?city=Haskovo&lat=41.9344&lon=25.5554&cc=BG&date=2027-01-02" title="Hourly forecast →">
             <span class="kp-day-name">Sat 2</span>
             <span class="city-day-icon" aria-hidden="true">🌫️</span>
             <span class="city-day-date">02.01</span>
-            <span class="city-day-temp">3° / 16°</span>
+            <span class="city-day-temp">4° / 16°</span>
             <span class="kp-day-status">Fog</span>
-            <span class="city-day-rain" title="chance of rain">8%</span>
-            <span class="city-day-wind">Wind 23 km/h · gusts 44</span>
-            <span class="city-day-conf" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;color:#ffd54f">● less certain</span>
-            <span class="city-day-range" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;opacity:0.85">models: 3…8° / 12…16°</span>
+            <span class="city-day-rain" title="chance of rain">15%</span>
+            <span class="city-day-wind">Wind 24 km/h · gusts 45</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Haskovo&lat=41.9344&lon=25.5554&cc=BG&date=2027-01-03" title="Hourly forecast →">
             <span class="kp-day-name">Sun 3</span>
@@ -140,17 +130,17 @@
             <span class="city-day-date">03.01</span>
             <span class="city-day-temp">10° / 15°</span>
             <span class="kp-day-status">Drizzle</span>
-            <span class="city-day-rain" title="chance of rain">30% · 0.2 mm</span>
-            <span class="city-day-wind city-day-gusts">Wind 28 km/h · gusts 61</span>
+            <span class="city-day-rain" title="chance of rain">74% · 0.7 mm</span>
+            <span class="city-day-wind city-day-gusts">Wind 29 km/h · gusts 61</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Haskovo&lat=41.9344&lon=25.5554&cc=BG&date=2027-01-04" title="Hourly forecast →">
             <span class="kp-day-name">Mon 4</span>
             <span class="city-day-icon" aria-hidden="true">🌧️</span>
             <span class="city-day-date">04.01</span>
-            <span class="city-day-temp">3° / 13°</span>
+            <span class="city-day-temp">5° / 13°</span>
             <span class="kp-day-status">Rain</span>
-            <span class="city-day-rain" title="chance of rain">91% · 18.6 mm</span>
-            <span class="city-day-wind city-day-gusts">Wind 31 km/h · gusts 82</span>
+            <span class="city-day-rain" title="chance of rain">90% · 18.1 mm</span>
+            <span class="city-day-wind city-day-gusts">Wind 31 km/h · gusts 81</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Haskovo&lat=41.9344&lon=25.5554&cc=BG&date=2027-01-05" title="Hourly forecast →">
             <span class="kp-day-name">Tue 5</span>
@@ -158,30 +148,39 @@
             <span class="city-day-date">05.01</span>
             <span class="city-day-temp">1° / 5°</span>
             <span class="kp-day-status">Snow</span>
-            <span class="city-day-rain" title="chance of rain">56% · 3.6 mm</span>
-            <span class="city-day-wind">Wind 21 km/h · gusts 44</span>
+            <span class="city-day-rain" title="chance of rain">77% · 17.1 mm</span>
+            <span class="city-day-wind">Wind 24 km/h · gusts 54</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Haskovo&lat=41.9344&lon=25.5554&cc=BG&date=2027-01-06" title="Hourly forecast →">
             <span class="kp-day-name">Wed 6</span>
-            <span class="city-day-icon" aria-hidden="true">🌧️</span>
+            <span class="city-day-icon" aria-hidden="true">❄️</span>
             <span class="city-day-date">06.01</span>
-            <span class="city-day-temp">1° / 4°</span>
-            <span class="kp-day-status">Rain</span>
-            <span class="city-day-rain" title="chance of rain">69% · 20.1 mm</span>
-            <span class="city-day-wind">Wind 26 km/h · gusts 57</span>
-            <span class="city-day-conf" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;color:#ff8a65">● uncertain</span>
-            <span class="city-day-range" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;opacity:0.85">models: 0…2° / 2…5°, 0–24 mm</span>
+            <span class="city-day-temp">0° / 2°</span>
+            <span class="kp-day-status">Snow</span>
+            <span class="city-day-rain" title="chance of rain">78% · 18.9 mm</span>
+            <span class="city-day-wind">Wind 28 km/h · gusts 53</span>
           </a>
           <a class="kp-day city-day" href="/weather/?city=Haskovo&lat=41.9344&lon=25.5554&cc=BG&date=2027-01-07" title="Hourly forecast →">
             <span class="kp-day-name">Thu 7</span>
-            <span class="city-day-icon" aria-hidden="true">🌧️</span>
+            <span class="city-day-icon" aria-hidden="true">❄️</span>
             <span class="city-day-date">07.01</span>
-            <span class="city-day-temp">−1° / 8°</span>
-            <span class="kp-day-status">Rain</span>
-            <span class="city-day-rain" title="chance of rain">62% · 5.7 mm</span>
-            <span class="city-day-wind">Wind 19 km/h · gusts 50</span>
+            <span class="city-day-temp">−2° / 3°</span>
+            <span class="kp-day-status">Snow</span>
+            <span class="city-day-rain" title="chance of rain">70% · 5.7 mm</span>
+            <span class="city-day-wind">Wind 24 km/h · gusts 53</span>
+            <span class="city-day-conf" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;color:#ffd54f">● less certain</span>
+            <span class="city-day-range" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;opacity:0.85">models: -3…0° / 3…8°</span>
+          </a>
+          <a class="kp-day city-day" href="/weather/?city=Haskovo&lat=41.9344&lon=25.5554&cc=BG&date=2027-01-08" title="Hourly forecast →">
+            <span class="kp-day-name">Fri 8</span>
+            <span class="city-day-icon" aria-hidden="true">🌦️</span>
+            <span class="city-day-date">08.01</span>
+            <span class="city-day-temp">−3° / 5°</span>
+            <span class="kp-day-status">Drizzle</span>
+            <span class="city-day-rain" title="chance of rain">13% · 0.9 mm</span>
+            <span class="city-day-wind">Wind 13 km/h · gusts 34</span>
             <span class="city-day-conf" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;color:#ff8a65">● uncertain</span>
-            <span class="city-day-range" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;opacity:0.85">models: -2…0° / 3…9°, 0–11 mm</span>
+            <span class="city-day-range" title="How far apart the ECMWF, ICON and GFS models are for this day" style="font-size:0.8rem;opacity:0.85">models: -4…-1° / 1…8°</span>
           </a>
         </div>
         <p class="forecast-note">Median of ECMWF, ICON and GFS models · elevation 195 m</p>
