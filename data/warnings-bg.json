@@ -1,17 +1,18 @@
 {
- "checked": "2027-01-02T09:07Z",
+ "checked": "2027-01-02T10:07Z",
  "provinces": {
   "blagoevgrad": [
    {
     "level": "orange",
-    "type": "rain",
+    "type": "wind",
     "event": {
-     "bg": "Значителни валежи!",
-     "en": "Heavy precipitation!"
+     "bg": "Значителни валежи и силен вятър!",
+     "en": "Heavy precipitation and strong wind!"
     },
     "onset": "2027-01-03T00:00:01+02:00",
     "expires": "2027-01-04T00:00:00+02:00",
     "types": [
+     "wind",
      "rain"
     ]
    }
@@ -21,8 +22,8 @@
     "level": "yellow",
     "type": "wind",
     "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
+     "bg": "Силен вятър!",
+     "en": "Strong wind!"
     },
     "onset": "2027-01-03T00:00:01+02:00",
     "expires": "2027-01-04T00:00:00+02:00",
@@ -36,8 +37,8 @@
     "level": "yellow",
     "type": "wind",
     "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
+     "bg": "Силен вятър!",
+     "en": "Strong wind!"
     },
     "onset": "2027-01-03T00:00:01+02:00",
     "expires": "2027-01-04T00:00:00+02:00",
@@ -51,8 +52,8 @@
     "level": "yellow",
     "type": "wind",
     "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
+     "bg": "Силен вятър!",
+     "en": "Strong wind!"
     },
     "onset": "2027-01-03T00:00:01+02:00",
     "expires": "2027-01-04T00:00:00+02:00",
@@ -67,23 +68,7 @@
     "type": "rain",
     "event": {
      "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
-    },
-    "onset": "2027-01-03T00:00:01+02:00",
-    "expires": "2027-01-04T00:00:00+02:00",
-    "types": [
-     "rain",
-     "wind"
-    ]
-   }
-  ],
-  "kardzhali": [
-   {
-    "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи!",
-     "en": "Heavy precipitation!"
+     "en": "Heavy precipitation and strong wind! Text:"
     },
     "onset": "2027-01-03T00:00:01+02:00",
     "expires": "2027-01-04T00:00:00+02:00",
@@ -91,6 +76,21 @@
      "rain"
     ]
    },
+   {
+    "level": "yellow",
+    "type": "wind",
+    "event": {
+     "bg": "Силен вятър!",
+     "en": "Strong wind!"
+    },
+    "onset": "2027-01-03T00:00:01+02:00",
+    "expires": "2027-01-04T00:00:00+02:00",
+    "types": [
+     "wind"
+    ]
+   }
+  ],
+  "kardzhali": [
    {
     "level": "orange",
     "type": "wind",
@@ -101,7 +101,8 @@
     "onset": "2027-01-03T00:00:01+02:00",
     "expires": "2027-01-04T00:00:00+02:00",
     "types": [
-     "wind"
+     "wind",
+     "rain"
     ]
    }
   ],
@@ -111,22 +112,20 @@
     "type": "rain",
     "event": {
      "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
+     "en": "Heavy precipitation and strong wind! Text:"
     },
     "onset": "2027-01-03T00:00:01+02:00",
     "expires": "2027-01-04T00:00:00+02:00",
     "types": [
      "rain"
     ]
-   }
-  ],
-  "lovech": [
+   },
    {
     "level": "yellow",
     "type": "wind",
     "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
+     "bg": "Силен вятър!",
+     "en": "Strong wind!"
     },
     "onset": "2027-01-03T00:00:01+02:00",
     "expires": "2027-01-04T00:00:00+02:00",
@@ -135,13 +134,13 @@
     ]
    }
   ],
-  "montana": [
+  "lovech": [
    {
     "level": "yellow",
     "type": "wind",
     "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
+     "bg": "Силен вятър!",
+     "en": "Strong wind!"
     },
     "onset": "2027-01-03T00:00:01+02:00",
     "expires": "2027-01-04T00:00:00+02:00",
@@ -156,27 +155,39 @@
     "type": "rain",
     "event": {
      "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
+     "en": "Heavy precipitation and strong wind! Text:"
     },
     "onset": "2027-01-03T00:00:01+02:00",
     "expires": "2027-01-04T00:00:00+02:00",
     "types": [
      "rain"
     ]
+   },
+   {
+    "level": "yellow",
+    "type": "wind",
+    "event": {
+     "bg": "Силен вятър!",
+     "en": "Strong wind!"
+    },
+    "onset": "2027-01-03T00:00:01+02:00",
+    "expires": "2027-01-04T00:00:00+02:00",
+    "types": [
+     "wind"
+    ]
    }
   ],
   "plovdiv": [
    {
     "level": "yellow",
-    "type": "rain",
+    "type": "wind",
     "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
+     "bg": "Силен вятър!",
+     "en": "Strong wind!"
     },
     "onset": "2027-01-03T00:00:01+02:00",
     "expires": "2027-01-04T00:00:00+02:00",
     "types": [
-     "rain",
      "wind"
     ]
    }
@@ -186,8 +197,23 @@
     "level": "yellow",
     "type": "wind",
     "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
+     "bg": "Силен вятър!",
+     "en": "Strong wind!"
+    },
+    "onset": "2027-01-03T00:00:01+02:00",
+    "expires": "2027-01-04T00:00:00+02:00",
+    "types": [
+     "wind"
+    ]
+   }
+  ],
+  "sliven": [
+   {
+    "level": "yellow",
+    "type": "wind",
+    "event": {
+     "bg": "Силен вятър!",
+     "en": "Strong wind!"
     },
     "onset": "2027-01-03T00:00:01+02:00",
     "expires": "2027-01-04T00:00:00+02:00",
@@ -199,23 +225,26 @@
   "smolyan": [
    {
     "level": "orange",
-    "type": "rain",
-    "event": {
-     "bg": "Значителни валежи!",
-     "en": "Heavy precipitation!"
-    },
-    "onset": "2027-01-03T00:00:01+02:00",
-    "expires": "2027-01-04T00:00:00+02:00",
-    "types": [
-     "rain"
-    ]
-   },
-   {
-    "level": "orange",
     "type": "wind",
     "event": {
      "bg": "Значителни валежи и силен вятър!",
      "en": "Heavy precipitation and strong wind!"
+    },
+    "onset": "2027-01-03T00:00:01+02:00",
+    "expires": "2027-01-04T00:00:00+02:00",
+    "types": [
+     "wind",
+     "rain"
+    ]
+   }
+  ],
+  "sofia-province": [
+   {
+    "level": "yellow",
+    "type": "wind",
+    "event": {
+     "bg": "Силен вятър!",
+     "en": "Strong wind!"
     },
     "onset": "2027-01-03T00:00:01+02:00",
     "expires": "2027-01-04T00:00:00+02:00",
@@ -224,18 +253,18 @@
     ]
    }
   ],
-  "sofia-province": [
+  "stara-zagora": [
    {
     "level": "yellow",
-    "type": "rain",
+    "type": "wind",
     "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
+     "bg": "Силен вятър!",
+     "en": "Strong wind!"
     },
     "onset": "2027-01-03T00:00:01+02:00",
     "expires": "2027-01-04T00:00:00+02:00",
     "types": [
-     "rain"
+     "wind"
     ]
    }
   ],
@@ -244,8 +273,8 @@
     "level": "yellow",
     "type": "wind",
     "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
+     "bg": "Силен вятър!",
+     "en": "Strong wind!"
     },
     "onset": "2027-01-03T00:00:01+02:00",
     "expires": "2027-01-04T00:00:00+02:00",
@@ -259,8 +288,8 @@
     "level": "yellow",
     "type": "wind",
     "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
+     "bg": "Силен вятър!",
+     "en": "Strong wind!"
     },
     "onset": "2027-01-03T00:00:01+02:00",
     "expires": "2027-01-04T00:00:00+02:00",
@@ -274,8 +303,8 @@
     "level": "yellow",
     "type": "wind",
     "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
+     "bg": "Силен вятър!",
+     "en": "Strong wind!"
     },
     "onset": "2027-01-03T00:00:01+02:00",
     "expires": "2027-01-04T00:00:00+02:00",
@@ -284,13 +313,13 @@
     ]
    }
   ],
-  "vratsa": [
+  "yambol": [
    {
     "level": "yellow",
     "type": "wind",
     "event": {
-     "bg": "Значителни валежи и силен вятър!",
-     "en": "Heavy precipitation and strong wind!"
+     "bg": "Силен вятър!",
+     "en": "Strong wind!"
     },
     "onset": "2027-01-03T00:00:01+02:00",
     "expires": "2027-01-04T00:00:00+02:00",
